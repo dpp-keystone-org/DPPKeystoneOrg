@@ -15,7 +15,7 @@ async function loadKeystoneExample(filename) {
     return jsoncParse(raw.replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION));
 }
 
-describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
+describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt/ec)', () => {
     let testServer;
     let baseUrl;
 
@@ -41,7 +41,7 @@ describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
         async ({ file, expectedSubgroup }) => {
             const keystoneDpp = await loadKeystoneExample(file);
 
-            const resp = await fetch(`${baseUrl}/adapt`, {
+            const resp = await fetch(`${baseUrl}/adapt/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -74,7 +74,7 @@ describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
         async ({ file, expectedSubgroup }) => {
             const keystoneDpp = await loadKeystoneExample(file);
 
-            const resp = await fetch(`${baseUrl}/adapt`, {
+            const resp = await fetch(`${baseUrl}/adapt/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -119,7 +119,7 @@ describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
         legacyDpp['@context'] = 'https://dpp-keystone.org/spec/contexts/v1/dpp-battery.context.jsonld';
         legacyDpp.contentSpecificationIds = ['draft_battery_specification_id'];
 
-        const resp = await fetch(`${baseUrl}/adapt`, {
+        const resp = await fetch(`${baseUrl}/adapt/ec`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -134,11 +134,11 @@ describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
         expect(body.validation.valid).toBe(true);
     });
 
-    it('returns 405 on GET /adapt and 400 on invalid target', async () => {
-        const getResp = await fetch(`${baseUrl}/adapt`);
+    it('returns 405 on GET /adapt/ec and 400 on invalid target', async () => {
+        const getResp = await fetch(`${baseUrl}/adapt/ec`);
         expect(getResp.status).toBe(405);
 
-        const badResp = await fetch(`${baseUrl}/adapt`, {
+        const badResp = await fetch(`${baseUrl}/adapt/ec`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ dpp: { batteryCategory: 'EVBattery' }, options: { target: 'bogus' } })
@@ -161,7 +161,7 @@ describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
         keystoneDpp.customWarrantyCode = 'EXT-5Y-EU';
         keystoneDpp.voluntaryNotes = { recyclingPartner: 'GreenCycle GmbH' };
 
-        const resp = await fetch(`${baseUrl}/adapt`, {
+        const resp = await fetch(`${baseUrl}/adapt/ec`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -194,7 +194,7 @@ describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
         keystoneDpp.hsCode = '85076000';
         keystoneDpp.customWarrantyCode = 'EXT-5Y-EU';
 
-        const resp = await fetch(`${baseUrl}/adapt`, {
+        const resp = await fetch(`${baseUrl}/adapt/ec`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -227,7 +227,7 @@ describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
         keystoneDpp.voluntaryNotes = { recyclingPartner: 'GreenCycle GmbH' };
 
         // 1. Raw JSON Schema validation must pass 100%
-        const schemaResp = await fetch(`${baseUrl}/adapt`, {
+        const schemaResp = await fetch(`${baseUrl}/adapt/ec`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -252,7 +252,7 @@ describe('HTTP API - Keystone to EC Battery Adaptation (POST /adapt)', () => {
         // 2. Raw SHACL must report zero unknown# (SEM-COM-MSG-013) predicates
         // (Note: unmodified EC v1.0.0 has an upstream bug where JSON Schema requires native JSON integers
         // while raw SHACL demands xsd:positiveInteger, which W3C JSON-LD 1.1 never produces from JSON numbers.)
-        const strictResp = await fetch(`${baseUrl}/adapt`, {
+        const strictResp = await fetch(`${baseUrl}/adapt/ec`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

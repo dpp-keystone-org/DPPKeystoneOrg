@@ -131,12 +131,14 @@
 
         <main>
             <section class="api-intro-card">
-                <h2>DPP Keystone Validation &amp; EC Battery Adaptation API</h2>
+                <h2>DPP Keystone Validation, Adaptation &amp; Rendering API</h2>
                 <p>
-                    Interactive OpenAPI 3.1 reference for validating Digital Product Passports against both the
-                    <strong>patched</strong> EC Battery bundle (<code>target=patched</code>) and the
-                    <strong>unmodified</strong> official EC v1.0.0 bundle (<code>target=raw</code>), and adapting
-                    Keystone Battery DPPs into either format.
+                    Interactive OpenAPI 3.1 reference for validating any <strong>DPP Keystone</strong> payload
+                    (<code>POST /validate/keystone</code>), rendering standalone HTML product pages
+                    (<code>POST /render/html</code>), validating EC Battery payloads against both the
+                    <strong>patched</strong> (<code>target=patched</code>) and <strong>unmodified</strong> official
+                    EC v1.0.0 bundle (<code>target=raw</code>) via <code>POST /validate/ec</code>, and adapting
+                    Keystone Battery DPPs into either EC format via <code>POST /adapt/ec</code>.
                 </p>
                 <p>
                     <a href="./openapi.yml" download="dpp-keystone-api-openapi.yml"><strong>Download OpenAPI 3.1 Specification (openapi.yml)</strong></a>
@@ -144,11 +146,14 @@
                     <a href="https://dpp-keystone-api-naamukjlba-ew.a.run.app/openapi.yml" target="_blank" rel="noopener noreferrer">Live Spec Endpoint</a>
                 </p>
                 <h3>Quick Start (File-Based <code>curl</code>)</h3>
-                <p>Replace <code>path/to/battery-dpp.json</code> at the end of either command with your local JSON file:</p>
-                <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/adapt?target=patched&amp;validate=true&amp;mode=strict" \
+                <p>Replace <code>path/to/dpp.json</code> at the end of any command with your local JSON file:</p>
+                <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/validate/keystone" \
+  -H "Content-Type: application/json" \
+  --data-binary @path/to/keystone-dpp.json</code></pre>
+                <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/adapt/ec?target=patched&amp;validate=true&amp;mode=strict" \
   -H "Content-Type: application/json" \
   --data-binary @path/to/battery-dpp.json</code></pre>
-                <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/validate?target=patched&amp;mode=strict" \
+                <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/validate/ec?target=patched&amp;mode=strict" \
   -H "Content-Type: application/json" \
   --data-binary @path/to/ec-battery-dpp.json</code></pre>
             </section>

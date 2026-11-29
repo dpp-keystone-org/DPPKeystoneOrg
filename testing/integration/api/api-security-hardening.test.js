@@ -60,7 +60,7 @@ describe('HTTP API - Security Hardening Suite', () => {
                 ];
                 dpp.outsideMappedField = 'MAPPED_FROM_OUTSIDE_CONTEXTS_DIR';
 
-                const resp = await fetch(`${baseUrl}/adapt`, {
+                const resp = await fetch(`${baseUrl}/adapt/ec`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ dpp, options: { target: 'patched' } })
@@ -88,12 +88,12 @@ describe('HTTP API - Security Hardening Suite', () => {
             ];
 
             const [adaptExisting, adaptMissing, renderExisting, renderMissing] = await Promise.all([
-                fetch(`${baseUrl}/adapt`, {
+                fetch(`${baseUrl}/adapt/ec`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ dpp: dppExisting, options: { target: 'patched' } })
                 }),
-                fetch(`${baseUrl}/adapt`, {
+                fetch(`${baseUrl}/adapt/ec`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ dpp: dppMissing, options: { target: 'patched' } })
@@ -125,7 +125,7 @@ describe('HTTP API - Security Hardening Suite', () => {
                 `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/dpp-ontology.jsonld`
             ];
 
-            const resp = await fetch(`${baseUrl}/adapt`, {
+            const resp = await fetch(`${baseUrl}/adapt/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ dpp, options: { target: 'patched' } })
@@ -144,12 +144,12 @@ describe('HTTP API - Security Hardening Suite', () => {
             dppPreview['@context'] = `https://dpp-keystone.org/preview/my-feature-branch/spec/contexts/${KEYSTONE_VERSION}/dpp-battery.context.jsonld`;
 
             const [respLatest, respPreview] = await Promise.all([
-                fetch(`${baseUrl}/adapt`, {
+                fetch(`${baseUrl}/adapt/ec`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ dpp: dppLatest, options: { target: 'patched' } })
                 }),
-                fetch(`${baseUrl}/adapt`, {
+                fetch(`${baseUrl}/adapt/ec`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ dpp: dppPreview, options: { target: 'patched' } })
@@ -172,7 +172,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             ];
             dpp['gs1:packagingType'] = 'RETURNABLE_PALLET';
 
-            const resp = await fetch(`${baseUrl}/adapt`, {
+            const resp = await fetch(`${baseUrl}/adapt/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -199,7 +199,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             dpp.unprefixedExternalTerm = 'CUSTOM_VALUE_123';
 
             // 1. Schema mode: valid, external context + attribute preserved
-            const schemaResp = await fetch(`${baseUrl}/adapt`, {
+            const schemaResp = await fetch(`${baseUrl}/adapt/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -214,7 +214,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             expect(schemaBody.validation.valid).toBe(true);
 
             // 2. Strict mode: adaptedDpp STILL preserves the attribute & external context, while SHACL flags SEM-COM-MSG-013 cleanly
-            const strictResp = await fetch(`${baseUrl}/adapt`, {
+            const strictResp = await fetch(`${baseUrl}/adapt/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -328,11 +328,11 @@ describe('HTTP API - Security Hardening Suite', () => {
             return root;
         }
 
-        it('rejects deeply nested JSON (> 32 levels) with 413 PAYLOAD_TOO_COMPLEX across /validate, /adapt, and /render/html', async () => {
+        it('rejects deeply nested JSON (> 32 levels) with 413 PAYLOAD_TOO_COMPLEX across /validate/keystone, /validate/ec, /adapt/ec, and /render/html', async () => {
             const dpp = await loadKeystoneExample('battery-dpp-v1.json');
             dpp.deepExtension = buildNestedObject(40);
 
-            const endpoints = ['/validate', '/adapt', '/render/html'];
+            const endpoints = ['/validate/keystone', '/validate/ec', '/adapt/ec', '/render/html'];
             for (const endpoint of endpoints) {
                 const resp = await fetch(`${baseUrl}${endpoint}`, {
                     method: 'POST',
@@ -345,14 +345,14 @@ describe('HTTP API - Security Hardening Suite', () => {
             }
         });
 
-        it('rejects ultra-dense JSON (> 15,000 container entries, well under 1 MiB) with 413 PAYLOAD_TOO_COMPLEX across /validate, /adapt, and /render/html', async () => {
+        it('rejects ultra-dense JSON (> 15,000 container entries, well under 1 MiB) with 413 PAYLOAD_TOO_COMPLEX across /validate/keystone, /validate/ec, /adapt/ec, and /render/html', async () => {
             const dpp = await loadKeystoneExample('battery-dpp-v1.json');
             dpp.denseArray = Array.from({ length: 16_000 }, (_, i) => i);
 
             const serialized = JSON.stringify({ dpp });
             expect(Buffer.byteLength(serialized, 'utf-8')).toBeLessThan(200 * 1024);
 
-            const endpoints = ['/validate', '/adapt', '/render/html'];
+            const endpoints = ['/validate/keystone', '/validate/ec', '/adapt/ec', '/render/html'];
             for (const endpoint of endpoints) {
                 const resp = await fetch(`${baseUrl}${endpoint}`, {
                     method: 'POST',
@@ -370,7 +370,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             dpp.moderateExtension = buildNestedObject(18);
 
             const [adaptResp, renderResp] = await Promise.all([
-                fetch(`${baseUrl}/adapt`, {
+                fetch(`${baseUrl}/adapt/ec`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ dpp, options: { target: 'patched' } })
@@ -405,7 +405,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             evbDpp['@context'] = [...existingEvbCtx, listAmplifierContext];
             evbDpp.orderedChain = listItems;
 
-            const validateResp = await fetch(`${baseUrl}/validate`, {
+            const validateResp = await fetch(`${baseUrl}/validate/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ dpp: evbDpp, options: { target: 'patched', mode: 'strict' } })
@@ -422,7 +422,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             ];
             keystoneDpp.orderedChain = listItems;
 
-            const adaptResp = await fetch(`${baseUrl}/adapt`, {
+            const adaptResp = await fetch(`${baseUrl}/adapt/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -475,7 +475,7 @@ describe('HTTP API - Security Hardening Suite', () => {
         });
 
         localOnlyIt('rejects oversized Content-Length headers immediately with 413 PAYLOAD_TOO_LARGE and Connection: close without waiting for body chunks', async () => {
-            const targetUrl = new URL(`${baseUrl}/adapt`);
+            const targetUrl = new URL(`${baseUrl}/adapt/ec`);
 
             const result = await new Promise((resolve, reject) => {
                 const req = http.request(
@@ -524,7 +524,7 @@ describe('HTTP API - Security Hardening Suite', () => {
         });
 
         localOnlyIt('aborts mid-stream chunked uploads exceeding 1 MiB with 413 PAYLOAD_TOO_LARGE, Connection: close, and server-side socket teardown', async () => {
-            const targetUrl = new URL(`${baseUrl}/validate`);
+            const targetUrl = new URL(`${baseUrl}/validate/ec`);
             const chunk = Buffer.alloc(128 * 1024, 'a'); // 128 KiB chunk
 
             let activeReq = null;
@@ -616,7 +616,7 @@ describe('HTTP API - Security Hardening Suite', () => {
 
             const part1 = fullBuf.subarray(0, euroStart + 1);
             const part2 = fullBuf.subarray(euroStart + 1);
-            const targetUrl = new URL(`${baseUrl}/adapt`);
+            const targetUrl = new URL(`${baseUrl}/adapt/ec`);
             const transport = targetUrl.protocol === 'https:' ? https : http;
 
             const response = await new Promise((resolve, reject) => {
@@ -658,7 +658,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             const payloadStr = JSON.stringify({ dpp, options: { target: 'patched' } });
 
             // 1. Rejects text/plain and application/x-www-form-urlencoded across all POST routes
-            for (const endpoint of ['/validate', '/adapt', '/render/html']) {
+            for (const endpoint of ['/validate/keystone', '/validate/ec', '/adapt/ec', '/render/html']) {
                 const textPlainResp = await fetch(`${baseUrl}${endpoint}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain' },
@@ -678,7 +678,7 @@ describe('HTTP API - Security Hardening Suite', () => {
 
             // 2. Accepts both application/json; charset=utf-8 and application/ld+json
             for (const validMime of ['application/json; charset=utf-8', 'application/ld+json']) {
-                const okResp = await fetch(`${baseUrl}/adapt`, {
+                const okResp = await fetch(`${baseUrl}/adapt/ec`, {
                     method: 'POST',
                     headers: { 'Content-Type': validMime },
                     body: payloadStr
@@ -778,7 +778,7 @@ describe('HTTP API - Security Hardening Suite', () => {
     });
 
     describe('Feature 6: Prototype-Key Sanitization (__proto__, constructor, prototype) & language Validation', () => {
-        it('strips __proto__, constructor, and prototype keys at the HTTP JSON boundary across /adapt, /validate, and /render/html', async () => {
+        it('strips __proto__, constructor, and prototype keys at the HTTP JSON boundary across /adapt/ec, /validate/ec, /validate/keystone, and /render/html', async () => {
             const dpp = await loadKeystoneExample('battery-dpp-v1.json');
             const baseDppJson = JSON.stringify(dpp);
             // Craft a raw JSON body containing literal "__proto__", "constructor", and "prototype" keys
@@ -789,8 +789,8 @@ describe('HTTP API - Security Hardening Suite', () => {
                 `"prototype": {"pollutedProtoProp": true}}, ` +
                 `"options": {"target": "patched", "includeSchema": false}}`;
 
-            const [adaptResp, renderResp, validateResp] = await Promise.all([
-                fetch(`${baseUrl}/adapt`, {
+            const [adaptResp, renderResp, validateEcResp, validateKeystoneResp] = await Promise.all([
+                fetch(`${baseUrl}/adapt/ec`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: rawMaliciousBody
@@ -800,7 +800,12 @@ describe('HTTP API - Security Hardening Suite', () => {
                     headers: { 'Content-Type': 'application/json' },
                     body: rawMaliciousBody
                 }),
-                fetch(`${baseUrl}/validate`, {
+                fetch(`${baseUrl}/validate/ec`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: rawMaliciousBody
+                }),
+                fetch(`${baseUrl}/validate/keystone`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: rawMaliciousBody
@@ -809,7 +814,8 @@ describe('HTTP API - Security Hardening Suite', () => {
 
             expect(adaptResp.status).toBe(200);
             expect(renderResp.status).toBe(200);
-            expect([200, 422]).toContain(validateResp.status);
+            expect([200, 422]).toContain(validateEcResp.status);
+            expect(validateKeystoneResp.status).toBe(200);
 
             const adaptRawText = await adaptResp.text();
             const adaptBody = JSON.parse(adaptRawText);
@@ -932,7 +938,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             expect(errorSpy).toHaveBeenCalled();
 
             // 4xx client errors must remain descriptive even when HIDE_INTERNAL_ERRORS=true
-            const resp400 = await fetch(`${baseUrl}/adapt`, {
+            const resp400 = await fetch(`${baseUrl}/adapt/ec`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: '{ broken json'
@@ -1200,7 +1206,7 @@ describe('HTTP API - Security Hardening Suite', () => {
                     });
                     expect(blockedResp.headers.get('access-control-allow-origin')).toBeNull();
 
-                    const blockedPreflight = await fetch(`${customUrl}/adapt`, {
+                    const blockedPreflight = await fetch(`${customUrl}/adapt/ec`, {
                         method: 'OPTIONS',
                         headers: { Origin: 'https://evil.example.com' }
                     });

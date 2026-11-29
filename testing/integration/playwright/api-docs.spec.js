@@ -16,12 +16,14 @@ test.describe('API Documentation Sub-Page (/api/)', () => {
         await expect(page.locator('#swagger-ui .errors-wrapper')).toHaveCount(0);
 
         // 3. Core endpoints are rendered
-        const adaptOp = page.locator('#swagger-ui .opblock', { hasText: '/adapt' }).first();
-        const validateOp = page.locator('#swagger-ui .opblock', { hasText: '/validate' }).first();
+        const keystoneValidateOp = page.locator('#swagger-ui .opblock', { hasText: '/validate/keystone' }).first();
+        const adaptOp = page.locator('#swagger-ui .opblock', { hasText: '/adapt/ec' }).first();
+        const validateOp = page.locator('#swagger-ui .opblock', { hasText: '/validate/ec' }).first();
+        await expect(keystoneValidateOp).toBeVisible();
         await expect(adaptOp).toBeVisible();
         await expect(validateOp).toBeVisible();
 
-        // 4. Expand /adapt and verify Try-It-Out dropdowns are enabled and interactive
+        // 4. Expand /adapt/ec and verify Try-It-Out dropdowns are enabled and interactive
         await adaptOp.locator('.opblock-summary').click();
         const targetSelect = adaptOp.locator('tr[data-param-name="target"] select');
         await expect(targetSelect).toBeVisible();

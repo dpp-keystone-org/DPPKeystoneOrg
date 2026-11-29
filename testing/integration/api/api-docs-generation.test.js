@@ -27,11 +27,12 @@ describe('API Documentation & OpenAPI 3.1 Build Artifacts', () => {
         expect(Array.isArray(doc.servers) && doc.servers.length).toBeGreaterThan(0);
 
         // Verify core paths exist without coupling to exact internal schema fields
-        for (const route of ['/adapt', '/validate', '/specifications', '/health', '/version', '/openapi.yml']) {
+        for (const route of ['/validate/keystone', '/validate/ec', '/adapt/ec', '/specifications/ec', '/render/html', '/health', '/version', '/openapi.yml']) {
             expect(doc.paths?.[route]).toBeDefined();
         }
 
         expect(doc.components?.schemas?.DppPayload).toBeDefined();
+        expect(doc.components?.schemas?.KeystoneValidationReport).toBeDefined();
         expect(doc.components?.schemas?.ValidationReport).toBeDefined();
         expect(doc.components?.schemas?.AdaptResponse).toBeDefined();
     });

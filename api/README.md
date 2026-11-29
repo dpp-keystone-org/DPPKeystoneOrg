@@ -40,8 +40,15 @@ api/
 
 ## 2. Endpoints & Dual-Bundle Semantics
 
-### `POST /validate` (alias `POST /v1/validate`)
-Validates a DPP JSON / JSON-LD payload against either the **patched** EC Battery bundle ([`ec-bundle/`](../ec-bundle/)) or the **unmodified** official EC v1.0.0 release ([`ec-bundle-raw/`](../ec-bundle-raw/)).
+### `POST /validate/keystone` (aliases `POST /v1/validate/keystone`, `/v2/...`, `/v3/...`)
+Validates **any** DPP Keystone JSON / JSON-LD payload (battery, electronics, construction, textile, iron & steel, or general core) against Keystone JSON Schema Draft 2020-12 and Ontology / JSON-LD Context semantic rules.
+* **Body:** Either a raw Keystone DPP JSON object or `{ "dpp": { ... }, "options": { "version": "v3" } }`.
+* **Options / Query Params:**
+  * `version`: Optional Keystone specification version (`v1`, `v2`, `v3`; defaults to active `KEYSTONE_VERSION`).
+* **Responses:** `200 OK` (`{ valid: true, version, errors: [] }`), `422 Unprocessable Content` (`{ valid: false, version, errors: [...] }`), `400`, `405`, `413`, `415`, `429`.
+
+### `POST /validate/ec` (alias `POST /v1/validate/ec`)
+Validates an EC DPP JSON / JSON-LD payload against either the **patched** EC Battery bundle ([`ec-bundle/`](../ec-bundle/)) or the **unmodified** official EC v1.0.0 release ([`ec-bundle-raw/`](../ec-bundle-raw/)).
 * **Body:** Either a raw DPP JSON object or `{ "dpp": { ... }, "options": { ... } }`.
 * **Options / Query Params:**
   * `target`: `"patched"` (default) or `"raw"`.
@@ -49,9 +56,10 @@ Validates a DPP JSON / JSON-LD payload against either the **patched** EC Battery
   * `subgroup`: `"evb"` | `"ind"` | `"lmt"` (auto-detected when omitted).
   * `tiers`: Comma-separated or array (`pub,res1,res2,res3`, used when `target=raw`).
   * `requireSpecificationId` / `requiredSpecs`: Policy check requiring specific `contentSpecificationIds` URIs.
-* **Responses:** `200 OK` (`valid: true`), `422 Unprocessable Content` (`valid: false` with structured `findings` and `warnings`), `400`, `405`, `413`, `415`.
+* **Plain JSON SHACL Fallback:** When SHACL runs on plain JSON payloads omitting `@context` (such as the European Commission's plain-JSON conformance examples), the validator infers the appropriate EC context (and root `dpp:DigitalProductPassport` type when absent) in-memory, executes SHACL, and appends explanatory notices to `warnings`.
+* **Responses:** `200 OK` (`valid: true`), `422 Unprocessable Content` (`valid: false` with structured `findings` and `warnings`), `400`, `405`, `413`, `415`, `429`.
 
-### `POST /adapt` (alias `POST /v1/adapt`)
+### `POST /adapt/ec` (alias `POST /v1/adapt/ec`)
 Adapts a **Keystone Battery DPP** (`v3` or legacy versions) into an EC Battery DPP.
 * **Options / Query Params:**
   * `target`:
@@ -62,8 +70,8 @@ Adapts a **Keystone Battery DPP** (`v3` or legacy versions) into an EC Battery D
   * `validate`: `true` | `false` (default `false` — when `true`, validates `adaptedDpp` and attaches `validation` to the `200` response).
   * `mode`: `"strict"` (default) | `"schema"` | `"shacl"`.
 
-### `GET /specifications` (alias `GET /v1/specifications`)
-Returns loaded schema, SHACL shape, and JSON-LD context counts plus recognized `contentSpecificationIds` for `?target=patched` (default) or `?target=raw`.
+### `GET /specifications/ec` (alias `GET /v1/specifications/ec`)
+Returns loaded EC schema, SHACL shape, and JSON-LD context counts plus recognized `contentSpecificationIds` for `?target=patched` (default) or `?target=raw`.
 
 ### `POST /render/html` & `POST /{version}/render/html`
 Validates a Keystone DPP against the target Keystone specification version (`/render/html` uses active `KEYSTONE_VERSION`; `/v1/render/html`, `/v2/render/html`, `/v3/render/html` pin a specific version) and returns a standalone localized HTML product page.
@@ -118,8 +126,9 @@ npm test
 ```
 
 ### API Test Suites
-* `testing/integration/api/api-ec-validate.test.js` — Patched & raw EC validation, specification drift checks, and OpenAPI YAML validation.
-* `testing/integration/api/api-ec-adapt.test.js` — Keystone → EC Battery adaptation (`patched` & `raw`) across EV, LMT, and Industrial batteries, voluntary attribute preservation, and raw stripping.
+* `testing/integration/api/api-keystone-validate.test.js` — `POST /validate/keystone` (`/{version}/validate/keystone`) across multiple Keystone sectors (battery, electronics, construction), version pinning, raw & wrapped bodies, and `422`/`400`/`405` error handling.
+* `testing/integration/api/api-ec-validate.test.js` — `POST /validate/ec` & `GET /specifications/ec`: patched & raw EC validation, plain-JSON SHACL fallback with warnings, bundle drift checks, OpenAPI YAML validation, and `404` checks for removed flat routes.
+* `testing/integration/api/api-ec-adapt.test.js` — `POST /adapt/ec`: Keystone → EC Battery adaptation (`patched` & `raw`) across EV, LMT, and Industrial batteries, voluntary attribute preservation, and raw stripping.
 * `testing/integration/api/api-render.test.js` & `testing/unit/api/api-html-generator.test.js` — `/render/html` integration and server renderer unit tests.
 * `testing/integration/api/api-health.test.js` — `/health`, `/version`, CORS `OPTIONS`, `404`, and oversized payload checks.
 * `testing/integration/api/api-docs-generation.test.js` & `testing/integration/playwright/api-docs.spec.js` — Vendored Swagger UI & OpenAPI build verification.

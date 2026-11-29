@@ -393,6 +393,38 @@ function detectRawTiers(payload, options) {
     return tiers;
 }
 
+function inferPatchedContextUrls(payload, options = {}) {
+    const urls = ['https://repository.product-passport.ec.europa.eu/core/1.0.0/contexts/core-context.jsonld'];
+    const specs = Array.isArray(payload.contentSpecificationIds) ? payload.contentSpecificationIds : [];
+    const isBattery =
+        Boolean(options.subgroup) ||
+        specs.some((s) => typeof s === 'string' && s.includes('/product/batteries/')) ||
+        payload.batteryCategory !== undefined ||
+        payload.batteryWeight !== undefined ||
+        payload.batteryIdentification !== undefined;
+    if (isBattery) {
+        urls.push('https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/contexts/batteries-context.jsonld');
+    }
+    return urls;
+}
+
+function inferRawContextUrl(payload, subgroup, activeTiers) {
+    if (subgroup && ['evb', 'ind', 'lmt'].includes(subgroup)) {
+        return `https://repository.product-passport.ec.europa.eu/product/batteries/subgroup/${subgroup}/1.0.0/contexts/${subgroup}-context.jsonld`;
+    }
+    const specs = Array.isArray(payload.contentSpecificationIds) ? payload.contentSpecificationIds : [];
+    const isBattery =
+        (Array.isArray(activeTiers) && activeTiers.length > 0) ||
+        specs.some((s) => typeof s === 'string' && s.includes('/product/batteries/')) ||
+        payload.batteryCategory !== undefined ||
+        payload.batteryWeight !== undefined ||
+        payload.batteryIdentification !== undefined;
+    if (isBattery) {
+        return 'https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/contexts/batteries-context.jsonld';
+    }
+    return 'https://repository.product-passport.ec.europa.eu/core/1.0.0/contexts/core-context.jsonld';
+}
+
 const MAX_NQUADS_CHARS = 2 * 1024 * 1024; // 2 MiB N-Quads string cap
 const MAX_RDF_QUADS = 20_000;
 
@@ -579,73 +611,79 @@ export async function validateEcDppPayload(payload, options = {}) {
 
         let shaclExecuted = false;
         if (runShacl) {
+            shaclExecuted = true;
+            let shaclPayload = payload;
             if (payload['@context'] === undefined) {
-                findings.push({
-                    stage: 'SHACL',
-                    code: 'MISSING_CONTEXT',
-                    path: '/@context',
-                    message: 'SHACL validation requires a JSON-LD "@context" property on the DPP payload.'
-                });
-            } else {
-                shaclExecuted = true;
-                try {
-                    const dataDataset = await expandToRdfDataset(payload, engine, warnings);
-                    let hasEcDppNode = false;
-                    for (const quad of dataDataset) {
-                        if (quad.predicate.value === RDF_TYPE && quad.object.value === EC_DPP_CLASS) {
-                            hasEcDppNode = true;
-                        }
-                        if (quad.predicate.value.startsWith(EC_UNKNOWN_NS)) {
-                            findings.push({
-                                stage: 'SHACL',
-                                code: 'SEM-COM-MSG-013',
-                                path: quad.predicate.value,
-                                message: `Unknown unmapped JSON-LD predicate: ${quad.predicate.value}`
-                            });
-                        }
-                        if (quad.object.termType === 'Literal' && quad.object.datatype?.value === RDF_LANG_STRING) {
-                            if (!BCP47_REGEX.test(quad.object.language || '')) {
-                                findings.push({
-                                    stage: 'SHACL',
-                                    code: 'SEM-COM-MSG-012',
-                                    path: quad.predicate.value,
-                                    message: `Invalid BCP 47 language tag "${quad.object.language}".`
-                                });
-                            }
-                        }
+                const inferredContexts = inferPatchedContextUrls(payload, options);
+                shaclPayload = structuredClone(payload);
+                shaclPayload['@context'] = inferredContexts.length === 1 ? inferredContexts[0] : inferredContexts;
+                warnings.push(
+                    `Payload omitted "@context"; inferred EC context(s) (${inferredContexts.join(', ')}) for SHACL validation.`
+                );
+                if (shaclPayload['@type'] === undefined && shaclPayload.type === undefined) {
+                    shaclPayload.type = 'DigitalProductPassport';
+                    warnings.push(
+                        'Plain JSON payload omitted "type"/"@type"; assumed "DigitalProductPassport" for SHACL validation.'
+                    );
+                }
+            }
+            try {
+                const dataDataset = await expandToRdfDataset(shaclPayload, engine, warnings);
+                let hasEcDppNode = false;
+                for (const quad of dataDataset) {
+                    if (quad.predicate.value === RDF_TYPE && quad.object.value === EC_DPP_CLASS) {
+                        hasEcDppNode = true;
                     }
-
-                    const usesEcSpec = claimedSpecs.some((id) => id.startsWith('https://repository.product-passport.ec.europa.eu/'));
-                    if (usesEcSpec && !hasEcDppNode) {
+                    if (quad.predicate.value.startsWith(EC_UNKNOWN_NS)) {
                         findings.push({
                             stage: 'SHACL',
-                            code: 'SEM-CORE-TYPE-MISSING',
-                            path: '/type',
-                            message: 'No rdf:type dpp:DigitalProductPassport node produced after JSON-LD expansion.'
+                            code: 'SEM-COM-MSG-013',
+                            path: quad.predicate.value,
+                            message: `Unknown unmapped JSON-LD predicate: ${quad.predicate.value}`
                         });
                     }
-
-                    const report = await engine.shaclValidator.validate(dataDataset);
-                    if (!report.conforms) {
-                        for (const r of report.results) {
+                    if (quad.object.termType === 'Literal' && quad.object.datatype?.value === RDF_LANG_STRING) {
+                        if (!BCP47_REGEX.test(quad.object.language || '')) {
                             findings.push({
                                 stage: 'SHACL',
-                                path: r.path?.value || '/',
-                                message: r.message?.map((m) => m.value).join('; ') || 'SHACL constraint violation'
+                                code: 'SEM-COM-MSG-012',
+                                path: quad.predicate.value,
+                                message: `Invalid BCP 47 language tag "${quad.object.language}".`
                             });
                         }
                     }
-                } catch (err) {
-                    if (err && err.statusCode) {
-                        throw err;
-                    }
+                }
+
+                const usesEcSpec = claimedSpecs.some((id) => id.startsWith('https://repository.product-passport.ec.europa.eu/'));
+                if (usesEcSpec && !hasEcDppNode) {
                     findings.push({
                         stage: 'SHACL',
-                        code: 'JSONLD_SHACL_ERROR',
-                        path: '/',
-                        message: String(err?.message || 'SHACL evaluation error').split(PROJECT_ROOT).join('<app>')
+                        code: 'SEM-CORE-TYPE-MISSING',
+                        path: '/type',
+                        message: 'No rdf:type dpp:DigitalProductPassport node produced after JSON-LD expansion.'
                     });
                 }
+
+                const report = await engine.shaclValidator.validate(dataDataset);
+                if (!report.conforms) {
+                    for (const r of report.results) {
+                        findings.push({
+                            stage: 'SHACL',
+                            path: r.path?.value || '/',
+                            message: r.message?.map((m) => m.value).join('; ') || 'SHACL constraint violation'
+                        });
+                    }
+                }
+            } catch (err) {
+                if (err && err.statusCode) {
+                    throw err;
+                }
+                findings.push({
+                    stage: 'SHACL',
+                    code: 'JSONLD_SHACL_ERROR',
+                    path: '/',
+                    message: String(err?.message || 'SHACL evaluation error').split(PROJECT_ROOT).join('<app>')
+                });
             }
         }
 
@@ -703,102 +741,111 @@ export async function validateEcDppPayload(payload, options = {}) {
 
     let shaclExecuted = false;
     if (runShacl) {
+        shaclExecuted = true;
+        let shaclPayload = payload;
         if (payload['@context'] === undefined) {
+            const inferredContext = inferRawContextUrl(payload, subgroup, activeTiers);
+            shaclPayload = structuredClone(payload);
+            shaclPayload['@context'] = inferredContext;
+            warnings.push(
+                `Payload omitted "@context"; inferred EC context "${inferredContext}" for SHACL validation.`
+            );
+        }
+        if (shaclPayload['@type'] === undefined) {
+            if (shaclPayload === payload) {
+                shaclPayload = structuredClone(payload);
+            }
+            shaclPayload['@type'] = 'dpp:DigitalProductPassport';
+            warnings.push(
+                'Payload omitted "@type"; assumed "@type": "dpp:DigitalProductPassport" for raw EC SHACL validation so sh:targetClass shapes evaluate.'
+            );
+        }
+        warnings.push(
+            'Raw EC v1.0.0 JSON-LD contexts contain W3C JSON-LD 1.1 errors (@base, @protected, chained @import); contexts were flattened in-memory to enable SHACL evaluation.'
+        );
+
+        try {
+            const dataDataset = await expandToRdfDataset(shaclPayload, engine, warnings);
+            for (const quad of dataDataset) {
+                if (quad.predicate.value.startsWith(EC_UNKNOWN_NS)) {
+                    findings.push({
+                        stage: 'SHACL',
+                        code: 'SEM-COM-MSG-013',
+                        path: quad.predicate.value,
+                        message: `Unknown unmapped JSON-LD predicate: ${quad.predicate.value}`
+                    });
+                }
+                if (quad.object.termType === 'Literal' && quad.object.datatype?.value === RDF_LANG_STRING) {
+                    if (!RAW_LANG_REGEX.test(quad.object.language || '')) {
+                        findings.push({
+                            stage: 'SHACL',
+                            code: 'SEM-COM-MSG-012',
+                            path: quad.predicate.value,
+                            message: `Raw EC v1.0.0 requires xx-YY language tags; got "${quad.object.language}".`
+                        });
+                    }
+                }
+            }
+
+            // Cache merged raw SHACLValidator per (subgroup, activeTiers) combination
+            const cacheKey = `${subgroup || 'none'}:${activeTiers.join(',')}`;
+            let cachedShacl = engine.shaclValidatorCache.get(cacheKey);
+            if (!cachedShacl) {
+                const shapeNames = ['common-shapes.ttl', 'core-shapes.ttl'];
+                for (const tier of activeTiers) {
+                    if (engine.shapesByBasename.has(`${tier}-batteries-shapes.ttl`)) {
+                        shapeNames.push(`${tier}-batteries-shapes.ttl`);
+                    }
+                    if (subgroup && engine.shapesByBasename.has(`${tier}-${subgroup}-shapes.ttl`)) {
+                        shapeNames.push(`${tier}-${subgroup}-shapes.ttl`);
+                    }
+                }
+
+                const mergedShapes = factory.dataset();
+                let totalSkippedSparql = 0;
+                for (const sName of shapeNames) {
+                    const entry = engine.shapesByBasename.get(sName);
+                    if (!entry) continue;
+                    totalSkippedSparql += entry.skippedSparql;
+                    for (const quad of entry.dataset) {
+                        mergedShapes.add(quad);
+                    }
+                }
+                cachedShacl = {
+                    validator: new SHACLValidator(mergedShapes, {
+                        importGraph: async () => factory.dataset()
+                    }),
+                    totalSkippedSparql
+                };
+                engine.shaclValidatorCache.set(cacheKey, cachedShacl);
+            }
+
+            if (cachedShacl.totalSkippedSparql > 0) {
+                warnings.push(
+                    `Skipped ${cachedShacl.totalSkippedSparql} non-portable sh:sparql constraint(s) in raw EC v1.0.0 SHACL shapes (not executable by SHACL Core engines).`
+                );
+            }
+
+            const report = await cachedShacl.validator.validate(dataDataset);
+            if (!report.conforms) {
+                for (const r of report.results) {
+                    findings.push({
+                        stage: 'SHACL',
+                        path: r.path?.value || '/',
+                        message: r.message?.map((m) => m.value).join('; ') || 'SHACL constraint violation'
+                    });
+                }
+            }
+        } catch (err) {
+            if (err && err.statusCode) {
+                throw err;
+            }
             findings.push({
                 stage: 'SHACL',
-                code: 'MISSING_CONTEXT',
-                path: '/@context',
-                message: 'SHACL validation requires a JSON-LD "@context" property on the DPP payload.'
+                code: 'JSONLD_SHACL_ERROR',
+                path: '/',
+                message: String(err?.message || 'SHACL evaluation error').split(PROJECT_ROOT).join('<app>')
             });
-        } else {
-            shaclExecuted = true;
-            warnings.push(
-                'Raw EC v1.0.0 JSON-LD contexts contain W3C JSON-LD 1.1 errors (@base, @protected, chained @import); contexts were flattened in-memory to enable SHACL evaluation.'
-            );
-
-            try {
-                const dataDataset = await expandToRdfDataset(payload, engine, warnings);
-                for (const quad of dataDataset) {
-                    if (quad.predicate.value.startsWith(EC_UNKNOWN_NS)) {
-                        findings.push({
-                            stage: 'SHACL',
-                            code: 'SEM-COM-MSG-013',
-                            path: quad.predicate.value,
-                            message: `Unknown unmapped JSON-LD predicate: ${quad.predicate.value}`
-                        });
-                    }
-                    if (quad.object.termType === 'Literal' && quad.object.datatype?.value === RDF_LANG_STRING) {
-                        if (!RAW_LANG_REGEX.test(quad.object.language || '')) {
-                            findings.push({
-                                stage: 'SHACL',
-                                code: 'SEM-COM-MSG-012',
-                                path: quad.predicate.value,
-                                message: `Raw EC v1.0.0 requires xx-YY language tags; got "${quad.object.language}".`
-                            });
-                        }
-                    }
-                }
-
-                // Cache merged raw SHACLValidator per (subgroup, activeTiers) combination
-                const cacheKey = `${subgroup || 'none'}:${activeTiers.join(',')}`;
-                let cachedShacl = engine.shaclValidatorCache.get(cacheKey);
-                if (!cachedShacl) {
-                    const shapeNames = ['common-shapes.ttl', 'core-shapes.ttl'];
-                    for (const tier of activeTiers) {
-                        if (engine.shapesByBasename.has(`${tier}-batteries-shapes.ttl`)) {
-                            shapeNames.push(`${tier}-batteries-shapes.ttl`);
-                        }
-                        if (subgroup && engine.shapesByBasename.has(`${tier}-${subgroup}-shapes.ttl`)) {
-                            shapeNames.push(`${tier}-${subgroup}-shapes.ttl`);
-                        }
-                    }
-
-                    const mergedShapes = factory.dataset();
-                    let totalSkippedSparql = 0;
-                    for (const sName of shapeNames) {
-                        const entry = engine.shapesByBasename.get(sName);
-                        if (!entry) continue;
-                        totalSkippedSparql += entry.skippedSparql;
-                        for (const quad of entry.dataset) {
-                            mergedShapes.add(quad);
-                        }
-                    }
-                    cachedShacl = {
-                        validator: new SHACLValidator(mergedShapes, {
-                            importGraph: async () => factory.dataset()
-                        }),
-                        totalSkippedSparql
-                    };
-                    engine.shaclValidatorCache.set(cacheKey, cachedShacl);
-                }
-
-                if (cachedShacl.totalSkippedSparql > 0) {
-                    warnings.push(
-                        `Skipped ${cachedShacl.totalSkippedSparql} non-portable sh:sparql constraint(s) in raw EC v1.0.0 SHACL shapes (not executable by SHACL Core engines).`
-                    );
-                }
-
-                const report = await cachedShacl.validator.validate(dataDataset);
-                if (!report.conforms) {
-                    for (const r of report.results) {
-                        findings.push({
-                            stage: 'SHACL',
-                            path: r.path?.value || '/',
-                            message: r.message?.map((m) => m.value).join('; ') || 'SHACL constraint violation'
-                        });
-                    }
-                }
-            } catch (err) {
-                if (err && err.statusCode) {
-                    throw err;
-                }
-                findings.push({
-                    stage: 'SHACL',
-                    code: 'JSONLD_SHACL_ERROR',
-                    path: '/',
-                    message: String(err?.message || 'SHACL evaluation error').split(PROJECT_ROOT).join('<app>')
-                });
-            }
         }
     }
 

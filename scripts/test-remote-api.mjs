@@ -25,6 +25,7 @@ const JEST_BIN = path.join(PROJECT_ROOT, 'node_modules', 'jest', 'bin', 'jest.js
 
 export const REMOTE_API_TEST_SUITES = [
     'testing/integration/api/api-health.test.js',
+    'testing/integration/api/api-keystone-validate.test.js',
     'testing/integration/api/api-ec-validate.test.js',
     'testing/integration/api/api-ec-adapt.test.js',
     'testing/integration/api/api-render.test.js',

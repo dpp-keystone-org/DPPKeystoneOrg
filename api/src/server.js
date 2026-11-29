@@ -394,8 +394,8 @@ export function createServer(serverOptions = {}) {
                 return;
             }
 
-            // 5. EC Specifications Discovery (GET /specifications or GET /v1/specifications)
-            if ((pathname === '/specifications' || pathname === '/v1/specifications') && method === 'GET') {
+            // 5. EC Specifications Discovery (GET /specifications/ec or GET /v1/specifications/ec)
+            if ((pathname === '/specifications/ec' || pathname === '/v1/specifications/ec') && method === 'GET') {
                 const target = url.searchParams.get('target') || 'patched';
                 if (!['patched', 'raw'].includes(target)) {
                     replyJson(400, {
@@ -409,8 +409,64 @@ export function createServer(serverOptions = {}) {
                 return;
             }
 
-            // 5. EC Battery Validation (POST /validate or POST /v1/validate)
-            if (pathname === '/validate' || pathname === '/v1/validate') {
+            // 6. Keystone DPP Validation (POST /validate/keystone or POST /v3/validate/keystone, /v2/..., /v1/...)
+            const validateKeystoneMatch = pathname.match(/^\/(?:(v\d+)\/)?validate\/keystone$/);
+            if (validateKeystoneMatch) {
+                if (method !== 'POST') {
+                    replyJson(405, {
+                        error: `Method ${method} Not Allowed`,
+                        code: 'METHOD_NOT_ALLOWED'
+                    }, { 'Allow': 'POST, OPTIONS' });
+                    return;
+                }
+
+                const urlVersion = validateKeystoneMatch[1];
+                if (urlVersion && !KNOWN_VERSIONS.includes(urlVersion)) {
+                    replyJson(400, {
+                        error: `Invalid or unsupported specification version in URL: '${urlVersion}'. Allowed versions: ${KNOWN_VERSIONS.join(', ')}.`,
+                        code: 'INVALID_VERSION'
+                    });
+                    return;
+                }
+
+                const body = await readJsonBody(req);
+                const hasDppKey = body && typeof body === 'object' && !Array.isArray(body) && Object.prototype.hasOwnProperty.call(body, 'dpp');
+                const isWrapped = hasDppKey && body.dpp && typeof body.dpp === 'object' && !Array.isArray(body.dpp);
+                const dppPayload = hasDppKey ? body.dpp : body;
+                const bodyOptions = (isWrapped && body.options && typeof body.options === 'object') ? body.options : {};
+
+                if (!dppPayload || typeof dppPayload !== 'object' || Array.isArray(dppPayload) || Object.keys(dppPayload).length === 0) {
+                    replyJson(400, {
+                        error: "Invalid request: Provide a Keystone DPP JSON object (either directly or wrapped in { 'dpp': { ... }, 'options': { ... } }).",
+                        code: 'INVALID_REQUEST'
+                    });
+                    return;
+                }
+
+                const requestedVersion = bodyOptions.version || url.searchParams.get('version') || urlVersion || KEYSTONE_VERSION;
+                if (!KNOWN_VERSIONS.includes(requestedVersion)) {
+                    replyJson(400, {
+                        error: `Invalid or unsupported specification version: '${requestedVersion}'. Allowed versions: ${KNOWN_VERSIONS.join(', ')}.`,
+                        code: 'INVALID_VERSION'
+                    });
+                    return;
+                }
+
+                const validationResult = await validateDppPayload(dppPayload, {
+                    ...bodyOptions,
+                    version: requestedVersion
+                });
+
+                replyJson(validationResult.valid ? 200 : 422, {
+                    valid: validationResult.valid,
+                    version: requestedVersion,
+                    errors: validationResult.errors || []
+                });
+                return;
+            }
+
+            // 7. EC DPP Validation (POST /validate/ec or POST /v1/validate/ec)
+            if (pathname === '/validate/ec' || pathname === '/v1/validate/ec') {
                 if (method !== 'POST') {
                     replyJson(405, {
                         error: `Method ${method} Not Allowed`,
@@ -451,8 +507,8 @@ export function createServer(serverOptions = {}) {
                 return;
             }
 
-            // 6. Keystone -> EC Battery Adaptation (POST /adapt or POST /v1/adapt)
-            if (pathname === '/adapt' || pathname === '/v1/adapt') {
+            // 8. Keystone -> EC DPP Adaptation (POST /adapt/ec or POST /v1/adapt/ec)
+            if (pathname === '/adapt/ec' || pathname === '/v1/adapt/ec') {
                 if (method !== 'POST') {
                     replyJson(405, {
                         error: `Method ${method} Not Allowed`,
@@ -498,7 +554,7 @@ export function createServer(serverOptions = {}) {
                 return;
             }
 
-            // 7. Render HTML (POST /render/html or POST /v3/render/html, /v2/render/html, etc.)
+            // 9. Render HTML (POST /render/html or POST /v3/render/html, /v2/render/html, etc.)
             const renderHtmlMatch = pathname.match(/^\/(?:(v\d+)\/)?render\/html$/);
             if (renderHtmlMatch) {
                 if (method !== 'POST') {
