@@ -1,5 +1,5 @@
-import { setProperty, compactArrays } from './dpp-data-utils.js?v=1795951765879';
-import { SECTOR_CONTEXT_MAP } from './sector-mappings.js?v=1795951765879';
+import { setProperty, compactArrays } from './dpp-data-utils.js?v=1795951781635';
+import { SECTOR_CONTEXT_MAP } from './sector-mappings.js?v=1795951781635';
 
 /**
  * Map of common industry terms to standard DPP schema fields.

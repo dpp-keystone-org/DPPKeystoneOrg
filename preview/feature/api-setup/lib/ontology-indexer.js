@@ -1,4 +1,4 @@
-import { loadOntology } from './ontology-loader.js?v=1795951765879';
+import { loadOntology } from './ontology-loader.js?v=1795951781635';
 
 /**
  * Builds a flat, searchable index of all ontology terms.
