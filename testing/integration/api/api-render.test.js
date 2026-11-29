@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse as jsoncParse } from 'jsonc-parser';
 import { startTestServer } from '../../scripts/api-test-helper.mjs';
+import { KEYSTONE_VERSION } from '../../../src/lib/keystone-version.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,7 +18,7 @@ describe('HTTP API - POST /v1/render/html (Integration Test)', () => {
         const distExample = path.join(PROJECT_ROOT, 'dist/spec/examples/battery-dpp-v1.json');
         const srcExample = path.join(PROJECT_ROOT, 'src/examples/battery-dpp-v1.json');
         const examplePath = existsSync(distExample) ? distExample : srcExample;
-        const content = await fs.readFile(examplePath, 'utf-8');
+        const content = (await fs.readFile(examplePath, 'utf-8')).replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION);
         validBatteryDpp = jsoncParse(content, [], { allowComments: true, allowTrailingComma: true });
 
         testServer = await startTestServer();

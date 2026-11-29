@@ -36,4 +36,9 @@ Detailed documentation for each script is located directly within the scripts th
 *   [`validate-i18n.mjs`](validate-i18n.mjs): Ensures every `data-i18n-key` referenced in HTML or JS has a corresponding entry in the translation resource files.
 *   [`validate-ontology-integrity.mjs`](validate-ontology-integrity.mjs): The ultimate gatekeeper script. Loads the entire 3-layer architecture (Ontologies, Contexts, Schemas) and audits it for type consistency, correct cross-referencing, metadata completeness, and strict 24-language translation enforcement.
 
+### Remote Live API Verification
+*   [`test-remote-api.mjs`](test-remote-api.mjs): Core parameterized runner that performs a `/health` preflight check and executes all remote-feasible HTTP API integration suites (`api-health`, `api-ec-validate`, `api-ec-adapt`, `api-render`, and the HTTP tests in `api-security-hardening`) against any target `http://` or `https://` API base URL (`node scripts/test-remote-api.mjs <baseUrl>`).
+*   [`test-remote-api-test.mjs`](test-remote-api-test.mjs): Wrapper targeting the live Cloud Run test deployment (`https://dpp-keystone-api-naamukjlba-ew.a.run.app`, shortcut: `npm run test:api:test-env`).
+*   [`test-remote-api-prod.mjs`](test-remote-api-prod.mjs): Wrapper targeting the permanent production API domain (`https://api.dpp-keystone.org`, shortcut: `npm run test:api:prod`).
+
 *(More scripts will be documented here as we analyze them...)*

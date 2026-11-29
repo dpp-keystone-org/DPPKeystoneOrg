@@ -38,6 +38,9 @@
     "test:integrity": "npm run build && node scripts/validate-ontology-integrity.mjs",
     "start:api": "node api/src/server.js",
     "test:api": "cd testing && node --experimental-vm-modules ../node_modules/jest/bin/jest.js --testPathPattern=api",
+    "test:api:remote": "node scripts/test-remote-api.mjs",
+    "test:api:test-env": "node scripts/test-remote-api-test.mjs",
+    "test:api:prod": "node scripts/test-remote-api-prod.mjs",
     "docker:build": "docker build -t dpp-keystone-api .",
     "docker:run": "docker run -p 8080:8080 dpp-keystone-api",
     "clean": "node scripts/clean.mjs"

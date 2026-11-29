@@ -105,8 +105,13 @@ Do not weaken or bypass any of the following protections when modifying `api/` o
 # Start API locally on http://0.0.0.0:8080 (override with PORT=...)
 npm run start:api
 
-# Rebuild dist/ (when src/util/ or src/api/ changed) and run all API Jest suites
+# Rebuild dist/ (when src/util/ or src/api/ changed) and run all local API Jest suites
 npm run build && npm run test:api
+
+# Run all remote-feasible HTTP API integration suites against a live deployment
+npm run test:api:test-env   # https://dpp-keystone-api-naamukjlba-ew.a.run.app
+npm run test:api:prod       # https://api.dpp-keystone.org
+node scripts/test-remote-api.mjs https://your-custom-api-host.example.com
 
 # Full repository validation (clean + build + ontology integrity + 24-lang i18n + Jest + Playwright)
 npm test

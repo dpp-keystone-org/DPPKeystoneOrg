@@ -1,12 +1,13 @@
 import { jest } from '@jest/globals';
 import { promises as fs } from 'fs';
 import http from 'node:http';
+import https from 'node:https';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse as jsoncParse } from 'jsonc-parser';
 import Ajv2020 from 'ajv/dist/2020.js';
 
-import { startTestServer } from '../../scripts/api-test-helper.mjs';
+import { startTestServer, isRemoteApiTarget } from '../../scripts/api-test-helper.mjs';
 import { createServer } from '../../../api/src/server.js';
 import { KEYSTONE_VERSION } from '../../../src/lib/keystone-version.js';
 import { validateDpp } from '../../../src/util/js/common/validation/schema-validator.js';
@@ -18,6 +19,10 @@ import { adaptKeystoneToEcBattery } from '../../../api/src/lib/ec-battery-adapte
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '../../../');
+
+const isRemote = isRemoteApiTarget();
+const localOnlyDescribe = isRemote ? describe.skip : describe;
+const localOnlyIt = isRemote ? it.skip : it;
 
 async function loadKeystoneExample(filename) {
     const raw = await fs.readFile(path.join(PROJECT_ROOT, 'src/examples', filename), 'utf-8');
@@ -226,7 +231,7 @@ describe('HTTP API - Security Hardening Suite', () => {
         });
     });
 
-    describe('Feature 2: Ajv Validator Caching on Keystone Validation (/render/html CPU DoS Prevention)', () => {
+    localOnlyDescribe('Feature 2: Ajv Validator Caching on Keystone Validation (/render/html CPU DoS Prevention)', () => {
         afterEach(() => {
             jest.restoreAllMocks();
         });
@@ -430,7 +435,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             expect(adaptBody.code).toBe('PAYLOAD_TOO_COMPLEX');
         });
 
-        it('guards shared src/util recursive walkers against V8 call-stack overflow when invoked directly on deeply nested objects', async () => {
+        localOnlyIt('guards shared src/util recursive walkers against V8 call-stack overflow when invoked directly on deeply nested objects', async () => {
             const stackBomb = {
                 '@context': { ex: 'https://example.org/ns#' },
                 digitalProductPassportId: 'urn:uuid:stack-test',
@@ -463,13 +468,13 @@ describe('HTTP API - Security Hardening Suite', () => {
     });
 
     describe('Feature 4: HTTP Transport Hardening (413 Socket Teardown, Slowloris Timeouts & 415 Media Type)', () => {
-        it('configures explicit Slowloris and keep-alive timeouts on createServer()', () => {
+        localOnlyIt('configures explicit Slowloris and keep-alive timeouts on createServer()', () => {
             expect(testServer.server.keepAliveTimeout).toBe(5_000);
             expect(testServer.server.headersTimeout).toBe(10_000);
             expect(testServer.server.requestTimeout).toBe(15_000);
         });
 
-        it('rejects oversized Content-Length headers immediately with 413 PAYLOAD_TOO_LARGE and Connection: close without waiting for body chunks', async () => {
+        localOnlyIt('rejects oversized Content-Length headers immediately with 413 PAYLOAD_TOO_LARGE and Connection: close without waiting for body chunks', async () => {
             const targetUrl = new URL(`${baseUrl}/adapt`);
 
             const result = await new Promise((resolve, reject) => {
@@ -518,7 +523,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             expect(result.headers.connection).toBe('close');
         });
 
-        it('aborts mid-stream chunked uploads exceeding 1 MiB with 413 PAYLOAD_TOO_LARGE, Connection: close, and server-side socket teardown', async () => {
+        localOnlyIt('aborts mid-stream chunked uploads exceeding 1 MiB with 413 PAYLOAD_TOO_LARGE, Connection: close, and server-side socket teardown', async () => {
             const targetUrl = new URL(`${baseUrl}/validate`);
             const chunk = Buffer.alloc(128 * 1024, 'a'); // 128 KiB chunk
 
@@ -612,12 +617,13 @@ describe('HTTP API - Security Hardening Suite', () => {
             const part1 = fullBuf.subarray(0, euroStart + 1);
             const part2 = fullBuf.subarray(euroStart + 1);
             const targetUrl = new URL(`${baseUrl}/adapt`);
+            const transport = targetUrl.protocol === 'https:' ? https : http;
 
             const response = await new Promise((resolve, reject) => {
-                const req = http.request(
+                const req = transport.request(
                     {
                         hostname: targetUrl.hostname,
-                        port: targetUrl.port,
+                        port: targetUrl.port || undefined,
                         path: targetUrl.pathname,
                         method: 'POST',
                         headers: {
@@ -683,7 +689,7 @@ describe('HTTP API - Security Hardening Suite', () => {
     });
 
     describe('Feature 5: HTML Renderer (/render/html) Sanitization & CSP Hardening', () => {
-        it('restricts data: image URLs in sanitizeUrl() to base64 raster formats and blocks SVG data URIs', () => {
+        localOnlyIt('restricts data: image URLs in sanitizeUrl() to base64 raster formats and blocks SVG data URIs', () => {
             // SVG data URIs (both utf8 and base64) can carry executable <script> payloads
             expect(sanitizeUrl('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>')).toBe('');
             expect(sanitizeUrl('data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIj48L3N2Zz4=')).toBe('');
@@ -697,7 +703,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             expect(sanitizeUrl('https://example.com/product.jpg')).toBe('https://example.com/product.jpg');
         });
 
-        it('neutralizes </style> breakout sequences inside css passed to renderProductPage()', () => {
+        localOnlyIt('neutralizes </style> breakout sequences inside css passed to renderProductPage()', () => {
             const html = renderProductPage({
                 dppData: { productName: 'Style Escape Test', id: 'urn:uuid:1' },
                 css: 'body { color: black; } </style><script>window.__xss = 1;</script><style>'
@@ -818,7 +824,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             expect(({}).pollutedMarker).toBeUndefined();
         });
 
-        it('guards shared ec-battery transformation against prototype mutation when called directly on JSON.parse output', async () => {
+        localOnlyIt('guards shared ec-battery transformation against prototype mutation when called directly on JSON.parse output', async () => {
             const dpp = await loadKeystoneExample('battery-dpp-v1.json');
             const rawJsonWithProto =
                 `${JSON.stringify(dpp).slice(0, -1)}, ` +
@@ -835,14 +841,16 @@ describe('HTTP API - Security Hardening Suite', () => {
         });
 
         it('prevents Object.prototype method leakage (e.g. toString / constructor) via options.language in HTML rendering', async () => {
-            const ontologyMap = new Map([
-                ['dppStatus', { label: { en: 'Passport Status', de: 'Pass-Status' } }]
-            ]);
+            if (!isRemote) {
+                const ontologyMap = new Map([
+                    ['dppStatus', { label: { en: 'Passport Status', de: 'Pass-Status' } }]
+                ]);
 
-            // Direct helper calls
-            expect(getDisplayLabel('dppStatus', ontologyMap, 'toString')).toBe('Passport Status');
-            expect(getDisplayLabel('dppStatus', ontologyMap, 'constructor')).toBe('Passport Status');
-            expect(getDisplayLabel('dppStatus', ontologyMap, 'de')).toBe('Pass-Status');
+                // Direct helper calls (local-only)
+                expect(getDisplayLabel('dppStatus', ontologyMap, 'toString')).toBe('Passport Status');
+                expect(getDisplayLabel('dppStatus', ontologyMap, 'constructor')).toBe('Passport Status');
+                expect(getDisplayLabel('dppStatus', ontologyMap, 'de')).toBe('Pass-Status');
+            }
 
             // End-to-end POST /render/html calls
             const dpp = await loadKeystoneExample('battery-dpp-v1.json');
@@ -874,7 +882,7 @@ describe('HTTP API - Security Hardening Suite', () => {
         });
     });
 
-    describe('Feature 7: 500 Error Logging, Host-Prefix Scrubbing & Optional HIDE_INTERNAL_ERRORS Toggle', () => {
+    localOnlyDescribe('Feature 7: 500 Error Logging, Host-Prefix Scrubbing & Optional HIDE_INTERNAL_ERRORS Toggle', () => {
         const originalHideEnv = process.env.HIDE_INTERNAL_ERRORS;
 
         afterEach(() => {
@@ -936,7 +944,7 @@ describe('HTTP API - Security Hardening Suite', () => {
         });
     });
 
-    describe('Feature 8: Non-Test Runtime & Vendored Dependency Health Guard', () => {
+    localOnlyDescribe('Feature 8: Non-Test Runtime & Vendored Dependency Health Guard', () => {
         function parseStableSemver(ver) {
             const m = String(ver || '').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/);
             if (!m || m[4]) return null; // Ignore pre-releases
@@ -1078,7 +1086,7 @@ describe('HTTP API - Security Hardening Suite', () => {
         }, 20000);
     });
 
-    describe('Feature 10: Container (Dockerfile / .dockerignore) & CI/CD (deploy-api.yml) Hardening', () => {
+    localOnlyDescribe('Feature 10: Container (Dockerfile / .dockerignore) & CI/CD (deploy-api.yml) Hardening', () => {
         it('enforces reproducible lockfile install without lifecycle scripts, non-root USER, and HEALTHCHECK in Dockerfile', async () => {
             const dockerfile = await fs.readFile(path.join(PROJECT_ROOT, 'Dockerfile'), 'utf-8');
 
@@ -1105,7 +1113,7 @@ describe('HTTP API - Security Hardening Suite', () => {
         });
     });
 
-    describe('Feature 9: Per-IP Rate Limiting (with Local Docker Guidance) & Configurable CORS', () => {
+    localOnlyDescribe('Feature 9: Per-IP Rate Limiting (with Local Docker Guidance) & Configurable CORS', () => {
         async function withCustomServer(serverOptions, fn) {
             const srv = createServer(serverOptions);
             await new Promise((resolve) => srv.listen(0, '127.0.0.1', resolve));
