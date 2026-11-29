@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import { transformDpp } from '../dpp-schema-adapter.js?v=1795950586382';
+import { transformDpp } from '../dpp-schema-adapter.js?v=1795950586596';
 
 describe('Server Adapter Loader Integration', () => {
     
