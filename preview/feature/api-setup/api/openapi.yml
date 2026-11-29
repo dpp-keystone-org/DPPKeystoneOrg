@@ -1,12 +1,13 @@
 openapi: 3.1.0
 info:
-  title: DPP Keystone Validation & EC Battery Adaptation API
+  title: DPP Keystone Validation, Adaptation & Rendering API
   version: 1.0.0
   description: |
-    Stateless HTTP API for validating Digital Product Passports (DPPs) against both the
-    **patched** DPP Keystone EC Battery bundle (`ec-bundle/`) and the **unmodified** official
-    European Commission v1.0.0 Battery bundle (`ec-bundle-raw/`), and adapting Keystone Battery
-    DPPs into either EC format.
+    Stateless HTTP API for validating **DPP Keystone** payloads across all sectors and specification
+    versions (`POST /validate/keystone`), rendering standalone HTML product pages (`POST /render/html`),
+    and validating (`POST /validate/ec`) or adapting (`POST /adapt/ec`) Digital Product Passports
+    against both the **patched** DPP Keystone EC Battery bundle (`ec-bundle/`) and the **unmodified**
+    official European Commission v1.0.0 Battery bundle (`ec-bundle-raw/`).
 
     All `POST` endpoints enforce a **1 MiB** maximum request payload size (`413 Payload Too Large`)
     and accept **either** a raw DPP JSON body with query parameters (ideal for `curl --data-binary @file.json`)
@@ -21,17 +22,72 @@ servers:
     description: Production Custom Domain (Pending DNS Mapping)
 
 tags:
+  - name: Keystone DPP Validation
+    description: Validate any DPP Keystone payload (all sectors, v1–v3) against Keystone JSON Schema and Ontology/Context rules.
   - name: EC Battery Adaptation
     description: Adapt Keystone Battery DPPs to patched or raw EC v1.0.0 Battery DPP format.
-  - name: EC Battery Validation
-    description: Validate EC Battery DPPs via JSON Schema Draft 2020-12 and/or SHACL Core.
+  - name: EC DPP Validation
+    description: Validate EC DPP payloads via JSON Schema Draft 2020-12 and/or SHACL Core (including plain JSON without `@context`).
   - name: Discovery & Health
     description: Service health, specification discovery, and OpenAPI contract retrieval.
   - name: HTML Rendering
     description: Render Keystone DPPs as standalone localized HTML product pages.
 
 paths:
-  /adapt:
+  /validate/keystone:
+    post:
+      tags:
+        - Keystone DPP Validation
+      summary: Validate a DPP Keystone payload (all sectors)
+      description: |
+        Validates any DPP Keystone JSON / JSON-LD payload (battery, electronics, construction,
+        textile, iron & steel, or general core) against the target Keystone specification version's
+        JSON Schema Draft 2020-12 and Ontology / JSON-LD Context semantic rules.
+
+        Also reachable via version-pinned aliases `POST /v1/validate/keystone`, `POST /v2/validate/keystone`,
+        and `POST /v3/validate/keystone`.
+      parameters:
+        - name: version
+          in: query
+          required: false
+          description: Optional Keystone specification version override (`v1`, `v2`, `v3`). Defaults to the active Keystone version (`v3`).
+          schema:
+            type: string
+            enum: [v1, v2, v3]
+      requestBody:
+        required: true
+        description: Either a raw Keystone DPP JSON object or a wrapped `{ dpp, options }` envelope.
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/KeystoneValidateEnvelope'
+                - $ref: '#/components/schemas/DppPayload'
+      responses:
+        '200':
+          description: "Keystone validation passed (`valid: true`)."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KeystoneValidationReport'
+        '422':
+          description: "Keystone validation failed (`valid: false`, structured validation errors attached)."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KeystoneValidationReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /adapt/ec:
     post:
       tags:
         - EC Battery Adaptation
@@ -110,15 +166,20 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
 
-  /validate:
+  /validate/ec:
     post:
       tags:
-        - EC Battery Validation
-      summary: Validate an EC Battery DPP payload
+        - EC DPP Validation
+      summary: Validate an EC DPP payload (currently EC Battery v1.0.0)
       description: |
         Validates a DPP JSON / JSON-LD payload against either the **patched** (`ec-bundle/`) or
         **raw** (`ec-bundle-raw/`) EC v1.0.0 Battery semantic bundle using JSON Schema Draft 2020-12
         (`mode=schema`), JSON-LD 1.1 + SHACL Core (`mode=shacl`), or both (`mode=strict`, default).
+
+        When SHACL runs on plain JSON payloads omitting `@context` (such as the European Commission's
+        plain-JSON conformance examples), the server infers the matching EC context (and root
+        `dpp:DigitalProductPassport` type when absent) in-memory, executes SHACL validation, and
+        records explanatory entries in `warnings`.
       parameters:
         - $ref: '#/components/parameters/TargetParam'
         - $ref: '#/components/parameters/ModeParam'
@@ -172,7 +233,7 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequests'
 
-  /specifications:
+  /specifications/ec:
     get:
       tags:
         - Discovery & Health
@@ -341,7 +402,7 @@ components:
         - **DPP Keystone v3 Core & Battery Schemas:** [dpp.schema.json](../spec/validation/v3/json-schema/dpp.schema.json) · [battery-ev](../spec/validation/v3/json-schema/sector/battery-ev.schema.json) · [battery-lmv](../spec/validation/v3/json-schema/sector/battery-lmv.schema.json) · [battery-industrial](../spec/validation/v3/json-schema/sector/battery-industrial.schema.json)
         - **Patched EC Battery Bundle (`target=patched`):** [ec-bundle/semantics on GitHub](https://github.com/dpp-keystone-org/DPPKeystoneOrg/tree/main/ec-bundle/semantics)
         - **Official EC DPP Resources (`target=raw`):** [European Commission DPP Documentation](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en)
-        - Call `GET /specifications` to inspect every active schema and `contentSpecificationId` loaded by the server.
+        - Call `GET /specifications/ec` to inspect every active EC schema and `contentSpecificationId` loaded by the server.
       properties:
         '@context':
           description: "JSON-LD context URL, inline context object, or array of contexts."
@@ -393,6 +454,34 @@ components:
             - type: object
           example: "Keystone EV LFP Module Gen2"
       additionalProperties: true
+
+    KeystoneValidateEnvelope:
+      type: object
+      required: [dpp]
+      properties:
+        dpp:
+          $ref: '#/components/schemas/DppPayload'
+        options:
+          type: object
+          properties:
+            version:
+              type: string
+              enum: [v1, v2, v3]
+
+    KeystoneValidationReport:
+      type: object
+      required: [valid, version, errors]
+      properties:
+        valid:
+          type: boolean
+        version:
+          type: string
+          enum: [v1, v2, v3]
+        errors:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
 
     ValidateEnvelope:
       type: object
