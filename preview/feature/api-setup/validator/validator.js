@@ -1,18 +1,18 @@
-import { validateDpp } from '../util/js/common/validation/schema-validator.js?v=1795792538314';
+import { validateDpp } from '../util/js/common/validation/schema-validator.js?v=1795946735980';
 import stripJsonComments from 'strip-json-comments';
-import { EXAMPLES } from '../lib/example-registry.js?v=1795792538314';
-import { generateHTML } from '../lib/html-generator.js?v=1795792538314';
-import { transformDpp } from '../util/js/client/dpp-schema-adapter.js?v=1795792538314';
-import { loadHeader } from '../branding/header.js?v=1795792538314';
+import { EXAMPLES } from '../lib/example-registry.js?v=1795946735980';
+import { generateHTML } from '../lib/html-generator.js?v=1795946735980';
+import { transformDpp } from '../util/js/client/dpp-schema-adapter.js?v=1795946735980';
+import { loadHeader } from '../branding/header.js?v=1795946735980';
 loadHeader('dpp-header-container', '..');
 import * as jsonld from 'jsonld'; // Import jsonld for the default loader
-import { loadOntology } from '../lib/ontology-loader.js?v=1795792538314';
-import { validateAgainstOntology } from '../util/js/common/validation/ontology-validator.js?v=1795792538314';
-import { validateContextAwarePayload } from '../util/js/common/validation/context-semantic-validator.js?v=1795792538314';
-import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from '../lib/keystone-version.js?v=1795792538314';
-import { LanguageManager } from '../lib/language-manager.js?v=1795792538314';
+import { loadOntology } from '../lib/ontology-loader.js?v=1795946735980';
+import { validateAgainstOntology } from '../util/js/common/validation/ontology-validator.js?v=1795946735980';
+import { validateContextAwarePayload } from '../util/js/common/validation/context-semantic-validator.js?v=1795946735980';
+import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from '../lib/keystone-version.js?v=1795946735980';
+import { LanguageManager } from '../lib/language-manager.js?v=1795946735980';
 
-import { SPEC_URL_TO_SECTOR_MAP, SECTOR_SCHEMA_MAP, COMMON_SCHEMAS } from '../lib/sector-mappings.js?v=1795792538314';
+import { SPEC_URL_TO_SECTOR_MAP, SECTOR_SCHEMA_MAP, COMMON_SCHEMAS } from '../lib/sector-mappings.js?v=1795946735980';
 
 const BASE_SCHEMA_FILE = 'dpp.schema.json';
 const SCHEMA_BASE_URL = `../spec/validation/${KEYSTONE_VERSION}/json-schema/`;
