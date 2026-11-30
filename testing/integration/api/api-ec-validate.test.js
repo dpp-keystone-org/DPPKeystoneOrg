@@ -388,6 +388,80 @@ describe('HTTP API - EC DPP Validation & Drift Detection (POST /validate/ec)', (
             expect(contextOnlyBody.warnings.some((w) => w.includes('omitted "@type"'))).toBe(true);
             expect(contextOnlyBody.findings.some((f) => f.stage === 'SHACL' && f.path.includes('batteryWeight'))).toBe(true);
         });
+
+        it('should evaluate nested sh:and { value, unit } shapes cleanly on the official raw EC EVB fixture (no false positives, catches invalid value or unit)', async () => {
+            // 1. Official raw EC EVB conformance fixture must produce zero SHACL findings on valid { value, unit } properties
+            const validResp = await fetch(`${baseUrl}/validate/ec`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    dpp: officialPlainRawEvb,
+                    options: { target: 'raw', mode: 'strict' }
+                })
+            });
+            const validBody = await validResp.json();
+            expect(validBody.schemaExecuted).toBe(true);
+            expect(validBody.shaclExecuted).toBe(true);
+            expect(validBody.findings).toEqual([]);
+            expect(validResp.status).toBe(200);
+            expect(validBody.valid).toBe(true);
+
+            // 2. Boolean batteryWeight.value (expands to xsd:boolean, not coerced by raw @type: xsd:double)
+            //    and missing batteryWeight.value must both fail SHACL via dpp-shapes:value-shape inside sh:and
+            const badValue = structuredClone(officialPlainRawEvb);
+            badValue.batteryWeight.value = true;
+            const badValueResp = await fetch(`${baseUrl}/validate/ec`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    dpp: badValue,
+                    options: { target: 'raw', mode: 'shacl' }
+                })
+            });
+            const badValueBody = await badValueResp.json();
+            expect(badValueResp.status).toBe(422);
+            expect(badValueBody.valid).toBe(false);
+            expect(
+                badValueBody.findings.some(
+                    (f) => f.stage === 'SHACL' && (f.path.includes('batteryWeight') || f.message.includes('SEM-BAT-MSG-021'))
+                )
+            ).toBe(true);
+
+            // Non-numeric string batteryWeight.value is caught in strict mode by JSON Schema
+            // (raw EC's `@type: xsd:double` context coerces `"not-a-number"` into `"NaN"^^xsd:double` during JSON-LD expansion)
+            const strValue = structuredClone(officialPlainRawEvb);
+            strValue.batteryWeight.value = 'not-a-number';
+            const strValueResp = await fetch(`${baseUrl}/validate/ec`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    dpp: strValue,
+                    options: { target: 'raw', mode: 'strict' }
+                })
+            });
+            expect(strValueResp.status).toBe(422);
+            expect((await strValueResp.json()).valid).toBe(false);
+
+            // 3. Wrong batteryWeight.unit (volt instead of kilogram/gram) must fail SHACL
+            const badUnit = structuredClone(officialPlainRawEvb);
+            badUnit.batteryWeight.unit = 'https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt';
+            const badUnitResp = await fetch(`${baseUrl}/validate/ec`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    dpp: badUnit,
+                    options: { target: 'raw', mode: 'shacl' }
+                })
+            });
+            const badUnitBody = await badUnitResp.json();
+            expect(badUnitResp.status).toBe(422);
+            expect(badUnitBody.valid).toBe(false);
+            expect(
+                badUnitBody.findings.some(
+                    (f) => f.stage === 'SHACL' && (f.path.includes('batteryWeight') || f.message.includes('SEM-BAT-MSG-021'))
+                )
+            ).toBe(true);
+        });
     });
 
     describe('Error Handling & Removed Flat Routes', () => {

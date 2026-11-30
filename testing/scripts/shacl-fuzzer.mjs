@@ -4,7 +4,7 @@ import DatasetFactory from '@rdfjs/dataset/Factory.js';
 import Environment from '@rdfjs/environment';
 import ClownfaceFactory from 'clownface/Factory.js';
 import NamespaceFactory from '@rdfjs/namespace/Factory.js';
-import SHACLValidator from 'rdf-validate-shacl';
+import ShaclValidator from 'shacl-engine/Validator.js';
 import { KEYSTONE_VERSION } from '../../src/lib/keystone-version.js';
 
 const factory = new Environment([DataFactory, DatasetFactory, ClownfaceFactory, NamespaceFactory]);
@@ -231,17 +231,15 @@ export function generateMutations(happyPathGraph, classRequirements) {
 }
 
 export async function runFuzzer(happyPathGraph, mutations, shaclShapesDataset) {
-    const validator = new SHACLValidator(shaclShapesDataset, {
-        importGraph: async () => factory.dataset()
-    });
+    const validator = new ShaclValidator(shaclShapesDataset, { factory });
 
-    const happyReport = await validator.validate(happyPathGraph);
+    const happyReport = await validator.validate({ dataset: happyPathGraph });
     if (!happyReport.conforms) {
         throw new Error(`Happy path failed validation! Report: ${happyReport.results.map(r => r.message.map(m => m.value).join(', ')).join('; ')}`);
     }
 
     for (const mutation of mutations) {
-        const mutationReport = await validator.validate(mutation.graph);
+        const mutationReport = await validator.validate({ dataset: mutation.graph });
         if (mutationReport.conforms) {
             throw new Error(`Fuzzer found a hole! Mutation "${mutation.name}" on property "${mutation.property}" passed validation when it should have failed.`);
         }

@@ -26,7 +26,7 @@ api/
 ### Critical Rules for Contributors & AI Sessions
 
 1. **Dependencies Live in Root `package.json`:**
-   * All runtime and build dependencies (`ajv`, `ajv-formats`, `jsonld`, `@rdfjs/*`, `clownface`, `rdf-validate-shacl`, `jsonc-parser`, etc.) are declared in the **repository root [`package.json`](../package.json)** and locked in root [`package-lock.json`](../package-lock.json)—**not** in `api/package.json`.
+   * All runtime and build dependencies (`ajv`, `ajv-formats`, `jsonld`, `@rdfjs/*`, `clownface`, `shacl-engine`, `jsonc-parser`, etc.) are declared in the **repository root [`package.json`](../package.json)** and locked in root [`package-lock.json`](../package-lock.json)—**not** in `api/package.json`.
    * Root [`.npmrc`](../.npmrc) pins `registry=https://registry.npmjs.org/` so `package-lock.json` never records corporate-internal mirror URLs that would break `npm ci` in GitHub Actions or Docker.
 2. **Strict `src/util/` Isomorphic Boundary:**
    * `api/` shares core logic with the client-side browser tools (`src/validator/`, `src/wizard/`) via [`src/util/`](../src/util/README.md) (`schema-validator.js`, `ontology-validator.js`, `context-semantic-validator.js`, `dpp-html-renderer.js`, and `transformation/profiles/ec-battery.js`).
@@ -92,7 +92,7 @@ Do not weaken or bypass any of the following protections when modifying `api/` o
    * Unrecognized or external `@context` URLs (e.g. `https://ref.gs1.org/epcis/...`) are **never fetched over the network**; they are stubbed offline as `{ '@context': {} }` (recording an explanatory `warnings` entry during SHACL validation instead of throwing).
 2. **Compiled Validator Caching & Bounded Memory:**
    * `schema-validator.js` caches compiled Ajv validators in a `WeakMap` keyed on `schemaContext` (cloning `validate.errors` per call and invalidating safely on inner schema reference changes).
-   * `ec-validator-service.js` caches compiled Ajv engines and merged `SHACLValidator` instances per `(subgroup, activeTiers)` (omitting custom `factory` overrides so `rdf-validate-shacl` uses its built-in `@rdfjs/term-map` environment, with an offline no-op `importGraph`).
+   * `ec-validator-service.js` caches compiled Ajv engines and merged `shacl-engine` `Validator` instances per `(subgroup, activeTiers)` (100% offline SHACL Core evaluation with spec-compliant `sh:and` handling).
 3. **HTTP Transport, Media-Type & Complexity Limits (`server.js` & `ec-validator-service.js`):**
    * **`415 Unsupported Media Type`:** `POST` endpoints strictly require `Content-Type: application/json` or `application/*+json` (e.g. `application/ld+json`), forcing browser CORS preflights.
    * **`413 Payload Too Large` (`PAYLOAD_TOO_LARGE`):** `1 MiB` raw byte limit checked upfront on `Content-Length` and mid-stream; oversized streams pause `req`, send `Connection: close`, and destroy `req.socket` after flushing. Multi-byte UTF-8 chunks are reassembled via `Buffer.concat`.

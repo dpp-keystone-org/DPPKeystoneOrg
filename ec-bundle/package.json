@@ -18,6 +18,6 @@
     "clownface": "^2.0.3",
     "js-yaml": "^3.13.1",
     "jsonld": "^9.0.0",
-    "rdf-validate-shacl": "^0.5.10"
+    "shacl-engine": "^1.1.3"
   }
 }

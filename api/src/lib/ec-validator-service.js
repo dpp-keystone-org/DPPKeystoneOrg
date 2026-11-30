@@ -7,7 +7,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse as jsoncParse } from 'jsonc-parser';
 import jsonld from 'jsonld';
-import SHACLValidator from 'rdf-validate-shacl';
+import ShaclValidator from 'shacl-engine/Validator.js';
 import Environment from '@rdfjs/environment';
 import N3Parser from '@rdfjs/parser-n3';
 import DatasetFactory from '@rdfjs/dataset/Factory.js';
@@ -45,6 +45,38 @@ const factory = new Environment([
 ]);
 
 const engineCache = new Map();
+
+/**
+ * Formats a `shacl-engine` result path (array of grapoi path steps) into a URI/path string.
+ */
+function formatShaclPath(shaclPath) {
+    if (!shaclPath) return '/';
+    if (typeof shaclPath === 'string') return shaclPath;
+    if (shaclPath.value) return shaclPath.value;
+    if (Array.isArray(shaclPath) && shaclPath.length > 0) {
+        const parts = shaclPath
+            .map((step) => step?.predicates?.[0]?.value || step?.value)
+            .filter(Boolean);
+        if (parts.length > 0) return parts.join(' / ');
+    }
+    return '/';
+}
+
+/**
+ * Creates a SHACL Core validator over the given RDF/JS shapes dataset using `shacl-engine`.
+ * Exported so unit tests exercise the exact same SHACL engine as the API.
+ */
+export function createShaclValidator(shapesDataset) {
+    const validator = new ShaclValidator(shapesDataset, { factory });
+    return {
+        async validate(dataOrDataset) {
+            const input = dataOrDataset && typeof dataOrDataset === 'object' && 'dataset' in dataOrDataset
+                ? dataOrDataset
+                : { dataset: dataOrDataset };
+            return validator.validate(input);
+        }
+    };
+}
 
 async function walkFiles(dir, ext) {
     if (!existsSync(dir)) return [];
@@ -231,9 +263,7 @@ async function getPatchedEngine() {
             }
         }
     }
-    const shaclValidator = new SHACLValidator(mergedShaclShapes, {
-        importGraph: async () => factory.dataset()
-    });
+    const shaclValidator = createShaclValidator(mergedShaclShapes);
 
     const engine = {
         target: 'patched',
@@ -669,7 +699,7 @@ export async function validateEcDppPayload(payload, options = {}) {
                     for (const r of report.results) {
                         findings.push({
                             stage: 'SHACL',
-                            path: r.path?.value || '/',
+                            path: formatShaclPath(r.path),
                             message: r.message?.map((m) => m.value).join('; ') || 'SHACL constraint violation'
                         });
                     }
@@ -812,9 +842,7 @@ export async function validateEcDppPayload(payload, options = {}) {
                     }
                 }
                 cachedShacl = {
-                    validator: new SHACLValidator(mergedShapes, {
-                        importGraph: async () => factory.dataset()
-                    }),
+                    validator: createShaclValidator(mergedShapes),
                     totalSkippedSparql
                 };
                 engine.shaclValidatorCache.set(cacheKey, cachedShacl);
@@ -831,7 +859,7 @@ export async function validateEcDppPayload(payload, options = {}) {
                 for (const r of report.results) {
                     findings.push({
                         stage: 'SHACL',
-                        path: r.path?.value || '/',
+                        path: formatShaclPath(r.path),
                         message: r.message?.map((m) => m.value).join('; ') || 'SHACL constraint violation'
                     });
                 }

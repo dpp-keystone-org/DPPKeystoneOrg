@@ -1,6 +1,6 @@
 import path from 'path';
 import { promises as fs } from 'fs';
-import SHACLValidator from 'rdf-validate-shacl';
+import ShaclValidator from 'shacl-engine/Validator.js';
 
 import Environment from '@rdfjs/environment';
 import N3Parser from '@rdfjs/parser-n3';
@@ -40,10 +40,8 @@ async function main() {
     const dataDataset = await loadRdfFile(exampleFilePath, { factory });
 
     // --- 3. Validate ---
-    const validator = new SHACLValidator(allShapes, {
-        importGraph: async () => factory.dataset()
-    });
-    const report = await validator.validate(dataDataset);
+    const validator = new ShaclValidator(allShapes, { factory });
+    const report = await validator.validate({ dataset: dataDataset });
 
     // --- 4. Report Results ---
     if (report.conforms) {
@@ -52,9 +50,12 @@ async function main() {
         console.error(`❌ FAILURE: ${exampleFileName} does not conform to the SHACL shapes.`);
         console.error('Validation Report:');
         for (const result of report.results) {
-            console.error(`- Path: ${result.path?.value}`);
+            const pathStr = Array.isArray(result.path)
+                ? result.path.map((step) => step?.predicates?.[0]?.value || step?.value).filter(Boolean).join(' / ')
+                : result.path?.value;
+            console.error(`- Path: ${pathStr}`);
             console.error(`  Message: ${result.message.map(m => m.value).join(', ')}`);
-            console.error(`  Focus Node: ${result.focusNode?.value}`);
+            console.error(`  Focus Node: ${result.focusNode?.term?.value || result.focusNode?.value}`);
             console.error(`  Severity: ${result.severity?.value}`);
         }
         process.exit(1); // Exit with an error code

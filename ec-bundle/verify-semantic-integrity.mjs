@@ -7,7 +7,7 @@ import yaml from 'js-yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import jsonld from 'jsonld';
-import SHACLValidator from 'rdf-validate-shacl';
+import ShaclValidator from 'shacl-engine/Validator.js';
 import Environment from '@rdfjs/environment';
 import N3Parser from '@rdfjs/parser-n3';
 import DatasetFactory from '@rdfjs/dataset/Factory.js';
@@ -122,9 +122,25 @@ export async function expandJsonLdToDataset(doc) {
 }
 
 /**
- * Evaluates SHACL Core via `rdf-validate-shacl` PLUS the two SHACL-SPARQL rules
+ * Formats a `shacl-engine` result path into a readable string.
+ */
+function formatShaclPath(shaclPath) {
+    if (!shaclPath) return 'node';
+    if (typeof shaclPath === 'string') return shaclPath;
+    if (shaclPath.value) return shaclPath.value;
+    if (Array.isArray(shaclPath) && shaclPath.length > 0) {
+        const parts = shaclPath
+            .map((step) => step?.predicates?.[0]?.value || step?.value)
+            .filter(Boolean);
+        if (parts.length > 0) return parts.join(' / ');
+    }
+    return 'node';
+}
+
+/**
+ * Evaluates SHACL Core via `shacl-engine` PLUS the two SHACL-SPARQL rules
  * (`SEM-COM-MSG-013` unknown# predicates and `SEM-COM-MSG-012` BCP 47 language tags)
- * that SHACL-Core-only JS validators do not execute.
+ * evaluated directly on the expanded RDF dataset.
  */
 export async function validateShaclEndToEnd(doc, shapeDatasets, { requireDppNode = true } = {}) {
     let dataDataset;
@@ -159,7 +175,7 @@ export async function validateShaclEndToEnd(doc, shapeDatasets, { requireDppNode
     }
 
     const combinedShapes = mergeDatasets(shapeDatasets);
-    // rdf-validate-shacl only supports SHACL Core and throws on sh:sparql;
+    // Strip sh:sparql triples for SHACL Core evaluation;
     // the only two sh:sparql constraints (SEM-COM-MSG-013 & SEM-COM-MSG-012) are evaluated directly above.
     const shaclCoreShapes = factory.dataset();
     const SH_SPARQL = 'http://www.w3.org/ns/shacl#sparql';
@@ -168,14 +184,12 @@ export async function validateShaclEndToEnd(doc, shapeDatasets, { requireDppNode
             shaclCoreShapes.add(q);
         }
     }
-    const validator = new SHACLValidator(shaclCoreShapes, {
-        importGraph: async () => factory.dataset()
-    });
-    const report = await validator.validate(dataDataset);
+    const validator = new ShaclValidator(shaclCoreShapes, { factory });
+    const report = await validator.validate({ dataset: dataDataset });
     if (!report.conforms) {
         for (const r of report.results) {
-            const msgs = r.message?.map((m) => m.value).join('; ') || r.sourceConstraintComponent?.value || 'SHACL violation';
-            errors.push(`${msgs} (path: ${r.path?.value || 'node'})`);
+            const msgs = r.message?.map((m) => m.value).join('; ') || r.constraintComponent?.value || 'SHACL violation';
+            errors.push(`${msgs} (path: ${formatShaclPath(r.path)})`);
         }
     }
 
