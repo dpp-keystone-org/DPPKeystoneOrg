@@ -1,6 +1,6 @@
 import { parse as jsoncParse } from 'jsonc-parser';
 import { promises as fs } from 'fs';
-import { transform, buildDictionary } from '../common/transformation/dpp-schema-logic.js?v=1796036891518';
+import { transform, buildDictionary } from '../common/transformation/dpp-schema-logic.js?v=1796036923897';
 
 // Using a global dictionary with memoization to avoid re-building on every call
 const dictionary = {};
