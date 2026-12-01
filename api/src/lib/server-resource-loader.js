@@ -31,6 +31,17 @@ const CSS_FILE_PATH = getDir(
     'src/branding/css/dpp-product-page.css'
 );
 
+/**
+ * Keystone specification versions whose schemas are actually bundled on disk
+ * in this server container (currently `['v3']`; multi-version bundling is tracked in Issue #60).
+ */
+export const BUNDLED_KEYSTONE_VERSIONS = Object.freeze(
+    KNOWN_VERSIONS.filter((v) =>
+        existsSync(path.join(PROJECT_ROOT, `dist/spec/validation/${v}/json-schema/dpp.schema.json`)) ||
+        existsSync(path.join(PROJECT_ROOT, `src/validation/${v}/json-schema/dpp.schema.json`))
+    )
+);
+
 // In-Memory Caches
 const cachedSchemaContexts = new Map();
 let cachedCss = null;
@@ -56,24 +67,23 @@ export async function readJsonFile(filePath, version = KEYSTONE_VERSION) {
  * @param {string} [version=KEYSTONE_VERSION]
  */
 export async function getServerSchemaContext(version = KEYSTONE_VERSION) {
-    if (!KNOWN_VERSIONS.includes(version)) {
-        throw new Error(`Unsupported specification version: '${version}'`);
+    if (!BUNDLED_KEYSTONE_VERSIONS.includes(version)) {
+        throw Object.assign(
+            new Error(
+                `Unsupported or unbundled specification version: '${version}'. Supported versions: ${BUNDLED_KEYSTONE_VERSIONS.join(', ')}.`
+            ),
+            { statusCode: 400, code: 'INVALID_VERSION' }
+        );
     }
 
     if (cachedSchemaContexts.has(version)) {
         return cachedSchemaContexts.get(version);
     }
 
-    let schemaDir = getDir(
+    const schemaDir = getDir(
         `dist/spec/validation/${version}/json-schema`,
         `src/validation/${version}/json-schema`
     );
-    if (!existsSync(schemaDir)) {
-        schemaDir = getDir(
-            `dist/spec/validation/${KEYSTONE_VERSION}/json-schema`,
-            `src/validation/${KEYSTONE_VERSION}/json-schema`
-        );
-    }
 
     const baseSchemaPath = path.join(schemaDir, 'dpp.schema.json');
     const baseSchema = await readJsonFile(baseSchemaPath, version);

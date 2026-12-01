@@ -212,26 +212,28 @@ describe('HTTP API - POST /v1/render/html (Integration Test)', () => {
         expect(html).toContain('Extended 5-year commercial warranty.');
     });
 
-    it('should reject requests specifying an unsupported version in the URL or options with 400 Bad Request', async () => {
-        const response1 = await fetch(`${baseUrl}/v999/render/html`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ dpp: validBatteryDpp })
-        });
-        expect(response1.status).toBe(400);
-        const json1 = await response1.json();
-        expect(json1.code).toBe('INVALID_VERSION');
+    it('should reject requests specifying an unsupported or unbundled version (v1, v2, v999) in the URL or options with 400 Bad Request', async () => {
+        for (const ver of ['v1', 'v2', 'v999']) {
+            const response1 = await fetch(`${baseUrl}/${ver}/render/html`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ dpp: validBatteryDpp })
+            });
+            expect(response1.status).toBe(400);
+            const json1 = await response1.json();
+            expect(json1.code).toBe('INVALID_VERSION');
 
-        const response2 = await fetch(`${baseUrl}/render/html`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                dpp: validBatteryDpp,
-                options: { version: 'v999' }
-            })
-        });
-        expect(response2.status).toBe(400);
-        const json2 = await response2.json();
-        expect(json2.code).toBe('INVALID_VERSION');
+            const response2 = await fetch(`${baseUrl}/render/html`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    dpp: validBatteryDpp,
+                    options: { version: ver }
+                })
+            });
+            expect(response2.status).toBe(400);
+            const json2 = await response2.json();
+            expect(json2.code).toBe('INVALID_VERSION');
+        }
     });
 });

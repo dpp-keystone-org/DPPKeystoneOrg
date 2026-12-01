@@ -3,7 +3,8 @@ import http from 'node:http';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { KEYSTONE_VERSION, KNOWN_VERSIONS } from '../../src/lib/keystone-version.js';
+import { KEYSTONE_VERSION } from '../../src/lib/keystone-version.js';
+import { BUNDLED_KEYSTONE_VERSIONS } from './lib/server-resource-loader.js';
 import { validateDppPayload } from './lib/dpp-validator-service.js';
 import { generateDppHtml } from './lib/html-generator-server.js';
 import { validateEcDppPayload, getEcEngineMetadata } from './lib/ec-validator-service.js';
@@ -130,17 +131,53 @@ function buildCorsHeaders(req, allowedOriginsSet, includeMethods = true) {
 }
 
 /**
- * Extracts the caller IP address. When `trustProxy` is true (Google Cloud Run),
- * uses the RIGHTMOST `X-Forwarded-For` entry appended by Google's edge load balancer
- * so client-supplied leftmost `X-Forwarded-For` values cannot spoof IP identity.
+ * Parses an optional TRUSTED_PROXIES list (array, Set, or comma-separated string of proxy IPs,
+ * such as a GCP External Application Load Balancer static IP).
  */
-function resolveClientIp(req, trustProxy) {
+function parseTrustedProxies(rawProxies) {
+    const out = new Set();
+    if (rawProxies instanceof Set) {
+        for (const ip of rawProxies) {
+            const clean = String(ip).trim().toLowerCase();
+            if (clean) out.add(clean);
+        }
+        return out;
+    }
+    if (Array.isArray(rawProxies)) {
+        for (const ip of rawProxies) {
+            const clean = String(ip).trim().toLowerCase();
+            if (clean) out.add(clean);
+        }
+        return out;
+    }
+    if (typeof rawProxies === 'string' && rawProxies.trim()) {
+        for (const ip of rawProxies.split(',')) {
+            const clean = ip.trim().toLowerCase();
+            if (clean) out.add(clean);
+        }
+    }
+    return out;
+}
+
+/**
+ * Extracts the caller IP address. When `trustProxy` is true (Google Cloud Run),
+ * walks `X-Forwarded-For` from RIGHT to LEFT, skipping any IPs listed in `trustedProxiesSet`
+ * (e.g. a GCP External Application Load Balancer static IP) and returning the first remaining
+ * entry. This prevents client-supplied leftmost spoofing on both direct Cloud Run requests
+ * (`[..., client]`) and Load-Balancer-proxied requests (`[..., client, lbIp]`).
+ */
+export function resolveClientIp(req, trustProxy, trustedProxiesSet = new Set()) {
     if (trustProxy) {
         const xff = req.headers['x-forwarded-for'];
-        const rawXff = Array.isArray(xff) ? xff[xff.length - 1] : xff;
+        const rawXff = Array.isArray(xff) ? xff.join(',') : xff;
         if (typeof rawXff === 'string' && rawXff.trim()) {
             const parts = rawXff.split(',').map((s) => s.trim()).filter(Boolean);
             if (parts.length > 0) {
+                for (let i = parts.length - 1; i >= 0; i--) {
+                    if (!trustedProxiesSet.has(parts[i].toLowerCase())) {
+                        return parts[i];
+                    }
+                }
                 return parts[parts.length - 1];
             }
         }
@@ -277,6 +314,12 @@ export function createServer(serverOptions = {}) {
     const trustProxy = serverOptions.trustProxy !== undefined
         ? Boolean(serverOptions.trustProxy)
         : process.env.TRUST_PROXY === 'true';
+    const trustedProxiesSet = parseTrustedProxies(
+        serverOptions.trustedProxies !== undefined ? serverOptions.trustedProxies : process.env.TRUSTED_PROXIES
+    );
+    const logXffDebug = serverOptions.logXffDebug !== undefined
+        ? Boolean(serverOptions.logXffDebug)
+        : process.env.LOG_XFF_DEBUG === 'true';
     const allowedOriginsSet = parseAllowedOrigins(
         serverOptions.allowedOrigins !== undefined ? serverOptions.allowedOrigins : process.env.ALLOWED_ORIGINS
     );
@@ -286,7 +329,7 @@ export function createServer(serverOptions = {}) {
         if (rateLimitRpm <= 0) {
             return null;
         }
-        const clientIp = resolveClientIp(req, trustProxy);
+        const clientIp = resolveClientIp(req, trustProxy, trustedProxiesSet);
         const now = Date.now();
         const tokensPerMs = rateLimitRpm / 60_000;
         let bucket = ipBuckets.get(clientIp);
@@ -323,6 +366,12 @@ export function createServer(serverOptions = {}) {
         const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
         const pathname = url.pathname;
         const method = req.method.toUpperCase();
+
+        if (logXffDebug && method !== 'OPTIONS') {
+            console.info(
+                `[DPP Keystone API][XFF Debug] ${method} ${pathname} rawXff=${JSON.stringify(req.headers['x-forwarded-for'] ?? null)} resolvedIp=${JSON.stringify(resolveClientIp(req, trustProxy, trustedProxiesSet))}`
+            );
+        }
 
         // 1. Universal CORS Preflight Handling
         if (method === 'OPTIONS') {
@@ -363,13 +412,13 @@ export function createServer(serverOptions = {}) {
                 return;
             }
 
-            // 3. Version Probe (GET /version or GET /v3/version, /v1/version, etc.)
+            // 3. Version Probe (GET /version or GET /v3/version)
             const versionProbeMatch = pathname.match(/^\/(?:(v\d+)\/)?version$/);
             if (versionProbeMatch && method === 'GET') {
                 const requestedVersion = versionProbeMatch[1] || KEYSTONE_VERSION;
-                if (!KNOWN_VERSIONS.includes(requestedVersion)) {
+                if (!BUNDLED_KEYSTONE_VERSIONS.includes(requestedVersion)) {
                     replyJson(400, {
-                        error: `Invalid or unsupported specification version: '${requestedVersion}'. Allowed versions: ${KNOWN_VERSIONS.join(', ')}.`,
+                        error: `Unsupported or unbundled Keystone specification version: '${requestedVersion}'. Supported versions: ${BUNDLED_KEYSTONE_VERSIONS.join(', ')}.`,
                         code: 'INVALID_VERSION'
                     });
                     return;
@@ -378,6 +427,7 @@ export function createServer(serverOptions = {}) {
                     status: 'ok',
                     version: requestedVersion,
                     activeVersion: KEYSTONE_VERSION,
+                    supportedVersions: BUNDLED_KEYSTONE_VERSIONS,
                     timestamp: new Date().toISOString()
                 });
                 return;
@@ -421,9 +471,9 @@ export function createServer(serverOptions = {}) {
                 }
 
                 const urlVersion = validateKeystoneMatch[1];
-                if (urlVersion && !KNOWN_VERSIONS.includes(urlVersion)) {
+                if (urlVersion && !BUNDLED_KEYSTONE_VERSIONS.includes(urlVersion)) {
                     replyJson(400, {
-                        error: `Invalid or unsupported specification version in URL: '${urlVersion}'. Allowed versions: ${KNOWN_VERSIONS.join(', ')}.`,
+                        error: `Unsupported or unbundled Keystone specification version in URL: '${urlVersion}'. Supported versions: ${BUNDLED_KEYSTONE_VERSIONS.join(', ')}.`,
                         code: 'INVALID_VERSION'
                     });
                     return;
@@ -444,9 +494,9 @@ export function createServer(serverOptions = {}) {
                 }
 
                 const requestedVersion = bodyOptions.version || url.searchParams.get('version') || urlVersion || KEYSTONE_VERSION;
-                if (!KNOWN_VERSIONS.includes(requestedVersion)) {
+                if (!BUNDLED_KEYSTONE_VERSIONS.includes(requestedVersion)) {
                     replyJson(400, {
-                        error: `Invalid or unsupported specification version: '${requestedVersion}'. Allowed versions: ${KNOWN_VERSIONS.join(', ')}.`,
+                        error: `Unsupported or unbundled Keystone specification version: '${requestedVersion}'. Supported versions: ${BUNDLED_KEYSTONE_VERSIONS.join(', ')}.`,
                         code: 'INVALID_VERSION'
                     });
                     return;
@@ -566,9 +616,9 @@ export function createServer(serverOptions = {}) {
                 }
 
                 const targetVersion = renderHtmlMatch[1] || KEYSTONE_VERSION;
-                if (!KNOWN_VERSIONS.includes(targetVersion)) {
+                if (!BUNDLED_KEYSTONE_VERSIONS.includes(targetVersion)) {
                     replyJson(400, {
-                        error: `Invalid or unsupported specification version in URL: '${targetVersion}'. Allowed versions: ${KNOWN_VERSIONS.join(', ')}.`,
+                        error: `Unsupported or unbundled Keystone specification version in URL: '${targetVersion}'. Supported versions: ${BUNDLED_KEYSTONE_VERSIONS.join(', ')}.`,
                         code: 'INVALID_VERSION'
                     });
                     return;
@@ -584,9 +634,9 @@ export function createServer(serverOptions = {}) {
                     return;
                 }
 
-                if (body.options && body.options.version && !KNOWN_VERSIONS.includes(body.options.version)) {
+                if (body.options && body.options.version && !BUNDLED_KEYSTONE_VERSIONS.includes(body.options.version)) {
                     replyJson(400, {
-                        error: `Invalid or unsupported specification version in options: '${body.options.version}'. Allowed versions: ${KNOWN_VERSIONS.join(', ')}.`,
+                        error: `Unsupported or unbundled Keystone specification version in options: '${body.options.version}'. Supported versions: ${BUNDLED_KEYSTONE_VERSIONS.join(', ')}.`,
                         code: 'INVALID_VERSION'
                     });
                     return;

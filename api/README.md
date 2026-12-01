@@ -40,11 +40,11 @@ api/
 
 ## 2. Endpoints & Dual-Bundle Semantics
 
-### `POST /validate/keystone` (aliases `POST /v1/validate/keystone`, `/v2/...`, `/v3/...`)
+### `POST /validate/keystone` (alias `POST /v3/validate/keystone`)
 Validates **any** DPP Keystone JSON / JSON-LD payload (battery, electronics, construction, textile, iron & steel, or general core) against Keystone JSON Schema Draft 2020-12 and Ontology / JSON-LD Context semantic rules.
 * **Body:** Either a raw Keystone DPP JSON object or `{ "dpp": { ... }, "options": { "version": "v3" } }`.
 * **Options / Query Params:**
-  * `version`: Optional Keystone specification version (`v1`, `v2`, `v3`; defaults to active `KEYSTONE_VERSION`).
+  * `version`: Optional Keystone specification version (currently only bundled `v3` is supported; unbundled legacy versions return `400 INVALID_VERSION`; multi-version bundling is tracked in Issue #60).
 * **Responses:** `200 OK` (`{ valid: true, version, errors: [] }`), `422 Unprocessable Content` (`{ valid: false, version, errors: [...] }`), `400`, `405`, `413`, `415`, `429`.
 
 ### `POST /validate/ec` (alias `POST /v1/validate/ec`)
@@ -136,14 +136,16 @@ npm test
 
 ### Container & Cloud Run Deployment (`deploy-api.yml`)
 * **Container ([`Dockerfile`](../Dockerfile)):** Built on `node:24-alpine` using `npm ci --omit=dev --ignore-scripts --workspaces=false`, running as non-root `USER node` with a native Node `fetch` `HEALTHCHECK` against `/health` and zero runtime filesystem writes (`--read-only` compatible).
-* **CI/CD ([`.github/workflows/deploy-api.yml`](../.github/workflows/deploy-api.yml)):** Runs integrity + Jest tests and deploys pushes on `main` (or manual `workflow_dispatch`) to GS1's Google Cloud Run service (`dpp-keystone-prod` / `europe-west1` / `dpp-keystone-api`) with `--memory 512Mi`, `--cpu 1`, `--concurrency 20`, `--max-instances 2`, and `NODE_OPTIONS=--max-old-space-size=384`.
+* **CI/CD ([`.github/workflows/deploy-api.yml`](../.github/workflows/deploy-api.yml)):** Runs integrity + Jest tests (`test` job), auto-deploys pushes on `api-staging` to **`dpp-keystone-api-staging`** (`--min-instances 0`, `--max-instances 1`), and deploys pushes on `main` to **`dpp-keystone-api`** (`--min-instances 0`, `--max-instances 2`) gated behind the `production` GitHub Environment (requiring reviewer approval) in GS1's Google Cloud Run project (`dpp-keystone-prod` / `europe-west1`).
 
 ### Environment Variables
 | Variable | Default | Description |
 | :--- | :--- | :--- |
 | `PORT` | `8080` | TCP port `api/src/server.js` listens on. |
-| `RATE_LIMIT_RPM` | `0` (unlimited) | Per-IP token-bucket rate limit in requests/minute (`0` disables rate limiting for unlimited local Docker/CLI batch throughput; set to `600` on the shared Cloud Run instance, returning `429` with `Retry-After` and local Docker instructions when exceeded; `GET /health` is exempt). |
-| `TRUST_PROXY` | `false` | When `'true'` (Cloud Run), resolves client IP from the **rightmost** `X-Forwarded-For` entry appended by Google's load balancer; when `'false'`, uses `req.socket.remoteAddress`. |
+| `RATE_LIMIT_RPM` | `0` (unlimited) | Per-IP token-bucket rate limit in requests/minute (`0` disables rate limiting for unlimited local Docker/CLI batch throughput; configured as an in-app fallback on Cloud Run alongside Cloud Armor, returning `429` with `Retry-After` and local Docker instructions when exceeded; `GET /health` is exempt). |
+| `TRUST_PROXY` | `false` | When `'true'` (Cloud Run), walks `X-Forwarded-For` right-to-left (skipping any `TRUSTED_PROXIES` IPs) so client-supplied leftmost entries cannot spoof IP identity; when `'false'`, uses `req.socket.remoteAddress`. |
+| `TRUSTED_PROXIES` | `""` | Optional comma-separated list of trusted upstream proxy IPs (e.g. a GCP External Application Load Balancer static IP) skipped from the right when walking `X-Forwarded-For` under `TRUST_PROXY=true`. Supports dual direct `run.app` + Load Balancer traffic safely during cutovers. |
+| `LOG_XFF_DEBUG` | `false` | Temporary diagnostic toggle: when `'true'`, logs raw `X-Forwarded-For` and resolved client IP via `console.info` for non-`OPTIONS` requests (leave `'false'` in normal production operation). |
 | `ALLOWED_ORIGINS` | `*` | Optional comma-separated allowlist of CORS origins (reflecting `Access-Control-Allow-Origin` + `Vary: Origin`). Defaults to `*` for open CC0 browser access. |
 | `HIDE_INTERNAL_ERRORS` | `false` | When `'true'`, masks `>= 500` responses as `"Internal Server Error"` instead of returning `<app>`-scrubbed diagnostic messages. |
 

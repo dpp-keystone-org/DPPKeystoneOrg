@@ -44,16 +44,17 @@ paths:
         textile, iron & steel, or general core) against the target Keystone specification version's
         JSON Schema Draft 2020-12 and Ontology / JSON-LD Context semantic rules.
 
-        Also reachable via version-pinned aliases `POST /v1/validate/keystone`, `POST /v2/validate/keystone`,
-        and `POST /v3/validate/keystone`.
+        Also reachable via the version-pinned alias `POST /v3/validate/keystone`.
+        Currently only bundled `v3` schemas are served (unbundled legacy versions return `400 INVALID_VERSION`;
+        multi-version bundling is tracked in Issue #60).
       parameters:
         - name: version
           in: query
           required: false
-          description: Optional Keystone specification version override (`v1`, `v2`, `v3`). Defaults to the active Keystone version (`v3`).
+          description: Optional Keystone specification version override (currently `v3` only). Defaults to the active Keystone version (`v3`).
           schema:
             type: string
-            enum: [v1, v2, v3]
+            enum: [v3]
       requestBody:
         required: true
         description: Either a raw Keystone DPP JSON object or a wrapped `{ dpp, options }` envelope.
@@ -278,7 +279,7 @@ paths:
                       default: en
                     version:
                       type: string
-                      enum: [v1, v2, v3]
+                      enum: [v3]
       responses:
         '200':
           description: Standalone HTML product page.
@@ -334,7 +335,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [status, version, activeVersion, timestamp]
+                required: [status, version, activeVersion, supportedVersions, timestamp]
                 properties:
                   status:
                     type: string
@@ -343,6 +344,10 @@ paths:
                     type: string
                   activeVersion:
                     type: string
+                  supportedVersions:
+                    type: array
+                    items:
+                      type: string
                   timestamp:
                     type: string
                     format: date-time
@@ -466,7 +471,7 @@ components:
           properties:
             version:
               type: string
-              enum: [v1, v2, v3]
+              enum: [v3]
 
     KeystoneValidationReport:
       type: object
@@ -476,7 +481,7 @@ components:
           type: boolean
         version:
           type: string
-          enum: [v1, v2, v3]
+          enum: [v3]
         errors:
           type: array
           items:

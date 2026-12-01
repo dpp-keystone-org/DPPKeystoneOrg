@@ -1181,6 +1181,73 @@ describe('HTTP API - Security Hardening Suite', () => {
                 });
                 expect(otherClient.status).toBe(200);
             });
+
+            // 3. trustProxy: true + trustedProxies (GCP External Load Balancer static IP):
+            //    walks X-Forwarded-For right-to-left, skipping trusted LB IP(s), safely handling BOTH
+            //    direct run.app traffic AND LB-proxied traffic during a dual-ingress transition window
+            await withCustomServer(
+                { rateLimitRpm: 2, trustProxy: true, trustedProxies: ['34.120.10.5'] },
+                async (customUrl) => {
+                    // Request 1 arrives via Load Balancer (CLIENT_IP, LB_IP) with attacker spoof on left
+                    expect(
+                        (await fetch(`${customUrl}/version`, {
+                            headers: { 'X-Forwarded-For': '9.9.9.1, 203.0.113.50, 34.120.10.5' }
+                        })).status
+                    ).toBe(200);
+                    // Request 2 from same client arrives directly on run.app (attacker even spoofs LB IP on left!)
+                    expect(
+                        (await fetch(`${customUrl}/version`, {
+                            headers: { 'X-Forwarded-For': '34.120.10.5, 203.0.113.50' }
+                        })).status
+                    ).toBe(200);
+                    // Request 3 from same client via LB hits 429 (same bucket, cannot bypass!)
+                    expect(
+                        (await fetch(`${customUrl}/version`, {
+                            headers: { 'X-Forwarded-For': '9.9.9.9, 203.0.113.50, 34.120.10.5' }
+                        })).status
+                    ).toBe(429);
+
+                    // Distinct client arriving through the exact same LB IP gets its own independent bucket
+                    expect(
+                        (await fetch(`${customUrl}/version`, {
+                            headers: { 'X-Forwarded-For': '198.51.100.77, 34.120.10.5' }
+                        })).status
+                    ).toBe(200);
+                }
+            );
+        });
+
+        it('logs raw and resolved X-Forwarded-For via console.info ONLY when LOG_XFF_DEBUG is enabled', async () => {
+            const infoSpy = jest.spyOn(console, 'info').mockImplementation(() => {});
+            try {
+                // Default (logXffDebug: false): completely silent
+                await withCustomServer({ trustProxy: true, trustedProxies: ['34.120.10.5'] }, async (customUrl) => {
+                    expect(
+                        (await fetch(`${customUrl}/version`, {
+                            headers: { 'X-Forwarded-For': '203.0.113.50, 34.120.10.5' }
+                        })).status
+                    ).toBe(200);
+                });
+                expect(infoSpy).not.toHaveBeenCalled();
+
+                // Opt-in diagnostic mode (logXffDebug: true): logs raw header and resolved client IP
+                await withCustomServer(
+                    { trustProxy: true, trustedProxies: ['34.120.10.5'], logXffDebug: true },
+                    async (customUrl) => {
+                        expect(
+                            (await fetch(`${customUrl}/version`, {
+                                headers: { 'X-Forwarded-For': '203.0.113.50, 34.120.10.5' }
+                            })).status
+                        ).toBe(200);
+                    }
+                );
+                expect(infoSpy).toHaveBeenCalledTimes(1);
+                const loggedLine = String(infoSpy.mock.calls[0][0]);
+                expect(loggedLine).toContain('203.0.113.50, 34.120.10.5');
+                expect(loggedLine).toContain('resolvedIp="203.0.113.50"');
+            } finally {
+                infoSpy.mockRestore();
+            }
         });
 
         it('supports configurable allowedOrigins CORS while preserving wildcard * by default', async () => {
@@ -1215,10 +1282,15 @@ describe('HTTP API - Security Hardening Suite', () => {
             );
         });
 
-        it('configures RATE_LIMIT_RPM=600 and TRUST_PROXY=true in deploy-api.yml for the shared Cloud Run instance', async () => {
+        it('configures staging (dpp-keystone-api-staging, max-instances 1), production environment gate, TRUSTED_PROXIES, and rate limiting in deploy-api.yml', async () => {
             const deployWorkflow = await fs.readFile(path.join(PROJECT_ROOT, '.github/workflows/deploy-api.yml'), 'utf-8');
             expect(deployWorkflow).toContain('RATE_LIMIT_RPM=600');
             expect(deployWorkflow).toContain('TRUST_PROXY=true');
+            expect(deployWorkflow).toContain('PROD_TRUSTED_PROXIES');
+            expect(deployWorkflow).toContain('dpp-keystone-api-staging');
+            expect(deployWorkflow).toContain('- api-staging');
+            expect(deployWorkflow).toContain('--max-instances 1');
+            expect(deployWorkflow).toContain('environment: production');
         });
     });
 });

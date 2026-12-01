@@ -139,24 +139,26 @@ describe('HTTP API - Keystone DPP Validation (POST /validate/keystone)', () => {
             expect((await nullDppResp.json()).code).toBe('INVALID_REQUEST');
         });
 
-        it('returns 400 INVALID_VERSION for unsupported Keystone versions in URL or query', async () => {
+        it('returns 400 INVALID_VERSION for unsupported or unbundled Keystone versions (v1, v2, v99) in URL or query', async () => {
             const dpp = await loadKeystoneExample('battery-dpp-v1.json');
 
-            const badUrlResp = await fetch(`${baseUrl}/v99/validate/keystone`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ dpp })
-            });
-            expect(badUrlResp.status).toBe(400);
-            expect((await badUrlResp.json()).code).toBe('INVALID_VERSION');
+            for (const ver of ['v1', 'v2', 'v99']) {
+                const badUrlResp = await fetch(`${baseUrl}/${ver}/validate/keystone`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ dpp })
+                });
+                expect(badUrlResp.status).toBe(400);
+                expect((await badUrlResp.json()).code).toBe('INVALID_VERSION');
 
-            const badQueryResp = await fetch(`${baseUrl}/validate/keystone?version=v99`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ dpp })
-            });
-            expect(badQueryResp.status).toBe(400);
-            expect((await badQueryResp.json()).code).toBe('INVALID_VERSION');
+                const badQueryResp = await fetch(`${baseUrl}/validate/keystone?version=${ver}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ dpp })
+                });
+                expect(badQueryResp.status).toBe(400);
+                expect((await badQueryResp.json()).code).toBe('INVALID_VERSION');
+            }
         });
     });
 });

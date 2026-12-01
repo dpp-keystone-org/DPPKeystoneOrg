@@ -26,13 +26,14 @@ describe('HTTP API - Health & Security (Integration Test)', () => {
         expect(body.timestamp).toBeDefined();
     });
 
-    it('GET /version, GET /v3/version, and legacy GET /v1/version should return 200 OK with accurate version info', async () => {
+    it('GET /version and GET /v3/version should return 200 OK with supportedVersions, while unbundled /v1/version & /v2/version return 400 INVALID_VERSION', async () => {
         const response1 = await fetch(`${baseUrl}/version`);
         expect(response1.status).toBe(200);
         const body1 = await response1.json();
         expect(body1.status).toBe('ok');
         expect(body1.version).toBe(KEYSTONE_VERSION);
         expect(body1.activeVersion).toBe(KEYSTONE_VERSION);
+        expect(body1.supportedVersions).toContain(KEYSTONE_VERSION);
 
         const response2 = await fetch(`${baseUrl}/v3/version`);
         expect(response2.status).toBe(200);
@@ -41,12 +42,12 @@ describe('HTTP API - Health & Security (Integration Test)', () => {
         expect(body2.version).toBe('v3');
         expect(body2.activeVersion).toBe(KEYSTONE_VERSION);
 
-        const response3 = await fetch(`${baseUrl}/v1/version`);
-        expect(response3.status).toBe(200);
-        const body3 = await response3.json();
-        expect(body3.status).toBe('ok');
-        expect(body3.version).toBe('v1');
-        expect(body3.activeVersion).toBe(KEYSTONE_VERSION);
+        for (const unbundled of ['v1', 'v2']) {
+            const resp = await fetch(`${baseUrl}/${unbundled}/version`);
+            expect(resp.status).toBe(400);
+            const body = await resp.json();
+            expect(body.code).toBe('INVALID_VERSION');
+        }
     });
 
     it('OPTIONS /render/html should respond with CORS preflight headers', async () => {
