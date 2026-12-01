@@ -12,7 +12,8 @@ on:
 
 jobs:
   build-and-deploy-preview:
-    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    # Same-repo branch pushes already trigger via `push`; only run on `pull_request` for external forks
+    if: github.event_name != 'pull_request' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name != github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: write

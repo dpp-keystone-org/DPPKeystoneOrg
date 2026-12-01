@@ -2,9 +2,9 @@
 
 This directory contains the stateless, zero-framework (`node:http`) Node.js API service for DPP Keystone. It exposes Keystone's validation, semantic adaptation, and HTML rendering capabilities over HTTP without requiring callers to host or wire up the underlying JSON Schema Draft 2020-12, JSON-LD 1.1, Ontology, or SHACL Core engines themselves.
 
-* **Live Cloud Run Service (GS1 Hosted):** `https://dpp-keystone-api-naamukjlba-ew.a.run.app`
+* **Live Production API (GS1 Hosted):** `https://api.dpp-keystone.org`
 * **Interactive OpenAPI 3.1 Docs (Swagger UI):** [`src/api/index.html`](../src/api/index.html) (published to `https://dpp-keystone.org/api/`)
-* **OpenAPI 3.1 Contract:** [`src/api/openapi.yml`](../src/api/openapi.yml) (also served live at `GET /openapi.yml`)
+* **OpenAPI 3.1 Contract:** [`src/api/openapi.yml`](../src/api/openapi.yml) (also served live at `https://api.dpp-keystone.org/openapi.yml`)
 
 ---
 
@@ -117,7 +117,7 @@ npm run start:api
 npm run build && npm run test:api
 
 # Run all remote-feasible HTTP API integration suites against a live deployment
-npm run test:api:test-env   # https://dpp-keystone-api-naamukjlba-ew.a.run.app
+npm run test:api:test-env   # https://dpp-keystone-api-staging-603578230716.europe-west1.run.app
 npm run test:api:prod       # https://api.dpp-keystone.org
 node scripts/test-remote-api.mjs https://your-custom-api-host.example.com
 

@@ -118,12 +118,12 @@
                     <p data-i18n-key="ec-battery-api-intro"></p>
 
                     <p><strong data-i18n-key="ec-battery-api-validate-desc"></strong></p>
-                    <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/validate/ec?target=patched&amp;mode=strict" \
+                    <pre><code>curl -X POST "https://api.dpp-keystone.org/validate/ec?target=patched&amp;mode=strict" \
   -H "Content-Type: application/json" \
   --data-binary @path/to/ec-battery-dpp.json</code></pre>
 
                     <p><strong data-i18n-key="ec-battery-api-adapt-desc"></strong></p>
-                    <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/adapt/ec?target=patched&amp;validate=true&amp;mode=strict" \
+                    <pre><code>curl -X POST "https://api.dpp-keystone.org/adapt/ec?target=patched&amp;validate=true&amp;mode=strict" \
   -H "Content-Type: application/json" \
   --data-binary @path/to/keystone-battery-dpp.json</code></pre>
                 </div>

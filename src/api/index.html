@@ -143,17 +143,17 @@
                 <p>
                     <a href="./openapi.yml" download="dpp-keystone-api-openapi.yml"><strong>Download OpenAPI 3.1 Specification (openapi.yml)</strong></a>
                     &nbsp;|&nbsp;
-                    <a href="https://dpp-keystone-api-naamukjlba-ew.a.run.app/openapi.yml" target="_blank" rel="noopener noreferrer">Live Spec Endpoint</a>
+                    <a href="https://api.dpp-keystone.org/openapi.yml" target="_blank" rel="noopener noreferrer">Live Spec Endpoint</a>
                 </p>
                 <h3>Quick Start (File-Based <code>curl</code>)</h3>
                 <p>Replace <code>path/to/dpp.json</code> at the end of any command with your local JSON file:</p>
-                <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/validate/keystone" \
+                <pre><code>curl -X POST "https://api.dpp-keystone.org/validate/keystone" \
   -H "Content-Type: application/json" \
   --data-binary @path/to/keystone-dpp.json</code></pre>
-                <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/adapt/ec?target=patched&amp;validate=true&amp;mode=strict" \
+                <pre><code>curl -X POST "https://api.dpp-keystone.org/adapt/ec?target=patched&amp;validate=true&amp;mode=strict" \
   -H "Content-Type: application/json" \
   --data-binary @path/to/battery-dpp.json</code></pre>
-                <pre><code>curl -X POST "https://dpp-keystone-api-naamukjlba-ew.a.run.app/validate/ec?target=patched&amp;mode=strict" \
+                <pre><code>curl -X POST "https://api.dpp-keystone.org/validate/ec?target=patched&amp;mode=strict" \
   -H "Content-Type: application/json" \
   --data-binary @path/to/ec-battery-dpp.json</code></pre>
             </section>

@@ -25,6 +25,8 @@ describe('API Documentation & OpenAPI 3.1 Build Artifacts', () => {
         expect(String(doc.openapi)).toMatch(/^3\.1\.\d+$/);
         expect(doc.info?.title).toBeTruthy();
         expect(Array.isArray(doc.servers) && doc.servers.length).toBeGreaterThan(0);
+        expect(doc.servers[0].url).toBe('https://api.dpp-keystone.org');
+        expect(raw).not.toContain('.a.run.app');
 
         // Verify core paths exist without coupling to exact internal schema fields
         for (const route of ['/validate/keystone', '/validate/ec', '/adapt/ec', '/specifications/ec', '/render/html', '/health', '/version', '/openapi.yml']) {
@@ -45,6 +47,8 @@ describe('API Documentation & OpenAPI 3.1 Build Artifacts', () => {
         expect(html).toContain('SwaggerUIBundle');
         expect(html).toContain('tryItOutEnabled: true');
         expect(html).toContain('href="./openapi.yml"');
+        expect(html).toContain('https://api.dpp-keystone.org/openapi.yml');
+        expect(html).not.toContain('.a.run.app');
         // Ensure CSS guards against keystone-style.css bleeding into Swagger UI
         expect(html).toContain('#swagger-ui pre code');
         expect(html).toContain('#swagger-ui section.models button');
@@ -70,5 +74,8 @@ describe('API Documentation & OpenAPI 3.1 Build Artifacts', () => {
         expect(html).toContain('id="ec-battery-adaptation"');
         expect(html).toContain('href="api/"');
         expect(html).toContain('--data-binary @');
+        expect(html).toContain('https://api.dpp-keystone.org/validate/ec');
+        expect(html).toContain('https://api.dpp-keystone.org/adapt/ec');
+        expect(html).not.toContain('.a.run.app');
     });
 });

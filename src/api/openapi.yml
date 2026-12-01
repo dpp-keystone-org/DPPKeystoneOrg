@@ -16,10 +16,8 @@ info:
     name: CC0 1.0 Universal
     url: https://creativecommons.org/publicdomain/zero/1.0/
 servers:
-  - url: https://dpp-keystone-api-naamukjlba-ew.a.run.app
-    description: Cloud Run Sandbox (Live)
   - url: https://api.dpp-keystone.org
-    description: Production Custom Domain (Pending DNS Mapping)
+    description: Production API (Live)
 
 tags:
   - name: Keystone DPP Validation

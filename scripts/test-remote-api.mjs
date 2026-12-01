@@ -56,11 +56,11 @@ Usage:
   node scripts/test-remote-api.mjs --url=<baseUrl> [extra Jest flags...]
 
 Examples:
-  node scripts/test-remote-api.mjs https://dpp-keystone-api-naamukjlba-ew.a.run.app
+  node scripts/test-remote-api.mjs https://dpp-keystone-api-staging-603578230716.europe-west1.run.app
   node scripts/test-remote-api.mjs https://api.dpp-keystone.org -- -t "Feature 1"
 
 Environment wrapper scripts:
-  node scripts/test-remote-api-test.mjs   (https://dpp-keystone-api-naamukjlba-ew.a.run.app)
+  node scripts/test-remote-api-test.mjs   (https://dpp-keystone-api-staging-603578230716.europe-west1.run.app)
   node scripts/test-remote-api-prod.mjs   (https://api.dpp-keystone.org)
 `.trim());
 }

@@ -1291,6 +1291,7 @@ describe('HTTP API - Security Hardening Suite', () => {
             expect(deployWorkflow).toContain('- api-staging');
             expect(deployWorkflow).toContain('--max-instances 1');
             expect(deployWorkflow).toContain('environment: production');
+            expect(deployWorkflow).not.toContain('feature/api-setup');
         });
     });
 });
