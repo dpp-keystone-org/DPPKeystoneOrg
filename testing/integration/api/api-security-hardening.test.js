@@ -1282,16 +1282,23 @@ describe('HTTP API - Security Hardening Suite', () => {
             );
         });
 
-        it('configures staging (dpp-keystone-api-staging, max-instances 1), production environment gate, TRUSTED_PROXIES, and rate limiting in deploy-api.yml', async () => {
+        it('configures staging (dpp-keystone-api-staging, max-instances 1), production environment gate, TRUSTED_PROXIES, SHA-pinned actions, and rate limiting in deploy-api.yml', async () => {
             const deployWorkflow = await fs.readFile(path.join(PROJECT_ROOT, '.github/workflows/deploy-api.yml'), 'utf-8');
             expect(deployWorkflow).toContain('RATE_LIMIT_RPM=600');
             expect(deployWorkflow).toContain('TRUST_PROXY=true');
-            expect(deployWorkflow).toContain('PROD_TRUSTED_PROXIES');
+            expect(deployWorkflow).toContain("PROD_TRUSTED_PROXIES: '136.81.166.190'");
             expect(deployWorkflow).toContain('dpp-keystone-api-staging');
             expect(deployWorkflow).toContain('- api-staging');
             expect(deployWorkflow).toContain('--max-instances 1');
             expect(deployWorkflow).toContain('environment: production');
             expect(deployWorkflow).not.toContain('feature/api-setup');
+
+            // Every action in deploy-api.yml must be pinned to a full 40-char commit SHA
+            const usesRefs = [...deployWorkflow.matchAll(/^\s*uses:\s*([^\s#]+)/gm)].map((m) => m[1]);
+            expect(usesRefs.length).toBeGreaterThanOrEqual(8);
+            for (const ref of usesRefs) {
+                expect(ref).toMatch(/@[0-9a-f]{40}$/);
+            }
         });
     });
 });

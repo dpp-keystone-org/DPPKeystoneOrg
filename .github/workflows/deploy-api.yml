@@ -35,8 +35,8 @@ env:
   STAGING_SERVICE_NAME: 'dpp-keystone-api-staging'
   ARTIFACT_REPO: 'dpp-keystone-docker'
   IMAGE_NAME: 'dpp-keystone-api'
-  # Set to the reserved static External Application Load Balancer IP(s) once provisioned by GS1 IT:
-  PROD_TRUSTED_PROXIES: ''
+  # Reserved static External Application Load Balancer IP provisioned by GS1 IT:
+  PROD_TRUSTED_PROXIES: '136.81.166.190'
   # In-app fallback RPM (keep comfortably above Cloud Armor's primary RPM limit once active):
   PROD_RATE_LIMIT_RPM: '600'
   # Flip temporarily to 'true' to verify raw vs. resolved X-Forwarded-For in Cloud Run logs, then revert to 'false':
@@ -51,10 +51,10 @@ jobs:
 
     steps:
       - name: Checkout Source
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
           cache: 'npm'
@@ -79,16 +79,16 @@ jobs:
 
     steps:
       - name: Checkout Source
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
         with:
           workload_identity_provider: projects/603578230716/locations/global/workloadIdentityPools/github/providers/github-provider
           service_account: github-actions-deployer@dpp-keystone-prod.iam.gserviceaccount.com
 
       - name: Set up Google Cloud SDK
-        uses: google-github-actions/setup-gcloud@v2
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2.2.1
 
       - name: Configure Docker for Artifact Registry
         run: |
@@ -131,16 +131,16 @@ jobs:
 
     steps:
       - name: Checkout Source
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
         with:
           workload_identity_provider: projects/603578230716/locations/global/workloadIdentityPools/github/providers/github-provider
           service_account: github-actions-deployer@dpp-keystone-prod.iam.gserviceaccount.com
 
       - name: Set up Google Cloud SDK
-        uses: google-github-actions/setup-gcloud@v2
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2.2.1
 
       - name: Configure Docker for Artifact Registry
         run: |
