@@ -1,4 +1,4 @@
-import { transform, buildDictionary } from '../common/transformation/dpp-schema-logic.js?v=1796139900979';
+import { transform, buildDictionary } from '../common/transformation/dpp-schema-logic.js?v=1796144750198';
 
 // Using a global dictionary with memoization to avoid re-building on every call
 const dictionary = {};
