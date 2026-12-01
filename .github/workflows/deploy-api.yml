@@ -73,7 +73,7 @@ jobs:
   deploy-staging:
     name: Build & Deploy Staging API
     needs: test
-    if: github.ref == 'refs/heads/api-staging' || (github.event_name == 'workflow_dispatch' && inputs.target == 'staging')
+    if: github.ref == 'refs/heads/api-staging' || github.ref == 'refs/heads/feature/api-setup' || (github.event_name == 'workflow_dispatch' && inputs.target == 'staging')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -124,7 +124,7 @@ jobs:
   deploy-production:
     name: Build & Deploy Production API
     needs: test
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/api-setup' || (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
     environment: production
     runs-on: ubuntu-latest
     permissions:
