@@ -1,0 +1,15 @@
+node_modules
+dist
+testing
+scripts
+src/lib/vendor
+.git
+.github
+*.log
+.DS_Store
+designs
+docs
+.vscode
+.gemini
+index.html
+index.i18n.json

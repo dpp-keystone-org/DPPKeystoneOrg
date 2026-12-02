@@ -1,0 +1,172 @@
+name: Deploy API to Google Cloud Run
+
+on:
+  push:
+    branches:
+      - main
+      - api-staging
+    paths:
+      - 'api/**'
+      - 'src/**'
+      - 'ec-bundle/**'
+      - 'ec-bundle-raw/**'
+      - 'testing/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/deploy-api.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Target Cloud Run environment'
+        type: choice
+        required: true
+        default: staging
+        options:
+          - staging
+          - production
+
+env:
+  PROJECT_ID: 'dpp-keystone-prod'
+  REGION: 'europe-west1'
+  PROD_SERVICE_NAME: 'dpp-keystone-api'
+  STAGING_SERVICE_NAME: 'dpp-keystone-api-staging'
+  ARTIFACT_REPO: 'dpp-keystone-docker'
+  IMAGE_NAME: 'dpp-keystone-api'
+  # Reserved static External Application Load Balancer IP provisioned by GS1 IT:
+  PROD_TRUSTED_PROXIES: '136.81.166.190'
+  # In-app fallback RPM (keep comfortably above Cloud Armor's primary RPM limit once active):
+  PROD_RATE_LIMIT_RPM: '600'
+  # Flip temporarily to 'true' to verify raw vs. resolved X-Forwarded-For in Cloud Run logs, then revert to 'false':
+  PROD_LOG_XFF_DEBUG: 'false'
+
+jobs:
+  test:
+    name: Validate Models & Run API Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install Root Dependencies
+        run: npm ci
+
+      - name: Build and Validate Core Data Models
+        run: npm run test:integrity
+
+      - name: Run API and Logic Tests (Jest)
+        run: cd testing && node --experimental-vm-modules ../node_modules/jest/bin/jest.js
+
+  deploy-staging:
+    name: Build & Deploy Staging API
+    needs: test
+    if: github.ref == 'refs/heads/api-staging' || (github.event_name == 'workflow_dispatch' && inputs.target == 'staging')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
+        with:
+          workload_identity_provider: projects/603578230716/locations/global/workloadIdentityPools/github/providers/github-provider
+          service_account: github-actions-deployer@dpp-keystone-prod.iam.gserviceaccount.com
+
+      - name: Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2.2.1
+
+      - name: Configure Docker for Artifact Registry
+        run: |
+          gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+      - name: Build and Push Docker Container
+        run: |
+          IMAGE_TAG="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.ARTIFACT_REPO }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+          STAGING_TAG="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.ARTIFACT_REPO }}/${{ env.IMAGE_NAME }}:staging"
+
+          docker build -t "$IMAGE_TAG" -t "$STAGING_TAG" .
+          docker push "$IMAGE_TAG"
+          docker push "$STAGING_TAG"
+
+      - name: Deploy Staging to Cloud Run
+        run: |
+          gcloud run deploy ${{ env.STAGING_SERVICE_NAME }} \
+            --image "${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.ARTIFACT_REPO }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" \
+            --region "${{ env.REGION }}" \
+            --platform managed \
+            --allow-unauthenticated \
+            --service-account "dpp-keystone-runtime@dpp-keystone-prod.iam.gserviceaccount.com" \
+            --min-instances 0 \
+            --max-instances 1 \
+            --concurrency 20 \
+            --memory 512Mi \
+            --cpu 1 \
+            --port 8080 \
+            --set-env-vars "NODE_ENV=production,NODE_OPTIONS=--max-old-space-size=384,RATE_LIMIT_RPM=600,TRUST_PROXY=true"
+
+  deploy-production:
+    name: Build & Deploy Production API
+    needs: test
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
+    environment: production
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
+        with:
+          workload_identity_provider: projects/603578230716/locations/global/workloadIdentityPools/github/providers/github-provider
+          service_account: github-actions-deployer@dpp-keystone-prod.iam.gserviceaccount.com
+
+      - name: Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2.2.1
+
+      - name: Configure Docker for Artifact Registry
+        run: |
+          gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+      - name: Build and Push Docker Container
+        run: |
+          IMAGE_TAG="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.ARTIFACT_REPO }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+          LATEST_TAG="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.ARTIFACT_REPO }}/${{ env.IMAGE_NAME }}:latest"
+
+          docker build -t "$IMAGE_TAG" -t "$LATEST_TAG" .
+          docker push "$IMAGE_TAG"
+          docker push "$LATEST_TAG"
+
+      - name: Deploy Production to Cloud Run
+        run: |
+          gcloud run deploy ${{ env.PROD_SERVICE_NAME }} \
+            --image "${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.ARTIFACT_REPO }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" \
+            --region "${{ env.REGION }}" \
+            --platform managed \
+            --allow-unauthenticated \
+            --service-account "dpp-keystone-runtime@dpp-keystone-prod.iam.gserviceaccount.com" \
+            --min-instances 0 \
+            --max-instances 2 \
+            --concurrency 20 \
+            --memory 512Mi \
+            --cpu 1 \
+            --port 8080 \
+            --set-env-vars "^@^NODE_ENV=production@NODE_OPTIONS=--max-old-space-size=384@RATE_LIMIT_RPM=${{ env.PROD_RATE_LIMIT_RPM }}@TRUST_PROXY=true@TRUSTED_PROXIES=${{ env.PROD_TRUSTED_PROXIES }}@LOG_XFF_DEBUG=${{ env.PROD_LOG_XFF_DEBUG }}"

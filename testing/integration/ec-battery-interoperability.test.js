@@ -6,7 +6,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse as jsoncParse } from 'jsonc-parser';
 import jsonld from 'jsonld';
-import SHACLValidator from 'rdf-validate-shacl';
+import ShaclValidator from 'shacl-engine/Validator.js';
 import Environment from '@rdfjs/environment';
 import N3Parser from '@rdfjs/parser-n3';
 import DatasetFactory from '@rdfjs/dataset/Factory.js';
@@ -163,12 +163,15 @@ async function validateShaclEndToEnd(doc, shapeDatasets) {
             }
         }
     }
-    const validator = new SHACLValidator(shaclCoreShapes, { factory });
-    const report = await validator.validate(dataDataset);
+    const validator = new ShaclValidator(shaclCoreShapes, { factory });
+    const report = await validator.validate({ dataset: dataDataset });
     if (!report.conforms) {
         for (const r of report.results) {
-            const msgs = r.message?.map((m) => m.value).join('; ') || r.sourceConstraintComponent?.value || 'SHACL violation';
-            errors.push(`${msgs} (path: ${r.path?.value || 'node'})`);
+            const msgs = r.message?.map((m) => m.value).join('; ') || r.constraintComponent?.value || 'SHACL violation';
+            const pathStr = Array.isArray(r.path)
+                ? r.path.map((step) => step?.predicates?.[0]?.value || step?.value).filter(Boolean).join(' / ') || 'node'
+                : r.path?.value || 'node';
+            errors.push(`${msgs} (path: ${pathStr})`);
         }
     }
 

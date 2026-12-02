@@ -24,7 +24,7 @@ import { fileURLToPath } from 'url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import jsonld from 'jsonld';
-import SHACLValidator from 'rdf-validate-shacl';
+import ShaclValidator from 'shacl-engine/Validator.js';
 import Environment from '@rdfjs/environment';
 import N3Parser from '@rdfjs/parser-n3';
 import DatasetFactory from '@rdfjs/dataset/Factory.js';
@@ -225,15 +225,18 @@ async function validateRawEcShacl(payload, { mergedRawContext, rootType, shapeDa
         }
     }
 
-    const validator = new SHACLValidator(shaclCoreShapes, { factory });
-    const report = await validator.validate(dataDataset);
+    const validator = new ShaclValidator(shaclCoreShapes, { factory });
+    const report = await validator.validate({ dataset: dataDataset });
     if (!report.conforms) {
         for (const r of report.results) {
             const msg =
                 r.message?.map((m) => m.value).join('; ') ||
-                r.sourceConstraintComponent?.value ||
+                r.constraintComponent?.value ||
                 'SHACL violation';
-            const prop = r.path?.value ? r.path.value.split('#').pop() : 'node';
+            const rawPath = Array.isArray(r.path)
+                ? r.path.map((step) => step?.predicates?.[0]?.value || step?.value).filter(Boolean).join(' / ')
+                : r.path?.value;
+            const prop = rawPath ? rawPath.split('#').pop() : 'node';
             errors.push(`${msg} (property: ${prop})`);
         }
     }
