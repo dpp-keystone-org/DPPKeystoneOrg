@@ -211,7 +211,12 @@ async function loadAndParseOntologyFile(filePath, ontologyMap, loadedPaths) {
                     const relativeOntology = importUri.replace(PROD_ONTOLOGY_PREFIX, '');
                     targetPath = path.join(PROJECT_ROOT, 'src/ontology', relativeOntology.replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION));
                 } else if (importUri.startsWith('http://localhost') || importUri.startsWith('..')) {
-                    targetPath = path.resolve(path.dirname(resolvedPath), importUri.replace(/.*ontology\/[^\/]+\//, ''));
+                    const marker = 'ontology/';
+                    const markerIdx = importUri.lastIndexOf(marker);
+                    const versionStart = markerIdx + marker.length;
+                    const versionSlashIdx = markerIdx === -1 ? -1 : importUri.indexOf('/', versionStart);
+                    const relativeImport = versionSlashIdx > versionStart ? importUri.slice(versionSlashIdx + 1) : importUri;
+                    targetPath = path.resolve(path.dirname(resolvedPath), relativeImport);
                 }
 
                 if (targetPath && (await fs.stat(targetPath).catch(() => false))) {
