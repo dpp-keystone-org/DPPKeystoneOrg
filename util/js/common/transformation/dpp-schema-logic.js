@@ -1,5 +1,5 @@
 import * as jsonldEngine from 'jsonld';
-import { getSectorSpecId } from '../../../../lib/keystone-version.js?v=1795090290831';
+import { getSectorSpecId } from '../../../../lib/keystone-version.js?v=1796214172109';
 
 // Robustly resolve the jsonld library instance across different environments
 let jsonld = jsonldEngine.default || jsonldEngine;
@@ -18,8 +18,8 @@ if (typeof jsonld.expand !== 'function') {
     }
 }
 
-import { profile as schemaOrgProfile } from './profiles/schema.org.js?v=1795090290831';
-import { profile as ecBatteryProfile } from './profiles/ec-battery.js?v=1795090290831';
+import { profile as schemaOrgProfile } from './profiles/schema.org.js?v=1796214172109';
+import { profile as ecBatteryProfile } from './profiles/ec-battery.js?v=1796214172109';
 
 const profiles = {
     'schema.org': schemaOrgProfile,
@@ -165,7 +165,7 @@ export async function transform(dpp, options, dictionary) {
         const sourceUri = transformation.source.startsWith('http') ? transformation.source : `${termsBase}${transformation.source}`;
         const sourceData = rootNode[sourceUri]?.[0];
         if (sourceData) {
-            const transformedData = transformation.transformer(sourceData, dictionary, rootNode, version);
+            const transformedData = transformation.transformer(sourceData, dictionary, rootNode, version, dpp);
             results = results.concat(transformedData);
         }
     }

@@ -24,7 +24,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse as jsoncParse } from 'jsonc-parser';
 import jsonld from 'jsonld';
-import SHACLValidator from 'rdf-validate-shacl';
+import ShaclValidator from 'shacl-engine/Validator.js';
 import Environment from '@rdfjs/environment';
 import N3Parser from '@rdfjs/parser-n3';
 import DatasetFactory from '@rdfjs/dataset/Factory.js';
@@ -593,8 +593,8 @@ export async function createValidationEngine() {
             }
         }
     }
-    const shaclValidator = new SHACLValidator(mergedShaclShapes, { factory });
-    const sliceShaclValidator = new SHACLValidator(sliceShaclShapes, { factory });
+    const shaclValidator = new ShaclValidator(mergedShaclShapes, { factory });
+    const sliceShaclValidator = new ShaclValidator(sliceShaclShapes, { factory });
 
     /**
      * Evaluates a DPP payload and returns { statusCode, report }.
@@ -908,16 +908,20 @@ export async function createValidationEngine() {
                         isRestrictedSliceCandidate && !impliedBaseTiers.has('pub')
                             ? sliceShaclValidator
                             : shaclValidator;
-                    const shaclReport = await activeShaclValidator.validate(dataDataset);
+                    const shaclReport = await activeShaclValidator.validate({ dataset: dataDataset });
                     if (!shaclReport.conforms) {
                         for (const res of shaclReport.results) {
                             const msg = res.message?.map((m) => m.value).join('; ') || 'SHACL constraint violation';
                             const codeMatch = msg.match(/^(SEM-[A-Z0-9-]+)/);
+                            const shapeUri = res.shape?.ptr?.term?.value || res.sourceShape?.value;
+                            const pathStr = Array.isArray(res.path)
+                                ? res.path.map((step) => step?.predicates?.[0]?.value || step?.value).filter(Boolean).join(' / ')
+                                : res.path?.value;
                             findings.push({
                                 stage: 'SHACL',
-                                ...(res.sourceShape?.value ? { schemaId: res.sourceShape.value } : {}),
+                                ...(shapeUri ? { schemaId: shapeUri } : {}),
                                 ...(codeMatch ? { code: codeMatch[1] } : {}),
-                                ...(res.path?.value ? { path: res.path.value } : {}),
+                                ...(pathStr ? { path: pathStr } : {}),
                                 message: msg
                             });
                         }

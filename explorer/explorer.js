@@ -1,6 +1,6 @@
-import { loadHeader } from '../branding/header.js?v=1795090290831';
-import { buildIndex } from '../lib/ontology-indexer.js?v=1795090290831';
-import { LanguageManager } from '../lib/language-manager.js?v=1795090290831';
+import { loadHeader } from '../branding/header.js?v=1796214172109';
+import { buildIndex } from '../lib/ontology-indexer.js?v=1796214172109';
+import { LanguageManager } from '../lib/language-manager.js?v=1796214172109';
 
 loadHeader('dpp-header-container', '..');
 
