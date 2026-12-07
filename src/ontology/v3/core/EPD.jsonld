@@ -9,7 +9,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "schema": "http://schema.org/"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/EPD",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/EPD.jsonld",
   "@type": "owl:Ontology",
   "owl:versionInfo": "{{VERSION}}",
   "dcterms:title": [

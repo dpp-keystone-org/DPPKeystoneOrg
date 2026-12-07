@@ -12,7 +12,7 @@
     "@base": "https://dpp-keystone.org/spec/{{VERSION}}/terms",
     "skos": "http://www.w3.org/2004/02/skos/core#"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Compliance",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Compliance.jsonld",
   "@type": "owl:Ontology",
   "dcterms:title": [
     { "@language": "en", "@value": "DPP Core Ontology - Compliance and Regulatory Definitions ({{VERSION}})" },

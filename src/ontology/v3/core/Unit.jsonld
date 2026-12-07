@@ -12,7 +12,7 @@
     "schema": "https://schema.org/",
     "gs1": "https://gs1.org/voc/"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Unit",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Unit.jsonld",
   "@type": "owl:Ontology",
   "owl:versionInfo": "{{VERSION}}",
   "dcterms:title": [

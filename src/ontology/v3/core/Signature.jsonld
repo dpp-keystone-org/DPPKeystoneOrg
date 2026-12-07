@@ -11,7 +11,7 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "sec": "https://w3id.org/security#"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Signature",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Signature.jsonld",
   "@type": "owl:Ontology",
   "dcterms:title": [
     { "@language": "en", "@value": "DPP Core Ontology - Signature" },

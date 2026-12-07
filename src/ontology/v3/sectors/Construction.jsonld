@@ -13,7 +13,7 @@
     "@base": "https://dpp-keystone.org/spec/{{VERSION}}/terms",
     "skos": "http://www.w3.org/2004/02/skos/core#"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Construction",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Construction.jsonld",
   "@type": "owl:Ontology",
   "owl:versionInfo": "{{VERSION}}",
   "dcterms:title": [
