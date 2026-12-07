@@ -1,0 +1,403 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dppk": "https://dpp-keystone.org/spec/{{VERSION}}/terms#",
+    "dppk-unit": "https://dpp-keystone.org/spec/{{VERSION}}/terms/unit#",
+    "dppk-signature": "https://dpp-keystone.org/spec/{{VERSION}}/terms/signature#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "schema": "https://schema.org/",
+    "gs1": "https://ref.gs1.org/voc/",
+    "unece": "https://vocabulary.uncefact.org/",
+    "@base": "https://dpp-keystone.org/spec/{{VERSION}}/terms"
+  },
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Tyre.jsonld",
+  "@type": "owl:Ontology",
+  "owl:versionInfo": "{{VERSION}}",
+  "owl:imports": [
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Header.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Organization.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Compliance.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/EPD.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Signature.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Unit.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Visibility.jsonld" }
+  ],
+  "dcterms:title": [
+    { "@language": "en", "@value": "DPP Sector Ontology - Tyre" }
+  ],
+  "dcterms:description": [
+    { "@language": "en", "@value": "Models tyre Digital Product Passports aligned with the EU Tyre Labelling Regulation (EU) 2020/740, EPREL public and complementary parameters, and draft circularity and abrasion terms informed by Euro 7 (Regulation (EU) 2024/1257) and the June 2026 ESPR (Regulation (EU) 2024/1781) tyres preparatory study (not an adopted delegated act)." }
+  ],
+  "dcterms:source": [
+    {
+      "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Regulation (EU) 2020/740 (EU Tyre Labelling Regulation)" }
+      ]
+    },
+    {
+      "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Regulation (EU) 2024/1781 (Ecodesign for Sustainable Products Regulation - ESPR)" }
+      ]
+    },
+    {
+      "@id": "https://eur-lex.europa.eu/eli/reg/2024/1257/oj",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Regulation (EU) 2024/1257 (Euro 7 Regulation)" }
+      ]
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "dppk:TyreProduct",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Product" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "A C1, C2, or C3 tyre placed on the Union market within the scope of Regulation (EU) 2020/740, serving as the root class for tyre Digital Product Passports." }
+      ],
+      "rdfs:subClassOf": { "@id": "dppk:Product" },
+      "skos:closeMatch": [
+        { "@id": "schema:Product" },
+        { "@id": "gs1:Product" }
+      ],
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Art. 2(1)" }
+        ]
+      }
+    },
+    {
+      "@id": "dppk:TyreClassValue",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Class Value" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Controlled enumeration of regulatory tyre classes (C1, C2, and C3) categorised by intended vehicle category." }
+      ],
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "owl:oneOf": [
+        { "@id": "dppk:TyreClassC1" },
+        { "@id": "dppk:TyreClassC2" },
+        { "@id": "dppk:TyreClassC3" }
+      ],
+      "dppk:governedBy": "Regulation (EC) No 661/2009, Art. 8(1)",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Art. 3(1) and Annex II, point 1.1(V)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:QualitativeValue" }
+    },
+    {
+      "@id": "dppk:TyreClassC1",
+      "@type": "dppk:TyreClassValue",
+      "rdfs:label": [
+        { "@language": "en", "@value": "C1" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Class C1 tyre designed primarily for passenger cars and light vehicles, as categorised under Article 8(1)(a) of Regulation (EC) No 661/2009." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreClassC2",
+      "@type": "dppk:TyreClassValue",
+      "rdfs:label": [
+        { "@language": "en", "@value": "C2" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Class C2 tyre designed primarily for light commercial vehicles such as vans, as categorised under Article 8(1)(b) of Regulation (EC) No 661/2009." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreClassC3",
+      "@type": "dppk:TyreClassValue",
+      "rdfs:label": [
+        { "@language": "en", "@value": "C3" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Class C3 tyre designed primarily for heavy-duty vehicles such as trucks and buses, as categorised under Article 8(1)(c) of Regulation (EC) No 661/2009." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreLabelGradeAE",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Label Grade (A–E)" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Controlled enumeration of EU tyre label performance grades from A (highest performance) to E (lowest permitted performance), shared by fuel efficiency class and wet grip class." }
+      ],
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "owl:oneOf": [
+        { "@id": "dppk:TyreLabelGradeA" },
+        { "@id": "dppk:TyreLabelGradeB" },
+        { "@id": "dppk:TyreLabelGradeC" },
+        { "@id": "dppk:TyreLabelGradeD" },
+        { "@id": "dppk:TyreLabelGradeE" }
+      ],
+      "dppk:governedBy": "UNECE Regulation No 117",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex I, Parts A and B" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:QualitativeValue" }
+    },
+    {
+      "@id": "dppk:TyreLabelGradeA",
+      "@type": "dppk:TyreLabelGradeAE",
+      "rdfs:label": [
+        { "@language": "en", "@value": "A" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "EU tyre label performance grade A, representing the highest fuel efficiency or wet grip performance class." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreLabelGradeB",
+      "@type": "dppk:TyreLabelGradeAE",
+      "rdfs:label": [
+        { "@language": "en", "@value": "B" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "EU tyre label performance grade B, representing the second-highest fuel efficiency or wet grip performance class." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreLabelGradeC",
+      "@type": "dppk:TyreLabelGradeAE",
+      "rdfs:label": [
+        { "@language": "en", "@value": "C" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "EU tyre label performance grade C, representing the middle fuel efficiency or wet grip performance class." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreLabelGradeD",
+      "@type": "dppk:TyreLabelGradeAE",
+      "rdfs:label": [
+        { "@language": "en", "@value": "D" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "EU tyre label performance grade D, representing the second-lowest fuel efficiency or wet grip performance class." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreLabelGradeE",
+      "@type": "dppk:TyreLabelGradeAE",
+      "rdfs:label": [
+        { "@language": "en", "@value": "E" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "EU tyre label performance grade E, representing the lowest permitted fuel efficiency or wet grip performance class." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreNoiseClassAC",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre External Rolling Noise Class (A–C)" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Controlled enumeration of EU tyre label external rolling noise classes from A (quietest) to C (highest permitted), expressed relative to applicable limit values." }
+      ],
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "owl:oneOf": [
+        { "@id": "dppk:TyreNoiseClassA" },
+        { "@id": "dppk:TyreNoiseClassB" },
+        { "@id": "dppk:TyreNoiseClassC" }
+      ],
+      "dppk:governedBy": "UNECE Regulation No 117, Annex 3",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex I, Part C and Annex II, point 2.2(e)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:QualitativeValue" }
+    },
+    {
+      "@id": "dppk:TyreNoiseClassA",
+      "@type": "dppk:TyreNoiseClassAC",
+      "rdfs:label": [
+        { "@language": "en", "@value": "A" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "External rolling noise class A, the quietest permitted EU tyre label noise class relative to applicable limit values." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreNoiseClassB",
+      "@type": "dppk:TyreNoiseClassAC",
+      "rdfs:label": [
+        { "@language": "en", "@value": "B" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "External rolling noise class B, the intermediate permitted EU tyre label noise class relative to applicable limit values." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreNoiseClassC",
+      "@type": "dppk:TyreNoiseClassAC",
+      "rdfs:label": [
+        { "@language": "en", "@value": "C" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "External rolling noise class C, the highest permitted EU tyre label noise class relative to applicable limit values." }
+      ]
+    },
+    {
+      "@id": "dppk:SubstanceOfConcernCategory",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Substance of Concern Category" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Draft controlled enumeration categorising substances of concern declared in a tyre component, informed by Article 2(27) of Regulation (EU) 2024/1781 (ESPR) and the June 2026 ESPR tyres preparatory study (not an adopted delegated act)." }
+      ],
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "owl:oneOf": [
+        { "@id": "dppk:SocCategorySvhc" },
+        { "@id": "dppk:SocCategoryClpHarmonised" },
+        { "@id": "dppk:SocCategoryPop" },
+        { "@id": "dppk:SocCategoryOther" }
+      ],
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781, Art. 2(27) (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:CategoryCode" }
+    },
+    {
+      "@id": "dppk:SocCategorySvhc",
+      "@type": "dppk:SubstanceOfConcernCategory",
+      "rdfs:label": [
+        { "@language": "en", "@value": "SVHC" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Substance of Very High Concern identified under REACH (Regulation (EC) No 1907/2006)." }
+      ]
+    },
+    {
+      "@id": "dppk:SocCategoryClpHarmonised",
+      "@type": "dppk:SubstanceOfConcernCategory",
+      "rdfs:label": [
+        { "@language": "en", "@value": "CLP harmonised" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Substance with a harmonised hazard classification under the CLP Regulation (Regulation (EC) No 1272/2008) meeting ESPR substance-of-concern criteria." }
+      ]
+    },
+    {
+      "@id": "dppk:SocCategoryPop",
+      "@type": "dppk:SubstanceOfConcernCategory",
+      "rdfs:label": [
+        { "@language": "en", "@value": "POP" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Persistent Organic Pollutant regulated under Regulation (EU) 2019/1021." }
+      ]
+    },
+    {
+      "@id": "dppk:SocCategoryOther",
+      "@type": "dppk:SubstanceOfConcernCategory",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Other" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Other substance of concern tracked for regulatory, safety, reuse, or recycling purposes outside the SVHC, CLP harmonised, and POP categories." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreLifecycleEventType",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Lifecycle Event Type" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Draft controlled enumeration of significant events occurring across a tyre's lifecycle, informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act)." }
+      ],
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "owl:oneOf": [
+        { "@id": "dppk:TyreEventPlacedOnMarket" },
+        { "@id": "dppk:TyreEventRepair" },
+        { "@id": "dppk:TyreEventRetread" },
+        { "@id": "dppk:TyreEventDamage" },
+        { "@id": "dppk:TyreEventEndOfLife" }
+      ],
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:CategoryCode" }
+    },
+    {
+      "@id": "dppk:TyreEventPlacedOnMarket",
+      "@type": "dppk:TyreLifecycleEventType",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Placed on market" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Lifecycle event recording that the tyre was made available on the Union market for the first time." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreEventRepair",
+      "@type": "dppk:TyreLifecycleEventType",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Repair" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Lifecycle event recording that a physical repair was performed on the tyre." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreEventRetread",
+      "@type": "dppk:TyreLifecycleEventType",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Retread" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Lifecycle event recording that the tyre casing was retreaded to extend its service life." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreEventDamage",
+      "@type": "dppk:TyreLifecycleEventType",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Damage" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Lifecycle event recording significant damage observed on the tyre that may affect safety, repairability, or retreadability." }
+      ]
+    },
+    {
+      "@id": "dppk:TyreEventEndOfLife",
+      "@type": "dppk:TyreLifecycleEventType",
+      "rdfs:label": [
+        { "@language": "en", "@value": "End of life" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Lifecycle event recording that the tyre has reached the end of its usable service life and entered waste management, recovery, or recycling." }
+      ]
+    }
+  ]
+}
