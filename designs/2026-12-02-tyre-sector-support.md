@@ -151,7 +151,7 @@ Complete authoritative controlled vocabulary lists (e.g., all materialCategory, 
         *   `dppk-signature:signatureChallenge` (`xsd:string`, `skos:exactMatch: sec:challenge`)
         *   `dppk-signature:signatureNonce` (`xsd:string`, `skos:exactMatch: sec:nonce`)
         *   `dppk-signature:previousProof` (`owl:ObjectProperty`, range `xsd:anyURI`, `skos:exactMatch: sec:previousProof`)
-*   [ ] **Step 2.3 — Create flat mixin `src/validation/v3/json-schema/shared/signature.schema.json` (Draft 2020-12):**
+*   [x] **Step 2.3 — Create flat mixin `src/validation/v3/json-schema/shared/signature.schema.json` (Draft 2020-12):**
     *   `$id`: `https://dpp-keystone.org/spec/validation/{{VERSION}}/json-schema/shared/signature.schema.json`
     *   Designed as a reusable `allOf` mixin directly on any signable object (no `additionalProperties: false`, matching `shared/general-product.schema.json`), with all 5 sibling properties optional: `signatory` (`string`), `signatoryPosition` (`string`), `placeOfSignature` (`string`), `dateOfSignature` (`string`, `format: date`), and `proof` (`$ref: "#/$defs/Proof"` — reusable standalone for proof-only callers).
     *   `$defs/Proof`: `oneOf` single `$defs/CryptographicProof` or non-empty `array` of `$defs/CryptographicProof`.
