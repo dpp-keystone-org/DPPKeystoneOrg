@@ -83,6 +83,7 @@
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Textile.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Construction.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Electronics.jsonld" },
-    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/IronSteel.jsonld" }
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/IronSteel.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Tyre.jsonld" }
   ]
 }

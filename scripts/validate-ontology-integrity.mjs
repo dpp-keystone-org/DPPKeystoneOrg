@@ -570,6 +570,39 @@ export function auditDocumentUriResolvability(
     });
 }
 
+function collectJsonLdFiles(dir, results = []) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            collectJsonLdFiles(fullPath, results);
+        } else if (entry.isFile() && entry.name.endsWith('.jsonld')) {
+            results.push(fullPath);
+        }
+    }
+    return results;
+}
+
+export function auditUnimportedOntologyFiles(
+    reporter,
+    { versionOntologyRoot = path.join(ONTOLOGY_ROOT, KEYSTONE_VERSION), loaded = loadedFiles } = {}
+) {
+    if (!fs.existsSync(versionOntologyRoot)) return;
+    const resolvedLoaded = new Set(Array.from(loaded, f => path.resolve(f)));
+    const allFiles = collectJsonLdFiles(versionOntologyRoot).sort();
+    allFiles.forEach(filePath => {
+        if (!resolvedLoaded.has(path.resolve(filePath))) {
+            const relFromVersion = path.relative(versionOntologyRoot, filePath).split(path.sep).join('/');
+            reporter.report(
+                'Unimported Ontology Files',
+                'FAIL',
+                `Ontology file '${relFromVersion}' is not imported (directly or transitively) from dpp-ontology.jsonld.`,
+                path.relative(PROJECT_ROOT, filePath)
+            );
+        }
+    });
+}
+
 function auditNumericUnits(reporter) {
     const numericRanges = [
         'xsd:decimal', 
@@ -981,6 +1014,7 @@ async function run() {
     auditInconsistentTypes(reporter);
     auditOntologyMetadata(reporter);
     auditDocumentUriResolvability(reporter);
+    auditUnimportedOntologyFiles(reporter);
     auditNumericUnits(reporter);
     const usedIRIs = auditSchemaMappings(reporter);
     

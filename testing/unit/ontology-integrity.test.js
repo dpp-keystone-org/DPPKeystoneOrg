@@ -5,6 +5,7 @@ import {
     auditContextMappings,
     auditDocumentUriResolvability,
     auditTermCollisions,
+    auditUnimportedOntologyFiles,
     IntegrityReporter,
     ontologyGraph,
     processContextBlock,
@@ -345,6 +346,56 @@ describe('ontology integrity: document URI resolvability', () => {
         expect(combined).toContain('legacy Keystone host');
         expect(combined).toContain(`sectors/Sample'`);
         expect(combined).toContain('missing.context.jsonld');
+    });
+});
+
+describe('ontology integrity: unimported ontology files', () => {
+    let tempRoot;
+    let versionOntologyRoot;
+    let entryPath;
+    let corePath;
+
+    beforeEach(() => {
+        tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'keystone-orphan-test-'));
+        versionOntologyRoot = path.join(tempRoot, 'dist', 'spec', 'ontology', KEYSTONE_VERSION);
+        entryPath = path.join(versionOntologyRoot, 'dpp-ontology.jsonld');
+        corePath = path.join(versionOntologyRoot, 'core', 'Header.jsonld');
+        fs.mkdirSync(path.dirname(corePath), { recursive: true });
+        fs.mkdirSync(path.join(versionOntologyRoot, 'sectors'), { recursive: true });
+        fs.writeFileSync(entryPath, '{}');
+        fs.writeFileSync(corePath, '{}');
+        fs.writeFileSync(path.join(versionOntologyRoot, 'index.html'), '<html></html>');
+    });
+
+    afterEach(() => {
+        fs.rmSync(tempRoot, { recursive: true, force: true });
+    });
+
+    it('passes when every .jsonld file under the version ontology root is loaded (ignoring non-.jsonld files)', () => {
+        const reporter = new IntegrityReporter();
+        auditUnimportedOntologyFiles(reporter, {
+            versionOntologyRoot,
+            loaded: new Set([entryPath, corePath])
+        });
+
+        expect(reporter.hasErrors).toBe(false);
+        expect(reporter.violations['Unimported Ontology Files']).toBeUndefined();
+    });
+
+    it('fails when a dangling .jsonld ontology file is not transitively imported', () => {
+        const orphanPath = path.join(versionOntologyRoot, 'sectors', 'Orphan.jsonld');
+        fs.writeFileSync(orphanPath, '{}');
+
+        const reporter = new IntegrityReporter();
+        auditUnimportedOntologyFiles(reporter, {
+            versionOntologyRoot,
+            loaded: new Set([entryPath, corePath])
+        });
+
+        expect(reporter.hasErrors).toBe(true);
+        const failures = reporter.violations['Unimported Ontology Files'];
+        expect(failures).toHaveLength(1);
+        expect(failures[0].message).toContain("'sectors/Orphan.jsonld'");
     });
 });
 
