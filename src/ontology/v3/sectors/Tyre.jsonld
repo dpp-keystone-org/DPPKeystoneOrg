@@ -398,6 +398,559 @@
       "rdfs:comment": [
         { "@language": "en", "@value": "Lifecycle event recording that the tyre has reached the end of its usable service life and entered waste management, recovery, or recycling." }
       ]
+    },
+    {
+      "@id": "dppk:supplierOrTrademark",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Supplier Name or Trademark" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. The trade name or trademark of the tyre supplier displayed on the EU tyre label, in the product information sheet, and in EPREL." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "dppk:brand" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:closeMatch": [
+        { "@id": "schema:brand" },
+        { "@id": "gs1:brandName" },
+        { "@id": "unece:brandName" }
+      ]
+    },
+    {
+      "@id": "dppk:customerCareService",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Customer Care Service" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field. Organisation providing public customer care or contact point details for the tyre." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:Organization" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:contactPoint" }
+    },
+    {
+      "@id": "dppk:tyreTypeIdentifier",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Type Identifier" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Alphanumeric code identifying a specific tyre type sharing the same supplier, technical characteristics, and EU tyre label parameters." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "dppk:model" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:closeMatch": [
+        { "@id": "schema:model" },
+        { "@id": "unece:modelId" }
+      ]
+    },
+    {
+      "@id": "dppk:eprelRegistrationNumber",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Registration Number" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field. Registration identifier assigned to the tyre model in the European Product Registry for Energy Labelling (EPREL)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Art. 5 and Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:identifier" }
+    },
+    {
+      "@id": "dppk:eprelUrl",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Public URL" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field. Public URI linking to the tyre model entry in EPREL (typically the QR code target URL on the EU tyre label, such as https://eprel.ec.europa.eu/qr/{registrationNumber})." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:anyURI" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II and Annex VII, point 1 (EPREL QR code URL)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:url" }
+    },
+    {
+      "@id": "dppk:tyreClass",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Class" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Regulatory vehicle-category class of the tyre (C1, C2, or C3)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:TyreClassValue" },
+      "dppk:governedBy": "Regulation (EC) No 661/2009, Art. 8(1)",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Art. 3(1), Annex II, point 1.1(V), and Annex III" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:category" }
+    },
+    {
+      "@id": "dppk:tyreSizeDesignation",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Size Designation" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Standardised sidewall tyre size designation string expressing nominal section width, nominal aspect ratio (where applicable), construction type, and nominal rim diameter." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dppk:governedBy": "UNECE Regulation No 30 / UNECE Regulation No 54",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:closeMatch": { "@id": "schema:size" }
+    },
+    {
+      "@id": "dppk:loadCapacityIndexSingle",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Load Capacity Index (Single)" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Primary dimensionless numerical code indicating the maximum reference load the tyre can carry in single formation at the speed denoted by its primary speed category symbol." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:integer" },
+      "dppk:unit": { "@id": "dppk-unit:Unitless" },
+      "dppk:governedBy": "UNECE Regulation No 30 / UNECE Regulation No 54",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:loadCapacityIndexDual",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Load Capacity Index (Dual)" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional under Regulation (EU) 2020/740 / EPREL (applicable to dual-fitment C2 and C3 tyres). Primary dimensionless numerical code indicating the maximum reference load the tyre can carry in dual (twinned) formation." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:integer" },
+      "dppk:unit": { "@id": "dppk-unit:Unitless" },
+      "dppk:governedBy": "UNECE Regulation No 54",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II, Annex III, and Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:speedCategorySymbol",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Speed Category Symbol" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Primary symbol indicating the maximum speed at which the tyre can carry the mass corresponding to its primary load capacity index under specified service conditions." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dppk:governedBy": "UNECE Regulation No 30 / UNECE Regulation No 54",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:additionalLoadCapacityIndexSingle",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Additional Load Capacity Index (Single)" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field (applicable to tyres bearing a unique-point supplementary service description). Additional dimensionless numerical code indicating the maximum reference load in single formation paired with the additional speed category symbol." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:integer" },
+      "dppk:unit": { "@id": "dppk-unit:Unitless" },
+      "dppk:governedBy": "UNECE Regulation No 54",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II and Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:additionalLoadCapacityIndexDual",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Additional Load Capacity Index (Dual)" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field (applicable to dual-fitment tyres bearing a unique-point supplementary service description). Additional dimensionless numerical code indicating the maximum reference load in dual (twinned) formation paired with the additional speed category symbol." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:integer" },
+      "dppk:unit": { "@id": "dppk-unit:Unitless" },
+      "dppk:governedBy": "UNECE Regulation No 54",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II and Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:additionalSpeedCategorySymbol",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Additional Speed Category Symbol" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field (applicable to tyres bearing a unique-point supplementary service description). Additional symbol indicating the speed corresponding to the supplementary load capacity index or indices." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dppk:governedBy": "UNECE Regulation No 54",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex II and Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:loadCapacityIndicator",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Load Capacity Indicator" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field. Code indicating the tyre's load-version designation (for example, standard load 'SL' or extra load / reinforced 'XL')." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:fuelEfficiencyClass",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Fuel Efficiency Class" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. EU tyre label fuel efficiency class (grade A to E), determined on the basis of the aligned rolling resistance coefficient." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:TyreLabelGradeAE" },
+      "dppk:governedBy": "UNECE Regulation No 117, Annex 6",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex I, Part A, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:wetGripClass",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Wet Grip Class" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. EU tyre label wet grip class (grade A to E), determined on the basis of the wet grip index." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:TyreLabelGradeAE" },
+      "dppk:governedBy": "UNECE Regulation No 117, Annex 5",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex I, Part B, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:externalRollingNoiseClass",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "External Rolling Noise Class" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. EU tyre label external rolling noise class (A, B, or C), categorised qualitatively from quietest to highest permitted relative to applicable limit values." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:TyreNoiseClassAC" },
+      "dppk:governedBy": "UNECE Regulation No 117, Annex 3",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex I, Part C, Annex II, point 2.2(e), Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:externalRollingNoiseValue",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "External Rolling Noise Value" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Declared external rolling noise level expressed in A-weighted decibels (dB(A)), rounded to the nearest integer decibel as displayed on the EU tyre label." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:integer" },
+      "dppk:unit": { "@id": "dppk-unit:DecibelA" },
+      "dppk:governedBy": "UNECE Regulation No 117, Annex 3",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex I, Part C, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:severeSnowTyre",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Severe Snow Tyre" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Indicates whether the tyre satisfies the minimum snow grip index values in Annex I for use in severe snow conditions (carrying the snow grip pictogram on the EU tyre label)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:boolean" },
+      "dppk:governedBy": "UNECE Regulation No 117, Annex 7",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex I, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:iceGripTyre",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Ice Grip Tyre" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Indicates whether the tyre qualifies as a class C1 ice grip tyre meeting the threshold values in Annex I, Part E (carrying the ice grip pictogram on the EU tyre label)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:boolean" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex I, Part E, Annex II, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:productionStartDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Production Start Date" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Mandatory under Regulation (EU) 2020/740. Date on which production of the tyre type started, encoded as an ISO 8601 calendar date (YYYY-MM-DD)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:date" },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex III and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:productionDate" }
+    },
+    {
+      "@id": "dppk:productionEndDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Production End Date" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional under Regulation (EU) 2020/740 (applicable once production of the tyre type ceases). Date on which production ended, encoded as an ISO 8601 calendar date (YYYY-MM-DD)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:date" },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Annex III and Annex VII, point 1" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:productionDate" }
+    },
+    {
+      "@id": "dppk:onMarketStartDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "On-Market Start Date" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field. Date on which units of the tyre model were first placed on the Union market, encoded as an ISO 8601 calendar date (YYYY-MM-DD)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:date" },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Art. 5 and Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:releaseDate" }
+    },
+    {
+      "@id": "dppk:onMarketEndDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "On-Market End Date" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field. Date on which placing units of the tyre model on the Union market ended, encoded as an ISO 8601 calendar date (YYYY-MM-DD)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:date" },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Art. 5 and Annex VII, point 1 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:availabilityEnds" }
+    },
+    {
+      "@id": "dppk:electronicTyreLabel",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Electronic Tyre Label" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field. Reference to the electronic version of the EU tyre label formatted in accordance with Annex II of Regulation (EU) 2020/740." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Art. 4, Annex II, and Annex VII, point 1" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" }
+    },
+    {
+      "@id": "dppk:productInformationSheet",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Product Information Sheet" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional EPREL public field. Reference to the official EU tyre product information sheet prepared in accordance with Annex III of Regulation (EU) 2020/740." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2020/740, Art. 4, Annex III, and Annex VII, point 1" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" }
     }
   ]
 }
