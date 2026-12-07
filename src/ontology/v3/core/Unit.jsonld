@@ -307,6 +307,7 @@
       "@id": "dppk-unit:AmperePerAmpereHour",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "A/Ah",
+      "skos:closeMatch": { "@id": "http://qudt.org/vocab/unit/PER-HR" },
       "rdfs:label": [
         { "@language": "en", "@value": "A/Ah" },
         { "@language": "bg", "@value": "A/Ah" },
@@ -480,6 +481,7 @@
       "@id": "dppk-unit:ComparativeToxicUnitForEcosystems",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "CTUe",
+      "skos:relatedMatch": { "@id": "http://qudt.org/vocab/unit/UNITLESS" },
       "rdfs:label": [
         { "@language": "en", "@value": "CTUe" },
         { "@language": "bg", "@value": "CTUe" },
@@ -537,6 +539,7 @@
       "@id": "dppk-unit:ComparativeToxicUnitForHumanToxicity",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "CTUh",
+      "skos:relatedMatch": { "@id": "http://qudt.org/vocab/unit/UNITLESS" },
       "rdfs:label": [
         { "@language": "en", "@value": "CTUh" },
         { "@language": "bg", "@value": "CTUh" },
@@ -594,6 +597,7 @@
       "@id": "dppk-unit:Class",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "Class",
+      "skos:relatedMatch": { "@id": "http://qudt.org/vocab/unit/UNITLESS" },
       "rdfs:label": [
         { "@language": "en", "@value": "Class" },
         { "@language": "bg", "@value": "Клас" },
@@ -999,6 +1003,7 @@
       "@id": "dppk-unit:PointsPerKilogram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "Pt / kg",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/PER-KiloGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "Points / kg" },
         { "@language": "bg", "@value": "Точки / kg" },
@@ -1172,6 +1177,7 @@
       "@id": "dppk-unit:WattPerWattHour",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "W/Wh",
+      "skos:closeMatch": { "@id": "http://qudt.org/vocab/unit/PER-HR" },
       "rdfs:label": [
         { "@language": "en", "@value": "W/Wh" },
         { "@language": "bg", "@value": "W/Wh" },
@@ -1345,6 +1351,7 @@
       "@id": "dppk-unit:KilogramCO2Equivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg CO₂ eq",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/KiloGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "kg CO₂ eq" },
         { "@language": "bg", "@value": "kg CO₂ eq" },
@@ -1402,6 +1409,7 @@
       "@id": "dppk-unit:KilogramCFC11Equivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg CFC11 eq",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/KiloGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "kg CFC11 eq" },
         { "@language": "bg", "@value": "kg CFC11 eq" },
@@ -1459,6 +1467,7 @@
       "@id": "dppk-unit:MoleHydrogenIonEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "mol H+ eq",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/MOL" },
       "rdfs:label": [
         { "@language": "en", "@value": "mol H+ eq" },
         { "@language": "bg", "@value": "mol H+ eq" },
@@ -1516,6 +1525,7 @@
       "@id": "dppk-unit:KilogramPhosphorusEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg P eq",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/KiloGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "kg P eq" },
         { "@language": "bg", "@value": "kg P eq" },
@@ -1573,6 +1583,7 @@
       "@id": "dppk-unit:KilogramNitrogenEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg N eq",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/KiloGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "kg N eq" },
         { "@language": "bg", "@value": "kg N eq" },
@@ -1630,6 +1641,7 @@
       "@id": "dppk-unit:MoleNitrogenEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "mol N eq",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/MOL" },
       "rdfs:label": [
         { "@language": "en", "@value": "mol N eq" },
         { "@language": "bg", "@value": "mol N eq" },
@@ -1687,6 +1699,7 @@
       "@id": "dppk-unit:KilogramNMVOCEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg NMVOC eq",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/KiloGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "kg NMVOC eq" },
         { "@language": "bg", "@value": "kg NMVOC eq" },
@@ -1744,6 +1757,7 @@
       "@id": "dppk-unit:KilogramAntimonyEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg Sb eq",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/KiloGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "kg Sb eq" },
         { "@language": "bg", "@value": "kg Sb eq" },
@@ -1859,6 +1873,7 @@
       "@id": "dppk-unit:KilobecquerelU235Equivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kBq U235 eq.",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/KiloBQ" },
       "rdfs:label": [
         { "@language": "en", "@value": "kBq U235 eq." },
         { "@language": "bg", "@value": "kBq U235 eq." },
@@ -1974,6 +1989,7 @@
       "@id": "dppk-unit:KilogramCO2EquivalentPerKilogram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg CO₂ eq/kg",
+      "skos:broadMatch": { "@id": "http://qudt.org/vocab/unit/KiloGM-PER-KiloGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "kg CO₂ eq/kg" },
         { "@language": "bg", "@value": "kg CO₂ eq/kg" },
@@ -2263,6 +2279,7 @@
       "@id": "dppk-unit:MilligramPerSquareMeter",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "mg/m²",
+      "skos:exactMatch": { "@id": "http://qudt.org/vocab/unit/MilliGM-PER-M2" },
       "rdfs:label": [
         { "@language": "en", "@value": "mg/m²" },
         { "@language": "bg", "@value": "mg/m²" },
@@ -2320,6 +2337,7 @@
       "@id": "dppk-unit:KilogramPerSquareMeterSquareRootHour",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg/(m²·h^0.5)",
+      "skos:relatedMatch": { "@id": "http://qudt.org/vocab/unit/KiloGM-PER-M2-SEC" },
       "rdfs:label": [
         { "@language": "en", "@value": "kg/(m²·h^0.5)" },
         { "@language": "bg", "@value": "kg/(m²·h^0.5)" },
@@ -2377,6 +2395,7 @@
       "@id": "dppk-unit:JoulePerGram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "J/g",
+      "skos:exactMatch": { "@id": "http://qudt.org/vocab/unit/J-PER-GM" },
       "rdfs:label": [
         { "@language": "en", "@value": "J/g" },
         { "@language": "bg", "@value": "J/g" },
@@ -2434,6 +2453,7 @@
       "@id": "dppk-unit:SquareMeterPerGram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "m²/g",
+      "skos:exactMatch": { "@id": "http://qudt.org/vocab/unit/M2-PER-GM" },
       "rdfs:label": [
         { "@language": "en", "@value": "m²/g" },
         { "@language": "bg", "@value": "m²/g" },
@@ -2491,6 +2511,7 @@
       "@id": "dppk-unit:MillimolePerLiter",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "mmol/l",
+      "skos:exactMatch": { "@id": "http://qudt.org/vocab/unit/MilliMOL-PER-L" },
       "rdfs:label": [
         { "@language": "en", "@value": "mmol/l" },
         { "@language": "bg", "@value": "mmol/l" },
@@ -2548,6 +2569,7 @@
       "@id": "dppk-unit:GramPer100Gram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "g/100 g",
+      "skos:exactMatch": { "@id": "http://qudt.org/vocab/unit/GM-PER-HectoGM" },
       "rdfs:label": [
         { "@language": "en", "@value": "g/100 g" },
         { "@language": "bg", "@value": "g/100 g" },
@@ -2605,6 +2627,7 @@
       "@id": "dppk-unit:NewtonPerKilonewton",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "N/kN",
+      "skos:closeMatch": { "@id": "http://qudt.org/vocab/unit/PERMILLE" },
       "rdfs:label": [
         { "@language": "en", "@value": "N/kN" }
       ],

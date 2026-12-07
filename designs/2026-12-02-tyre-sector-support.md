@@ -133,9 +133,10 @@ Complete authoritative controlled vocabulary lists (e.g., all materialCategory, 
 ### [IN PROGRESS] Step 2: Core Module Extensions (`Unit`, `Signature`, Shared Schema & Context)
 *Pause after each sub-step for review and incremental git commits.*
 *   [x] **Step 2.1 — Add 3 missing units to `src/ontology/v3/core/Unit.jsonld` (English-only; queued for Step 8 translation):**
-    *   `dppk-unit:NewtonPerKilonewton` (`dppk:unitSymbol: "N/kN"`, no standalone QUDT unit exists — omit `skos:exactMatch` matching `core/Unit.jsonld` convention).
+    *   `dppk-unit:NewtonPerKilonewton` (`dppk:unitSymbol: "N/kN"`, `skos:closeMatch: http://qudt.org/vocab/unit/PERMILLE` — exact `10⁻³` dimensionless scaling factor).
     *   `dppk-unit:DecibelA` (`dppk:unitSymbol: "dB(A)"`, `skos:exactMatch: http://qudt.org/vocab/unit/DeciB_A`).
     *   `dppk-unit:Inch` (`dppk:unitSymbol: "in"`, `skos:exactMatch: http://qudt.org/vocab/unit/IN`).
+*   [x] **Step 2.1b — Backfill QUDT `skos:*Match` mappings on all 22 previously unmapped units in `src/ontology/v3/core/Unit.jsonld` (100% of all 45 units now link to `http://qudt.org/vocab/unit/`).**
 *   [ ] **Step 2.2 — Align `src/ontology/v3/core/Signature.jsonld` with W3C VC Data Integrity 1.0 embedded proofs (English-only for new terms; preserve existing 24-language arrays on unchanged terms):**
     *   Add `sec: "https://w3id.org/security#"` and `skos: "http://www.w3.org/2004/02/skos/core#"` prefixes to the file `@context`.
     *   **Keep** the 4 legal attestation terms (`placeOfSignature`, `signatory`, `signatoryPosition`, `dateOfSignature`), `CryptographicProof` (+ `skos:closeMatch: sec:DataIntegrityProof`), `cryptographicProof` (+ `skos:exactMatch: sec:proof`), `signatureType` (+ `skos:exactMatch: sec:type`), `signatureCreated` (+ `skos:exactMatch: sec:created`).
