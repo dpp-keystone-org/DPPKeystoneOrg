@@ -1,0 +1,146 @@
+# Design Doc: 2026-12-02 Tyre Sector Support (Ontology, Context & Schema)
+
+## Summary
+Introduce draft DPP Keystone `v3` support for the **tyre** sector (ontology, JSON-LD `@context`, conditional JSON Schema, SHACL validation, fictional example DPP, and tests), grounded in EU Regulation (EU) 2020/740 (EPREL tyre labelling), UN Regulation No 117, Regulation (EU) 2024/1257 (Euro 7 abrasion), and the June 2026 ESPR tyres preparatory study (non-adopted draft).
+
+## Source Inputs
+*   Local draft domain model (Turtle): `docs/sensitive/tyres/tyre_domain_model.txt` *(reference only — do not copy non-public, vendor-specific, or copyrighted text into public CC0 artifacts)*.
+*   GS1 public example tyre DPP (EPREL + draft ESPR): `https://dpp.datagraphs.io/0EF25KTW9EN7KMY4DBN6` (local snapshot at `docs/sensitive/tyres/view-source_https___dpp.datagraphs.io_0EF25KTW9EN7KMY4DBN6.html`; static HTML rendered directly from the same domain model as `tyre_domain_model.txt`, no embedded JSON-LD/RDFa/scripts).
+*   Real EPREL tyre API response, product sheet & web page (prefer aligning closer to EPREL where it differs from `tyre_domain_model.txt`):
+    *   `docs/sensitive/tyres/Tyre_2885321.json` (C1 tyre public API JSON)
+    *   `docs/sensitive/tyres/Fiche_2885321_EN.pdf` (official Annex III Product Information Sheet PDF)
+    *   `docs/sensitive/tyres/EPREL Tyre.html` (EPREL public web screen)
+*   Consolidated EU Tyre Labelling Regulation (EU) 2020/740 (`CELEX:32020R0740`, ELI `https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng`): `docs/sensitive/tyres/Consolidated TEXT_ 32020R0740 — EN — 05.06.2020.html`.
+*   Additional ESPR preparatory study / Euro 7 / retread references *(if provided later)*.
+
+## Session & Safety Guardrails
+*   **No autonomous shell execution:** AI agents must NOT run `npm run build`, `npm test`, or other shell commands. Always ask the user to run them and share results.
+*   **Stripped ontologies for research:** Always read `src/ontology/v3_stripped/` instead of raw 24-language files; apply edits only to raw `src/ontology/v3/`. Ask the user to run `node scripts/strip-ontology-annotations.mjs` if missing or stale.
+*   **English-first authoring + subagent translation:** Author all new ontology `rdfs:label`, `rdfs:comment`, `dcterms:title`, and `dcterms:description` entries in English (`en`) first. Delegate 24-language translations and iterative auditor consensus checks to subagents in chunks of `<= 10` terms per `docs/translation-workflow.md`.
+*   **Step-by-step refinement:** Pause at the beginning of each `Step` to break it down into agreed, atomic sub-steps before modifying code.
+*   **CC0 / licensing hygiene:** Cite public legislation via `dcterms:source` (EUR-Lex `@id` + label) and paid/external standards by identifier only via `dppk:governedBy` (never reproduce standard text).
+
+---
+
+## Implementation Plan (Stub)
+
+### [COMPLETED] Step 0: Source Intake & Architectural Decisions
+*   [x] **Step 0.1:** Inspect the GS1 example tyre DPP (`https://dpp.datagraphs.io/0EF25KTW9EN7KMY4DBN6`) via local snapshot (`docs/sensitive/tyres/view-source_https___dpp.datagraphs.io_0EF25KTW9EN7KMY4DBN6.html`) and diff its fields against `docs/sensitive/tyres/tyre_domain_model.txt`.
+    *   *Result:* Static server-rendered HTML with no embedded JSON-LD/RDFa/microdata or scripts; directly rendered from `tyre_domain_model.txt` as a fictional C3 truck/bus tyre (`315/80 R 22.5 156/150 L`). Adds no new schema properties beyond `tyre_domain_model.txt`, but clarifies concrete formats/enums (`loadCapacityIndex` dual rating `"156/150"`, `sizeDesignation` `"315/80 R 22.5"`, `rollingResistanceCoefficient` in `N/kN`, `externalRollingNoise` in `dB`, `silicaContent` rendered qualitatively as `"poor"`, `socCategory` includes `"Other"`, `eventType` adds `"Placed on market"`, `textileClass` includes `"Nylon"`, EPD cites `EN 15804` + `ISO 14025` with `A1`–`A3` populated). Euro 7 abrasion, retread geometry, bio-based content, visibility tiers, and lifecycle event signatures are not populated in the example.
+
+<<Investigation results: New Details & Quirks Surfaced by the Snapshot
+Qualitatively typed silicaContent (surprise): The Turtle comment implied a numeric concentration (value + unit), whereas the rendered passport displays poor (a qualitative rating, likely silica-rich vs. silica-poor for recycling/pyrolysis). Worth verifying against the ESPR preparatory study before locking its datatype.
+Dual-fitment loadCapacityIndex: Rendered as 156/150 (315/80 R 22.5 156/150 L), confirming loadCapacityIndex must stay a string (not an integer) to support C2/C3 single/dual ratings, and sizeDesignation includes spaces and decimal rim diameters (22.5).
+UPI structure: Uses a GS1 Digital Link combining GTIN (01), batch/lot (10), and serial (21): https://id.gs1.org/01/07609999479885/10/2024-03-B12/21/NL-C3-004281.
+Additional enum / value clues (DOM + CSS):
+Lifecycle eventType: Adds Placed on market (not listed in the Turtle comment!) alongside Retread, Repair, Damage, and End of life (inferred from CSS classes .ev-placed-on-market, .ev-retread, .ev-repair, .ev-damage, .ev-end-of-life).
+lifecycleState: Active (CSS also has .chip.eol for end-of-life).
+socCategory: Includes Other (used on 6PPD, CAS 793-24-8, EC 212-344-0, concentration band 1-5%, location in the tread), beyond just SVHC / CLP harmonised / POP.
+textileClass: Includes Nylon (alongside Aramid/Kevlar from the Turtle comment).
+materialCategory / certificationScheme: Carbon black (Recovered carbon black, 12% recycled = 8% post-consumer + 4% pre-consumer) and ISCC PLUS (vs. ISCC+ in the Turtle comment).
+hindranceType: PU foam (Present, with linked removal PDF).
+Boolean Measurement: Natural rubber present uses text yes, while top-level snowTyre / iceGripTyre are boolean (No).
+Concrete units:
+Rolling resistance coefficient: N/kN (4.8 N/kN, UN Regulation No 117)
+External rolling noise: dB (72 dB, class B)
+EPD GWP indicators: kg CO2 eq; biogenic carbon (product): kg C
+EPD subset actually used: Cites en-15804 and iso-14025, status Published, scope C3 tyre, 315/80 R 22.5, and populates only GWP-total (250), GWP-fossil (244), GWP-biogenic (6.00), Biogenic carbon, product (3.20), and stages A1–A3. The CSS stage styles cover a1–a4, c1–c4, and module-d (omitting a5 and b1–b7).
+Adopted ESPR citation: Header cites ESPR (EU) 2024/1781 · Tyre labelling (EU) 2020/740.
+HS code format: 4011.20 (with dot separator).
+Rendering inspiration: Though not needed for the data model, the page shows a clean 10-section layout (EU tyre label card, stacked post/pre-consumer bar, hindrance flags, lifecycle timeline) we could reference later if Step 9 touches dpp-html-renderer.js.
+Still Absent in Both Sources
+
+Even with the HTML snapshot, these remain unspecified/unpopulated:
+
+Euro 7 abrasion (euro7AbrasionClass, euro7AbrasionIndex), mileage, and worn wet grip (UN R117-04)
+Retread geometry (buffingRadius, treadWidth, optimalBuffingDepth) and bio-based content
+The other composition flags (bromobutylRubberPresent, chlorobutylRubberAbove5Percent, cadmiumLeadInZincOxide), measuredNoiseValue, snowGripTestValue, iceGripTestValue
+Access-right / dppk:visibility tiers, cardinality / requiredness, contentSpecificationIds, cryptographic signatures on lifecycle events, numeric EPREL registration ID, and document link metadata (contentType, language, hashes)
+Complete authoritative controlled vocabulary lists (e.g., all materialCategory, hindranceType, textileClass, socCategory, concentrationRange, and lifecycleState values)
+
+(Also worth checking if you happen to have the June 2026 ESPR tyres preparatory study slides/spreadsheet — that would nail down requiredness, visibility tiers, enums, and silicaContent type, much like docs/sensitive/textile-espr-methodologies.md did for Textiles.)>>
+
+*   [x] **Step 0.1b:** Inspect real EPREL tyre API response (`Tyre_2885321.json`), Product Information Sheet (`Fiche_2885321_EN.pdf`), EPREL page (`EPREL Tyre.html`), and Regulation (EU) 2020/740 (`Consolidated TEXT_ 32020R0740 — EN — 05.06.2020.html`) and cross-check against `tyre_domain_model.txt`.
+    *   *Decision:* Where EPREL and `tyre_domain_model.txt` differ, align closer to **EPREL**.
+    *   *Key results:*
+        *   EPREL uses **flat, explicit named properties** (matching standard Keystone sector design, not an EAV `Measurement` array).
+        *   Reg. (EU) 2020/740 Annex numbering verified: **Annex I** (testing/grading: `RRC` in `N/kN` via UNECE R117 Annex 6 + Annex V alignment; wet grip `G` via R117 Annex 5; noise `N` in `dB(A)` via R117 Annex 3; snow via R117 Annex 7; ice via Part E), **Annex II** (label content/format, UNECE R30/R54), **Annex III** (Product Information Sheet `(a)`–`(j)`), **Annex IV** (promo/website info), **Annex V** (lab alignment, `RRC` displayed to 2 decimals), **Annex VI** (verification tolerances), **Annex VII** (product database: **pt. 1 Public** vs. **pt. 2 Compliance/Authorities**, 5-yr retention per Art. 5(7)).
+        *   Explains visibility split: label classes (`A`–`E` / `A`–`C`), integer `externalRollingNoiseValue` (`dB`), `severeSnowTyre`, `iceTyre`, and production start/end `WW/YY` are **Public** (Annex VII pt. 1); raw measured parameters (`RRC`, `G`, test protocols, calculations, equivalent tyre types, precautions) are **Compliance/Authorities** (Annex VII pt. 2 & Art. 4(5)).
+        *   Surfaced Reg. 2020/740 & EPREL fields absent from `tyre_domain_model.txt`: `eprelRegistrationNumber` (QR `https://eprel.ec.europa.eu/qr/{id}`), production start/end week & year, `onMarketEndDate`, electronic label & PIS links, `loadCapacityIndicator` (`SL`/`XL`), `loadCapacityIndex2..4` & `speedCategorySymbol2`, decomposed size (`tyreSection`, `aspectRatio`, `rimDiameter`, `tyreDesignation`), complementary fields (`commercialName`, `mudSnow`, `specialUse`, `originalEquipmentMarking`, `unrestrictedMobility`, `axles`, `missions`), customer care service details, and Annex VII pt. 2 compliance fields.
+        *   Also caught minor note: the 2020 consolidated text does *not* cite `ISO 19447` or `UN R108`/`R109` (do not attribute those to `32020R0740` without an amending act). Also check any base64-image thresholds (Annex I Part C noise `LV` cutoffs) and `G = G(T) [op] 0,03` against the OJ PDF if formulas are ever needed.
+*   [x] **Step 0.2:** Confirm naming & versioning conventions:
+    *   Spelling: **Decided — `tyre` / `tyres`** (EU spelling across all repository artifacts).
+    *   Target version: **Decided — `v3`** (additive, backward-compatible).
+    *   Namespace strategy: **Decided — collision-first.** Author new tyre terms under `dppk:` first so `auditTermCollisions` in `scripts/validate-ontology-integrity.mjs` catches any accidental duplicates against existing terms. Migrate sector-specific tyre terms to `dppk-tyre:` (`https://dpp-keystone.org/spec/{{VERSION}}/terms/tyre#`) in a dedicated follow-up sub-step (Step 3b) once collisions are resolved.
+    *   Content specification ID: **Decided — `urn:dpp-keystone:{{VERSION}}:sector:tyre`** (via `getSectorSpecId`).
+    *   File location: **Decided — single file `src/ontology/v3/sectors/Tyre.jsonld`** to start.
+*   [x] **Step 0.3:** Confirm core modeling style for performance / label / abrasion / retread / composition metrics:
+    *   **Decided — Option A (flat, explicit named properties)** on `TyreProduct`, matching both the real EPREL API (`Tyre_2885321.json`) and Keystone's existing sectors.
+*   [x] **Step 0.4:** Confirm scope, reuse boundaries & final datatype nuances:
+    *   EPD: **Decided — reuse existing Keystone `core/EPD.jsonld`, `dpp-epd.context.jsonld`, and `shared/epd.schema.json` as-is** (optional, mirroring `battery-ev.schema.json`'s `oneOf` with `shared/related-resource.schema.json`).
+    *   Scope layers: **Decided — include all 4 layers** in `tyre.schema.json` / `Tyre.jsonld`: (1) Reg. (EU) 2020/740 public label / Annex III / VII pt. 1 + key EPREL fields, (2) optional EPREL complementary details, (3) optional Reg. (EU) 2020/740 Annex VII pt. 2 compliance/authority fields (`dppk:AuthorityOnly`), and (4) optional draft ESPR / Euro 7 fields from `tyre_domain_model.txt`.
+    *   Requiredness annotation: **Decided — follow Battery.** No existing `owl:AnnotationProperty` for mandatory/optional obligation exists in `src/ontology/v3_stripped/` or `scripts/generate-spec-docs.mjs`. Mark only core Reg. (EU) 2020/740 legal requirements in JSON Schema `required`, and document mandatory vs. optional/draft status via `rdfs:comment` + `dppk:visibility` (no new core annotation property).
+    *   Load capacity & speed category (no integer array): **Decided — 6 flat UNECE Reg. No 54 service-description fields** matching EPREL 1:1 with semantic names: `loadCapacityIndexSingle` (req), `loadCapacityIndexDual` (opt), `speedCategorySymbol` (req), `additionalLoadCapacityIndexSingle` (opt), `additionalLoadCapacityIndexDual` (opt), `additionalSpeedCategorySymbol` (opt).
+    *   Date representation: **Decided — standard XSD temporal types only.** Use `xsd:date` (`format: "date"`, `YYYY-MM-DD`) for `productionStartDate` (req — ISO week Monday when sourced from `WW/YY`), `productionEndDate`, `onMarketStartDate`, and `onMarketEndDate`, and `xsd:dateTime` (`format: "date-time"`) for `lifecycleEvents[].eventDate`. Avoid EPREL's custom `[Y, M, D]` arrays, epoch timestamps, and split week/year integers.
+    *   Lifecycle event signatures: **Decided — ideally reuse core `Signature.jsonld` and its shared schema** on optional `lifecycleEvents[]`, auditing compatibility in Step 1 (discuss first if any incompatibility is found).
+    *   Provenance / CC0: **Decided — `tyre_domain_model.txt` was contributed by a partner company requesting ontology implementation support**; Keystone adapts it freely to EU law, EPREL, and standard Keystone conventions (stripping platform-specific fields and anchoring `dcterms:source` to public legislation).
+*   [x] **Step 0.5:** Verify whether `src/ontology/v3_stripped/` is fresh.
+    *   *Result:* Confirmed up to date by the user on 2026-12-02.
+
+### [PENDING] Step 1: Keystone `v3` Reuse Audit & Field Specification Matrix
+*To be broken into detailed sub-steps after Step 0.*
+*   [ ] Audit existing `v3_stripped` core modules (`Header`, `Product`, `Organization`, `Compliance`, `RelatedResource`, `Identifier`, `EPD`, `Signature`, `Unit`, `Visibility`) and `shared/*.schema.json` to map every candidate tyre field as **Reuse as-is**, **Reuse with core extension**, **Specialize as `dppk-tyre:*`**, or **Exclude** (e.g. Data Graphs authoring-only fields like `operationalStatus`).
+*   [ ] Produce a complete field matrix specifying: JSON key, ontology IRI, `rdfs:domain`/`schema:domainIncludes`, `rdfs:range` (`xsd:double`, `xsd:boolean`, `xsd:date`, `xsd:anyURI`, enums, objects), cardinality & `required` status, `dppk:unit`, `dppk:visibility` tier, `dcterms:source` (EUR-Lex URI), `dppk:governedBy`, and `skos:*Match` candidates.
+*   [ ] Define all controlled vocabularies / `owl:oneOf` enumerations (e.g., tyre class, label classes, abrasion class, SoC category, hindrance types, lifecycle state/event types, reinforcement textile classes, concentration bands).
+*   [ ] Identify any missing units in `core/Unit.jsonld` (e.g., `N/kN` / `kg/t`, `dB(A)`, `mm`, `mg/km/t` or `g/km`, `ppm` / `mg/kg`) and any `shared/component.schema.json` extensions needed for SoC (e.g., `socCategory`, `otherNames`, `concentration`, `concentrationMax`, `concentrationUnit`, `concentrationRange`, `safeUseInstructions`).
+
+### [PENDING] Step 2: Core Module Extensions (Only If Approved in Step 1)
+*To be broken into detailed sub-steps after Step 1.*
+*   [ ] Add any missing QUDT-mapped units to `src/ontology/v3/core/Unit.jsonld` (English-only initially).
+*   [ ] Apply any approved, backward-compatible extensions to `core/` ontologies, `dpp-core.context.jsonld`, and `shared/component.schema.json`.
+*   [ ] Check whether `scripts/generate-spec-docs.mjs` needs updates for any new ontology/annotation conventions.
+
+### [PENDING] Step 3: Tyre Sector Ontology (English-Only Draft)
+*To be broken into detailed sub-steps after Step 2.*
+*   [ ] **Step 3a (Collision-first draft under `dppk:`):** Create `src/ontology/v3/sectors/Tyre.jsonld` with root class `dppk:TyreProduct` (`rdfs:subClassOf dppk:Product`), `owl:versionInfo: "{{VERSION}}"`, `owl:imports`, `dcterms:title`, `dcterms:description`, `dcterms:source`, `dppk:governedBy`, `dppk:visibility`, `dppk:unit`, and `skos:*Match` mappings — **English (`en`) strings only**, initially in the `dppk:` namespace so `auditTermCollisions` catches any accidental duplicates against existing ontology terms.
+*   [ ] Register `src/ontology/v3/sectors/Tyre.jsonld` in `src/ontology/v3/dpp-ontology.jsonld` via `owl:imports`, and ask the user to run build + integrity check to verify zero unexpected collisions before namespacing.
+*   [ ] **Step 3b (Namespace migration to `dppk-tyre:`):** Move confirmed sector-specific tyre terms from `dppk:` to `dppk-tyre:` (`https://dpp-keystone.org/spec/{{VERSION}}/terms/tyre#`).
+
+### [PENDING] Step 4: JSON-LD Context (`src/contexts/v3/dpp-tyre.context.jsonld`)
+*To be broken into detailed sub-steps after Step 3.*
+*   [ ] Author closed, self-contained JSON-LD `@context` with `{{VERSION}}` placeholders, scoped nested contexts (preventing key collisions), `@type` coercion (`xsd:double`, `xsd:date`, `xsd:dateTime`, `xsd:boolean`, `@id`, `@vocab`), and `@container: "@set"` for arrays.
+*   [ ] Verify expansion alignment with core context (`dpp-core.context.jsonld`) and `dpp-epd.context.jsonld` (if EPD is included).
+
+### [PENDING] Step 5: JSON Schema (`src/validation/v3/json-schema/sector/tyre.schema.json`)
+*To be broken into detailed sub-steps after Step 4.*
+*   [ ] Author Draft 2020-12 conditional schema gated by `if/then` on `contentSpecificationIds` containing the tyre sector URN.
+*   [ ] Reference approved `shared/` schemas (`component`, `related-resource`, `organization`, optionally `epd`/`certification`) and avoid `packaging` / `product-characteristics` per `src/validation/README.md`.
+*   [ ] Enforce enums, numeric ranges, formats (`uri`, `date`, `date-time`), patterns (e.g., tyre size designation, CAS/EC numbers if appropriate), and `required` fields.
+
+### [PENDING] Step 6: SHACL Shapes & Fictional Example DPP(s)
+*To be broken into detailed sub-steps after Step 5.*
+*   [ ] Add fictional-only example DPP JSON-LD file(s) under `src/examples/v3/` (e.g., C1 passenger car tyre, and optionally C3 retreadable truck tyre) plus any brand-less placeholder assets if needed.
+*   [ ] Add corresponding SHACL shape(s) under `src/validation/v3/shacl/` to verify expanded RDF graph structure, types, and relationships.
+
+### [PENDING] Step 7: Test Harness Wiring & Automated Tests
+*To be broken into detailed sub-steps after Step 6.*
+*   [ ] Register the new context and ontology URL-to-`dist/` mappings in `testing/scripts/test-helpers.mjs`.
+*   [ ] Expand existing test suites (reusing files where appropriate per `testing/README.md`):
+    *   Mandatory **activation** and **inactivation** JSON Schema tests for the conditional tyre sub-schema.
+    *   JSON-LD expansion and SHACL validation tests for the tyre example(s).
+    *   Spec docs / `index.html` generation checks (if new assertions apply).
+    *   API `/validate/keystone` test coverage if appropriate (remembering `src/util/` boundary if touched).
+*   [ ] Ask the user to run initial build & targeted tests (before 24-language translation, noting `validate-ontology-integrity.mjs` will flag missing non-English translations until Step 8).
+
+### [PENDING] Step 8: 24-Language Translations (Subagent Machine-Consensus)
+*To be broken into detailed sub-steps after English terms are finalized and approved.*
+*   [ ] Partition all new ontology terms (plus file `dcterms:title`/`dcterms:description` and any new `core/Unit.jsonld` terms) into chunks of **at most 10 terms**.
+*   [ ] Dispatch translation worker subagents (with explicit no-shell-commands instructions) per `docs/translation-workflow.md`.
+*   [ ] Run iterative Auditor subagents on each chunk until every chunk reaches zero-change consensus ("perfect").
+
+### [PENDING] Step 9: Optional UI / Adapter Integration & Final Verification
+*To be broken into detailed sub-steps if in scope.*
+*   [ ] Confirm whether Wizard UI, Validator UI, Explorer, CSV Adapter, `schema.org` transformation profile (`src/util/`), or OpenAPI docs need any tyre-specific updates (or if discovery is fully automatic).
+*   [ ] Ask the user to run `node scripts/strip-ontology-annotations.mjs` to refresh `v3_stripped/`, followed by `npm run build` and `npm test` (including `validate-ontology-integrity.mjs`, `validate-i18n.mjs`, Jest, and Playwright).
+*   [ ] Verify final schema/context/ontology term-by-term against source references (hallucination check).
+*   [ ] Rename this file to `2026-12-02-tyre-sector-support-COMPLETED.md`.
