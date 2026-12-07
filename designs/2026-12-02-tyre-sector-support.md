@@ -130,9 +130,9 @@ Complete authoritative controlled vocabulary lists (e.g., all materialCategory, 
     *   *`lifecycleState` (`xsd:string`) & `lifecycleEvents[]` (`TyreLifecycleEvent`, `LegitimateInterest`):* `eventType` *(`TyreLifecycleEventType`)*, `eventDate` *(`xsd:dateTime`)*, `actor` *(`Organization`)*, `resultingState` *(`xsd:string`)*, `notes` *(`xsd:string`)*, `signature` *(`shared/signature.schema.json`, `dppk-signature:*`)*.
 *   **Excluded:** Data Graphs internals (`operationalStatus`, `dppSchemaId`, `productKey`, `sector`, redundant `itemNumber`), generic EAV template classes, duplicate EPD wrapper, and EPREL internal DB keys (`versionId`, `productModelCoreId`, `trademarkId`, `importedOn`, `exportDateTS`, `sizeDesignationFiltered`, `formType`, `blocked`, `visibleToUkMsa`, `allowEprelLabelGeneration`, `lastVersion`).
 
-### [PENDING] Step 2: Core Module Extensions (`Unit`, `Signature`, Shared Schema & Context)
-*Review and approve these atomic sub-steps before editing.*
-*   [ ] **Step 2.1 — Add 3 missing units to `src/ontology/v3/core/Unit.jsonld` (English-only; queued for Step 8 translation):**
+### [IN PROGRESS] Step 2: Core Module Extensions (`Unit`, `Signature`, Shared Schema & Context)
+*Pause after each sub-step for review and incremental git commits.*
+*   [x] **Step 2.1 — Add 3 missing units to `src/ontology/v3/core/Unit.jsonld` (English-only; queued for Step 8 translation):**
     *   `dppk-unit:NewtonPerKilonewton` (`dppk:unitSymbol: "N/kN"`, no standalone QUDT unit exists — omit `skos:exactMatch` matching `core/Unit.jsonld` convention).
     *   `dppk-unit:DecibelA` (`dppk:unitSymbol: "dB(A)"`, `skos:exactMatch: http://qudt.org/vocab/unit/DeciB_A`).
     *   `dppk-unit:Inch` (`dppk:unitSymbol: "in"`, `skos:exactMatch: http://qudt.org/vocab/unit/IN`).

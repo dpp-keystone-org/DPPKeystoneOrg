@@ -2600,6 +2600,41 @@
         { "@language": "sl", "@value": "Enota masnega deleža, ki meri grame na 100 gramov." },
         { "@language": "sv", "@value": "En massbråksenhet som mäter gram per 100 gram." }
       ]
+    },
+    {
+      "@id": "dppk-unit:NewtonPerKilonewton",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "N/kN",
+      "rdfs:label": [
+        { "@language": "en", "@value": "N/kN" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "A unit of force ratio measuring newtons per kilonewton, used for tyre rolling resistance coefficients." }
+      ]
+    },
+    {
+      "@id": "dppk-unit:DecibelA",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "dB(A)",
+      "skos:exactMatch": { "@id": "http://qudt.org/vocab/unit/DeciB_A" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "dB(A)" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "A logarithmic unit of A-weighted sound pressure level in decibels." }
+      ]
+    },
+    {
+      "@id": "dppk-unit:Inch",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "in",
+      "skos:exactMatch": { "@id": "http://qudt.org/vocab/unit/IN" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "in" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "A unit of length equal to 25.4 millimetres, commonly used for nominal tyre rim diameters." }
+      ]
     }
   ]
 }
