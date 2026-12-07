@@ -7,7 +7,9 @@
     "dppk": "https://dpp-keystone.org/spec/{{VERSION}}/terms#",
     "dppk-signature": "https://dpp-keystone.org/spec/{{VERSION}}/terms/signature#",
     "dcterms": "http://purl.org/dc/terms/",
-    "schema": "http://schema.org/"
+    "schema": "http://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sec": "https://w3id.org/security#"
   },
   "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Signature",
   "@type": "owl:Ontology",
@@ -64,6 +66,9 @@
     { "@language": "sv", "@value": "Definierar de klasser och egenskaper som krävs för att representera juridiska och kryptografiska signaturer." }
   ],
   "owl:versionInfo": "{{VERSION}}",
+  "owl:imports": [
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Header.jsonld" }
+  ],
   "@graph": [
     {
       "@id": "dppk-signature:placeOfSignature",
@@ -296,6 +301,8 @@
     {
       "@id": "dppk-signature:CryptographicProof",
       "@type": "rdfs:Class",
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:closeMatch": { "@id": "sec:DataIntegrityProof" },
       "rdfs:label": [
         { "@language": "en", "@value": "Cryptographic Proof" },
         { "@language": "bg", "@value": "Криптографско доказателство" },
@@ -353,6 +360,8 @@
       "@id": "dppk-signature:cryptographicProof",
       "@type": "owl:ObjectProperty",
       "rdfs:range": { "@id": "dppk-signature:CryptographicProof" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:proof" },
       "rdfs:label": [
         { "@language": "en", "@value": "Cryptographic Proof Object" },
         { "@language": "bg", "@value": "Обект за криптографско доказателство" },
@@ -411,6 +420,8 @@
       "@type": "owl:DatatypeProperty",
       "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
       "rdfs:range": "xsd:string",
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:relatedMatch": { "@id": "rdf:type" },
       "rdfs:label": [
         { "@language": "en", "@value": "Signature Type" },
         { "@language": "bg", "@value": "Тип подпис" },
@@ -465,126 +476,114 @@
       ]
     },
     {
-      "@id": "dppk-signature:signatureAlgorithm",
+      "@id": "dppk-signature:cryptosuite",
       "@type": "owl:DatatypeProperty",
       "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
-      "rdfs:range": "xsd:string",
+      "rdfs:range": { "@id": "xsd:string" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:cryptosuite" },
       "rdfs:label": [
-        { "@language": "en", "@value": "Signature Algorithm" },
-        { "@language": "bg", "@value": "Алгоритъм за подпис" },
-        { "@language": "cs", "@value": "Algoritmus podpisu" },
-        { "@language": "da", "@value": "Signaturalgoritme" },
-        { "@language": "de", "@value": "Signaturalgorithmus" },
-        { "@language": "el", "@value": "Αλγόριθμος υπογραφής" },
-        { "@language": "es", "@value": "Algoritmo de firma" },
-        { "@language": "et", "@value": "Allkirja algoritm" },
-        { "@language": "fi", "@value": "Allekirjoitusalgoritmi" },
-        { "@language": "fr", "@value": "Algorithme de signature" },
-        { "@language": "ga", "@value": "Algartam sínithe" },
-        { "@language": "hr", "@value": "Algoritam potpisa" },
-        { "@language": "hu", "@value": "Aláírási algoritmus" },
-        { "@language": "it", "@value": "Algoritmo di firma" },
-        { "@language": "lt", "@value": "Parašo algoritmas" },
-        { "@language": "lv", "@value": "Paraksta algoritms" },
-        { "@language": "mt", "@value": "Algoritmu tal-firma" },
-        { "@language": "nl", "@value": "Handtekeningalgoritme" },
-        { "@language": "pl", "@value": "Algorytm podpisu" },
-        { "@language": "pt", "@value": "Algoritmo de assinatura" },
-        { "@language": "ro", "@value": "Algoritm de semnătură" },
-        { "@language": "sk", "@value": "Algoritmus podpisu" },
-        { "@language": "sl", "@value": "Algoritem podpisa" },
-        { "@language": "sv", "@value": "Signaturalgoritm" }
+        { "@language": "en", "@value": "Cryptosuite" }
       ],
       "rdfs:comment": [
-        { "@language": "en", "@value": "Algorithm used for the digital signature." },
-        { "@language": "bg", "@value": "Алгоритъм, използван за цифровия подпис." },
-        { "@language": "cs", "@value": "Algoritmus použitý pro digitální podpis." },
-        { "@language": "da", "@value": "Algoritme anvendt til den digitale signatur." },
-        { "@language": "de", "@value": "Für die digitale Signatur verwendeter Algorithmus." },
-        { "@language": "el", "@value": "Αλγόριθμος που χρησιμοποιείται για την ψηφιακή υπογραφή." },
-        { "@language": "es", "@value": "Algoritmo utilizado para la firma digital." },
-        { "@language": "et", "@value": "Digitaalallkirja jaoks kasutatav algoritm." },
-        { "@language": "fi", "@value": "Digitaalisessa allekirjoituksessa käytetty algoritmi." },
-        { "@language": "fr", "@value": "Algorithme utilisé pour la signature numérique." },
-        { "@language": "ga", "@value": "Algartam a úsáidtear don síniú digiteach." },
-        { "@language": "hr", "@value": "Algoritam koji se koristi za digitalni potpis." },
-        { "@language": "hu", "@value": "A digitális aláíráshoz használt algoritmus." },
-        { "@language": "it", "@value": "Algoritmo utilizzato per la firma digitale." },
-        { "@language": "lt", "@value": "Skaitmeniniam parašui naudojamas algoritmas." },
-        { "@language": "lv", "@value": "Digitālajam parakstam izmantotais algoritms." },
-        { "@language": "mt", "@value": "Algoritmu użat għall-firma diġitali." },
-        { "@language": "nl", "@value": "Algoritme gebruikt voor de digitale handtekening." },
-        { "@language": "pl", "@value": "Algorytm użyty do podpisu cyfrowego." },
-        { "@language": "pt", "@value": "Algoritmo utilizado para a assinatura digital." },
-        { "@language": "ro", "@value": "Algoritm utilizat pentru semnătura digitală." },
-        { "@language": "sk", "@value": "Algoritmus použitý pre digitálny podpis." },
-        { "@language": "sl", "@value": "Algoritem, uporabljen za digitalni podpis." },
-        { "@language": "sv", "@value": "Algoritm som används för den digitala signaturen." }
+        { "@language": "en", "@value": "Identifier of the cryptographic suite specifying the canonicalization, hashing, and signing algorithms used for the proof (e.g., 'eddsa-rdfc-2022', 'eddsa-jcs-2022')." }
       ]
     },
     {
-      "@id": "dppk-signature:signatureCanonicalization",
-      "@type": "owl:DatatypeProperty",
+      "@id": "dppk-signature:proofPurpose",
+      "@type": "owl:ObjectProperty",
       "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
-      "rdfs:range": "xsd:string",
+      "rdfs:range": { "@id": "dppk-signature:ProofPurposeValue" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:proofPurpose" },
       "rdfs:label": [
-        { "@language": "en", "@value": "Signature Canonicalization" },
-        { "@language": "bg", "@value": "Канонизация на подписа" },
-        { "@language": "cs", "@value": "Kanonizace podpisu" },
-        { "@language": "da", "@value": "Signaturkanonisering" },
-        { "@language": "de", "@value": "Signaturkanonisierung" },
-        { "@language": "el", "@value": "Κανονικοποίηση υπογραφής" },
-        { "@language": "es", "@value": "Canonicalización de firma" },
-        { "@language": "et", "@value": "Allkirja kanooniline kuju" },
-        { "@language": "fi", "@value": "Allekirjoituksen kanonisointi" },
-        { "@language": "fr", "@value": "Canonicalisation de signature" },
-        { "@language": "ga", "@value": "Canónú sínithe" },
-        { "@language": "hr", "@value": "Kanonizacija potpisa" },
-        { "@language": "hu", "@value": "Aláírás kanonizálása" },
-        { "@language": "it", "@value": "Canonicalizzazione della firma" },
-        { "@language": "lt", "@value": "Parašo kanonizavimas" },
-        { "@language": "lv", "@value": "Paraksta kanonizācija" },
-        { "@language": "mt", "@value": "Kanonizzazzjoni tal-firma" },
-        { "@language": "nl", "@value": "Handtekeningkanonisatie" },
-        { "@language": "pl", "@value": "Kanonizacja podpisu" },
-        { "@language": "pt", "@value": "Canonicalização de assinatura" },
-        { "@language": "ro", "@value": "Canonicalizarea semnăturii" },
-        { "@language": "sk", "@value": "Kanonizácia podpisu" },
-        { "@language": "sl", "@value": "Kanonizacija podpisa" },
-        { "@language": "sv", "@value": "Signaturkanonisering" }
+        { "@language": "en", "@value": "Proof Purpose" }
       ],
       "rdfs:comment": [
-        { "@language": "en", "@value": "Canonicalization method used prior to signing." },
-        { "@language": "bg", "@value": "Метод за канонизация, използван преди подписване." },
-        { "@language": "cs", "@value": "Metoda kanonizace použitá před podepsáním." },
-        { "@language": "da", "@value": "Kanoniseringsmetode anvendt før signering." },
-        { "@language": "de", "@value": "Vor dem Signieren verwendete Kanonisierungsmethode." },
-        { "@language": "el", "@value": "Μέθοδος κανονικοποίησης που χρησιμοποιείται πριν από την υπογραφή." },
-        { "@language": "es", "@value": "Método de canonicalización utilizado antes de firmar." },
-        { "@language": "et", "@value": "Enne allkirjastamist kasutatud kanooniline meetod." },
-        { "@language": "fi", "@value": "Ennen allekirjoittamista käytetty kanonisointimenetelmä." },
-        { "@language": "fr", "@value": "Méthode de canonicalisation utilisée avant la signature." },
-        { "@language": "ga", "@value": "Modh canónaithe a úsáidtear roimh shíniú." },
-        { "@language": "hr", "@value": "Metoda kanonizacije koja se koristi prije potpisivanja." },
-        { "@language": "hu", "@value": "Aláírás előtt használt kanonizációs módszer." },
-        { "@language": "it", "@value": "Metodo di canonicalizzazione utilizzato prima della firma." },
-        { "@language": "lt", "@value": "Kanonizavimo metodas, naudojamas prieš pasirašant." },
-        { "@language": "lv", "@value": "Kanonizācijas metode, ko izmanto pirms parakstīšanas." },
-        { "@language": "mt", "@value": "Metodu ta' kanonizzazzjoni użat qabel l-iffirmar." },
-        { "@language": "nl", "@value": "Kanonisatiemethode gebruikt voorafgaand aan het ondertekenen." },
-        { "@language": "pl", "@value": "Metoda kanonizacji stosowana przed podpisaniem." },
-        { "@language": "pt", "@value": "Método de canonicalização utilizado antes da assinatura." },
-        { "@language": "ro", "@value": "Metodă de canonicalizare utilizată înainte de semnare." },
-        { "@language": "sk", "@value": "Metóda kanonizácie použitá pred podpísaním." },
-        { "@language": "sl", "@value": "Metoda kanonizacije, uporabljena pred podpisom." },
-        { "@language": "sv", "@value": "Kanoniseringsmetod som används före signering." }
+        { "@language": "en", "@value": "The intended operational reason for which the cryptographic proof was created (e.g., 'assertionMethod')." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:ProofPurposeValue",
+      "@type": "rdfs:Class",
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "owl:oneOf": [
+        { "@id": "dppk-signature:assertionMethod" },
+        { "@id": "dppk-signature:authentication" },
+        { "@id": "dppk-signature:keyAgreement" },
+        { "@id": "dppk-signature:capabilityInvocation" },
+        { "@id": "dppk-signature:capabilityDelegation" }
+      ],
+      "rdfs:label": [
+        { "@language": "en", "@value": "Proof Purpose Value" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Enumeration of standard verification relationships allowed as the purpose of a cryptographic proof." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:assertionMethod",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": { "@id": "sec:assertionMethod" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Assertion Method" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Proof expresses claims or statements asserted by the signing party." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:authentication",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": { "@id": "sec:authentication" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Authentication" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Proof authenticates the identity or controller of the verification method." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:keyAgreement",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": { "@id": "sec:keyAgreement" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Key Agreement" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Proof is used to establish shared cryptographic key material." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:capabilityInvocation",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": { "@id": "sec:capabilityInvocation" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Capability Invocation" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Proof invokes a cryptographic authorization capability." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:capabilityDelegation",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": { "@id": "sec:capabilityDelegation" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Capability Delegation" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Proof delegates a cryptographic authorization capability to another party." }
       ]
     },
     {
       "@id": "dppk-signature:signatureKeyId",
-      "@type": "owl:DatatypeProperty",
+      "@type": "owl:ObjectProperty",
       "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
-      "rdfs:range": "xsd:string",
+      "rdfs:range": { "@id": "xsd:anyURI" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:verificationMethod" },
       "rdfs:label": [
         { "@language": "en", "@value": "Signature Key ID" },
         { "@language": "bg", "@value": "Идентификатор на ключа за подпис" },
@@ -643,6 +642,8 @@
       "@type": "owl:DatatypeProperty",
       "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
       "rdfs:range": "xsd:dateTime",
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:created" },
       "rdfs:label": [
         { "@language": "en", "@value": "Signature Created" },
         { "@language": "bg", "@value": "Подписът е създаден" },
@@ -699,7 +700,10 @@
     {
       "@id": "dppk-signature:signatureValue",
       "@type": "owl:DatatypeProperty",
+      "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
       "rdfs:range": "xsd:string",
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:proofValue" },
       "rdfs:label": [
         { "@language": "en", "@value": "Signature Value" },
         { "@language": "bg", "@value": "Стойност на подписа" },
@@ -751,6 +755,76 @@
         { "@language": "sk", "@value": "Skutočná reťazcová hodnota digitálneho podpisu." },
         { "@language": "sl", "@value": "Dejanska vrednost niza digitalnega podpisa." },
         { "@language": "sv", "@value": "Det faktiska strängvärdet för den digitala signaturen." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureExpires",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
+      "rdfs:range": { "@id": "xsd:dateTime" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:expires" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Signature Expires" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional timestamp specifying when the cryptographic proof expires (ISO 8601 xsd:dateTime)." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureDomain",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:domain" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Signature Domain" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional security domain string or URI restricting the scope within which the proof is valid." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureChallenge",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:challenge" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Signature Challenge" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional challenge value supplied by a verifier to mitigate replay attacks." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureNonce",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:nonce" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Signature Nonce" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional arbitrary value supplied by the proof creator to increase uniqueness or entropy." }
+      ]
+    },
+    {
+      "@id": "dppk-signature:previousProof",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": { "@id": "dppk-signature:CryptographicProof" },
+      "rdfs:range": { "@id": "xsd:anyURI" },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": { "@id": "sec:previousProof" },
+      "rdfs:label": [
+        { "@language": "en", "@value": "Previous Proof" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional URI referencing one or more preceding cryptographic proofs in a proof chain or lifecycle event sequence." }
       ]
     }
   ]
