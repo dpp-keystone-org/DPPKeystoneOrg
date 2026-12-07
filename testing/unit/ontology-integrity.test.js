@@ -7,6 +7,7 @@ import {
     registerOntologyTerm,
     resetIntegrityState
 } from '../../scripts/validate-ontology-integrity.mjs';
+import { KEYSTONE_VERSION } from '../../src/lib/keystone-version.js';
 
 describe('ontology integrity: context mapping to JSON-LD keywords', () => {
     beforeEach(() => {
@@ -114,6 +115,48 @@ describe('ontology integrity: context mapping to JSON-LD keywords', () => {
         expect(failures.map(f => f.message).join('\n')).toContain("'undeclaredExternal'");
         expect(failures.map(f => f.message).join('\n')).toContain("'badKeystoneTerm'");
     });
+
+    it('passes when context terms map to single-segment and nested dppk-* sub-namespace IRIs defined in the ontology', () => {
+        ontologyGraph.set('dppk-tyre:TyreProduct', {
+            '@id': 'dppk-tyre:TyreProduct',
+            _definedIn: `src/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`
+        });
+        ontologyGraph.set('dppk-cement-dopc:CementDoPC', {
+            '@id': 'dppk-cement-dopc:CementDoPC',
+            _definedIn: `src/ontology/${KEYSTONE_VERSION}/sectors/cement/DoPC.jsonld`
+        });
+
+        processContextBlock({
+            'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`,
+            'dppk-cement-dopc': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/cement/dopc#`,
+            TyreProduct: 'dppk-tyre:TyreProduct',
+            CementDoPC: 'dppk-cement-dopc:CementDoPC'
+        }, `src/contexts/${KEYSTONE_VERSION}/dpp-tyre.context.jsonld`);
+
+        const reporter = new IntegrityReporter();
+        auditContextMappings(reporter);
+
+        expect(reporter.hasErrors).toBe(false);
+        expect(reporter.violations['Context Mapping Integrity']).toBeUndefined();
+    });
+
+    it('fails with hyphen-normalized compact IRIs when single-segment or nested dppk-* terms are missing from the ontology', () => {
+        processContextBlock({
+            'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`,
+            'dppk-cement-dopc': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/cement/dopc#`,
+            missingTyreTerm: 'dppk-tyre:missingTerm',
+            missingNestedTerm: 'dppk-cement-dopc:missingTerm'
+        }, `src/contexts/${KEYSTONE_VERSION}/dpp-tyre.context.jsonld`);
+
+        const reporter = new IntegrityReporter();
+        auditContextMappings(reporter);
+
+        expect(reporter.hasErrors).toBe(true);
+        const failures = reporter.violations['Context Mapping Integrity'];
+        expect(failures).toHaveLength(2);
+        expect(failures[0].message).toContain("'dppk-tyre:missingTerm'");
+        expect(failures[1].message).toContain("'dppk-cement-dopc:missingTerm'");
+    });
 });
 
 describe('ontology integrity: collision detection', () => {
@@ -165,6 +208,25 @@ describe('ontology integrity: collision detection', () => {
 
         expect(reporter.hasErrors).toBe(false);
         expect(reporter.violations['Ontology Collision Integrity']).toBeUndefined();
+    });
+
+    it('detects collisions between compact and expanded nested dppk-* sub-namespace IRIs', () => {
+        registerOntologyTerm(
+            { '@id': 'dppk-cement-dopc:CementDoPC' },
+            `src/ontology/${KEYSTONE_VERSION}/sectors/cement/DoPC.jsonld`
+        );
+        registerOntologyTerm(
+            { '@id': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/cement/dopc#CementDoPC` },
+            `src/ontology/${KEYSTONE_VERSION}/sectors/cement/Duplicate.jsonld`
+        );
+
+        const reporter = new IntegrityReporter();
+        auditTermCollisions(reporter);
+
+        expect(reporter.hasErrors).toBe(true);
+        const failures = reporter.violations['Ontology Collision Integrity'];
+        expect(failures).toHaveLength(1);
+        expect(failures[0].message).toContain("Term 'dppk-cement-dopc:CementDoPC' is defined multiple times");
     });
 });
 

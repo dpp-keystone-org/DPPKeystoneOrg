@@ -1,5 +1,6 @@
 import {
     generateSpecDocs,
+    generateMermaidDiagram,
     parseOntologyMetadata,
     parseContextMetadata,
     generateIndividualContextPageHtml,
@@ -83,6 +84,84 @@ describe('generate-spec-docs.mjs', () => {
             expect(mockEnumValue1).toBeDefined();
             expect(mockEnumValue1.attributes['type']).toBe('dppk:MockEnumCategory');
             expect(mockEnumValue1.comment.text).toBe('The first mock enum value.');
+        });
+
+        it('should include dppk-* typed enum individuals and emit Mermaid range edges for dppk-* ranges', () => {
+            const content = JSON.stringify({
+                "@context": {
+                    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+                    "owl": "http://www.w3.org/2002/07/owl#",
+                    "xsd": "http://www.w3.org/2001/XMLSchema#",
+                    "dcterms": "http://purl.org/dc/terms/",
+                    "dppk-sample": `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/sample#`,
+                    "dppkfoo": "https://example.org/other#"
+                },
+                "@id": `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Sample.jsonld`,
+                "@type": "owl:Ontology",
+                "dcterms:title": [{ "@language": "en", "@value": "Sample Ontology" }],
+                "dcterms:description": [{ "@language": "en", "@value": "Sample description." }],
+                "@graph": [
+                    {
+                        "@id": "dppk-sample:SampleProduct",
+                        "@type": "rdfs:Class",
+                        "rdfs:label": [{ "@language": "en", "@value": "Sample Product" }]
+                    },
+                    {
+                        "@id": "dppk-sample:SampleGradeValue",
+                        "@type": "rdfs:Class",
+                        "rdfs:label": [{ "@language": "en", "@value": "Sample Grade Value" }],
+                        "owl:oneOf": [
+                            { "@id": "dppk-sample:SampleGradeA" },
+                            { "@id": "dppk-sample:SampleGradeB" }
+                        ]
+                    },
+                    {
+                        "@id": "dppk-sample:SampleGradeA",
+                        "@type": "dppk-sample:SampleGradeValue",
+                        "rdfs:label": [{ "@language": "en", "@value": "Grade A" }]
+                    },
+                    {
+                        "@id": "dppk-sample:SampleGradeB",
+                        "@type": ["owl:NamedIndividual", "dppk-sample:SampleGradeValue"],
+                        "rdfs:label": [{ "@language": "en", "@value": "Grade B" }]
+                    },
+                    {
+                        "@id": "dppk-sample:sampleGrade",
+                        "@type": "owl:ObjectProperty",
+                        "rdfs:label": [{ "@language": "en", "@value": "Sample Grade" }],
+                        "rdfs:domain": { "@id": "dppk-sample:SampleProduct" },
+                        "rdfs:range": { "@id": "dppk-sample:SampleGradeValue" }
+                    },
+                    {
+                        "@id": "dppk-sample:sampleCode",
+                        "@type": ["owl:DatatypeProperty", "dppk-sample:SomeMarker"],
+                        "rdfs:label": [{ "@language": "en", "@value": "Sample Code" }],
+                        "rdfs:domain": { "@id": "dppk-sample:SampleProduct" },
+                        "rdfs:range": { "@id": "xsd:string" }
+                    },
+                    {
+                        "@id": "dppkfoo:ExternalThing",
+                        "@type": "dppkfoo:ExternalType",
+                        "rdfs:label": [{ "@language": "en", "@value": "External Thing" }]
+                    }
+                ]
+            });
+
+            const { classes, properties } = parseOntologyMetadata(content);
+            expect(properties).toHaveLength(2);
+            expect(classes.map(c => c.id)).toEqual([
+                'dppk-sample:SampleProduct',
+                'dppk-sample:SampleGradeValue',
+                'dppk-sample:SampleGradeA',
+                'dppk-sample:SampleGradeB'
+            ]);
+
+            const sampleProduct = classes.find(c => c.id === 'dppk-sample:SampleProduct');
+            const diagram = generateMermaidDiagram(sampleProduct);
+            expect(diagram).toContain('  SampleProduct : +sampleGrade\n');
+            expect(diagram).toContain('  SampleProduct --|> SampleGradeValue : sampleGrade\n');
+            expect(diagram).toContain('  SampleProduct : +sampleCode\n');
+            expect(diagram).not.toContain('SampleProduct --|> string');
         });
 
         it('should parse context metadata correctly', async () => {
@@ -366,6 +445,120 @@ describe('generate-spec-docs.mjs', () => {
             // 'Sub Property' is defined in 'mock-sub.jsonld' but shown on 'MainClass' page.
             // It should be linked back to the mock-sub module index.
             expect(html).toContain('<a href="../mock-sub/index.html#subProperty"><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Sub Property&quot;}]">Sub Property</span></a>');
+        });
+
+        it('should render individual pages, oneOf links, stripped type headings, and Mermaid range links for dppk-* ontologies', async () => {
+            const subNsRoot = join(TEMP_DIR, 'dppk-subnamespace-test');
+            const subNsSrcDir = join(subNsRoot, 'src');
+            const subNsDistDir = join(subNsRoot, 'dist', 'spec');
+
+            const srcSectorsDir = join(subNsSrcDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const distSectorsDir = join(subNsDistDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const srcCoreDir = join(subNsSrcDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const distCoreDir = join(subNsDistDir, 'ontology', KEYSTONE_VERSION, 'core');
+
+            await fs.mkdir(srcSectorsDir, { recursive: true });
+            await fs.mkdir(distSectorsDir, { recursive: true });
+            await fs.mkdir(srcCoreDir, { recursive: true });
+            await fs.mkdir(distCoreDir, { recursive: true });
+            await fs.mkdir(join(subNsSrcDir, 'contexts', KEYSTONE_VERSION), { recursive: true });
+            await fs.mkdir(join(subNsDistDir, 'contexts', KEYSTONE_VERSION), { recursive: true });
+
+            const refOntology = JSON.stringify({
+                "@context": {
+                    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+                    "owl": "http://www.w3.org/2002/07/owl#",
+                    "dcterms": "http://purl.org/dc/terms/",
+                    "dppk-ref": `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/ref#`
+                },
+                "@id": `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/mock-ref.jsonld`,
+                "@type": "owl:Ontology",
+                "dcterms:title": [{ "@language": "en", "@value": "Mock Ref Ontology" }],
+                "dcterms:description": [{ "@language": "en", "@value": "Reference sub-namespace module." }],
+                "@graph": [
+                    {
+                        "@id": "dppk-ref:RefObject",
+                        "@type": "rdfs:Class",
+                        "rdfs:label": [{ "@language": "en", "@value": "Reference Object" }],
+                        "rdfs:comment": [{ "@language": "en", "@value": "A referenced class in another dppk-* namespace." }]
+                    }
+                ]
+            });
+
+            const sectorOntology = JSON.stringify({
+                "@context": {
+                    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+                    "owl": "http://www.w3.org/2002/07/owl#",
+                    "dcterms": "http://purl.org/dc/terms/",
+                    "dppk-sample": `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/sample#`,
+                    "dppk-ref": `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/ref#`
+                },
+                "@id": `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/mock-subns.jsonld`,
+                "@type": "owl:Ontology",
+                "dcterms:title": [{ "@language": "en", "@value": "Mock Sub-Namespace Ontology" }],
+                "dcterms:description": [{ "@language": "en", "@value": "Tests dppk-* prefixed terms." }],
+                "@graph": [
+                    {
+                        "@id": "dppk-sample:SampleProduct",
+                        "@type": "rdfs:Class",
+                        "rdfs:label": [{ "@language": "en", "@value": "Sample Product" }],
+                        "rdfs:comment": [{ "@language": "en", "@value": "Root class for sub-namespace test." }]
+                    },
+                    {
+                        "@id": "dppk-sample:SampleGradeValue",
+                        "@type": "rdfs:Class",
+                        "rdfs:label": [{ "@language": "en", "@value": "Sample Grade Value" }],
+                        "rdfs:comment": [{ "@language": "en", "@value": "Controlled grades." }],
+                        "owl:oneOf": [{ "@id": "dppk-sample:SampleGradeA" }]
+                    },
+                    {
+                        "@id": "dppk-sample:SampleGradeA",
+                        "@type": "dppk-sample:SampleGradeValue",
+                        "rdfs:label": [{ "@language": "en", "@value": "Grade A" }],
+                        "rdfs:comment": [{ "@language": "en", "@value": "Top sample grade." }]
+                    },
+                    {
+                        "@id": "dppk-sample:sampleGrade",
+                        "@type": "owl:ObjectProperty",
+                        "rdfs:label": [{ "@language": "en", "@value": "Sample Grade" }],
+                        "rdfs:comment": [{ "@language": "en", "@value": "Assigned grade." }],
+                        "rdfs:domain": { "@id": "dppk-sample:SampleProduct" },
+                        "rdfs:range": { "@id": "dppk-sample:SampleGradeValue" }
+                    },
+                    {
+                        "@id": "dppk-sample:sampleRef",
+                        "@type": "owl:ObjectProperty",
+                        "rdfs:label": [{ "@language": "en", "@value": "Sample Reference" }],
+                        "rdfs:comment": [{ "@language": "en", "@value": "Linked reference object." }],
+                        "rdfs:domain": { "@id": "dppk-sample:SampleProduct" },
+                        "rdfs:range": { "@id": "dppk-ref:RefObject" }
+                    }
+                ]
+            });
+
+            await fs.writeFile(join(srcCoreDir, 'mock-ref.jsonld'), refOntology);
+            await fs.writeFile(join(distCoreDir, 'mock-ref.jsonld'), refOntology);
+            await fs.writeFile(join(srcSectorsDir, 'mock-subns.jsonld'), sectorOntology);
+            await fs.writeFile(join(distSectorsDir, 'mock-subns.jsonld'), sectorOntology);
+
+            await generateSpecDocs({ srcDir: subNsSrcDir, distDir: subNsDistDir });
+
+            const sectorDocDir = join(subNsDistDir, 'ontology', KEYSTONE_VERSION, 'sectors', 'mock-subns');
+            const productHtml = await fs.readFile(join(sectorDocDir, 'SampleProduct.html'), 'utf-8');
+            expect(productHtml).toContain('SampleProduct --|> SampleGradeValue : sampleGrade');
+            expect(productHtml).toContain('click SampleGradeValue href "SampleGradeValue.html" "dppk-sample:SampleGradeValue"');
+            expect(productHtml).toContain('SampleProduct --|> RefObject : sampleRef');
+            expect(productHtml).toContain('click RefObject href "../../core/mock-ref/RefObject.html" "dppk-ref:RefObject"');
+
+            const enumHtml = await fs.readFile(join(sectorDocDir, 'SampleGradeValue.html'), 'utf-8');
+            expect(enumHtml).toContain('<td><a href="SampleGradeA.html">dppk-sample:SampleGradeA</a></td>');
+            expect(enumHtml).toContain('<td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Grade A&quot;}]">Grade A</span></td>');
+
+            const individualHtmlPath = join(sectorDocDir, 'SampleGradeA.html');
+            await expect(fs.access(individualHtmlPath)).resolves.not.toThrow();
+            const individualHtml = await fs.readFile(individualHtmlPath, 'utf-8');
+            expect(individualHtml).toContain('<title>SampleGradeValue: Grade A</title>');
+            expect(individualHtml).toContain('<h2 style="margin: 0; color: var(--text-light);">SampleGradeValue: <span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Grade A&quot;}]">Grade A</span> (dppk-sample:SampleGradeA)</h2>');
         });
 
         it('should successfully generate documentation for the full real project', async () => {

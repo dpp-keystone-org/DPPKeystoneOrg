@@ -26,6 +26,7 @@ const PROJECT_ROOT = path.join(__dirname, '..');
 const ONTOLOGY_ROOT = path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology');
 const CONTEXT_ROOT = path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION);
 const SCHEMA_ROOT = path.join(PROJECT_ROOT, 'dist', 'spec', 'validation', KEYSTONE_VERSION, 'json-schema');
+const DPPK_CURIE_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
 
 // --- Reporter Class ---
 export class IntegrityReporter {
@@ -229,7 +230,7 @@ export function processContextBlock(ctxBlock, filePath, inheritedPrefixes = {}) 
                 // Expand CURIE prefixes dynamically (supporting both dppk* and declared external bridge prefixes)
                 const parts = id.split(':');
                 if (parts.length === 2 && !id.startsWith('http://') && !id.startsWith('https://') && !id.startsWith('urn:')) {
-                    if (parts[0].startsWith('dppk')) {
+                    if (parts[0] === 'dppk' || parts[0].startsWith('dppk-')) {
                         const prefixUrl = activePrefixes[parts[0]] || `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms${parts[0] === 'dppk' ? '' : '/' + parts[0].replace('dppk-', '')}#`;
                         id = prefixUrl + parts[1];
                     } else if (activePrefixes[parts[0]]) {
@@ -261,17 +262,22 @@ function isJsonLdKeyword(value) {
 
 function getCompactIRI(iri) {
     const normalizedIri = normalizeSpecUrl(iri);
-    if (normalizedIri.startsWith(`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/`)) {
-        const sub = normalizedIri.split('/terms/')[1].split('#')[0];
-        return normalizedIri.replace(`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/${sub}#`, `dppk-${sub}:`);
-    } else if (normalizedIri.startsWith(`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`)) {
-        return normalizedIri.replace(`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`, 'dppk:');
+    const termsSlashPrefix = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/`;
+    const termsHashPrefix = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`;
+    if (normalizedIri.startsWith(termsSlashPrefix)) {
+        const hashIndex = normalizedIri.indexOf('#');
+        if (hashIndex > termsSlashPrefix.length) {
+            const sub = normalizedIri.slice(termsSlashPrefix.length, hashIndex).replace(/\//g, '-');
+            return `dppk-${sub}:${normalizedIri.slice(hashIndex + 1)}`;
+        }
+    } else if (normalizedIri.startsWith(termsHashPrefix)) {
+        return `dppk:${normalizedIri.slice(termsHashPrefix.length)}`;
     }
     return normalizedIri;
 }
 
 function isDppkTerm(id) {
-    return id.startsWith('dppk:') || id.startsWith('dppk-') || id.startsWith('https://dpp-keystone.org/');
+    return typeof id === 'string' && (DPPK_CURIE_REGEX.test(id) || id.startsWith('https://dpp-keystone.org/'));
 }
 
 function reportTranslationIssues(reporter, entityIdentifier, transResult, relativePath) {
@@ -578,9 +584,10 @@ function auditDeadCode(reporter, schemaUsedIRIs, contextMappedIRIs) {
         for (const [key, value] of Object.entries(term)) {
             // Check the key (predicate) - e.g. "dppk:unit"
             if (isDppkTerm(key)) {
-                if (ontologyGraph.has(key) && !aliveIRIs.has(key)) {
-                    aliveIRIs.add(key);
-                    queue.push(key);
+                const resolvedKey = ontologyGraph.has(key) ? key : getCompactIRI(key);
+                if (ontologyGraph.has(resolvedKey) && !aliveIRIs.has(resolvedKey)) {
+                    aliveIRIs.add(resolvedKey);
+                    queue.push(resolvedKey);
                 }
             }
 
@@ -590,16 +597,17 @@ function auditDeadCode(reporter, schemaUsedIRIs, contextMappedIRIs) {
                 let target = null;
                 if (typeof item === 'string') {
                     target = item;
-                } else if (typeof item === 'object' && item['@id']) {
+                } else if (item && typeof item === 'object' && item['@id']) {
                     target = item['@id'];
                 }
 
                 if (target) {
                     // Check if target is a dppk term
                     if (isDppkTerm(target)) {
-                         if (ontologyGraph.has(target) && !aliveIRIs.has(target)) {
-                            aliveIRIs.add(target);
-                            queue.push(target);
+                        const resolvedTarget = ontologyGraph.has(target) ? target : getCompactIRI(target);
+                        if (ontologyGraph.has(resolvedTarget) && !aliveIRIs.has(resolvedTarget)) {
+                            aliveIRIs.add(resolvedTarget);
+                            queue.push(resolvedTarget);
                         }
                     }
                 }
@@ -610,7 +618,7 @@ function auditDeadCode(reporter, schemaUsedIRIs, contextMappedIRIs) {
     // 3. Report dead terms
     ontologyGraph.forEach((term, id) => {
         // Skip some common infrastructure terms if needed
-        if (id.startsWith('dppk:') || id.startsWith('dppk-')) {
+        if (DPPK_CURIE_REGEX.test(id)) {
             if (isDeprecated(term)) return;
             if (!aliveIRIs.has(id)) {
                  const relativePath = path.relative(PROJECT_ROOT, term._definedIn);
@@ -628,7 +636,7 @@ function auditDeadCode(reporter, schemaUsedIRIs, contextMappedIRIs) {
 function auditTranslations(reporter) {
     ontologyGraph.forEach((term, id) => {
         // Only validate our own terms
-        if (id.startsWith('dppk:') || id.startsWith('dppk-')) {
+        if (DPPK_CURIE_REGEX.test(id)) {
             const result = validateTermTranslations(term);
             const relativePath = path.relative(PROJECT_ROOT, term._definedIn);
             reportTranslationIssues(reporter, id, result, relativePath);
@@ -686,6 +694,10 @@ function auditSelfContainedImports(reporter) {
             }
         });
 
+        const fileContext = (json['@context'] && typeof json['@context'] === 'object' && !Array.isArray(json['@context']))
+            ? json['@context']
+            : {};
+
         const graph = json['@graph'] || [];
         graph.forEach(term => {
             const termId = term['@id'] || 'unknown';
@@ -694,18 +706,27 @@ function auditSelfContainedImports(reporter) {
 
             refs.forEach(ref => {
                 let expanded = ref;
-                if (ref.startsWith('dppk-')) {
-                    const sub = ref.split(':')[0].replace('dppk-', '');
-                    expanded = ref.replace(`dppk-${sub}:`, `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/${sub}#`);
-                } else if (ref.startsWith('dppk:')) {
-                    expanded = ref.replace('dppk:', `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`);
+                if (DPPK_CURIE_REGEX.test(ref)) {
+                    const colonIndex = ref.indexOf(':');
+                    const prefix = ref.slice(0, colonIndex);
+                    const localName = ref.slice(colonIndex + 1);
+                    const declaredBase = fileContext[prefix];
+                    if (typeof declaredBase === 'string' && (declaredBase.endsWith('#') || declaredBase.endsWith('/'))) {
+                        expanded = `${declaredBase}${localName}`;
+                    } else if (prefix === 'dppk') {
+                        expanded = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#${localName}`;
+                    } else {
+                        const sub = prefix.slice('dppk-'.length);
+                        expanded = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/${sub}#${localName}`;
+                    }
                 }
                 
                 const compact = getCompactIRI(expanded);
+                const resolvedTerm = ontologyGraph.get(ref) || ontologyGraph.get(expanded) || ontologyGraph.get(compact);
                 
-                if (ontologyGraph.has(expanded) || ontologyGraph.has(compact)) {
-                    if (!allowedTerms.has(expanded) && !allowedTerms.has(compact)) {
-                        const definingFile = (ontologyGraph.get(expanded) || ontologyGraph.get(compact))._definedIn;
+                if (resolvedTerm) {
+                    if (!allowedTerms.has(ref) && !allowedTerms.has(expanded) && !allowedTerms.has(compact)) {
+                        const definingFile = resolvedTerm._definedIn;
                         const definingFileName = definingFile ? path.basename(definingFile) : 'an unknown file';
                         
                         reporter.report(
