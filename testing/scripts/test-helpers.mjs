@@ -72,6 +72,8 @@ export const CONTEXT_URL_TO_LOCAL_PATH_MAP = {
         path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-iron-steel.context.jsonld'),
     [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-mtc.context.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-mtc.context.jsonld'),
+    [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-signature.context.jsonld`]:
+        path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-signature.context.jsonld'),
     [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-ec-to-keystone.context.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-ec-to-keystone.context.jsonld'),
     [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-keystone-to-ec.context.jsonld`]:
@@ -102,6 +104,8 @@ export const CONTEXT_URL_TO_LOCAL_PATH_MAP = {
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'core', 'EPD.jsonld'),
     [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/DoPC.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'core', 'DoPC.jsonld'),
+    [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Signature.jsonld`]:
+        path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'core', 'Signature.jsonld'),
     // Sectors
     [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Battery.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'sectors', 'Battery.jsonld'),
