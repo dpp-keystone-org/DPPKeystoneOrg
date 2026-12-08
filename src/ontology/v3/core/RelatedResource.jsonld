@@ -749,6 +749,31 @@
         { "@id": "schema:careInstructions" },
         { "@id": "gs1:consumerHandlingInstructions" }
       ]
+    },
+    {
+      "@id": "dppk:substanceSafeUseInstructions",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Substance Safe Use Instructions" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Reference to instructions and guidelines for the safe handling, use, or risk management of a specific constituent substance or component (such as a substance of concern)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": { "@id": "dppk:Component" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR — substances of concern)" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" },
+      "skos:relatedMatch": [
+        { "@id": "dppk:safeUseInstructions" },
+        { "@id": "gs1:safetyInfo" }
+      ]
     }
   ]
 }
