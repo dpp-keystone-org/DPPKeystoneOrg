@@ -1441,6 +1441,458 @@
         ]
       },
       "skos:broadMatch": { "@id": "gs1:referencedFile" }
+    },
+    {
+      "@id": "dppk:tyreDeclarationOfConformity",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Declaration of Conformity" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Reference to the EU Declaration of Conformity or regulatory conformity declaration for the tyre." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" },
+      "skos:relatedMatch": { "@id": "gs1:certificationInfo" }
+    },
+    {
+      "@id": "dppk:euro7AbrasionClass",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Euro 7 Tyre Abrasion Class" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft field informed by Euro 7 (Regulation (EU) 2024/1257) and the June 2026 ESPR tyres preparatory study (not an adopted delegated act). Regulatory tyre abrasion performance class once applicable abrasion testing and classification rules enter into force." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1257/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1257 (Euro 7 Regulation — tyre abrasion)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:euro7AbrasionIndex",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Euro 7 Tyre Abrasion Index" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft field informed by Euro 7 (Regulation (EU) 2024/1257) and the June 2026 ESPR tyres preparatory study (not an adopted delegated act). Dimensionless tyre abrasion index quantifying relative tread wear rate under the Euro 7 abrasion test methodology once applicable." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterestOrAuthority" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Unitless" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1257/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1257 (Euro 7 Regulation — tyre abrasion)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:retreadable",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Retreadable" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Indicates whether the tyre casing is designed and approved by the manufacturer to be retreaded." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:boolean" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:buffingRadius",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Buffing Radius" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Recommended casing buffing crown radius in millimetres used when preparing a retreadable tyre casing for retreading." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Millimeter" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:treadWidth",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tread Width" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Recommended buffed crown tread width in millimetres for retreading preparation." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Millimeter" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:optimalBuffingDepth",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Optimal Buffing Depth" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Recommended buffing depth in millimetres for safe casing preparation prior to retreading." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Millimeter" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:reinforcementTextileClass",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Reinforcement Textile Class" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Classification or type of textile reinforcement material present in the tyre casing or belt structure (such as aramid, nylon, or polyester) relevant to recycling and end-of-life processing." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:material" }
+    },
+    {
+      "@id": "dppk:naturalRubberPresent",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Natural Rubber Present" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR composition-screening field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Indicates whether natural rubber is present in the tyre." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:boolean" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:bromobutylRubberPresent",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Bromobutyl Rubber Present" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR composition-screening field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Indicates whether bromobutyl rubber is present in the tyre, relevant to thermal or chemical recycling processes." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:boolean" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:chlorobutylRubberAbove5Percent",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Chlorobutyl Rubber Above 5%" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR composition-screening field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Indicates whether chlorobutyl rubber exceeds 5% by mass of the tyre, relevant to recycling and pyrolysis feedstock screening." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:boolean" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:cadmiumLeadInZincOxide",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Cadmium or Lead in Zinc Oxide" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR composition-screening field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Indicates whether cadmium or lead impurities are present in the zinc oxide compound used in the tyre." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:boolean" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:silicaContent",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Silica Content" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR composition-screening field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Silica share in the tyre expressed as a percentage (0–100) by mass, relevant to material recovery and recycling processes." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Percent" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:MaterialContentDeclaration",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Material Content Declaration" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR class informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Structured declaration of recycled (pre-consumer and post-consumer) and bio-based material shares for a specific tyre material category, along with its allocation methodology and optional supporting certification." }
+      ],
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:StructuredValue" }
+    },
+    {
+      "@id": "dppk:materialContents",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Material Contents" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act; repeatable / multi-valued). Structured recycled and bio-based material content declarations for constituent tyre material categories." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:MaterialContentDeclaration" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:material" }
+    },
+    {
+      "@id": "dppk:materialCategory",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Material Category" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Category of constituent tyre material covered by the declaration (such as carbon black, rubber, steel, or textile)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:MaterialContentDeclaration" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:category" }
+    },
+    {
+      "@id": "dppk:recycledShare",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Recycled Share" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Total recycled material share for the declared material category, expressed as a percentage (0–100) by mass." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:MaterialContentDeclaration" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Percent" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:preConsumerShare",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Pre-Consumer Recycled Share" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Share of pre-consumer recycled material for the declared material category, expressed as a percentage (0–100) by mass." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:MaterialContentDeclaration" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Percent" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:postConsumerShare",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Post-Consumer Recycled Share" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Share of post-consumer recycled material for the declared material category, expressed as a percentage (0–100) by mass." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:MaterialContentDeclaration" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Percent" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:bioBasedShare",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Bio-Based Share" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Share of bio-based material for the declared material category, expressed as a percentage (0–100) by mass." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:MaterialContentDeclaration" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unit": { "@id": "dppk-unit:Percent" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:methodology",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Allocation Methodology" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Chain-of-custody, allocation, or accounting methodology used to determine the declared recycled or bio-based shares (such as mass balance or physical segregation)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:MaterialContentDeclaration" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:measurementMethod" }
+    },
+    {
+      "@id": "dppk:materialContentCertification",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Material Content Certification" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Reference to a supporting certification verifying the declared recycled or bio-based material content; certification scheme name and certificate identifier (such as mass-balance certificate identifiers) are carried on the linked certification object." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:MaterialContentDeclaration" },
+      "rdfs:range": { "@id": "dppk:Certification" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": [
+        { "@id": "schema:hasCertification" },
+        { "@id": "gs1:certification" }
+      ]
     }
   ]
 }
