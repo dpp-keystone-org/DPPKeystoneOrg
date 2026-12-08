@@ -1893,6 +1893,386 @@
         { "@id": "schema:hasCertification" },
         { "@id": "gs1:certification" }
       ]
+    },
+    {
+      "@id": "dppk:otherNames",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Other Substance Names" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act; repeatable / multi-valued). Alternative chemical names, common names, or synonyms for a declared substance of concern." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": { "@id": "dppk:Component" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781, Art. 2(27) (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:closeMatch": { "@id": "schema:alternateName" }
+    },
+    {
+      "@id": "dppk:socCategory",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Substance of Concern Category" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by Article 2(27) of Regulation (EU) 2024/1781 and the June 2026 ESPR tyres preparatory study (not an adopted delegated act). Regulatory classification category assigned to a declared substance of concern." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": { "@id": "dppk:Component" },
+      "rdfs:range": { "@id": "dppk:SubstanceOfConcernCategory" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781, Art. 2(27) (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:category" }
+    },
+    {
+      "@id": "dppk:concentration",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Substance Concentration" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Declared numeric concentration of a substance of concern; the unit of measurement is given by the sibling concentration unit property." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": { "@id": "dppk:Component" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unitInherited": true,
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781, Art. 2(27) (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:value" }
+    },
+    {
+      "@id": "dppk:concentrationMax",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Maximum Substance Concentration" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Maximum declared concentration threshold or upper bound for a substance of concern; the unit of measurement is given by the sibling concentration unit property." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": { "@id": "dppk:Component" },
+      "rdfs:range": { "@id": "xsd:double" },
+      "dppk:unitInherited": true,
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781, Art. 2(27) (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:maxValue" }
+    },
+    {
+      "@id": "dppk:concentrationUnit",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Concentration Unit" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Unit of measurement applying to the declared substance concentration values (such as % w/w or mg/kg)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": { "@id": "dppk:Component" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781, Art. 2(27) (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:closeMatch": { "@id": "schema:unitText" }
+    },
+    {
+      "@id": "dppk:concentrationRange",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Concentration Range" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Concentration band or range string (such as 0.1–1%) used when an exact numeric concentration value is not reported." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": { "@id": "dppk:Component" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781, Art. 2(27) (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:TyreHindrance",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Recycling Hindrance" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR class informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Structured declaration describing a component, material, or feature present in a tyre that may hinder or require special handling during recycling or end-of-life material recovery." }
+      ],
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:StructuredValue" }
+    },
+    {
+      "@id": "dppk:recyclingHindrances",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Recycling Hindrances" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act; repeatable / multi-valued). Structured declarations of features or constituent elements that may hinder recycling or material recovery of the tyre." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:TyreHindrance" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:hindranceType",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Hindrance Type" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Type of recycling hindrance present in or assessed for the tyre (such as acoustic foam, sealant layer, or embedded electronic sensor), represented as an open string pending harmonised codelists." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreHindrance" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:category" }
+    },
+    {
+      "@id": "dppk:hindrancePresent",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Hindrance Present" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Indicates whether the specified recycling hindrance is present in the tyre." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreHindrance" },
+      "rdfs:range": { "@id": "xsd:boolean" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:removalInstructions",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Removal Instructions" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Reference to documentation or instructions explaining how to safely remove, separate, or manage the recycling hindrance prior to tyre recycling or material recovery." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "rdfs:domain": { "@id": "dppk:TyreHindrance" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" }
+    },
+    {
+      "@id": "dppk:TyreLifecycleEvent",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Tyre Lifecycle Event" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR class informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Record of a significant event occurring during a tyre's lifecycle (such as placement on the market, repair, retreading, damage, or end of life). Lifecycle event records may also carry human attestation metadata and/or an embedded cryptographic proof." }
+      ],
+      "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:Event" }
+    },
+    {
+      "@id": "dppk:lifecycleState",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Lifecycle State" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Current lifecycle state of the tyre (such as active, retreaded, or end of life), represented as an open string pending harmonised codelists." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:lifecycleEvents",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Lifecycle Events" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act; repeatable / multi-valued). Chronological log of significant lifecycle events recorded for the tyre." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreProduct" },
+      "rdfs:range": { "@id": "dppk:TyreLifecycleEvent" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:eventType",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Lifecycle Event Type" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Categorised type of tyre lifecycle event from the controlled lifecycle event enumeration." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreLifecycleEvent" },
+      "rdfs:range": { "@id": "dppk:TyreLifecycleEventType" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:category" }
+    },
+    {
+      "@id": "dppk:eventDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Event Date" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Date and time when the tyre lifecycle event occurred, expressed as an ISO 8601 date-time timestamp." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreLifecycleEvent" },
+      "rdfs:range": { "@id": "xsd:dateTime" },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:closeMatch": { "@id": "schema:startDate" }
+    },
+    {
+      "@id": "dppk:eventActor",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Event Actor" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Organisation or economic operator that performed, recorded, or is responsible for the tyre lifecycle event." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreLifecycleEvent" },
+      "rdfs:range": { "@id": "dppk:Organization" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:agent" }
+    },
+    {
+      "@id": "dppk:resultingState",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Resulting Lifecycle State" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Lifecycle state of the tyre resulting from the event (such as active, repaired, retreaded, or end of life), represented as an open string pending harmonised codelists." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreLifecycleEvent" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:additionalProperty" }
+    },
+    {
+      "@id": "dppk:eventNotes",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Event Notes" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Optional draft ESPR field informed by the June 2026 ESPR tyres preparatory study under Regulation (EU) 2024/1781 (not an adopted delegated act). Free-text notes or observations providing additional context about the tyre lifecycle event." }
+      ],
+      "dppk:visibility": { "@id": "dppk:LegitimateInterest" },
+      "rdfs:domain": { "@id": "dppk:TyreLifecycleEvent" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (draft ESPR tyres preparatory study)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:description" }
     }
   ]
 }
