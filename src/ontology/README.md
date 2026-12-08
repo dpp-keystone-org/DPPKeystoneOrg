@@ -47,7 +47,10 @@ When defining or modifying terms in the ontology, strict adherence to these rule
 *   **Class Definitions**: Use `rdfs:Class` for defining classes.
 *   **Property Definitions**: Use `owl:DatatypeProperty` or `owl:ObjectProperty` (do *not* use `rdf:Property`). 
 *   **Data Types**: Every property must explicitly declare a data type using `rdfs:range` (e.g., `xsd:string`, `xsd:double`, or a specific class object).
-*   **Sector Root Classes**: Each product category's sector ontology file must first define a root class (e.g., `dppk:TextileProduct`) that is an `rdfs:subClassOf` `dppk:Product`. All subsequent properties defined in that sector file should generally be fields belonging to that class, linked via `rdfs:domain`.
+*   **Sector Root Classes**: Each product category's sector ontology file must first define a root class that is an `rdfs:subClassOf` `dppk:Product`. Naming follows the nature of the sector:
+    *   Use `<Material>Product` (e.g., `dppk:TextileProduct`, `dppk:IronSteelProduct`, `dppk:ConstructionProduct`) when the sector governs a material or broad material family rather than a single discrete product kind.
+    *   Use the product kind's own noun (e.g., `dppk:Tyre`, `dppk:ElectronicDevice`) when the sector governs a specific discrete product category.
+    *   All subsequent properties defined in that sector file should generally be fields belonging to that class, linked via `rdfs:domain`.
 
 ### Documentation and Translation
 *   **24 Languages**: Every property and class definition must use `rdfs:label` and `rdfs:comment` with translated strings to support all 24 European languages.
@@ -59,4 +62,4 @@ When defining or modifying terms in the ontology, strict adherence to these rule
 
 ### Units and Enumerations
 *   **Units**: If a term is a measurement, it must declare its units using `dppk:unit`. The standard units are defined in `core/Unit.jsonld` (which can be expanded as necessary). Units should map to the QUDT ontology (`qudt`) using `skos:exactMatch` wherever feasible.
-*   **Enumerations**: If a term has a finite set of controlled values instead of units, define an enumeration (typically utilizing a class with `owl:oneOf` and individual instances).
+*   **Enumerations**: If a term has a finite set of controlled values instead of units, define an enumeration (typically utilizing a class with `owl:oneOf` and individual instances). Name enumeration classes with the `Value` suffix (e.g., `dppk:GranularityValue`, `dppk:TyreClassValue`, `dppk:TyreLabelGradeValue`); do *not* append `Value` to the property name (e.g., `dppk:tyreClass`) or to the individual member IRIs (e.g., `dppk:TyreClassC1`).

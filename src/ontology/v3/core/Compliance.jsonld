@@ -1848,6 +1848,198 @@
         "rdfs:range": { "@id": "xsd:string" },
         "skos:exactMatch": { "@id": "gs1:countryCode" },
         "skos:closeMatch": { "@id": "schema:countryOfOrigin" }
+    },
+
+    // --- EU Declaration of Conformity ---
+    {
+        "@id": "dppk:declarationOfConformity",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Declaration of Conformity" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Reference to the EU Declaration of Conformity or regulatory conformity declaration for the product." }
+        ],
+        "dppk:visibility": { "@id": "dppk:Public" },
+        "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+        "rdfs:domain": { "@id": "dppk:Product" },
+        "rdfs:range": { "@id": "dppk:RelatedResource" },
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR)" }
+          ]
+        },
+        "skos:broadMatch": { "@id": "gs1:referencedFile" },
+        "skos:relatedMatch": { "@id": "gs1:certificationInfo" }
+    },
+
+    // --- Substances of Concern Extensions (ESPR Art. 2(27), on dppk:Component) ---
+    {
+        "@id": "dppk:SubstanceOfConcernCategoryValue",
+        "@type": "rdfs:Class",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Substance of Concern Category Value" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Controlled enumeration categorising substances of concern declared in a product component, aligned with Article 2(27) of Regulation (EU) 2024/1781 (ESPR)." }
+        ],
+        "rdfs:subClassOf": { "@id": "rdfs:Resource" },
+        "owl:oneOf": [
+          { "@id": "dppk:SocCategorySvhc" },
+          { "@id": "dppk:SocCategoryClpHarmonised" },
+          { "@id": "dppk:SocCategoryPop" },
+          { "@id": "dppk:SocCategoryOther" }
+        ],
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+          ]
+        },
+        "skos:relatedMatch": { "@id": "schema:CategoryCode" }
+    },
+    {
+        "@id": "dppk:SocCategorySvhc",
+        "@type": "dppk:SubstanceOfConcernCategoryValue",
+        "rdfs:label": [
+          { "@language": "en", "@value": "SVHC" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Substance of Very High Concern identified under REACH (Regulation (EC) No 1907/2006)." }
+        ]
+    },
+    {
+        "@id": "dppk:SocCategoryClpHarmonised",
+        "@type": "dppk:SubstanceOfConcernCategoryValue",
+        "rdfs:label": [
+          { "@language": "en", "@value": "CLP harmonised" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Substance with a harmonised hazard classification under the CLP Regulation (Regulation (EC) No 1272/2008) meeting ESPR substance-of-concern criteria." }
+        ]
+    },
+    {
+        "@id": "dppk:SocCategoryPop",
+        "@type": "dppk:SubstanceOfConcernCategoryValue",
+        "rdfs:label": [
+          { "@language": "en", "@value": "POP" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Persistent Organic Pollutant regulated under Regulation (EU) 2019/1021." }
+        ]
+    },
+    {
+        "@id": "dppk:SocCategoryOther",
+        "@type": "dppk:SubstanceOfConcernCategoryValue",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Other" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Other substance of concern tracked for regulatory, safety, reuse, or recycling purposes outside the SVHC, CLP harmonised, and POP categories." }
+        ]
+    },
+    {
+        "@id": "dppk:substanceOfConcernCategory",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Substance of Concern Category" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Regulatory classification category assigned to a declared substance of concern in accordance with Article 2(27) of Regulation (EU) 2024/1781 (ESPR)." }
+        ],
+        "dppk:visibility": { "@id": "dppk:Public" },
+        "schema:domainIncludes": { "@id": "dppk:Component" },
+        "rdfs:range": { "@id": "dppk:SubstanceOfConcernCategoryValue" },
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+          ]
+        },
+        "skos:relatedMatch": { "@id": "schema:category" }
+    },
+    {
+        "@id": "dppk:substanceConcentration",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Substance Concentration" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Declared numeric concentration of a substance of concern; the unit of measurement is given by the sibling substance concentration unit property." }
+        ],
+        "dppk:visibility": { "@id": "dppk:Public" },
+        "schema:domainIncludes": { "@id": "dppk:Component" },
+        "rdfs:range": { "@id": "xsd:double" },
+        "dppk:unitInherited": true,
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+          ]
+        },
+        "skos:relatedMatch": { "@id": "schema:value" }
+    },
+    {
+        "@id": "dppk:substanceConcentrationMax",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Maximum Substance Concentration" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Maximum declared concentration threshold or upper bound for a substance of concern; the unit of measurement is given by the sibling substance concentration unit property." }
+        ],
+        "dppk:visibility": { "@id": "dppk:Public" },
+        "schema:domainIncludes": { "@id": "dppk:Component" },
+        "rdfs:range": { "@id": "xsd:double" },
+        "dppk:unitInherited": true,
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+          ]
+        },
+        "skos:relatedMatch": { "@id": "schema:maxValue" }
+    },
+    {
+        "@id": "dppk:substanceConcentrationUnit",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Substance Concentration Unit" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Unit of measurement applying to the declared substance concentration values (such as % w/w or mg/kg)." }
+        ],
+        "dppk:visibility": { "@id": "dppk:Public" },
+        "schema:domainIncludes": { "@id": "dppk:Component" },
+        "rdfs:range": { "@id": "xsd:string" },
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+          ]
+        },
+        "skos:closeMatch": { "@id": "schema:unitText" }
+    },
+    {
+        "@id": "dppk:substanceConcentrationRange",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Substance Concentration Range" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Concentration band or range string (such as 0.1–1%) used when an exact numeric concentration value is not reported." }
+        ],
+        "dppk:visibility": { "@id": "dppk:Public" },
+        "schema:domainIncludes": { "@id": "dppk:Component" },
+        "rdfs:range": { "@id": "xsd:string" },
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+          ]
+        },
+        "skos:relatedMatch": { "@id": "schema:additionalProperty" }
     }
   ]
 }

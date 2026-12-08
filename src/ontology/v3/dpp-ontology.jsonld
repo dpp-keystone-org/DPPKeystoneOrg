@@ -6,6 +6,7 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "dppk": "https://dpp-keystone.org/spec/{{VERSION}}/terms#",
     "dppk-epd": "https://dpp-keystone.org/spec/{{VERSION}}/terms/epd#",
+    "dppk-eprel": "https://dpp-keystone.org/spec/{{VERSION}}/terms/eprel#",
     "dcterms": "http://purl.org/dc/terms/",
     "unece": "https://vocabulary.uncefact.org/",
     "@base": "https://dpp-keystone.org/spec/{{VERSION}}/terms"
@@ -76,6 +77,7 @@
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Identifier.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/EPD.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/EPREL.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Signature.jsonld" },
     
     // Sector Modules

@@ -894,6 +894,26 @@
         "rdfs:range": { "@id": "xsd:string" },
         "skos:relatedMatch": { "@id": "schema:location" }
     },
+    {
+        "@id": "dppk:componentAlternateNames",
+        "@type": "owl:DatatypeProperty",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Component Alternate Names" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Alternative names, trade names, common names, abbreviations, or chemical synonyms for a component or substance of concern (repeatable / multi-valued)." }
+        ],
+        "dppk:visibility": { "@id": "dppk:Public" },
+        "schema:domainIncludes": { "@id": "dppk:Component" },
+        "rdfs:range": { "@id": "xsd:string" },
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+          ]
+        },
+        "skos:closeMatch": { "@id": "schema:alternateName" }
+    },
 
     // ==================================================================
     // Properties (General Product Description)
@@ -2673,6 +2693,50 @@
       "skos:exactMatch": [
         { "@id": "schema:productionDate" },
         { "@id": "gs1:productionDate" }
+      ]
+    },
+    {
+      "@id": "dppk:batchNumber",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Batch Number" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Manufacturing batch or production lot identifier associated with the product." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:Product" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR — batch-level product traceability)" }
+        ]
+      },
+      "skos:exactMatch": { "@id": "gs1:hasBatchLotNumber" },
+      "skos:broadMatch": { "@id": "schema:identifier" }
+    },
+    {
+      "@id": "dppk:serialNumber",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Serial Number" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Unique serial identifier assigned to an individual product unit." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:domain": { "@id": "dppk:Product" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR — item-level product traceability)" }
+        ]
+      },
+      "skos:exactMatch": [
+        { "@id": "schema:serialNumber" },
+        { "@id": "gs1:hasSerialNumber" }
       ]
     }
   ]

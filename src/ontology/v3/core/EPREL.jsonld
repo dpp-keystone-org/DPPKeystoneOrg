@@ -1,0 +1,265 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dppk": "https://dpp-keystone.org/spec/{{VERSION}}/terms#",
+    "dppk-eprel": "https://dpp-keystone.org/spec/{{VERSION}}/terms/eprel#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "schema": "https://schema.org/",
+    "gs1": "https://ref.gs1.org/voc/",
+    "unece": "https://vocabulary.uncefact.org/",
+    "@base": "https://dpp-keystone.org/spec/{{VERSION}}/terms"
+  },
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/EPREL.jsonld",
+  "@type": "owl:Ontology",
+  "owl:versionInfo": "{{VERSION}}",
+  "owl:imports": [
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Header.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Organization.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Compliance.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Visibility.jsonld" }
+  ],
+  "dcterms:title": [
+    { "@language": "en", "@value": "DPP Core Ontology - EPREL Registration and Labelling" }
+  ],
+  "dcterms:description": [
+    { "@language": "en", "@value": "Defines horizontal, cross-sector classes and properties for EU European Product Registry for Energy Labelling (EPREL) registrations, electronic energy/tyre labels, product information sheets, and on-market dates under Regulation (EU) 2017/1369." }
+  ],
+  "dcterms:source": {
+    "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+    "rdfs:label": [
+      { "@language": "en", "@value": "Regulation (EU) 2017/1369 (EU Energy Labelling Framework Regulation)" }
+    ]
+  },
+  "@graph": [
+    {
+      "@id": "dppk-eprel:EprelRegistration",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Registration" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "A product model's official registration and regulatory label declaration in the EU European Product Registry for Energy Labelling (EPREL), modelled as a specialisation of Certification (including supplier self-declaration roles) to align with schema:Certification." }
+      ],
+      "rdfs:subClassOf": { "@id": "dppk:Certification" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)" }
+        ]
+      },
+      "skos:closeMatch": [
+        { "@id": "schema:Certification" },
+        { "@id": "gs1:CertificationDetails" }
+      ]
+    },
+    {
+      "@id": "dppk:eprelRegistration",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Registration" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Relates a product to its official registration and label declaration in the EU European Product Registry for Energy Labelling (EPREL)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "dppk:certifications" },
+      "rdfs:domain": { "@id": "dppk:Product" },
+      "rdfs:range": { "@id": "dppk-eprel:EprelRegistration" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)" }
+        ]
+      },
+      "skos:closeMatch": { "@id": "schema:hasCertification" },
+      "skos:relatedMatch": { "@id": "gs1:certification" }
+    },
+    {
+      "@id": "dppk-eprel:eprelRegistrationNumber",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Registration Number" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Registration identifier assigned to a product model in the EU European Product Registry for Energy Labelling (EPREL)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "dppk:certificationId" },
+      "rdfs:domain": { "@id": "dppk-eprel:EprelRegistration" },
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:identifier" }
+    },
+    {
+      "@id": "dppk-eprel:eprelProductUrl",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Product Record URL" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Public URI linking to the complete product model record in EPREL (for example, the QR code target URL https://eprel.ec.europa.eu/qr/{registrationNumber} or the EPREL public screen URL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "dppk:certificationUrl" },
+      "rdfs:domain": { "@id": "dppk-eprel:EprelRegistration" },
+      "rdfs:range": { "@id": "xsd:anyURI" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public record and QR URL)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:url" }
+    },
+    {
+      "@id": "dppk-eprel:eprelLabelIcon",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Label Rating Icon" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Reference to the compact EPREL energy-efficiency or performance rating thumbnail icon (for example, an efficiency class arrow graphic hosted under https://eprel.ec.europa.eu/assets/images/label/thumbnails/...) used in product listings and digital previews." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "rdfs:domain": { "@id": "dppk-eprel:EprelRegistration" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 6 and Art. 12 (EPREL label rating icon)" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" }
+    },
+    {
+      "@id": "dppk-eprel:eprelLabel",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Electronic Label" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Reference to the full electronic EU energy or tyre label hosted in or generated from EPREL (for example, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "rdfs:domain": { "@id": "dppk-eprel:EprelRegistration" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 and Annex I (EPREL electronic label)" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" }
+    },
+    {
+      "@id": "dppk-eprel:eprelProductInformationSheet",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Product Information Sheet" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Reference to the official EPREL-hosted Product Information Sheet document (for example, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf) prepared in accordance with applicable EU energy or tyre labelling rules." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "rdfs:domain": { "@id": "dppk-eprel:EprelRegistration" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4 and Art. 12 (EPREL product information sheet)" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" }
+    },
+    {
+      "@id": "dppk-eprel:eprelSupplierOrTrademark",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL Supplier Name or Trademark" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Trade name or trademark of the supplier registered in EPREL and displayed on EU energy or tyre labels and product information sheets." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": [
+        { "@id": "dppk-eprel:EprelRegistration" },
+        { "@id": "dppk:Product" }
+      ],
+      "rdfs:range": { "@id": "xsd:string" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 and Annex I (EPREL public parameters)" }
+        ]
+      },
+      "skos:closeMatch": [
+        { "@id": "dppk:brand" },
+        { "@id": "schema:brand" },
+        { "@id": "gs1:brandName" },
+        { "@id": "unece:brandName" }
+      ]
+    },
+    {
+      "@id": "dppk-eprel:eprelOnMarketStartDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL On-Market Start Date" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Date on which units of the product model were first placed on the Union market as registered in EPREL, encoded as an ISO 8601 calendar date (YYYY-MM-DD)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": [
+        { "@id": "dppk-eprel:EprelRegistration" },
+        { "@id": "dppk:Product" }
+      ],
+      "rdfs:range": { "@id": "xsd:date" },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:releaseDate" }
+    },
+    {
+      "@id": "dppk-eprel:eprelOnMarketEndDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "EPREL On-Market End Date" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Date on which placing units of the product model on the Union market ceased as registered in EPREL, encoded as an ISO 8601 calendar date (YYYY-MM-DD)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": [
+        { "@id": "dppk-eprel:EprelRegistration" },
+        { "@id": "dppk:Product" }
+      ],
+      "rdfs:range": { "@id": "xsd:date" },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)" }
+        ]
+      },
+      "skos:relatedMatch": { "@id": "schema:availabilityEnds" }
+    }
+  ]
+}

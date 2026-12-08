@@ -517,6 +517,26 @@
           { "@id": "gs1:Service" }
         ]
     },
+    {
+        "@id": "dppk:customerCareService",
+        "@type": "owl:ObjectProperty",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Customer Care Service" }
+        ],
+        "rdfs:comment": [
+          { "@language": "en", "@value": "Relates the DPP to the organisation or contact point providing public customer care and support for the product." }
+        ],
+        "dppk:visibility": { "@id": "dppk:Public" },
+        "rdfs:domain": { "@id": "dppk:DigitalProductPassport" },
+        "rdfs:range": { "@id": "dppk:Organization" },
+        "dcterms:source": {
+          "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+          "rdfs:label": [
+            { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public contact details)" }
+          ]
+        },
+        "skos:relatedMatch": { "@id": "schema:contactPoint" }
+    },
 
     // ==================================================================
     // Properties (Organizational Details)
