@@ -1,0 +1,554 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://dpp-keystone.org/spec/validation/{{VERSION}}/json-schema/sector/tyre.schema.json",
+    "title": "DPP for Tyres (Reg. (EU) 2020/740 & ESPR Draft)",
+    "description": "A conditional schema that applies if the DPP is for the tyre sector, covering mandatory Regulation (EU) 2020/740 EU tyre labelling parameters, optional EPREL registration and complementary parameters, authority-only Annex VII point 2 compliance fields, and draft Euro 7 / ESPR circularity terms.",
+    "$defs": {
+        "SubstanceOfConcern": {
+            "title": "Substance of Concern",
+            "description": "Extension of shared Component with ESPR Art. 2(27) and Art. 7(5)(a),(c)–(d) substance of concern metadata.",
+            "allOf": [
+                {
+                    "$ref": "../shared/component.schema.json"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "alternateNames": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "category": {
+                            "type": "string",
+                            "enum": [
+                                "SVHC",
+                                "ClpHarmonised",
+                                "POP",
+                                "Other"
+                            ]
+                        },
+                        "concentration": {
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "concentrationMax": {
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "concentrationUnit": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "concentrationRange": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "safeUseInstructions": {
+                            "$ref": "../shared/related-resource.schema.json"
+                        }
+                    }
+                }
+            ]
+        },
+        "TyreMaterialContentDeclaration": {
+            "title": "Tyre Material Content Declaration",
+            "type": "object",
+            "properties": {
+                "materialCategory": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "recycledShare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "preConsumerShare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "postConsumerShare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "bioBasedShare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "allocationMethodology": {
+                    "type": "string"
+                },
+                "certification": {
+                    "$ref": "../shared/certification.schema.json"
+                }
+            },
+            "required": [
+                "materialCategory"
+            ]
+        },
+        "TyreRecyclingHindrance": {
+            "title": "Tyre Recycling Hindrance",
+            "type": "object",
+            "properties": {
+                "hindranceType": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "present": {
+                    "type": "boolean"
+                },
+                "removalInstructions": {
+                    "$ref": "../shared/related-resource.schema.json"
+                }
+            },
+            "required": [
+                "hindranceType",
+                "present"
+            ]
+        },
+        "TyreLifecycleEvent": {
+            "title": "Tyre Lifecycle Event",
+            "allOf": [
+                {
+                    "$ref": "../shared/signature.schema.json"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "eventKind": {
+                            "type": "string",
+                            "enum": [
+                                "PlacedOnMarket",
+                                "Repaired",
+                                "Retreaded",
+                                "Damaged",
+                                "EndOfLife"
+                            ]
+                        },
+                        "eventDate": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "eventActor": {
+                            "$ref": "../shared/organization.schema.json"
+                        },
+                        "resultingState": {
+                            "type": "string"
+                        },
+                        "notes": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "eventKind",
+                        "eventDate"
+                    ]
+                }
+            ]
+        }
+    },
+    "if": {
+        "type": "object",
+        "properties": {
+            "contentSpecificationIds": {
+                "type": "array",
+                "contains": {
+                    "const": "urn:dpp-keystone:{{VERSION}}:sector:tyre"
+                }
+            }
+        },
+        "required": [
+            "contentSpecificationIds"
+        ]
+    },
+    "then": {
+        "type": "object",
+        "properties": {
+            "productName": {
+                "oneOf": [
+                    {
+                        "title": "Product Name",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    {
+                        "title": "Localized Product Name",
+                        "type": "object",
+                        "minProperties": 1,
+                        "additionalProperties": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                ]
+            },
+            "description": {
+                "type": "string"
+            },
+            "gtin": {
+                "type": "string"
+            },
+            "brand": {
+                "type": "string"
+            },
+            "countryOfOrigin": {
+                "type": "string"
+            },
+            "netWeight": {
+                "type": "number",
+                "minimum": 0
+            },
+            "manufacturingDate": {
+                "type": "string",
+                "format": "date"
+            },
+            "batchNumber": {
+                "type": "string"
+            },
+            "serialNumber": {
+                "type": "string"
+            },
+            "image": {
+                "type": "array",
+                "items": {
+                    "$ref": "../shared/related-resource.schema.json"
+                }
+            },
+            "manufacturer": {
+                "$ref": "../shared/organization.schema.json"
+            },
+            "economicOperator": {
+                "$ref": "../shared/organization.schema.json"
+            },
+            "importer": {
+                "$ref": "../shared/organization.schema.json"
+            },
+            "customerCareService": {
+                "$ref": "../shared/organization.schema.json"
+            },
+            "declarationOfConformity": {
+                "$ref": "../shared/related-resource.schema.json"
+            },
+            "instructionsForUse": {
+                "$ref": "../shared/related-resource.schema.json"
+            },
+            "safeUseInstructions": {
+                "$ref": "../shared/related-resource.schema.json"
+            },
+            "documents": {
+                "type": "array",
+                "items": {
+                    "$ref": "../shared/related-resource.schema.json"
+                }
+            },
+            "substancesOfConcern": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/$defs/SubstanceOfConcern"
+                }
+            },
+            "epd": {
+                "oneOf": [
+                    {
+                        "title": "DPP EPD (Environmental Product Declaration) Data Block",
+                        "allOf": [
+                            {
+                                "$ref": "../shared/epd.schema.json"
+                            },
+                            {
+                                "not": {
+                                    "required": [
+                                        "url"
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "$ref": "../shared/related-resource.schema.json"
+                    }
+                ]
+            },
+            "eprelSupplierOrTrademark": {
+                "type": "string",
+                "minLength": 1
+            },
+            "eprelRegistration": {
+                "$ref": "../shared/eprel.schema.json"
+            },
+            "tyreTypeIdentifier": {
+                "type": "string",
+                "minLength": 1
+            },
+            "tyreClass": {
+                "type": "string",
+                "enum": [
+                    "C1",
+                    "C2",
+                    "C3"
+                ]
+            },
+            "tyreSizeDesignation": {
+                "type": "string",
+                "minLength": 1
+            },
+            "tyreSectionWidth": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+            },
+            "tyreAspectRatio": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+            },
+            "tyreRimDiameter": {
+                "type": "number",
+                "exclusiveMinimum": 0
+            },
+            "tyreLoadCapacityIndexSingle": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "tyreLoadCapacityIndexDual": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "tyreSpeedCategorySymbol": {
+                "type": "string",
+                "minLength": 1
+            },
+            "tyreAdditionalLoadCapacityIndexSingle": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "tyreAdditionalLoadCapacityIndexDual": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "tyreAdditionalSpeedCategorySymbol": {
+                "type": "string",
+                "minLength": 1
+            },
+            "tyreLoadCapacityIndicator": {
+                "type": "string"
+            },
+            "tyreFuelEfficiencyClass": {
+                "type": "string",
+                "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E"
+                ]
+            },
+            "tyreWetGripClass": {
+                "type": "string",
+                "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E"
+                ]
+            },
+            "tyreExternalRollingNoiseClass": {
+                "type": "string",
+                "enum": [
+                    "A",
+                    "B",
+                    "C"
+                ]
+            },
+            "tyreDeclaredExternalRollingNoise": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "severeSnowTyre": {
+                "type": "boolean"
+            },
+            "iceGripTyre": {
+                "type": "boolean"
+            },
+            "mudSnowTyre": {
+                "type": "boolean"
+            },
+            "tyreProductionStartDate": {
+                "type": "string",
+                "format": "date"
+            },
+            "tyreProductionEndDate": {
+                "type": "string",
+                "format": "date"
+            },
+            "tyreSpecialUse": {
+                "type": "string"
+            },
+            "tyreOriginalEquipmentMarking": {
+                "type": "string"
+            },
+            "tyreUnrestrictedMobility": {
+                "type": "string",
+                "enum": [
+                    "RunFlat",
+                    "ExtendedMobility",
+                    "SelfSealing",
+                    "Other"
+                ]
+            },
+            "tyreAxlePositions": {
+                "type": "array",
+                "items": {
+                    "type": "string",
+                    "enum": [
+                        "Steer",
+                        "Drive",
+                        "Trailer",
+                        "AllPosition"
+                    ]
+                }
+            },
+            "tyreIntendedMissions": {
+                "type": "array",
+                "items": {
+                    "type": "string",
+                    "enum": [
+                        "LongHaul",
+                        "Regional",
+                        "Urban",
+                        "OnAndOffRoad",
+                        "Coach",
+                        "Winter",
+                        "Other"
+                    ]
+                }
+            },
+            "rollingResistanceCoefficient": {
+                "type": "number",
+                "minimum": 0
+            },
+            "wetGripIndex": {
+                "type": "number",
+                "minimum": 0
+            },
+            "tyreMeasuredExternalRollingNoise": {
+                "type": "number",
+                "minimum": 0
+            },
+            "snowGripIndex": {
+                "type": "number",
+                "minimum": 0
+            },
+            "iceGripIndex": {
+                "type": "number",
+                "minimum": 0
+            },
+            "equivalentTyreTypeIdentifiers": {
+                "type": "array",
+                "items": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "tyreTestingProtocols": {
+                "type": "array",
+                "items": {
+                    "$ref": "../shared/related-resource.schema.json"
+                }
+            },
+            "tyreSpecificPrecautions": {
+                "$ref": "../shared/related-resource.schema.json"
+            },
+            "tyreParameterCalculations": {
+                "type": "array",
+                "items": {
+                    "$ref": "../shared/related-resource.schema.json"
+                }
+            },
+            "euro7AbrasionClass": {
+                "type": "string"
+            },
+            "euro7AbrasionIndex": {
+                "type": "number",
+                "minimum": 0
+            },
+            "tyreRetreadable": {
+                "type": "boolean"
+            },
+            "tyreBuffingRadius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+            },
+            "tyreTreadWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+            },
+            "tyreOptimalBuffingDepth": {
+                "type": "number",
+                "minimum": 0
+            },
+            "tyreReinforcementTextileClass": {
+                "type": "string"
+            },
+            "tyreNaturalRubberPresent": {
+                "type": "boolean"
+            },
+            "tyreBromobutylRubberPresent": {
+                "type": "boolean"
+            },
+            "tyreChlorobutylRubberAbove5Percent": {
+                "type": "boolean"
+            },
+            "tyreCadmiumLeadInZincOxide": {
+                "type": "boolean"
+            },
+            "tyreSilicaContent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+            },
+            "tyreMaterialContents": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/$defs/TyreMaterialContentDeclaration"
+                }
+            },
+            "tyreRecyclingHindrances": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/$defs/TyreRecyclingHindrance"
+                }
+            },
+            "tyreLifecycleState": {
+                "type": "string"
+            },
+            "tyreLifecycleEvents": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/$defs/TyreLifecycleEvent"
+                }
+            }
+        },
+        "required": [
+            "eprelSupplierOrTrademark",
+            "tyreTypeIdentifier",
+            "tyreClass",
+            "tyreSizeDesignation",
+            "tyreLoadCapacityIndexSingle",
+            "tyreSpeedCategorySymbol",
+            "tyreFuelEfficiencyClass",
+            "tyreWetGripClass",
+            "tyreExternalRollingNoiseClass",
+            "tyreDeclaredExternalRollingNoise",
+            "severeSnowTyre",
+            "iceGripTyre",
+            "tyreProductionStartDate"
+        ]
+    }
+}
