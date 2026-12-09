@@ -11,9 +11,11 @@
 
   // --- Normative DPP Header ---
   "digitalProductPassportId": "urn:uuid:a4b9c2d1-6e3f-48a2-9c51-7f1e2d3c4b5a",
-  // Note: A production uniqueProductIdentifier should be an HTTP resolver URI
-  // supporting content negotiation for JSON-LD and human-readable HTML.
-  "uniqueProductIdentifier": "https://dpp-keystone.org/spec/examples/tyre-dpp-v1.json",
+  // Note: This example uses a direct HTML link for demonstrative purposes.
+  // A production uniqueProductIdentifier must be a resolver URI that uses HTTP
+  // content negotiation to return either this JSON payload or an HTML page
+  // depending on the client's Accept headers.
+  "uniqueProductIdentifier": "https://dpp-keystone.org/spec/examples/html/tyre-dpp-v1.html",
   "granularity": "Item",
   "dppSchemaVersion": "v3.0",
   "dppStatus": "Active",
@@ -26,18 +28,18 @@
   ],
 
   // --- Core Product Identification & Traceability ---
-  "productName": "NordWeg Horizon AllSeason 205/55 R17 95V XL",
+  "productName": "Keystone AllSeason Passenger Tyre 205/55 R17 95V XL",
   "description": "Fictional all-season passenger car radial tyre with severe snow (3PMSF) certification and self-sealing inner liner.",
-  "brand": "NordWeg Mobility",
+  "brand": "Keystone",
   "gtin": "04012345001714",
-  "batchNumber": "NW-2026-W10-042",
-  "serialNumber": "NW-2055517-2610-00084192",
+  "batchNumber": "KS-2026-W10-042",
+  "serialNumber": "KS-2055517-2610-00084192",
   "countryOfOrigin": "DE",
   "netWeight": 9.4,
   "manufacturingDate": "2026-03-10",
   "image": [
     {
-      "resourceTitle": "NordWeg Horizon AllSeason 205/55 R17",
+      "resourceTitle": "Keystone AllSeason Passenger Tyre 205/55 R17",
       "url": "/spec/examples/images/tyre.jpg",
       "contentType": "image/jpeg"
     }
@@ -45,57 +47,57 @@
 
   // --- Economic Operators & Customer Care ---
   "manufacturer": {
-    "organizationName": "NordWeg Rubber Works GmbH",
-    "tradingName": "NordWeg Mobility",
+    "organizationName": "Keystone Tyre Manufacturing GmbH",
+    "tradingName": "Keystone",
     "gln": "4012345000018",
     "eori": "DE9876543210001",
     "address": {
-      "streetAddress": "Gummiringallee 42",
+      "streetAddress": "Example Ring 42",
       "postalCode": "30165",
       "addressLocality": "Hannover",
       "addressCountry": "DE"
     },
-    "email": "compliance@nordweg-tyres.example",
+    "email": "compliance@example.com",
     "telephone": "+49-511-555-0100",
-    "website": "https://nordweg-tyres.example"
+    "website": "https://example.com/keystone-tyres"
   },
   "economicOperator": {
-    "organizationName": "NordWeg Rubber Works GmbH",
+    "organizationName": "Keystone Tyre Manufacturing GmbH",
     "gln": "4012345000018",
     "address": {
-      "streetAddress": "Gummiringallee 42",
+      "streetAddress": "Example Ring 42",
       "postalCode": "30165",
       "addressLocality": "Hannover",
       "addressCountry": "DE"
     },
-    "email": "dpp@nordweg-tyres.example",
-    "website": "https://nordweg-tyres.example"
+    "email": "dpp@example.com",
+    "website": "https://example.com/keystone-tyres"
   },
   "customerCareService": {
-    "organizationName": "NordWeg Technical Customer Support",
-    "email": "support@nordweg-tyres.example",
+    "organizationName": "Keystone Technical Customer Support",
+    "email": "support@example.com",
     "telephone": "+49-511-555-0199",
-    "website": "https://support.nordweg-tyres.example"
+    "website": "https://example.com/keystone-tyres/support"
   },
 
   // --- EPREL Identification & Optional Registration Record ---
-  "eprelSupplierOrTrademark": "NordWeg Mobility",
+  "eprelSupplierOrTrademark": "Keystone",
   "eprelRegistration": {
     "registrationNumber": "9001234",
-    "productUrl": "https://eprel.ec.europa.eu/qr/9001234",
+    "productUrl": "https://example.com/eprel/qr/9001234",
     "labelIcon": {
       "resourceTitle": "EPREL Fuel Efficiency Rating Icon (Class B)",
-      "url": "https://eprel.ec.europa.eu/assets/images/label/thumbnails/tyres/B.svg",
+      "url": "https://example.com/eprel/assets/images/label/thumbnails/tyres/B.svg",
       "contentType": "image/svg+xml"
     },
     "label": {
       "resourceTitle": "EU Tyre Label (Reg. (EU) 2020/740)",
-      "url": "https://eprel.ec.europa.eu/labels/tyres/Label_9001234.svg",
+      "url": "https://example.com/eprel/labels/tyres/Label_9001234.svg",
       "contentType": "image/svg+xml"
     },
     "productInformationSheet": {
       "resourceTitle": "EPREL Product Information Sheet (EN)",
-      "url": "https://eprel.ec.europa.eu/fiches/tyres/Fiche_9001234_EN.pdf",
+      "url": "https://example.com/eprel/fiches/tyres/Fiche_9001234_EN.pdf",
       "contentType": "application/pdf",
       "language": "en"
     },
@@ -103,7 +105,7 @@
   },
 
   // --- Reg. (EU) 2020/740 Mandatory Tyre Identification, Dimensions & Label ---
-  "tyreTypeIdentifier": "NW-HAS-2055517-95V",
+  "tyreTypeIdentifier": "KS-C1-2055517-95V",
   "tyreClass": "C1",
   "tyreSizeDesignation": "205/55 R17",
   "tyreSectionWidth": 205,
@@ -122,7 +124,7 @@
   "tyreProductionStartDate": "2026-01-15",
 
   // --- EPREL Complementary Usage & Fitment Details ---
-  "tyreOriginalEquipmentMarking": "EV-N",
+  "tyreOriginalEquipmentMarking": "OE-K1",
   "tyreUnrestrictedMobility": "SelfSealing",
   "tyreIntendedMissions": [
     "Regional",
@@ -131,34 +133,34 @@
 
   // --- Compliance, Safety & Environmental Documentation ---
   "declarationOfConformity": {
-    "resourceTitle": "EU Declaration of Conformity - NW-HAS-2055517-95V",
-    "url": "https://nordweg-tyres.example/docs/doc-nw-has-2055517.pdf",
+    "resourceTitle": "EU Declaration of Conformity - KS-C1-2055517-95V",
+    "url": "https://example.com/keystone-tyres/docs/doc-ks-c1-2055517.pdf",
     "contentType": "application/pdf",
     "language": "en"
   },
   "instructionsForUse": {
     "resourceTitle": "Passenger Tyre Mounting, Inflation, and Care Guide",
-    "url": "https://nordweg-tyres.example/docs/user-guide-c1.pdf",
+    "url": "https://example.com/keystone-tyres/docs/user-guide-c1.pdf",
     "contentType": "application/pdf",
     "language": "en"
   },
   "safeUseInstructions": {
     "resourceTitle": "Tyre Safe Use and Storage Instructions",
-    "url": "https://nordweg-tyres.example/docs/safe-use-c1.pdf",
+    "url": "https://example.com/keystone-tyres/docs/safe-use-c1.pdf",
     "contentType": "application/pdf",
     "language": "en"
   },
   "documents": [
     {
       "resourceTitle": "UNECE Regulation No 117 Type-Approval Summary",
-      "url": "https://nordweg-tyres.example/docs/unr117-summary-9001234.pdf",
+      "url": "https://example.com/keystone-tyres/docs/unr117-summary-9001234.pdf",
       "contentType": "application/pdf",
       "language": "en"
     }
   ],
   "epd": {
-    "resourceTitle": "Verified Product EPD - NordWeg Horizon AllSeason C1",
-    "url": "https://nordweg-tyres.example/docs/epd-nw-has-2055517.pdf",
+    "resourceTitle": "Verified Product EPD - Keystone AllSeason Passenger Tyre C1",
+    "url": "https://example.com/keystone-tyres/docs/epd-ks-c1-2055517.pdf",
     "contentType": "application/pdf",
     "language": "en"
   },
@@ -189,15 +191,15 @@
       "certification": {
         "name": "ISCC PLUS Circular Carbon Black Certificate",
         "identifier": "ISCC-PLUS-CERT-DE-2026-00419",
-        "url": "https://certs.nordweg-tyres.example/iscc/2026-00419",
-        "certificationBodyName": "Fictional European Certification Body GmbH",
+        "url": "https://example.com/certs/iscc/2026-00419",
+        "certificationBodyName": "Keystone Example Certification Body GmbH",
         "certificationBodyId": "CB-EU-9901",
         "certificationBodyRole": "NotifiedBodyRole",
         "certificationStartDate": "2026-01-01",
         "certificationEndDate": "2027-01-01",
         "document": {
           "resourceTitle": "ISCC PLUS Mass Balance Certificate PDF",
-          "url": "https://certs.nordweg-tyres.example/iscc/2026-00419.pdf",
+          "url": "https://example.com/certs/iscc/2026-00419.pdf",
           "contentType": "application/pdf",
           "language": "en"
         }
@@ -232,7 +234,7 @@
       "concentrationRange": "1.0-1.5% w/w",
       "safeUseInstructions": {
         "resourceTitle": "Safe Handling Guidance for Tyre Antidegradants",
-        "url": "https://nordweg-tyres.example/docs/soc-6ppd-safe-use.pdf",
+        "url": "https://example.com/keystone-tyres/docs/soc-6ppd-safe-use.pdf",
         "contentType": "application/pdf",
         "language": "en"
       }
@@ -260,7 +262,7 @@
       "present": true,
       "removalInstructions": {
         "resourceTitle": "Sealant Layer Separation Procedure for End-of-Life Recyclers",
-        "url": "https://nordweg-tyres.example/docs/sealant-removal-guide.pdf",
+        "url": "https://example.com/keystone-tyres/docs/sealant-removal-guide.pdf",
         "contentType": "application/pdf",
         "language": "en"
       }
@@ -280,12 +282,12 @@
       "eventKind": "PlacedOnMarket",
       "eventDate": "2026-03-20T08:00:00Z",
       "eventActor": {
-        "organizationName": "NordWeg Rubber Works GmbH",
+        "organizationName": "Keystone Tyre Manufacturing GmbH",
         "gln": "4012345000018"
       },
       "resultingState": "Active",
       "notes": "Initial EU market placement following factory QA inspection.",
-      "signatory": "Dr. Clara Lindholm",
+      "signatory": "A. Example",
       "signatoryPosition": "Head of Product Compliance",
       "placeOfSignature": "Hannover, Germany",
       "dateOfSignature": "2026-03-20",
@@ -293,7 +295,7 @@
         "type": "DataIntegrityProof",
         "cryptosuite": "eddsa-rdfc-2022",
         "created": "2026-03-20T08:00:05Z",
-        "verificationMethod": "did:web:nordweg-tyres.example#key-1",
+        "verificationMethod": "did:web:example.com#keystone-tyres-key-1",
         "proofPurpose": "assertionMethod",
         "proofValue": "z3FXQjecWufY46yg1pM2Q3s7bEXAMPLEFICTIONALSIGNATUREVALUE9x8K2mPq"
       }
