@@ -21,6 +21,7 @@ Detailed documentation for each script is located directly within the scripts th
 *   [`compact-json.mjs`](compact-json.mjs): Standardizes the visual layout of JSON/JSON-LD source files without stripping comments.
 
 ### HTML Generation & Documentation
+*   [`generate-example-html.mjs`](generate-example-html.mjs): Renders standalone HTML example pages under `src/examples/html/` from JSON/JSONC DPP examples under `src/examples/`, reusing `api/src/lib/html-generator-server.js` (including Schema.org JSON-LD embedding and ontology label/unit lookup).
 *   [`generate-spec-docs.mjs`](generate-spec-docs.mjs): **CRITICAL SCRIPT.** The core engine that parses the JSON-LD files and generates the static HTML specification documentation. 
     > **MAINTENANCE RULE:** You MUST update this script and add corresponding tests any time a new convention is introduced, a new external dependency is added, a new type of JSON-LD vocabulary/annotation is used, or if the directory structure changes in any way.
 *   [`update-index-html.mjs`](update-index-html.mjs): Dynamically populates the root `index.html` (and the `util/index.html`) with actual links to all the generated contexts, ontologies, schemas, and examples by scanning the source directories.
