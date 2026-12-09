@@ -72,6 +72,10 @@ export const CONTEXT_URL_TO_LOCAL_PATH_MAP = {
         path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-iron-steel.context.jsonld'),
     [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-mtc.context.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-mtc.context.jsonld'),
+    [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-eprel.context.jsonld`]:
+        path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-eprel.context.jsonld'),
+    [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-tyre.context.jsonld`]:
+        path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-tyre.context.jsonld'),
     [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-signature.context.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION, 'dpp-signature.context.jsonld'),
     [`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-ec-to-keystone.context.jsonld`]:
@@ -104,6 +108,8 @@ export const CONTEXT_URL_TO_LOCAL_PATH_MAP = {
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'core', 'EPD.jsonld'),
     [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/DoPC.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'core', 'DoPC.jsonld'),
+    [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/EPREL.jsonld`]:
+        path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'core', 'EPREL.jsonld'),
     [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Signature.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'core', 'Signature.jsonld'),
     // Sectors
@@ -117,6 +123,8 @@ export const CONTEXT_URL_TO_LOCAL_PATH_MAP = {
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'sectors', 'Electronics.jsonld'),
     [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/IronSteel.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'sectors', 'IronSteel.jsonld'),
+    [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`]:
+        path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'sectors', 'Tyre.jsonld'),
     [`https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/EUApparelSizeSystem.jsonld`]:
         path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION, 'sectors', 'EUApparelSizeSystem.jsonld'),
 

@@ -195,7 +195,7 @@ function renderValue(key, value, ontologyMap = null, language = 'en', depth = 0)
         let displayValue = escapeHtml(value);
         if (ontologyMap && ontologyMap.has(key)) {
             const info = ontologyMap.get(key);
-            if (info && info.unit && info.unit !== 'unitless') {
+            if (info && info.unit && String(info.unit).toLowerCase() !== 'unitless') {
                 displayValue = `${displayValue} ${escapeHtml(info.unit)}`;
             }
         }

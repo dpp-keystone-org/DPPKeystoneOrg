@@ -42,11 +42,14 @@ async function main() {
             throw new Error(`Failed to parse ${inputArg} (${errors.length} JSONC parse error(s))`);
         }
 
-        const html = await generateDppHtml(dppJson, {
+        const rawHtml = await generateDppHtml(dppJson, {
             includeSchema: true,
             language: 'en',
             version: KEYSTONE_VERSION
         });
+        // Use relative image paths in static HTML examples so images load locally,
+        // under preview branches (/preview/<branch>/...), and on production root.
+        const html = rawHtml.replace(/<img src="\/spec\/examples\/images\//g, '<img src="../images/');
 
         const baseName = path.basename(inputPath, path.extname(inputPath));
         const outPath = path.join(HTML_OUT_DIR, `${baseName}.html`);
