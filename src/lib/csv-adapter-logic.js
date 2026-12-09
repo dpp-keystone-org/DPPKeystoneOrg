@@ -559,8 +559,11 @@ export function enrichSchemaWithOntology(schemaFields, ontologyMap) {
                 const rangeClass = ontologyMap.get(ontoData.range);
                 if (rangeClass && rangeClass.enum) {
                     field.ontology.enum = rangeClass.enum;
-                    // Hoist it to the field level for easier access in validation
-                    field.enum = rangeClass.enum; 
+                    // Hoist it to the field level for easier access in validation,
+                    // preserving any JSON Schema wire enum already defined on the field
+                    if (!field.enum) {
+                        field.enum = rangeClass.enum;
+                    }
                     if (!field.type) {
                         field.type = 'string'; // Enums from ontology are treated as strings
                     }
