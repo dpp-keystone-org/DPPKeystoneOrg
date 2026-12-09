@@ -36,6 +36,7 @@ Detailed documentation for each script is located directly within the scripts th
 ### Validation & Integrity
 *   [`validate-i18n.mjs`](validate-i18n.mjs): Ensures every `data-i18n-key` referenced in HTML or JS has a corresponding entry in the translation resource files.
 *   [`validate-ontology-integrity.mjs`](validate-ontology-integrity.mjs): The ultimate gatekeeper script. Loads the entire 3-layer architecture (Ontologies, Contexts, Schemas) and audits it for type consistency, correct cross-referencing, metadata completeness, and strict 24-language translation enforcement.
+*   [`verify-live-preview.mjs`](verify-live-preview.mjs): Manually-invoked live HTTPS verification script (`npm run test:live-preview`, or `node scripts/verify-live-preview.mjs [branch|main]`). Verifies HTTP 200 resolution of deployed contexts/ontologies/schemas, meta-refresh redirects for all vocabulary term namespaces, pure-network JSON-LD expansion of example DPPs, and live SHACL validation against deployed shapes.
 
 ### Remote Live API Verification
 *   [`test-remote-api.mjs`](test-remote-api.mjs): Core parameterized runner that performs a `/health` preflight check and executes all remote-feasible HTTP API integration suites (`api-health`, `api-keystone-validate`, `api-ec-validate`, `api-ec-adapt`, `api-render`, and the HTTP tests in `api-security-hardening`) against any target `http://` or `https://` API base URL (`node scripts/test-remote-api.mjs <baseUrl>`).
