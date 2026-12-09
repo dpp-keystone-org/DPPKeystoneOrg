@@ -815,7 +815,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(d)" }
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(d)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2024/1781 (ESPR), чл. 7, пар. 5, буква г)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2024/1781 (ESPR), čl. 7 odst. 5 písm. d)" },
+          { "@language": "da", "@value": "Forordning (EU) 2024/1781 (ESPR), art. 7, stk. 5, litra d)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2024/1781 (ESPR), Art. 7 Abs. 5 Buchst. d" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2024/1781 (ESPR), άρθρο 7 παράγραφος 5 στοιχείο δ)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2024/1781 (ESPR), art. 7, apartado 5, letra d)" },
+          { "@language": "et", "@value": "Määrus (EL) 2024/1781 (ESPR), artikli 7 lõike 5 punkt d" },
+          { "@language": "fi", "@value": "Asetus (EU) 2024/1781 (ESPR), 7 artiklan 5 kohdan d alakohta" },
+          { "@language": "fr", "@value": "Règlement (UE) 2024/1781 (ESPR), art. 7, paragraphe 5, point d)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2024/1781 (ESPR), Airt. 7(5)(d)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2024/1781 (ESPR), čl. 7. st. 5. t. (d)" },
+          { "@language": "hu", "@value": "(EU) 2024/1781 rendelet (ESPR), 7. cikk (5) bekezdés d) pont" },
+          { "@language": "it", "@value": "Regolamento (UE) 2024/1781 (ESPR), art. 7, paragrafo 5, lettera d)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2024/1781 (ESPR), 7 str. 5 d. d p." },
+          { "@language": "lv", "@value": "Regula (ES) 2024/1781 (ESPR), 7. panta 5. punkta d) apakšpunkts" },
+          { "@language": "mt", "@value": "Regolament (UE) 2024/1781 (ESPR), Art. 7(5)(d)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2024/1781 (ESPR), art. 7, lid 5, punt d)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2024/1781 (ESPR), art. 7 ust. 5 lit. d)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2024/1781 (ESPR), art. 7.º, n.º 5, alínea d)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2024/1781 (ESPR), art. 7 alin. (5) lit. (d)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2024/1781 (ESPR), čl. 7 ods. 5 písm. d)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2024/1781 (ESPR), člen 7(5), točka (d)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2024/1781 (ESPR), art. 7.5 d" }
         ]
       },
       "skos:broadMatch": { "@id": "gs1:referencedFile" },

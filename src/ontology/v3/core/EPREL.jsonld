@@ -77,7 +77,30 @@
   "dcterms:source": {
     "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
     "rdfs:label": [
-      { "@language": "en", "@value": "Regulation (EU) 2017/1369 (EU Energy Labelling Framework Regulation)" }
+      { "@language": "en", "@value": "Regulation (EU) 2017/1369 (EU Energy Labelling Framework Regulation)" },
+      { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369 (Рамков регламент на ЕС относно енергийното етикетиране)" },
+      { "@language": "cs", "@value": "Nařízení (EU) 2017/1369 (rámcové nařízení EU o označování energetickými štítky)" },
+      { "@language": "da", "@value": "Forordning (EU) 2017/1369 (EU-rammeforordningen om energimærkning)" },
+      { "@language": "de", "@value": "Verordnung (EU) 2017/1369 (EU-Rahmenverordnung zur Energieverbrauchskennzeichnung)" },
+      { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369 (κανονισμός-πλαίσιο της ΕΕ για την ενεργειακή επισήμανση)" },
+      { "@language": "es", "@value": "Reglamento (UE) 2017/1369 (Reglamento marco de la UE sobre el etiquetado energético)" },
+      { "@language": "et", "@value": "Määrus (EL) 2017/1369 (ELi energiamärgistuse raammäärus)" },
+      { "@language": "fi", "@value": "Asetus (EU) 2017/1369 (EU:n energiamerkinnän puiteasetus)" },
+      { "@language": "fr", "@value": "Règlement (UE) 2017/1369 (règlement-cadre de l'UE sur l'étiquetage énergétique)" },
+      { "@language": "ga", "@value": "Rialachán (AE) 2017/1369 (Rialachán Réime an AE maidir le Lipéadú Fuinnimh)" },
+      { "@language": "hr", "@value": "Uredba (EU) 2017/1369 (Okvirna uredba EU-a o označivanju energetske učinkovitosti)" },
+      { "@language": "hu", "@value": "(EU) 2017/1369 rendelet (uniós energiacímkézési keretrendelet)" },
+      { "@language": "it", "@value": "Regolamento (UE) 2017/1369 (regolamento quadro UE sull'etichettatura energetica)" },
+      { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369 (ES energijos vartojimo efektyvumo ženklinimo pagrindų reglamentas)" },
+      { "@language": "lv", "@value": "Regula (ES) 2017/1369 (ES energomarķējuma pamatregula)" },
+      { "@language": "mt", "@value": "Regolament (UE) 2017/1369 (Regolament Qafas tal-UE dwar it-Tikkettar tal-Enerġija)" },
+      { "@language": "nl", "@value": "Verordening (EU) 2017/1369 (EU-kaderverordening inzake energie-etikettering)" },
+      { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369 (ramowe rozporządzenie UE w sprawie etykietowania energetycznego)" },
+      { "@language": "pt", "@value": "Regulamento (UE) 2017/1369 (Regulamento-Quadro da UE relativo à etiquetagem energética)" },
+      { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369 (Regulamentul-cadru al UE privind etichetarea energetică)" },
+      { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369 (rámcové nariadenie EÚ o energetickom označovaní)" },
+      { "@language": "sl", "@value": "Uredba (EU) 2017/1369 (Okvirna uredba EU o označevanju z energijskimi nalepkami)" },
+      { "@language": "sv", "@value": "Förordning (EU) 2017/1369 (EU:s ramförordning om energimärkning)" }
     ]
   },
   "@graph": [
@@ -140,7 +163,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 12 (Продуктова база данни - EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 12 (Databáze výrobků - EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 12 (Produktdatabase - EPREL)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 12 (Produktdatenbank - EPREL)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (Βάση δεδομένων για τα προϊόντα - EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 12 (Base de datos de los productos - EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikkel 12 (Toodete andmebaas - EPREL)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 12 artikla (Tuotetietokanta - EPREL)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 12 (Base de données sur les produits - EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (Bunachar sonraí táirgí - EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 12. (Baza podataka o proizvodima - EPREL)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 12. cikk (Termékadatbázis - EPREL)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 12 (Banca dati dei prodotti - EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 12 str. (Gaminių duomenų bazė - EPREL)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 12. pants (Ražojumu datubāze - EPREL)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 12 (Bażi tad-data tal-prodotti - EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 12 (Productendatabank - EPREL)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (Baza danych o produktach - EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 12.º (Base de dados de produtos - EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 12 (Baza de date cu produse - EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (Databáza výrobkov - EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 12. člen (Podatkovna zbirka o izdelkih - EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 12 (Produktdatabas - EPREL)" }
         ]
       },
       "skos:broadMatch": [
@@ -210,7 +256,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 12 (Продуктова база данни - EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 12 (Databáze výrobků - EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 12 (Produktdatabase - EPREL)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 12 (Produktdatenbank - EPREL)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (Βάση δεδομένων για τα προϊόντα - EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 12 (Base de datos de los productos - EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikkel 12 (Toodete andmebaas - EPREL)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 12 artikla (Tuotetietokanta - EPREL)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 12 (Base de données sur les produits - EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (Bunachar sonraí táirgí - EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 12. (Baza podataka o proizvodima - EPREL)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 12. cikk (Termékadatbázis - EPREL)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 12 (Banca dati dei prodotti - EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 12 str. (Gaminių duomenų bazė - EPREL)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 12. pants (Ražojumu datubāze - EPREL)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 12 (Bażi tad-data tal-prodotti - EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 12 (Productendatabank - EPREL)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (Baza danych o produktach - EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 12.º (Base de dados de produtos - EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 12 (Baza de date cu produse - EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (Databáza výrobkov - EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 12. člen (Podatkovna zbirka o izdelkih - EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 12 (Produktdatabas - EPREL)" }
         ]
       },
       "skos:broadMatch": [
@@ -280,7 +349,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 12 (публични параметри в EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 12 (veřejné parametry EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 12 (offentlige parametre i EPREL)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 12 (öffentliche EPREL-Parameter)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (δημόσιες παράμετροι EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 12 (parámetros públicos de EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikkel 12 (EPREL-i avalikud parameetrid)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 12 artikla (EPREL:n julkiset parametrit)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 12 (paramètres publics d'EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (paraiméadair phoiblí EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 12. (javni parametri EPREL-a)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 12. cikk (nyilvános EPREL-paraméterek)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 12 (parametri pubblici di EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 12 str. (EPREL viešieji parametrai)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 12. pants (EPREL publiskie parametri)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 12 (parametri pubbliċi tal-EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 12 (openbare EPREL-parameters)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (publiczne parametry EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 12.º (parâmetros públicos do EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 12 (parametri publici din EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (verejné parametre EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 12. člen (javni parametri EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 12 (offentliga parametrar i EPREL)" }
         ]
       },
       "skos:broadMatch": [
@@ -350,7 +442,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public record and QR URL)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public record and QR URL)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 12 (публичен запис в EPREL и URL адрес на QR код)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 12 (veřejný záznam v EPREL a URL QR kódu)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 12 (offentlig EPREL-post og QR-URL)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 12 (öffentlicher EPREL-Datensatz und QR-URL)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (δημόσια εγγραφή EPREL και διεύθυνση URL κωδικού QR)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 12 (registro público de EPREL y URL de QR)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikkel 12 (EPREL-i avalik kirje ja QR-koodi URL)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 12 artikla (EPREL:n julkinen tietue ja QR-koodin URL)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 12 (enregistrement public EPREL et URL QR)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (taifead poiblí EPREL agus URL QR)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 12. (javni zapis u EPREL-u i QR URL)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 12. cikk (nyilvános EPREL-rekord és QR URL-cím)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 12 (record pubblico EPREL e URL QR)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 12 str. (EPREL viešasis įrašas ir QR URL)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 12. pants (EPREL publiskais ieraksts un QR URL)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 12 (rekord pubbliku tal-EPREL u URL QR)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 12 (openbaar EPREL-record en QR-URL)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (publiczny rekord EPREL i adres URL QR)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 12.º (registo público do EPREL e URL QR)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 12 (înregistrare publică în EPREL și URL QR)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (verejný záznam v EPREL a QR URL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 12. člen (javni zapis EPREL in URL QR)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 12 (offentlig EPREL-post och QR-URL)" }
         ]
       },
       "skos:broadMatch": { "@id": "schema:url" }
@@ -417,7 +532,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 6 and Art. 12 (EPREL label rating icon)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 6 and Art. 12 (EPREL label rating icon)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 6 и чл. 12 (икона за оценка от етикета на EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 6 a čl. 12 (ikona hodnocení štítku EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 6 og art. 12 (EPREL-mærkevurderingsikon)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 6 und Art. 12 (EPREL-Label-Bewertungssymbol)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 6 και άρθρο 12 (εικονίδιο βαθμολογίας ετικέτας EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 6 y art. 12 (icono de clasificación de etiqueta EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, art 6 ja art 12 (EPREL-i märgise hinnanguikoon)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 6 artikla ja 12 artikla (EPREL-merkin luokituskuvake)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 6 et art. 12 (icône de classement de l'étiquette EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airt. 6 agus Airt. 12 (deilbhín rátála lipéid EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 6. i čl. 12. (ikona ocjene oznake EPREL)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 6. cikk és 12. cikk (EPREL-címke besorolási ikon)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 6 e art. 12 (icona di classificazione dell'etichetta EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 6 str. ir 12 str. (EPREL etiketės įvertinimo piktograma)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 6. pants un 12. pants (EPREL marķējuma vērtējuma ikona)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 6 u Art. 12 (ikona tal-klassifikazzjoni tat-tikketta EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 6 en art. 12 (EPREL-labelbeoordelingspictogram)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 6 i art. 12 (ikona oceny etykiety EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 6.º e art. 12.º (ícone de classificação da etiqueta EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 6 și art. 12 (pictogramă de clasificare a etichetei EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 6 a čl. 12 (ikona hodnotenia štítka EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 6. člen in 12. člen (ikona ocene na nalepki EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, artikel 6 och artikel 12 (EPREL-etikettens klassificeringsikon)" }
         ]
       },
       "skos:broadMatch": { "@id": "gs1:referencedFile" }
@@ -484,7 +622,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 and Annex I (EPREL electronic label)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 and Annex I (EPREL electronic label)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 12 и приложение I (електронен етикет на EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 12 a příloha I (elektronický štítek EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 12 og bilag I (elektronisk EPREL-mærke)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 12 und Anhang I (elektronisches EPREL-Label)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 και παράρτημα I (ηλεκτρονική ετικέτα EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 12 y anexo I (etiqueta electrónica EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikkel 12 ja I lisa (EPREL-i elektrooniline märgis)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 12 artikla ja liite I (sähköinen EPREL-merkki)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 12 et annexe I (étiquette électronique EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 12 agus Iarscríbhinn I (lipéad leictreonach EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 12. i Prilog I. (elektronička oznaka EPREL)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 12. cikk és I. melléklet (EPREL elektronikus címke)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 12 e allegato I (etichetta elettronica EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 12 str. ir I priedas (EPREL elektroninė etiketė)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 12. pants un I pielikums (EPREL elektroniskais marķējums)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 12 u Anness I (tikketta elettronika EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 12 en bijlage I (elektronisch EPREL-etiket)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 12 i załącznik I (elektroniczna etykieta EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 12.º e anexo I (etiqueta eletrónica EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 12 și anexa I (etichetă electronică EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 a príloha I (elektronický štítok EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 12. člen in Priloga I (elektronska nalepka EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 12 och bilaga I (elektronisk EPREL-etikett)" }
         ]
       },
       "skos:broadMatch": { "@id": "gs1:referencedFile" }
@@ -551,7 +712,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4, Art. 12, and Annex I, point 1(e) (EPREL product information sheet)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4, Art. 12, and Annex I, point 1(e) (EPREL product information sheet)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 4, чл. 12 и приложение I, точка 1, буква д) (информационен лист за продукта в EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 4, čl. 12 a příloha I bod 1 písm. e) (informační list výrobku EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 4, art. 12 og bilag I, punkt 1, litra e) (EPREL-produktdatablad)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 4, Art. 12 und Anhang I Nummer 1 Buchstabe e (EPREL-Produktdatenblatt)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 4, άρθρο 12 και παράρτημα I σημείο 1 στοιχείο ε) (δελτίο πληροφοριών προϊόντος EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 4, art. 12 y anexo I, punto 1, letra e) (ficha de información del producto EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, art 4, art 12 ja I lisa punkti 1 alapunkt e (EPREL-i toote teabeleht)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 4 artikla, 12 artikla ja liitteen I 1 kohdan e alakohta (EPREL-tuoteseloste)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 4, art. 12 et annexe I, point 1, point e) (fiche d'information sur le produit EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airt. 4, Airt. 12 agus Iarscríbhinn I, pointe 1(e) (bileog fhaisnéise táirge EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 4., čl. 12. i Prilog I. točka 1. podtočka (e) (informacijski list proizvoda EPREL)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 4. cikk, 12. cikk és I. melléklet 1. pont e) alpont (EPREL termékismertető adatlap)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 4, art. 12 e allegato I, punto 1, lettera e) (scheda informativa del prodotto EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 4 str., 12 str. ir I priedo 1 punkto e papunktis (EPREL gaminio informacijos lapas)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 4. pants, 12. pants un I pielikuma 1. punkta e) apakšpunkts (EPREL ražojuma informācijas lapa)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 4, Art. 12 u Anness I, punt 1(e) (skeda informattiva dwar il-prodott EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 4, art. 12 en bijlage I, punt 1, onder e) (EPREL-productinformatieblad)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 4, art. 12 i załącznik I pkt 1 lit. e) (karta informacyjna produktu EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 4.º, art. 12.º e anexo I, ponto 1, alínea e) (ficha de informação do produto EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 4, art. 12 și anexa I punctul 1 litera (e) (fișă cu informații despre produs EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 4, čl. 12 a príloha I bod 1 písm. e) (informačný list výrobku EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 4. člen, 12. člen in Priloga I, točka 1(e) (informacijski list izdelka EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, artikel 4, artikel 12 och bilaga I punkt 1 e (EPREL-produktinformationsblad)" }
         ]
       },
       "skos:broadMatch": { "@id": "gs1:referencedFile" }
@@ -620,7 +804,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 and Annex I (EPREL public parameters)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 and Annex I (EPREL public parameters)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 12 и приложение I (публични параметри в EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 12 a příloha I (veřejné parametry EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 12 og bilag I (offentlige parametre i EPREL)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 12 und Anhang I (öffentliche EPREL-Parameter)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 και παράρτημα I (δημόσιες παράμετροι EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 12 y anexo I (parámetros públicos de EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikkel 12 ja I lisa (EPREL-i avalikud parameetrid)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 12 artikla ja liite I (EPREL:n julkiset parametrit)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 12 et annexe I (paramètres publics d'EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 12 agus Iarscríbhinn I (paraiméadair phoiblí EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 12. i Prilog I. (javni parametri EPREL-a)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 12. cikk és I. melléklet (nyilvános EPREL-paraméterek)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 12 e allegato I (parametri pubblici di EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 12 str. ir I priedas (EPREL viešieji parametrai)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 12. pants un I pielikums (EPREL publiskie parametri)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 12 u Anness I (parametri pubbliċi tal-EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 12 en bijlage I (openbare EPREL-parameters)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 12 i załącznik I (publiczne parametry EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 12.º e anexo I (parâmetros públicos do EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 12 și anexa I (parametri publici din EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 a príloha I (verejné parametre EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 12. člen in Priloga I (javni parametri EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 12 och bilaga I (offentliga parametrar i EPREL)" }
         ]
       },
       "skos:closeMatch": [
@@ -695,7 +902,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4(1) and Art. 12 (EPREL public parameters)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4(1) and Art. 12 (EPREL public parameters)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 4, параграф 1 и чл. 12 (публични параметри в EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 4 odst. 1 a čl. 12 (veřejné parametry EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 4, stk. 1, og art. 12 (offentlige parametre i EPREL)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 4 Abs. 1 und Art. 12 (öffentliche EPREL-Parameter)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 4 παρ. 1 και άρθρο 12 (δημόσιες παράμετροι EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 4, apartado 1, y art. 12 (parámetros públicos de EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikli 4 lõige 1 ja artikkel 12 (EPREL-i avalikud parameetrid)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 4 artiklan 1 kohta ja 12 artikla (EPREL:n julkiset parametrit)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 4, paragraphe 1, et art. 12 (paramètres publics d'EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 4(1) agus Airteagal 12 (paraiméadair phoiblí EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 4. st. 1. i čl. 12. (javni parametri EPREL-a)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 4. cikk (1) bekezdés és 12. cikk (nyilvános EPREL-paraméterek)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 4, paragrafo 1, e art. 12 (parametri pubblici di EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 4 str. 1 d. ir 12 str. (EPREL viešieji parametrai)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 4. panta 1. punkts un 12. pants (EPREL publiskie parametri)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 4(1) u Art. 12 (parametri pubbliċi tal-EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 4, lid 1, en art. 12 (openbare EPREL-parameters)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 4 ust. 1 i art. 12 (publiczne parametry EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 4.º, n.º 1, e art. 12.º (parâmetros públicos do EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 4 alin. (1) și art. 12 (parametri publici din EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 4 ods. 1 a čl. 12 (verejné parametre EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 1. odstavek 4. člena in 12. člen (javni parametri EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 4.1 och art. 12 (offentliga parametrar i EPREL)" }
         ]
       },
       "skos:relatedMatch": { "@id": "schema:releaseDate" }
@@ -765,7 +995,30 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4(4) and Art. 12 (EPREL public parameters)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4(4) and Art. 12 (EPREL public parameters)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 4, параграф 4 и чл. 12 (публични параметри в EPREL)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 4 odst. 4 a čl. 12 (veřejné parametry EPREL)" },
+          { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 4, stk. 4, og art. 12 (offentlige parametre i EPREL)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 4 Abs. 4 und Art. 12 (öffentliche EPREL-Parameter)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 4 παρ. 4 και άρθρο 12 (δημόσιες παράμετροι EPREL)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 4, apartado 4, y art. 12 (parámetros públicos de EPREL)" },
+          { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikli 4 lõige 4 ja artikkel 12 (EPREL-i avalikud parameetrid)" },
+          { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 4 artiklan 4 kohta ja 12 artikla (EPREL:n julkiset parametrit)" },
+          { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 4, paragraphe 4, et art. 12 (paramètres publics d'EPREL)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 4(4) agus Airteagal 12 (paraiméadair phoiblí EPREL)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 4. st. 4. i čl. 12. (javni parametri EPREL-a)" },
+          { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 4. cikk (4) bekezdés és 12. cikk (nyilvános EPREL-paraméterek)" },
+          { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 4, paragrafo 4, e art. 12 (parametri pubblici di EPREL)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 4 str. 4 d. ir 12 str. (EPREL viešieji parametrai)" },
+          { "@language": "lv", "@value": "Regula (ES) 2017/1369, 4. panta 4. punkts un 12. pants (EPREL publiskie parametri)" },
+          { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 4(4) u Art. 12 (parametri pubbliċi tal-EPREL)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 4, lid 4, en art. 12 (openbare EPREL-parameters)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 4 ust. 4 i art. 12 (publiczne parametry EPREL)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 4.º, n.º 4, e art. 12.º (parâmetros públicos do EPREL)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 4 alin. (4) și art. 12 (parametri publici din EPREL)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 4 ods. 4 a čl. 12 (verejné parametre EPREL)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 4. odstavek 4. člena in 12. člen (javni parametri EPREL)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 4.4 och art. 12 (offentliga parametrar i EPREL)" }
         ]
       },
       "skos:relatedMatch": { "@id": "schema:availabilityEnds" }

@@ -578,7 +578,30 @@
         "dcterms:source": {
           "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
           "rdfs:label": [
-            { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public contact details)" }
+            { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public contact details)" },
+            { "@language": "bg", "@value": "Регламент (ЕС) 2017/1369, чл. 12 (публични данни за контакт в EPREL)" },
+            { "@language": "cs", "@value": "Nařízení (EU) 2017/1369, čl. 12 (veřejné kontaktní údaje v EPREL)" },
+            { "@language": "da", "@value": "Forordning (EU) 2017/1369, art. 12 (offentlige kontaktoplysninger i EPREL)" },
+            { "@language": "de", "@value": "Verordnung (EU) 2017/1369, Art. 12 (öffentliche EPREL-Kontaktdaten)" },
+            { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (δημόσια στοιχεία επικοινωνίας EPREL)" },
+            { "@language": "es", "@value": "Reglamento (UE) 2017/1369, art. 12 (datos de contacto públicos de EPREL)" },
+            { "@language": "et", "@value": "Määrus (EL) 2017/1369, artikkel 12 (EPREL-i avalikud kontaktandmed)" },
+            { "@language": "fi", "@value": "Asetus (EU) 2017/1369, 12 artikla (EPREL:n julkiset yhteystiedot)" },
+            { "@language": "fr", "@value": "Règlement (UE) 2017/1369, art. 12 (coordonnées publiques d'EPREL)" },
+            { "@language": "ga", "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (sonraí teagmhála poiblí EPREL)" },
+            { "@language": "hr", "@value": "Uredba (EU) 2017/1369, čl. 12. (javni podaci za kontakt u EPREL-u)" },
+            { "@language": "hu", "@value": "(EU) 2017/1369 rendelet, 12. cikk (nyilvános EPREL-kapcsolattartási adatok)" },
+            { "@language": "it", "@value": "Regolamento (UE) 2017/1369, art. 12 (recapiti pubblici di EPREL)" },
+            { "@language": "lt", "@value": "Reglamentas (ES) 2017/1369, 12 str. (EPREL viešieji kontaktiniai duomenys)" },
+            { "@language": "lv", "@value": "Regula (ES) 2017/1369, 12. pants (EPREL publiskā kontaktinformācija)" },
+            { "@language": "mt", "@value": "Regolament (UE) 2017/1369, Art. 12 (dettalji ta' kuntatt pubbliċi tal-EPREL)" },
+            { "@language": "nl", "@value": "Verordening (EU) 2017/1369, art. 12 (openbare EPREL-contactgegevens)" },
+            { "@language": "pl", "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (publiczne dane kontaktowe EPREL)" },
+            { "@language": "pt", "@value": "Regulamento (UE) 2017/1369, art. 12.º (dados de contacto públicos do EPREL)" },
+            { "@language": "ro", "@value": "Regulamentul (UE) 2017/1369, art. 12 (date de contact publice din EPREL)" },
+            { "@language": "sk", "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (verejné kontaktné údaje v EPREL)" },
+            { "@language": "sl", "@value": "Uredba (EU) 2017/1369, 12. člen (javni kontaktni podatki EPREL)" },
+            { "@language": "sv", "@value": "Förordning (EU) 2017/1369, art. 12 (offentliga kontaktuppgifter i EPREL)" }
           ]
         },
         "skos:relatedMatch": { "@id": "schema:contactPoint" }
