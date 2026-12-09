@@ -7,6 +7,7 @@
     "dppk": "https://dpp-keystone.org/spec/{{VERSION}}/terms#",
     "dppk-epd": "https://dpp-keystone.org/spec/{{VERSION}}/terms/epd#",
     "dppk-eprel": "https://dpp-keystone.org/spec/{{VERSION}}/terms/eprel#",
+    "dppk-tyre": "https://dpp-keystone.org/spec/{{VERSION}}/terms/tyre#",
     "dcterms": "http://purl.org/dc/terms/",
     "unece": "https://vocabulary.uncefact.org/",
     "@base": "https://dpp-keystone.org/spec/{{VERSION}}/terms"
