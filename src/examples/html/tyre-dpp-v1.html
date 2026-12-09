@@ -12,11 +12,22 @@
     "@id": "https://dpp-keystone.org/spec/examples/html/tyre-dpp-v1.html",
     "name": "Keystone AllSeason Passenger Tyre 205/55 R17 95V XL",
     "description": "Fictional all-season passenger car radial tyre with severe snow (3PMSF) certification and self-sealing inner liner.",
+    "model": "KS-C1-2055517-95V",
     "brand": "Keystone",
     "gtin": "04012345001714",
     "image": [
       "/spec/examples/images/tyre.jpg"
     ],
+    "weight": {
+      "@type": "QuantitativeValue",
+      "value": 9.4,
+      "unitCode": "KGM"
+    },
+    "width": {
+      "@type": "QuantitativeValue",
+      "value": 205,
+      "unitCode": "MMT"
+    },
     "additionalProperty": [
       {
         "@type": "PropertyValue",
@@ -37,12 +48,159 @@
         "@type": "PropertyValue",
         "name": "DPP Content Specifications",
         "value": "urn:dpp-keystone:v3:sector:tyre"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Aspect Ratio",
+        "value": 55,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Rim Diameter",
+        "value": 17,
+        "unitText": "in"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Load Capacity Index (Single)",
+        "value": 95
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Speed Category Symbol",
+        "value": "V"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Load Capacity Indicator",
+        "value": "XL"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Fuel Efficiency Class",
+        "value": "B"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Wet Grip Class",
+        "value": "A"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre External Rolling Noise Class",
+        "value": "B"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Declared External Rolling Noise",
+        "value": 70,
+        "unitText": "dB(A)"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Severe Snow Tyre",
+        "value": true
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Ice Grip Tyre",
+        "value": false
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Mud and Snow (M+S) Tyre",
+        "value": true
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Original Equipment Marking",
+        "value": "OE-K1"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Unrestricted Mobility",
+        "value": "Self-sealing"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Intended Missions",
+        "value": "Regional, Winter"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Euro 7 Tyre Abrasion Class",
+        "value": "A"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Retreadable",
+        "value": false
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Recycled Share (Carbon black)",
+        "value": 18,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Pre-Consumer Recycled Share (Carbon black)",
+        "value": 3,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Post-Consumer Recycled Share (Carbon black)",
+        "value": 15,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Bio-Based Share (Carbon black)",
+        "value": 0,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Allocation Methodology (Carbon black)",
+        "value": "Mass balance (ISCC PLUS)"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Recycled Share (Elastomer compound)",
+        "value": 6.5,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Pre-Consumer Recycled Share (Elastomer compound)",
+        "value": 1.5,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Post-Consumer Recycled Share (Elastomer compound)",
+        "value": 5,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Bio-Based Share (Elastomer compound)",
+        "value": 12,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Allocation Methodology (Elastomer compound)",
+        "value": "Physical segregation"
       }
     ],
     "manufacturer": {
       "@type": "Organization",
       "name": "Keystone Tyre Manufacturing GmbH",
       "alternateName": "Keystone",
+      "url": "https://example.com/keystone-tyres",
       "email": "compliance@example.com",
       "telephone": "+49-511-555-0100",
       "globalLocationNumber": "4012345000018",
@@ -52,13 +210,28 @@
         "postalCode": "30165",
         "addressLocality": "Hannover",
         "addressCountry": "DE"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "name": "Keystone Technical Customer Support",
+        "email": "support@example.com",
+        "telephone": "+49-511-555-0199",
+        "url": "https://example.com/keystone-tyres/support"
       }
     },
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "HS Code",
-      "value": "4011.10.00"
-    },
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "HS Code",
+        "value": "4011.10.00"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Batch Number",
+        "value": "KS-2026-W10-042"
+      }
+    ],
     "productionDate": "2026-03-10",
     "instructionsForUse": {
       "@type": "DigitalDocument",
@@ -70,7 +243,84 @@
     "countryOfOrigin": {
       "@type": "Country",
       "name": "DE"
-    }
+    },
+    "serialNumber": "KS-2055517-2610-00084192",
+    "subjectOf": [
+      {
+        "@type": "DigitalDocument",
+        "name": "EU Declaration of Conformity - KS-C1-2055517-95V",
+        "url": "https://example.com/keystone-tyres/docs/doc-ks-c1-2055517.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "Tyre Safe Use and Storage Instructions",
+        "url": "https://example.com/keystone-tyres/docs/safe-use-c1.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "EU Tyre Label (Reg. (EU) 2020/740)",
+        "url": "https://example.com/eprel/labels/tyres/Label_9001234.svg",
+        "encodingFormat": "image/svg+xml"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "EPREL Product Information Sheet (EN)",
+        "url": "https://example.com/eprel/fiches/tyres/Fiche_9001234_EN.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "EPREL Fuel Efficiency Rating Icon (Class B)",
+        "url": "https://example.com/eprel/assets/images/label/thumbnails/tyres/B.svg",
+        "encodingFormat": "image/svg+xml"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "ISCC PLUS Mass Balance Certificate PDF",
+        "url": "https://example.com/certs/iscc/2026-00419.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "Verified Product EPD - Keystone AllSeason Passenger Tyre C1",
+        "url": "https://example.com/keystone-tyres/docs/epd-ks-c1-2055517.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      }
+    ],
+    "hasCertification": [
+      {
+        "@type": "Certification",
+        "name": "EPREL Registration",
+        "certificationIdentification": "9001234",
+        "url": "https://example.com/eprel/qr/9001234",
+        "issuedBy": {
+          "@type": "Organization",
+          "name": "European Product Registry for Energy Labelling (EPREL)"
+        },
+        "validFrom": "2026-02-01"
+      },
+      {
+        "@type": "Certification",
+        "name": "ISCC PLUS Circular Carbon Black Certificate",
+        "certificationIdentification": "ISCC-PLUS-CERT-DE-2026-00419",
+        "url": "https://example.com/certs/iscc/2026-00419",
+        "issuedBy": {
+          "@type": "Organization",
+          "name": "Keystone Example Certification Body GmbH"
+        },
+        "validFrom": "2026-01-01",
+        "expires": "2027-01-01"
+      }
+    ],
+    "category": "C1",
+    "size": "205/55 R17"
   }
 ]
 </script>

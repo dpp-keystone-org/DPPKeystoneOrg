@@ -10,13 +10,24 @@
     "@context": "http://schema.org",
     "@type": "Product",
     "@id": "https://dpp-keystone.org/spec/examples/html/tyre-c3-dpp-v1.html",
-    "name": "Keystone Nutzfahrzeugreifen 315/80 R22.5 156/150L",
+    "name": "Keystone Commercial Truck Tyre 315/80 R22.5 156/150L",
     "description": "Fictional Class C3 heavy-duty commercial truck steer and all-position radial tyre engineered for multiple retreading cycles.",
+    "model": "KS-C3-31580225-156L",
     "brand": "Keystone",
     "gtin": "08012345002256",
     "image": [
       "/spec/examples/images/tyre-c3.jpg"
     ],
+    "weight": {
+      "@type": "QuantitativeValue",
+      "value": 68.2,
+      "unitCode": "KGM"
+    },
+    "width": {
+      "@type": "QuantitativeValue",
+      "value": 315,
+      "unitCode": "MMT"
+    },
     "additionalProperty": [
       {
         "@type": "PropertyValue",
@@ -37,12 +48,184 @@
         "@type": "PropertyValue",
         "name": "DPP Content Specifications",
         "value": "urn:dpp-keystone:v3:sector:tyre"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Aspect Ratio",
+        "value": 80,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Rim Diameter",
+        "value": 22.5,
+        "unitText": "in"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Load Capacity Index (Single)",
+        "value": 156
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Load Capacity Index (Dual)",
+        "value": 150
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Speed Category Symbol",
+        "value": "L"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Additional Load Capacity Index (Single)",
+        "value": 154
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Additional Load Capacity Index (Dual)",
+        "value": 150
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Additional Speed Category Symbol",
+        "value": "M"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Load Capacity Indicator",
+        "value": "HD"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Fuel Efficiency Class",
+        "value": "B"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Wet Grip Class",
+        "value": "B"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre External Rolling Noise Class",
+        "value": "A"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Declared External Rolling Noise",
+        "value": 71,
+        "unitText": "dB(A)"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Severe Snow Tyre",
+        "value": true
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Ice Grip Tyre",
+        "value": false
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Mud and Snow (M+S) Tyre",
+        "value": true
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Production End Date",
+        "value": "2028-12-31"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Special Use",
+        "value": "Regional and mixed highway commercial service"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Axle Positions",
+        "value": "Steer, All-position"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Intended Missions",
+        "value": "Long-haul, Regional, On/off-road"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Euro 7 Tyre Abrasion Class",
+        "value": "B"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Retreadable",
+        "value": true
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Recycled Share (Steel cord)",
+        "value": 42,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Pre-Consumer Recycled Share (Steel cord)",
+        "value": 12,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Post-Consumer Recycled Share (Steel cord)",
+        "value": 30,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Bio-Based Share (Steel cord)",
+        "value": 0,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Allocation Methodology (Steel cord)",
+        "value": "Physical segregation"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Recycled Share (Natural and synthetic rubber)",
+        "value": 10,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Pre-Consumer Recycled Share (Natural and synthetic rubber)",
+        "value": 2,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Post-Consumer Recycled Share (Natural and synthetic rubber)",
+        "value": 8,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Bio-Based Share (Natural and synthetic rubber)",
+        "value": 34,
+        "unitText": "%"
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Tyre Allocation Methodology (Natural and synthetic rubber)",
+        "value": "Mass balance"
       }
     ],
     "manufacturer": {
       "@type": "Organization",
       "name": "Keystone Commercial Tyres S.p.A.",
       "alternateName": "Keystone",
+      "url": "https://example.com/keystone-commercial-tyres",
       "email": "homologation@example.com",
       "telephone": "+39-051-555-0200",
       "globalLocationNumber": "8012345000023",
@@ -52,19 +235,82 @@
         "postalCode": "40129",
         "addressLocality": "Bologna",
         "addressCountry": "IT"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "name": "Keystone Fleet Technical Desk",
+        "email": "fleet-care@example.com",
+        "telephone": "+39-051-555-0299",
+        "url": "https://example.com/keystone-commercial-tyres/support"
       }
     },
-    "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "HS Code",
-      "value": "4011.20.90"
-    },
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "HS Code",
+        "value": "4011.20.90"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Batch Number",
+        "value": "KS-2025-W38-117"
+      }
+    ],
     "productionDate": "2025-09-18",
     "countryOfOrigin": {
       "@type": "Country",
       "name": "IT"
     },
+    "serialNumber": "KS-31580225-2538-00019204",
+    "subjectOf": [
+      {
+        "@type": "DigitalDocument",
+        "name": "EU Declaration of Conformity - KS-C3-31580225-156L",
+        "url": "https://example.com/keystone-commercial-tyres/docs/doc-ks-c3-31580225.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "Heavy Commercial Tyre Safe Fitment and Regrooving Manual",
+        "url": "https://example.com/keystone-commercial-tyres/docs/safe-use-c3.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "EU Tyre Label (Reg. (EU) 2020/740)",
+        "url": "https://example.com/eprel/labels/tyres/Label_9005678.svg",
+        "encodingFormat": "image/svg+xml"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "EPREL Product Information Sheet (EN)",
+        "url": "https://example.com/eprel/fiches/tyres/Fiche_9005678_EN.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "EPREL Fuel Efficiency Rating Icon (Class B)",
+        "url": "https://example.com/eprel/assets/images/label/thumbnails/tyres/B.svg",
+        "encodingFormat": "image/svg+xml"
+      }
+    ],
     "hasCertification": [
+      {
+        "@type": "Certification",
+        "name": "EPREL Registration",
+        "certificationIdentification": "9005678",
+        "url": "https://example.com/eprel/qr/9005678",
+        "issuedBy": {
+          "@type": "Organization",
+          "name": "European Product Registry for Energy Labelling (EPREL)"
+        },
+        "validFrom": "2025-10-01",
+        "expires": "2029-12-31"
+      },
       {
         "@context": "http://schema.org",
         "@type": "Certification",
@@ -77,35 +323,37 @@
         "hasMeasurement": [
           {
             "@type": "PropertyValue",
-            "name": "gwp (a1)",
+            "name": "Global Warming Potential (a1)",
             "value": 210.4,
-            "unitText": "Unknown",
+            "unitText": "kg CO₂ eq",
             "propertyID": "gwp-a1"
           },
           {
             "@type": "PropertyValue",
-            "name": "gwp (a2)",
+            "name": "Global Warming Potential (a2)",
             "value": 18.2,
-            "unitText": "Unknown",
+            "unitText": "kg CO₂ eq",
             "propertyID": "gwp-a2"
           },
           {
             "@type": "PropertyValue",
-            "name": "gwp (a3)",
+            "name": "Global Warming Potential (a3)",
             "value": 85.6,
-            "unitText": "Unknown",
+            "unitText": "kg CO₂ eq",
             "propertyID": "gwp-a3"
           },
           {
             "@type": "PropertyValue",
-            "name": "gwp (total)",
+            "name": "Global Warming Potential (total)",
             "value": 314.2,
-            "unitText": "Unknown",
+            "unitText": "kg CO₂ eq",
             "propertyID": "gwp-total"
           }
         ]
       }
-    ]
+    ],
+    "category": "C3",
+    "size": "315/80 R22.5"
   }
 ]
 </script>

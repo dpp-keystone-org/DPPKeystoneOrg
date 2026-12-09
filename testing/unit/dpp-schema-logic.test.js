@@ -2,6 +2,7 @@
 import { transform, buildDictionary } from '../../dist/util/js/common/transformation/dpp-schema-logic.js';
 import { KEYSTONE_VERSION } from '../../src/lib/keystone-version.js';
 import * as jsonld from 'jsonld';
+import { parse as jsoncParse } from 'jsonc-parser';
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -680,6 +681,360 @@ describe('DPP Schema Logic (Unit)', () => {
         // 6. Apparel Size -> size or SizeSpecification
         // Assuming complex object maps to size property
         expect(product.size).toBeDefined();
+    });
+
+    // --- Step 9.3c: Recursive owl:imports Dictionary & Tyre Sector Schema.org Tests ---
+    const loadExampleDpp = async (filename) => {
+        const examplePath = path.resolve(__dirname, '../../src/examples', filename);
+        const raw = await fs.readFile(examplePath, 'utf-8');
+        const resolved = raw.replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION);
+        return jsoncParse(resolved, [], { allowComments: true, allowTrailingComma: true });
+    };
+
+    const loadBuiltOntology = async (filePath) => {
+        const raw = await fs.readFile(filePath, 'utf-8');
+        return JSON.parse(raw);
+    };
+
+    test('buildDictionary recursively follows Keystone owl:imports and resolves EPD & Tyre units', async () => {
+        const distOntologyEntry = path.resolve(
+            __dirname,
+            `../../dist/spec/ontology/${KEYSTONE_VERSION}/dpp-ontology.jsonld`
+        );
+        const dictionary = {};
+
+        await buildDictionary(
+            [distOntologyEntry],
+            loadBuiltOntology,
+            customDocumentLoader,
+            dictionary,
+            KEYSTONE_VERSION
+        );
+
+        const gwpIri = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/epd#gwp`;
+        expect(dictionary[gwpIri]).toBeDefined();
+        expect(dictionary[gwpIri].label).toBe('Global Warming Potential');
+        expect(dictionary[gwpIri].unit).toBe('kg CO₂ eq');
+        expect(dictionary[gwpIri].unit).not.toBe('Unknown');
+
+        const noiseIri = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#tyreDeclaredExternalRollingNoise`;
+        expect(dictionary[noiseIri]).toBeDefined();
+        expect(dictionary[noiseIri].unit).toBe('dB(A)');
+    });
+
+    test('buildDictionary ignores external non-Keystone and traversal owl:imports and handles missing optional imports gracefully', async () => {
+        const loadedPaths = [];
+        const mockStore = {
+            'http://mock/ontology/v3/dpp-ontology.jsonld': {
+                "@context": {
+                    "owl": "http://www.w3.org/2002/07/owl#",
+                    "dppk": `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`
+                },
+                "@id": `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/dpp-ontology.jsonld`,
+                "@type": "owl:Ontology",
+                "owl:imports": [
+                    { "@id": `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Sub.jsonld` },
+                    { "@id": "http://www.w3.org/2004/02/skos/core" },
+                    { "@id": `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/../escape.jsonld` },
+                    { "@id": `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/MissingOptional.jsonld` }
+                ]
+            },
+            'http://mock/ontology/v3/core/Sub.jsonld': {
+                "@context": {
+                    "dppk": `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    "dppk-unit": `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`,
+                    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+                },
+                "@graph": [
+                    {
+                        "@id": `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/epd#testMetric`,
+                        "dppk:unit": { "@id": "dppk-unit:TestUnit" },
+                        "rdfs:label": [{ "@value": "Test Metric", "@language": "en" }]
+                    },
+                    {
+                        "@id": "dppk-unit:TestUnit",
+                        "dppk:unitSymbol": "tu"
+                    }
+                ]
+            }
+        };
+
+        const spyLoader = async (targetPath) => {
+            loadedPaths.push(targetPath);
+            if (mockStore[targetPath]) return mockStore[targetPath];
+            throw new Error(`Not found: ${targetPath}`);
+        };
+
+        const dictionary = {};
+        await buildDictionary(
+            ['http://mock/ontology/v3/dpp-ontology.jsonld'],
+            spyLoader,
+            customDocumentLoader,
+            dictionary,
+            KEYSTONE_VERSION
+        );
+
+        expect(loadedPaths).toContain('http://mock/ontology/v3/core/Sub.jsonld');
+        expect(loadedPaths).not.toContain('http://www.w3.org/2004/02/skos/core');
+        expect(loadedPaths.some(p => p.includes('escape.jsonld'))).toBe(false);
+        expect(dictionary[`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/epd#testMetric`]).toEqual({
+            label: 'Test Metric',
+            unit: 'tu'
+        });
+    });
+
+    test('C1 Tyre example maps public Core/EPREL/Tyre fields, merges certifications, links EPD to subjectOf, and excludes non-public fields', async () => {
+        const tyreC1 = await loadExampleDpp('tyre-dpp-v1.json');
+        const dictionary = {};
+
+        const result = await transform(tyreC1, {
+            profile: 'schema.org',
+            documentLoader: customDocumentLoader,
+            version: KEYSTONE_VERSION
+        }, dictionary);
+
+        expect(result).toHaveLength(1);
+        const product = result[0];
+
+        // Direct schema:Product fields
+        expect(product['@type']).toBe('Product');
+        expect(product.name).toBe('Keystone AllSeason Passenger Tyre 205/55 R17 95V XL');
+        expect(product.model).toBe('KS-C1-2055517-95V');
+        expect(product.category).toBe('C1');
+        expect(product.size).toBe('205/55 R17');
+        expect(product.width).toEqual({ '@type': 'QuantitativeValue', value: 205, unitCode: 'MMT' });
+        expect(product.weight).toEqual({ '@type': 'QuantitativeValue', value: 9.4, unitCode: 'KGM' });
+        expect(product.serialNumber).toBe('KS-2055517-2610-00084192');
+        expect(product.productionDate).toBe('2026-03-10');
+
+        // Batch Number in identifier
+        const batchId = product.identifier?.find(i => i.propertyID === 'Batch Number');
+        expect(batchId).toBeDefined();
+        expect(batchId.value).toBe('KS-2026-W10-042');
+
+        // Manufacturer website (@id) & customerCareService ContactPoint
+        expect(product.manufacturer?.url).toBe('https://example.com/keystone-tyres');
+        expect(product.manufacturer?.contactPoint).toEqual({
+            '@type': 'ContactPoint',
+            contactType: 'customer service',
+            name: 'Keystone Technical Customer Support',
+            email: 'support@example.com',
+            telephone: '+49-511-555-0199',
+            url: 'https://example.com/keystone-tyres/support'
+        });
+
+        // Linked RelatedResource EPD -> subjectOf (NOT broken hasCertification)
+        expect(Array.isArray(product.subjectOf)).toBe(true);
+        const epdDoc = product.subjectOf.find(d => d.url === 'https://example.com/keystone-tyres/docs/epd-ks-c1-2055517.pdf');
+        expect(epdDoc).toEqual({
+            '@type': 'DigitalDocument',
+            name: 'Verified Product EPD - Keystone AllSeason Passenger Tyre C1',
+            url: 'https://example.com/keystone-tyres/docs/epd-ks-c1-2055517.pdf',
+            encodingFormat: 'application/pdf',
+            inLanguage: 'en'
+        });
+
+        // EPREL registration + material content certification BOTH present (merge, not overwrite)
+        expect(Array.isArray(product.hasCertification)).toBe(true);
+        expect(product.hasCertification.some(c => c.name === 'Environmental Product Declaration')).toBe(false);
+
+        const eprelCert = product.hasCertification.find(c => c.name === 'EPREL Registration');
+        expect(eprelCert).toEqual({
+            '@type': 'Certification',
+            name: 'EPREL Registration',
+            certificationIdentification: '9001234',
+            url: 'https://example.com/eprel/qr/9001234',
+            issuedBy: {
+                '@type': 'Organization',
+                name: 'European Product Registry for Energy Labelling (EPREL)'
+            },
+            validFrom: '2026-02-01'
+        });
+
+        const isccCert = product.hasCertification.find(c => c.certificationIdentification === 'ISCC-PLUS-CERT-DE-2026-00419');
+        expect(isccCert).toEqual({
+            '@type': 'Certification',
+            name: 'ISCC PLUS Circular Carbon Black Certificate',
+            certificationIdentification: 'ISCC-PLUS-CERT-DE-2026-00419',
+            url: 'https://example.com/certs/iscc/2026-00419',
+            issuedBy: {
+                '@type': 'Organization',
+                name: 'Keystone Example Certification Body GmbH'
+            },
+            validFrom: '2026-01-01',
+            expires: '2027-01-01'
+        });
+
+        // SubjectOf documents: EPREL label/PIS/icon, DoC, safeUseInstructions, cert PDF
+        const subjectUrls = product.subjectOf.map(d => d.url);
+        expect(subjectUrls).toContain('https://example.com/eprel/labels/tyres/Label_9001234.svg');
+        expect(subjectUrls).toContain('https://example.com/eprel/fiches/tyres/Fiche_9001234_EN.pdf');
+        expect(subjectUrls).toContain('https://example.com/eprel/assets/images/label/thumbnails/tyres/B.svg');
+        expect(subjectUrls).toContain('https://example.com/keystone-tyres/docs/doc-ks-c1-2055517.pdf');
+        expect(subjectUrls).toContain('https://example.com/keystone-tyres/docs/safe-use-c1.pdf');
+        expect(subjectUrls).toContain('https://example.com/certs/iscc/2026-00419.pdf');
+
+        // Public Tyre PropertyValues
+        const findProp = (name) => product.additionalProperty?.find(p => p.name === name);
+        expect(findProp('Tyre Aspect Ratio')).toEqual({ '@type': 'PropertyValue', name: 'Tyre Aspect Ratio', value: 55, unitText: '%' });
+        expect(findProp('Tyre Rim Diameter')).toEqual({ '@type': 'PropertyValue', name: 'Tyre Rim Diameter', value: 17, unitText: 'in' });
+        expect(findProp('Tyre Load Capacity Index (Single)')?.value).toBe(95);
+        expect(findProp('Tyre Speed Category Symbol')?.value).toBe('V');
+        expect(findProp('Tyre Load Capacity Indicator')?.value).toBe('XL');
+        expect(findProp('Tyre Fuel Efficiency Class')?.value).toBe('B');
+        expect(findProp('Tyre Wet Grip Class')?.value).toBe('A');
+        expect(findProp('Tyre External Rolling Noise Class')?.value).toBe('B');
+        expect(findProp('Tyre Declared External Rolling Noise')).toEqual({
+            '@type': 'PropertyValue',
+            name: 'Tyre Declared External Rolling Noise',
+            value: 70,
+            unitText: 'dB(A)'
+        });
+        expect(findProp('Severe Snow Tyre')?.value).toBe(true);
+        expect(findProp('Ice Grip Tyre')?.value).toBe(false);
+        expect(findProp('Mud and Snow (M+S) Tyre')?.value).toBe(true);
+        expect(findProp('Tyre Original Equipment Marking')?.value).toBe('OE-K1');
+        expect(findProp('Tyre Unrestricted Mobility')?.value).toBe('Self-sealing');
+        expect(findProp('Tyre Intended Missions')?.value).toBe('Regional, Winter');
+        expect(findProp('Euro 7 Tyre Abrasion Class')?.value).toBe('A');
+        expect(findProp('Tyre Retreadable')?.value).toBe(false);
+        expect(findProp('Tyre Recycled Share (Carbon black)')).toEqual({
+            '@type': 'PropertyValue',
+            name: 'Tyre Recycled Share (Carbon black)',
+            value: 18,
+            unitText: '%'
+        });
+        expect(findProp('Tyre Bio-Based Share (Elastomer compound)')).toEqual({
+            '@type': 'PropertyValue',
+            name: 'Tyre Bio-Based Share (Elastomer compound)',
+            value: 12,
+            unitText: '%'
+        });
+        expect(findProp('Tyre Allocation Methodology (Carbon black)')?.value).toBe('Mass balance (ISCC PLUS)');
+
+        // STRICT NEGATIVE ASSERTIONS: Zero LegitimateInterestOrAuthority / LegitimateInterest leakage
+        const serialized = JSON.stringify(product);
+        expect(serialized).not.toContain('0.88');                  // euro7AbrasionIndex
+        expect(serialized).not.toContain('24.5');                  // tyreSilicaContent
+        expect(serialized).not.toContain('Polyester');             // tyreReinforcementTextileClass
+        expect(serialized).not.toContain('Self-sealing butyl');    // tyreRecyclingHindrances
+        expect(serialized).not.toContain('Polyurethane acoustic'); // tyreRecyclingHindrances
+        expect(serialized).not.toContain('sealant-removal-guide'); // tyreRecyclingHindranceRemovalInstructions
+        expect(serialized).not.toContain('PlacedOnMarket');        // tyreLifecycleEvents
+        expect(serialized).not.toContain('eddsa-rdfc-2022');       // lifecycle event proof
+        expect(serialized).not.toContain('Natural Rubber');        // composition screening flags
+        expect(serialized).not.toContain('Bromobutyl');
+        expect(serialized).not.toContain('Chlorobutyl');
+        expect(serialized).not.toContain('Cadmium');
+    });
+
+    test('C3 Tyre example prefers English productName, merges structured EPD with EPREL, maps dual/fitment ratings, and excludes all restricted fields', async () => {
+        const tyreC3 = await loadExampleDpp('tyre-c3-dpp-v1.json');
+        const distOntologyEntry = path.resolve(
+            __dirname,
+            `../../dist/spec/ontology/${KEYSTONE_VERSION}/dpp-ontology.jsonld`
+        );
+        const dictionary = {};
+        await buildDictionary(
+            [distOntologyEntry],
+            loadBuiltOntology,
+            customDocumentLoader,
+            dictionary,
+            KEYSTONE_VERSION
+        );
+
+        const result = await transform(tyreC3, {
+            profile: 'schema.org',
+            documentLoader: customDocumentLoader,
+            version: KEYSTONE_VERSION
+        }, dictionary);
+
+        expect(result).toHaveLength(1);
+        const product = result[0];
+
+        // Localized productName prefers English over German
+        expect(product.name).toBe('Keystone Commercial Truck Tyre 315/80 R22.5 156/150L');
+        expect(product.name).not.toContain('Nutzfahrzeugreifen');
+
+        // Direct fields
+        expect(product.model).toBe('KS-C3-31580225-156L');
+        expect(product.category).toBe('C3');
+        expect(product.size).toBe('315/80 R22.5');
+        expect(product.width).toEqual({ '@type': 'QuantitativeValue', value: 315, unitCode: 'MMT' });
+        expect(product.weight).toEqual({ '@type': 'QuantitativeValue', value: 68.2, unitCode: 'KGM' });
+
+        // Structured EPD AND EPREL Registration BOTH present in hasCertification
+        expect(Array.isArray(product.hasCertification)).toBe(true);
+        const eprelCert = product.hasCertification.find(c => c.name === 'EPREL Registration');
+        const epdCert = product.hasCertification.find(c => c.name === 'Environmental Product Declaration');
+        expect(eprelCert).toBeDefined();
+        expect(eprelCert.certificationIdentification).toBe('9005678');
+        expect(eprelCert.validFrom).toBe('2025-10-01');
+        expect(eprelCert.expires).toBe('2029-12-31');
+
+        expect(epdCert).toBeDefined();
+        const gwpA1 = epdCert.hasMeasurement?.find(m => m.name === 'Global Warming Potential (a1)');
+        expect(gwpA1).toBeDefined();
+        expect(gwpA1.value).toBe(210.4);
+        expect(gwpA1.unitText).toBe('kg CO₂ eq');
+
+        // Dual & supplementary load/speed ratings and fitment enums
+        const findProp = (name) => product.additionalProperty?.find(p => p.name === name);
+        expect(findProp('Tyre Load Capacity Index (Single)')?.value).toBe(156);
+        expect(findProp('Tyre Load Capacity Index (Dual)')?.value).toBe(150);
+        expect(findProp('Tyre Speed Category Symbol')?.value).toBe('L');
+        expect(findProp('Tyre Additional Load Capacity Index (Single)')?.value).toBe(154);
+        expect(findProp('Tyre Additional Load Capacity Index (Dual)')?.value).toBe(150);
+        expect(findProp('Tyre Additional Speed Category Symbol')?.value).toBe('M');
+        expect(findProp('Tyre Axle Positions')?.value).toBe('Steer, All-position');
+        expect(findProp('Tyre Intended Missions')?.value).toBe('Long-haul, Regional, On/off-road');
+        expect(findProp('Tyre Production End Date')?.value).toBe('2028-12-31');
+        expect(findProp('Euro 7 Tyre Abrasion Class')?.value).toBe('B');
+        expect(findProp('Tyre Retreadable')?.value).toBe(true);
+
+        // STRICT NEGATIVE ASSERTIONS: Zero AuthorityOnly, LegitimateInterestOrAuthority, or LegitimateInterest leakage
+        const serialized = JSON.stringify(product);
+        // AuthorityOnly (Reg. (EU) 2020/740 Annex VII pt. 2)
+        expect(serialized).not.toContain('4.82');                      // rollingResistanceCoefficient
+        expect(serialized).not.toContain('1.28');                      // wetGripIndex
+        expect(serialized).not.toContain('70.6');                      // tyreMeasuredExternalRollingNoise
+        expect(serialized).not.toContain('1.19');                      // snowGripIndex
+        expect(serialized).not.toContain('KS-C3-31580225-156L-OEM');   // equivalentTyreTypeIdentifiers
+        expect(serialized).not.toContain('msa-vault');                 // testingProtocols / specificPrecautions / parameterCalculations
+        // LegitimateInterestOrAuthority
+        expect(serialized).not.toContain('0.94');                      // euro7AbrasionIndex
+        // LegitimateInterest
+        expect(serialized).not.toContain('610');                       // tyreBuffingRadius
+        expect(serialized).not.toContain('252');                       // tyreTreadWidth
+        expect(serialized).not.toContain('11.5');                      // tyreOptimalBuffingDepth
+        expect(serialized).not.toContain('All-steel radial');          // tyreReinforcementTextileClass
+        expect(serialized).not.toContain('9.8');                       // tyreSilicaContent
+        expect(serialized).not.toContain('RFID');                      // tyreRecyclingHindrances
+        expect(serialized).not.toContain('Retreaded');                 // tyreLifecycleState / tyreLifecycleEvents
+        expect(serialized).not.toContain('shearography');              // tyreLifecycleEvents notes
+        expect(serialized).not.toContain('eddsa-rdfc-2022');           // lifecycle proof
+
+        // Fallback test: productionDate falls back to tyreProductionStartDate, brand falls back to eprelSupplierOrTrademark,
+        // customerCareService falls back to additionalProperty when manufacturer is omitted, and @type inferred from contentSpecificationIds
+        const c3Fallback = await loadExampleDpp('tyre-c3-dpp-v1.json');
+        delete c3Fallback.manufacturingDate;
+        delete c3Fallback.brand;
+        delete c3Fallback.manufacturer;
+        delete c3Fallback['@type'];
+
+        const fallbackResult = await transform(c3Fallback, {
+            profile: 'schema.org',
+            documentLoader: customDocumentLoader,
+            version: KEYSTONE_VERSION
+        }, dictionary);
+
+        const fallbackProduct = fallbackResult[0];
+        expect(fallbackProduct['@type']).toBe('Product');
+        expect(fallbackProduct.productionDate).toBe('2025-09-01');
+        expect(fallbackProduct.brand).toBe('Keystone');
+        const careProp = fallbackProduct.additionalProperty?.find(p => p.name === 'Customer Care Service');
+        expect(careProp).toBeDefined();
+        expect(careProp.value).toContain('Keystone Fleet Technical Desk');
     });
 
 });

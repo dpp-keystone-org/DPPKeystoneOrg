@@ -27,25 +27,118 @@ const profiles = {
 };
 
 /**
+ * Extracts a safe relative ontology path from a Keystone owl:imports IRI.
+ * Accepts canonical and preview-branch URLs for the target version or {{VERSION}}.
+ * Rejects external URLs and path-traversal segments to preserve 100% offline execution.
+ * @param {string} importIri
+ * @param {string} [version]
+ * @returns {string|null}
+ */
+function resolveKeystoneImportRelPath(importIri, version) {
+    if (typeof importIri !== 'string') return null;
+
+    const normalized = importIri.replace(
+        /^https:\/\/dpp-keystone\.org\/preview\/(?:(?!\.\.)[A-Za-z0-9._/-])+\/spec\//,
+        'https://dpp-keystone.org/spec/'
+    );
+
+    const allowedPrefixes = ['https://dpp-keystone.org/spec/ontology/{{VERSION}}/'];
+    if (version) {
+        allowedPrefixes.unshift(`https://dpp-keystone.org/spec/ontology/${version}/`);
+    }
+
+    let relPath = null;
+    for (const prefix of allowedPrefixes) {
+        if (normalized.startsWith(prefix)) {
+            relPath = normalized.slice(prefix.length);
+            break;
+        }
+    }
+
+    if (!relPath) return null;
+    if (
+        relPath.includes('..') ||
+        relPath.startsWith('/') ||
+        relPath.includes('\\') ||
+        relPath.includes(':')
+    ) {
+        return null;
+    }
+
+    return relPath;
+}
+
+/**
  * Parses ontology files to build a dictionary of indicator metadata.
+ * Recursively follows local/Keystone owl:imports while ignoring external URIs.
  * This is a generic function that accepts a loader for environment-specific data fetching.
  * @param {string[]} ontologyPaths - An array of paths or URLs to ontology files.
  * @param {Function} loader - An async function that takes a path and returns the JSON content.
  * @param {Function} documentLoader - The JSON-LD document loader.
  * @param {object} dictionary - The dictionary object to populate.
+ * @param {string} [version] - The Keystone specification version (e.g., 'v3').
  */
 export async function buildDictionary(ontologyPaths, loader, documentLoader, dictionary, version) {
     if (Object.keys(dictionary).length > 0) return;
 
     const termsBase = `https://dpp-keystone.org/spec/${version}/terms#`;
-    
+    const unitBase = `https://dpp-keystone.org/spec/${version}/terms/unit#`;
+    const normalizeUnitId = (rawId) => {
+        if (typeof rawId === 'string' && rawId.startsWith('dppk-unit:')) {
+            return `${unitBase}${rawId.slice('dppk-unit:'.length)}`;
+        }
+        return rawId;
+    };
+
     const unitMap = {};
     const pendingUnits = [];
+    const visited = new Set();
+    const queue = [];
 
     for (const ontologyPath of ontologyPaths) {
-        const ontology = await loader(ontologyPath);
-        const expanded = await jsonld.expand(ontology, { documentLoader });
-        
+        if (typeof ontologyPath !== 'string') continue;
+        const lastSep = Math.max(ontologyPath.lastIndexOf('/'), ontologyPath.lastIndexOf('\\'));
+        const baseDir = lastSep >= 0 ? ontologyPath.slice(0, lastSep + 1) : '';
+        queue.push({ path: ontologyPath, baseDir, isImport: false });
+    }
+
+    while (queue.length > 0) {
+        const { path: currentPath, baseDir, isImport } = queue.shift();
+        if (visited.has(currentPath)) continue;
+        visited.add(currentPath);
+
+        let ontology;
+        try {
+            ontology = await loader(currentPath);
+        } catch (err) {
+            if (isImport) continue;
+            throw err;
+        }
+        if (!ontology || typeof ontology !== 'object') continue;
+
+        let expanded;
+        try {
+            expanded = await jsonld.expand(ontology, { documentLoader });
+        } catch (err) {
+            if (isImport) continue;
+            throw err;
+        }
+
+        const rawImports =
+            ontology['owl:imports'] ??
+            ontology['http://www.w3.org/2002/07/owl#imports'] ??
+            expanded[0]?.['http://www.w3.org/2002/07/owl#imports'];
+        const importList = Array.isArray(rawImports) ? rawImports : (rawImports ? [rawImports] : []);
+        for (const entry of importList) {
+            const importIri = typeof entry === 'string' ? entry : (entry?.['@id'] || entry?.['@value']);
+            const relPath = resolveKeystoneImportRelPath(importIri, version);
+            if (!relPath) continue;
+            const resolvedPath = `${baseDir}${relPath}`;
+            if (!visited.has(resolvedPath)) {
+                queue.push({ path: resolvedPath, baseDir, isImport: true });
+            }
+        }
+
         const nodes = expanded[0]?.['@graph'] || expanded;
 
         nodes.forEach(node => {
@@ -55,7 +148,7 @@ export async function buildDictionary(ontologyPaths, loader, documentLoader, dic
             // Extract unitSymbol if this is a Unit node
             const unitSymbolArr = node[`${termsBase}unitSymbol`];
             if (unitSymbolArr && unitSymbolArr[0] && unitSymbolArr[0]['@value'] !== undefined) {
-                unitMap[id] = unitSymbolArr[0]['@value'];
+                unitMap[normalizeUnitId(id)] = unitSymbolArr[0]['@value'];
             }
 
             const unitArr = node[`${termsBase}unit`];
@@ -70,7 +163,7 @@ export async function buildDictionary(ontologyPaths, loader, documentLoader, dic
                 let unitStr = unitArr[0]['@value'];
                 let unitId = null;
                 if (unitStr === undefined && unitArr[0]['@id']) {
-                    unitId = unitArr[0]['@id'];
+                    unitId = normalizeUnitId(unitArr[0]['@id']);
                     if (unitMap[unitId]) {
                         unitStr = unitMap[unitId];
                     } else {
@@ -119,7 +212,8 @@ export async function transform(dpp, options, dictionary) {
         [getSectorSpecId('battery-industrial', version)]: `${termsBase}BatteryProduct`,
         'draft_electronics_specification_id': `${termsBase}ElectronicDevice`,
         'draft_textile_espr_specification_id': `${termsBase}TextileProduct`,
-        'draft_iron_and_steel_specification_id': `${termsBase}IronSteelProduct`
+        'draft_iron_and_steel_specification_id': `${termsBase}IronSteelProduct`,
+        [getSectorSpecId('tyre', version)]: `https://dpp-keystone.org/spec/${version}/terms/tyre#Tyre`
     };
     const DPP_BASE_TYPE = `${termsBase}DigitalProductPassport`;
 
