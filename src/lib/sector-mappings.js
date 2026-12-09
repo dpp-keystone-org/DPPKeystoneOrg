@@ -9,6 +9,7 @@ export const SECTOR_DISPLAY_NAMES = {
     'electronics': 'Electronics',
     'iron-steel': 'Iron or Steel',
     'textile': 'Textile',
+    'tyre': 'Tyre',
     'packaging': 'Packaging',
     'general-product': 'General Product Information'
 };
@@ -22,6 +23,7 @@ export const SECTOR_CONTEXT_MAP = {
     'electronics': 'dpp-electronics.context.jsonld',
     'iron-steel': 'dpp-iron-steel.context.jsonld',
     'textile': 'dpp-textile.context.jsonld',
+    'tyre': 'dpp-tyre.context.jsonld',
     'packaging': 'dpp-packaging.context.jsonld',
     'dpp': 'dpp-core.context.jsonld',
     'general-product': 'dpp-general-product.context.jsonld'
@@ -36,6 +38,7 @@ export const SECTOR_ONTOLOGY_MAP = {
     'electronics': 'sectors/Electronics.jsonld',
     'iron-steel': 'sectors/IronSteel.jsonld',
     'textile': 'sectors/Textile.jsonld',
+    'tyre': 'sectors/Tyre.jsonld',
     'dpp': 'dpp-ontology.jsonld',
     'general-product': 'core/Product.jsonld',
     'packaging': 'core/Compliance.jsonld'
@@ -50,6 +53,7 @@ export const SECTOR_SCHEMA_MAP = {
     'electronics': 'sector/electronics.schema.json',
     'iron-steel': 'sector/iron-steel.schema.json',
     'textile': 'sector/textile.schema.json',
+    'tyre': 'sector/tyre.schema.json',
     'packaging': 'sector/packaging.schema.json'
 };
 
@@ -62,13 +66,15 @@ export const SPEC_URL_TO_SECTOR_MAP = {
     'draft_construction_specification_id': 'construction',
     'draft_electronics_specification_id': 'electronics',
     'draft_iron_and_steel_specification_id': 'iron-steel',
-    'draft_textile_espr_specification_id': 'textile'
+    'draft_textile_espr_specification_id': 'textile',
+    [getSectorSpecId('tyre')]: 'tyre'
 };
 
 // Common schemas that should always be loaded for $ref resolution in the browser validator
 export const COMMON_SCHEMAS = [
     'shared/dopc.schema.json',
     'shared/epd.schema.json',
+    'shared/eprel.schema.json',
     'shared/organization.schema.json',
     'shared/packaging.schema.json',
     'shared/postal-address.schema.json',
@@ -77,5 +83,6 @@ export const COMMON_SCHEMAS = [
     'shared/general-product.schema.json',
     'shared/component.schema.json',
     'shared/mtc.schema.json',
-    'shared/certification.schema.json'
+    'shared/certification.schema.json',
+    'shared/signature.schema.json'
 ];

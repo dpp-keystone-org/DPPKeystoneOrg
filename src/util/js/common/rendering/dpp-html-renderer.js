@@ -336,6 +336,31 @@ function renderValue(key, value, ontologyMap = null, language = 'en', depth = 0)
     return `<div class="dpp-field"><span class="dpp-label">${displayLabel}:</span> (Unknown Type)</div>`;
 }
 
+function resolveLocalizedString(value, safeLanguage) {
+    if (typeof value === 'string') {
+        return value;
+    }
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+        const baseLang = safeLanguage.includes('-') ? safeLanguage.split('-')[0] : null;
+        const candidates = [safeLanguage, ...(baseLang ? [baseLang] : []), 'en'];
+        for (const lang of candidates) {
+            if (
+                Object.prototype.hasOwnProperty.call(value, lang) &&
+                typeof value[lang] === 'string' &&
+                value[lang].trim() !== ''
+            ) {
+                return value[lang];
+            }
+        }
+        for (const key of Object.keys(value)) {
+            if (typeof value[key] === 'string' && value[key].trim() !== '') {
+                return value[key];
+            }
+        }
+    }
+    return '';
+}
+
 /**
  * Generates a complete HTML string for the product page.
  * @param {object} options
@@ -364,7 +389,8 @@ ${jsonLd.replace(/</g, '\\u003c')}
     // Prevent </style> breakout injection inside embedded stylesheet
     const cssContent = String(rawCssContent).replace(/<\/style/gi, '<\\/style');
 
-    const productName = escapeHtml(dppData.productName || "Untitled Product");
+    const rawProductName = resolveLocalizedString(dppData.productName, safeLanguage);
+    const productName = escapeHtml(rawProductName || "Untitled Product");
     const uniqueId = escapeHtml(dppData.uniqueProductIdentifier || dppData.id || "N/A");
 
     // Extract & sanitize Images
@@ -372,7 +398,7 @@ ${jsonLd.replace(/</g, '\\u003c')}
     if (dppData.image && Array.isArray(dppData.image)) {
         images = dppData.image.filter(img => img && img.url).map(img => ({
             url: sanitizeUrl(img.url),
-            title: escapeHtml(img.resourceTitle || img.name || dppData.productName || "Product Image")
+            title: escapeHtml(img.resourceTitle || img.name || rawProductName || "Product Image")
         })).filter(img => img.url.length > 0);
     }
 
@@ -466,6 +492,7 @@ ${jsonLd.replace(/</g, '\\u003c')}
     const model = dppData.model || "";
     if (brand && model) productTitle = `${brand} ${model}`;
     else if (model) productTitle = model;
+    else if (rawProductName) productTitle = rawProductName;
     const safeProductTitle = escapeHtml(productTitle);
 
     const heroHtml = `
