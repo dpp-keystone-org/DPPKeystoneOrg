@@ -1907,7 +1907,7 @@
           { "@language": "en", "@value": "SVHC" }
         ],
         "rdfs:comment": [
-          { "@language": "en", "@value": "Substance of Very High Concern identified under REACH (Regulation (EC) No 1907/2006)." }
+          { "@language": "en", "@value": "Substance of Very High Concern identified under Regulation (EC) No 1907/2006 (REACH)." }
         ]
     },
     {
@@ -1917,7 +1917,7 @@
           { "@language": "en", "@value": "CLP harmonised" }
         ],
         "rdfs:comment": [
-          { "@language": "en", "@value": "Substance with a harmonised hazard classification under the CLP Regulation (Regulation (EC) No 1272/2008) meeting ESPR substance-of-concern criteria." }
+          { "@language": "en", "@value": "Substance with a harmonised hazard classification under Regulation (EC) No 1272/2008 (CLP Regulation) meeting ESPR substance-of-concern criteria." }
         ]
     },
     {

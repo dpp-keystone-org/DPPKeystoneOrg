@@ -26,7 +26,7 @@
     { "@language": "en", "@value": "DPP Core Ontology - EPREL Registration and Labelling" }
   ],
   "dcterms:description": [
-    { "@language": "en", "@value": "Defines horizontal, cross-sector classes and properties for EU European Product Registry for Energy Labelling (EPREL) registrations, electronic energy/tyre labels, product information sheets, and on-market dates under Regulation (EU) 2017/1369." }
+    { "@language": "en", "@value": "Defines horizontal, cross-sector classes and properties for European Product Registry for Energy Labelling (EPREL) registrations, electronic energy/tyre labels, product information sheets, and on-market dates under Regulation (EU) 2017/1369." }
   ],
   "dcterms:source": {
     "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
@@ -42,7 +42,7 @@
         { "@language": "en", "@value": "EPREL Registration" }
       ],
       "rdfs:comment": [
-        { "@language": "en", "@value": "A product model's official registration and regulatory label declaration in the EU European Product Registry for Energy Labelling (EPREL), modelled as a specialisation of Certification (including supplier self-declaration roles) to align with schema:Certification." }
+        { "@language": "en", "@value": "A product model's official registration and regulatory label declaration in the European Product Registry for Energy Labelling (EPREL), modelled as a specialisation of Certification (including supplier self-declaration roles) to align with schema:Certification." }
       ],
       "rdfs:subClassOf": { "@id": "dppk:Certification" },
       "dcterms:source": {
@@ -63,7 +63,7 @@
         { "@language": "en", "@value": "EPREL Registration" }
       ],
       "rdfs:comment": [
-        { "@language": "en", "@value": "Relates a product to its official registration and label declaration in the EU European Product Registry for Energy Labelling (EPREL)." }
+        { "@language": "en", "@value": "Relates a product to its official registration and label declaration in the European Product Registry for Energy Labelling (EPREL)." }
       ],
       "dppk:visibility": { "@id": "dppk:Public" },
       "rdfs:subPropertyOf": { "@id": "dppk:certifications" },
@@ -87,7 +87,7 @@
         { "@language": "en", "@value": "EPREL Registration Number" }
       ],
       "rdfs:comment": [
-        { "@language": "en", "@value": "Registration identifier assigned to a product model in the EU European Product Registry for Energy Labelling (EPREL)." }
+        { "@language": "en", "@value": "Registration identifier assigned to a product model in the European Product Registry for Energy Labelling (EPREL)." }
       ],
       "dppk:visibility": { "@id": "dppk:Public" },
       "rdfs:subPropertyOf": { "@id": "dppk:certificationId" },
