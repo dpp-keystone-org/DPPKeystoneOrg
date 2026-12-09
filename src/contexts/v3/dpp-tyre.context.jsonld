@@ -1,0 +1,425 @@
+{
+  "@context": [
+    "https://dpp-keystone.org/spec/contexts/{{VERSION}}/dpp-core.context.jsonld",
+    "https://dpp-keystone.org/spec/contexts/{{VERSION}}/dpp-eprel.context.jsonld",
+    "https://dpp-keystone.org/spec/contexts/{{VERSION}}/dpp-signature.context.jsonld",
+    "https://dpp-keystone.org/spec/contexts/{{VERSION}}/dpp-epd.context.jsonld",
+    {
+      "dppk": "https://dpp-keystone.org/spec/{{VERSION}}/terms#",
+      "dppk-tyre": "https://dpp-keystone.org/spec/{{VERSION}}/terms/tyre#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+      // ==================================================================
+      // 1. Classes & Core Tyre Identification
+      // ==================================================================
+      "Tyre": "dppk-tyre:Tyre",
+      "TyreMaterialContentDeclaration": "dppk-tyre:TyreMaterialContentDeclaration",
+      "TyreRecyclingHindrance": "dppk-tyre:TyreRecyclingHindrance",
+      "TyreLifecycleEvent": "dppk-tyre:TyreLifecycleEvent",
+
+      "tyreTypeIdentifier": "dppk-tyre:tyreTypeIdentifier",
+      "tyreClass": {
+        "@id": "dppk-tyre:tyreClass",
+        "@type": "@vocab",
+        "@context": {
+          "C1": "dppk-tyre:TyreClassC1",
+          "C2": "dppk-tyre:TyreClassC2",
+          "C3": "dppk-tyre:TyreClassC3"
+        }
+      },
+
+      // ==================================================================
+      // 2. Dimensions, Service Description & Load / Speed Ratings
+      // ==================================================================
+      "tyreSizeDesignation": "dppk-tyre:tyreSizeDesignation",
+      "tyreSectionWidth": {
+        "@id": "dppk-tyre:tyreSectionWidth",
+        "@type": "xsd:integer"
+      },
+      "tyreAspectRatio": {
+        "@id": "dppk-tyre:tyreAspectRatio",
+        "@type": "xsd:integer"
+      },
+      "tyreRimDiameter": {
+        "@id": "dppk-tyre:tyreRimDiameter",
+        "@type": "xsd:double"
+      },
+      "tyreLoadCapacityIndexSingle": {
+        "@id": "dppk-tyre:tyreLoadCapacityIndexSingle",
+        "@type": "xsd:integer"
+      },
+      "tyreLoadCapacityIndexDual": {
+        "@id": "dppk-tyre:tyreLoadCapacityIndexDual",
+        "@type": "xsd:integer"
+      },
+      "tyreSpeedCategorySymbol": "dppk-tyre:tyreSpeedCategorySymbol",
+      "tyreAdditionalLoadCapacityIndexSingle": {
+        "@id": "dppk-tyre:tyreAdditionalLoadCapacityIndexSingle",
+        "@type": "xsd:integer"
+      },
+      "tyreAdditionalLoadCapacityIndexDual": {
+        "@id": "dppk-tyre:tyreAdditionalLoadCapacityIndexDual",
+        "@type": "xsd:integer"
+      },
+      "tyreAdditionalSpeedCategorySymbol": "dppk-tyre:tyreAdditionalSpeedCategorySymbol",
+      "tyreLoadCapacityIndicator": "dppk-tyre:tyreLoadCapacityIndicator",
+
+      // ==================================================================
+      // 3. EU Tyre Label Performance & Winter / Traction Capabilities
+      // ==================================================================
+      "tyreFuelEfficiencyClass": {
+        "@id": "dppk-tyre:tyreFuelEfficiencyClass",
+        "@type": "@vocab",
+        "@context": {
+          "A": "dppk-tyre:TyreLabelGradeA",
+          "B": "dppk-tyre:TyreLabelGradeB",
+          "C": "dppk-tyre:TyreLabelGradeC",
+          "D": "dppk-tyre:TyreLabelGradeD",
+          "E": "dppk-tyre:TyreLabelGradeE"
+        }
+      },
+      "tyreWetGripClass": {
+        "@id": "dppk-tyre:tyreWetGripClass",
+        "@type": "@vocab",
+        "@context": {
+          "A": "dppk-tyre:TyreLabelGradeA",
+          "B": "dppk-tyre:TyreLabelGradeB",
+          "C": "dppk-tyre:TyreLabelGradeC",
+          "D": "dppk-tyre:TyreLabelGradeD",
+          "E": "dppk-tyre:TyreLabelGradeE"
+        }
+      },
+      "tyreExternalRollingNoiseClass": {
+        "@id": "dppk-tyre:tyreExternalRollingNoiseClass",
+        "@type": "@vocab",
+        "@context": {
+          "A": "dppk-tyre:TyreNoiseClassA",
+          "B": "dppk-tyre:TyreNoiseClassB",
+          "C": "dppk-tyre:TyreNoiseClassC"
+        }
+      },
+      "tyreDeclaredExternalRollingNoise": {
+        "@id": "dppk-tyre:tyreDeclaredExternalRollingNoise",
+        "@type": "xsd:integer"
+      },
+      "severeSnowTyre": {
+        "@id": "dppk-tyre:severeSnowTyre",
+        "@type": "xsd:boolean"
+      },
+      "iceGripTyre": {
+        "@id": "dppk-tyre:iceGripTyre",
+        "@type": "xsd:boolean"
+      },
+      "mudSnowTyre": {
+        "@id": "dppk-tyre:mudSnowTyre",
+        "@type": "xsd:boolean"
+      },
+
+      // ==================================================================
+      // 4. Tyre Production Window Dates
+      // ==================================================================
+      "tyreProductionStartDate": {
+        "@id": "dppk-tyre:tyreProductionStartDate",
+        "@type": "xsd:date"
+      },
+      "tyreProductionEndDate": {
+        "@id": "dppk-tyre:tyreProductionEndDate",
+        "@type": "xsd:date"
+      },
+
+      // ==================================================================
+      // 5. EPREL Complementary Usage & Fitment Details
+      // ==================================================================
+      "tyreSpecialUse": "dppk-tyre:tyreSpecialUse",
+      "tyreOriginalEquipmentMarking": "dppk-tyre:tyreOriginalEquipmentMarking",
+      "tyreUnrestrictedMobility": {
+        "@id": "dppk-tyre:tyreUnrestrictedMobility",
+        "@type": "@vocab",
+        "@context": {
+          "Run-flat": "dppk-tyre:TyreMobilityRunFlat",
+          "Extended mobility": "dppk-tyre:TyreMobilityExtended",
+          "Self-sealing": "dppk-tyre:TyreMobilitySelfSealing",
+          "Other": "dppk-tyre:TyreMobilityOther"
+        }
+      },
+      "tyreAxlePositions": {
+        "@id": "dppk-tyre:tyreAxlePositions",
+        "@type": "@vocab",
+        "@container": "@set",
+        "@context": {
+          "Steer": "dppk-tyre:TyreAxleSteer",
+          "Drive": "dppk-tyre:TyreAxleDrive",
+          "Trailer": "dppk-tyre:TyreAxleTrailer",
+          "All-position": "dppk-tyre:TyreAxleAllPosition"
+        }
+      },
+      "tyreIntendedMissions": {
+        "@id": "dppk-tyre:tyreIntendedMissions",
+        "@type": "@vocab",
+        "@container": "@set",
+        "@context": {
+          "Long-haul": "dppk-tyre:TyreMissionLongHaul",
+          "Regional": "dppk-tyre:TyreMissionRegional",
+          "Urban": "dppk-tyre:TyreMissionUrban",
+          "On/off-road": "dppk-tyre:TyreMissionOnOffRoad",
+          "Coach": "dppk-tyre:TyreMissionCoach",
+          "Winter": "dppk-tyre:TyreMissionWinter",
+          "Other": "dppk-tyre:TyreMissionOther"
+        }
+      },
+
+      // ==================================================================
+      // 6. Reg. (EU) 2020/740 Annex VII pt. 2 Compliance (Authority-Only)
+      // ==================================================================
+      "rollingResistanceCoefficient": {
+        "@id": "dppk-tyre:rollingResistanceCoefficient",
+        "@type": "xsd:double"
+      },
+      "wetGripIndex": {
+        "@id": "dppk-tyre:wetGripIndex",
+        "@type": "xsd:double"
+      },
+      "tyreMeasuredExternalRollingNoise": {
+        "@id": "dppk-tyre:tyreMeasuredExternalRollingNoise",
+        "@type": "xsd:double"
+      },
+      "snowGripIndex": {
+        "@id": "dppk-tyre:snowGripIndex",
+        "@type": "xsd:double"
+      },
+      "iceGripIndex": {
+        "@id": "dppk-tyre:iceGripIndex",
+        "@type": "xsd:double"
+      },
+      "equivalentTyreTypeIdentifiers": {
+        "@id": "dppk-tyre:equivalentTyreTypeIdentifiers",
+        "@container": "@set"
+      },
+      "tyreTestingProtocols": {
+        "@id": "dppk-tyre:tyreTestingProtocols",
+        "@container": "@set",
+        "@context": {
+          "@propagate": false,
+          "resourceTitle": "dppk:resourceTitle",
+          "contentType": "dppk:contentType",
+          "language": "dppk:language",
+          "url": {
+            "@id": "dppk:url",
+            "@type": "xsd:anyURI"
+          }
+        }
+      },
+      "tyreSpecificPrecautions": {
+        "@id": "dppk-tyre:tyreSpecificPrecautions",
+        "@context": {
+          "@propagate": false,
+          "resourceTitle": "dppk:resourceTitle",
+          "contentType": "dppk:contentType",
+          "language": "dppk:language",
+          "url": {
+            "@id": "dppk:url",
+            "@type": "xsd:anyURI"
+          }
+        }
+      },
+      "tyreParameterCalculations": {
+        "@id": "dppk-tyre:tyreParameterCalculations",
+        "@container": "@set",
+        "@context": {
+          "@propagate": false,
+          "resourceTitle": "dppk:resourceTitle",
+          "contentType": "dppk:contentType",
+          "language": "dppk:language",
+          "url": {
+            "@id": "dppk:url",
+            "@type": "xsd:anyURI"
+          }
+        }
+      },
+
+      // ==================================================================
+      // 7. Draft Euro 7 Tyre Abrasion
+      // ==================================================================
+      "euro7AbrasionClass": "dppk-tyre:euro7AbrasionClass",
+      "euro7AbrasionIndex": {
+        "@id": "dppk-tyre:euro7AbrasionIndex",
+        "@type": "xsd:double"
+      },
+
+      // ==================================================================
+      // 8. Draft ESPR Retreadability & Casing Geometry
+      // ==================================================================
+      "tyreRetreadable": {
+        "@id": "dppk-tyre:tyreRetreadable",
+        "@type": "xsd:boolean"
+      },
+      "tyreBuffingRadius": {
+        "@id": "dppk-tyre:tyreBuffingRadius",
+        "@type": "xsd:double"
+      },
+      "tyreTreadWidth": {
+        "@id": "dppk-tyre:tyreTreadWidth",
+        "@type": "xsd:double"
+      },
+      "tyreOptimalBuffingDepth": {
+        "@id": "dppk-tyre:tyreOptimalBuffingDepth",
+        "@type": "xsd:double"
+      },
+      "tyreReinforcementTextileClass": "dppk-tyre:tyreReinforcementTextileClass",
+
+      // ==================================================================
+      // 9. Draft ESPR End-of-Life Composition Screening Flags
+      // ==================================================================
+      "tyreNaturalRubberPresent": {
+        "@id": "dppk-tyre:tyreNaturalRubberPresent",
+        "@type": "xsd:boolean"
+      },
+      "tyreBromobutylRubberPresent": {
+        "@id": "dppk-tyre:tyreBromobutylRubberPresent",
+        "@type": "xsd:boolean"
+      },
+      "tyreChlorobutylRubberAbove5Percent": {
+        "@id": "dppk-tyre:tyreChlorobutylRubberAbove5Percent",
+        "@type": "xsd:boolean"
+      },
+      "tyreCadmiumLeadInZincOxide": {
+        "@id": "dppk-tyre:tyreCadmiumLeadInZincOxide",
+        "@type": "xsd:boolean"
+      },
+      "tyreSilicaContent": {
+        "@id": "dppk-tyre:tyreSilicaContent",
+        "@type": "xsd:double"
+      },
+
+      // ==================================================================
+      // 10. Draft ESPR Tyre Material Content Declarations
+      // ==================================================================
+      "tyreMaterialContents": {
+        "@id": "dppk-tyre:tyreMaterialContents",
+        "@container": "@set",
+        "@context": {
+          "@propagate": false,
+          "materialCategory": "dppk-tyre:tyreMaterialCategory",
+          "recycledShare": {
+            "@id": "dppk-tyre:tyreRecycledShare",
+            "@type": "xsd:double"
+          },
+          "preConsumerShare": {
+            "@id": "dppk-tyre:tyrePreConsumerShare",
+            "@type": "xsd:double"
+          },
+          "postConsumerShare": {
+            "@id": "dppk-tyre:tyrePostConsumerShare",
+            "@type": "xsd:double"
+          },
+          "bioBasedShare": {
+            "@id": "dppk-tyre:tyreBioBasedShare",
+            "@type": "xsd:double"
+          },
+          "allocationMethodology": "dppk-tyre:tyreAllocationMethodology",
+          "certification": {
+            "@id": "dppk-tyre:tyreMaterialContentCertification",
+            "@context": {
+              "@propagate": false,
+              "name": "dppk:certificationName",
+              "identifier": "dppk:certificationId",
+              "url": {
+                "@id": "dppk:certificationUrl",
+                "@type": "xsd:anyURI"
+              },
+              "certificationBodyName": "dppk:certificationBodyName",
+              "certificationBodyId": "dppk:certificationBodyId",
+              "certificationStartDate": {
+                "@id": "dppk:certificationStartDate",
+                "@type": "xsd:date"
+              },
+              "certificationEndDate": {
+                "@id": "dppk:certificationEndDate",
+                "@type": "xsd:date"
+              },
+              "certificationBodyRole": {
+                "@id": "dppk:certificationBodyRole",
+                "@type": "@vocab"
+              },
+              "document": {
+                "@id": "dppk:documents",
+                "@context": {
+                  "@propagate": false,
+                  "resourceTitle": "dppk:resourceTitle",
+                  "contentType": "dppk:contentType",
+                  "language": "dppk:language",
+                  "url": {
+                    "@id": "dppk:url",
+                    "@type": "xsd:anyURI"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+
+      // ==================================================================
+      // 11. Draft ESPR Tyre Recycling Hindrances
+      // ==================================================================
+      "tyreRecyclingHindrances": {
+        "@id": "dppk-tyre:tyreRecyclingHindrances",
+        "@container": "@set",
+        "@context": {
+          "@propagate": false,
+          "hindranceType": "dppk-tyre:tyreRecyclingHindranceType",
+          "present": {
+            "@id": "dppk-tyre:tyreRecyclingHindrancePresent",
+            "@type": "xsd:boolean"
+          },
+          "removalInstructions": {
+            "@id": "dppk-tyre:tyreRecyclingHindranceRemovalInstructions",
+            "@context": {
+              "@propagate": false,
+              "resourceTitle": "dppk:resourceTitle",
+              "contentType": "dppk:contentType",
+              "language": "dppk:language",
+              "url": {
+                "@id": "dppk:url",
+                "@type": "xsd:anyURI"
+              }
+            }
+          }
+        }
+      },
+
+      // ==================================================================
+      // 12. Draft ESPR Tyre Lifecycle Events
+      // ==================================================================
+      "tyreLifecycleState": "dppk-tyre:tyreLifecycleState",
+      "tyreLifecycleEvents": {
+        "@id": "dppk-tyre:tyreLifecycleEvents",
+        "@container": "@set",
+        "@context": {
+          "@propagate": false,
+          "eventKind": {
+            "@id": "dppk-tyre:tyreLifecycleEventKind",
+            "@type": "@vocab",
+            "@context": {
+              "Placed on market": "dppk-tyre:TyrePlacedOnMarket",
+              "Repaired": "dppk-tyre:TyreRepaired",
+              "Retreaded": "dppk-tyre:TyreRetreaded",
+              "Damaged": "dppk-tyre:TyreDamaged",
+              "End of life": "dppk-tyre:TyreEndOfLife"
+            }
+          },
+          "eventDate": {
+            "@id": "dppk-tyre:tyreLifecycleEventDate",
+            "@type": "xsd:dateTime"
+          },
+          "eventActor": {
+            "@id": "dppk-tyre:tyreLifecycleEventActor"
+          },
+          "resultingState": "dppk-tyre:tyreLifecycleEventResultingState",
+          "notes": "dppk-tyre:tyreLifecycleEventNotes"
+        }
+      }
+    }
+  ],
+  "@id": "https://dpp-keystone.org/spec/contexts/{{VERSION}}/dpp-tyre"
+}
