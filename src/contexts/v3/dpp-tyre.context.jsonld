@@ -412,9 +412,7 @@
             "@id": "dppk-tyre:tyreLifecycleEventDate",
             "@type": "xsd:dateTime"
           },
-          "eventActor": {
-            "@id": "dppk-tyre:tyreLifecycleEventActor"
-          },
+          "eventActor": { "@id": "dppk-tyre:tyreLifecycleEventActor" },
           "resultingState": "dppk-tyre:tyreLifecycleEventResultingState",
           "notes": "dppk-tyre:tyreLifecycleEventNotes"
         }
