@@ -2,8 +2,9 @@ import { parse as jsoncParse } from 'jsonc-parser';
 import { promises as fs } from 'fs';
 import { transform, buildDictionary } from '../common/transformation/dpp-schema-logic.js';
 
-// Version-keyed dictionary cache with memoization to avoid re-building on every call
+// Version-keyed dictionary cache with in-flight promise deduplication
 const dictionariesByVersion = new Map();
+const dictionaryPromisesByVersion = new Map();
 
 /**
  * Loader function for the server-side environment using fs.
@@ -37,7 +38,18 @@ export async function transformDpp(productDoc, options) {
         dictionary = {};
         dictionariesByVersion.set(cacheKey, dictionary);
     }
-    await buildDictionary(ontologyPaths, (p) => loader(p, version), documentLoader, dictionary, version);
+    if (Object.keys(dictionary).length === 0) {
+        let pending = dictionaryPromisesByVersion.get(cacheKey);
+        if (!pending) {
+            pending = buildDictionary(ontologyPaths, (p) => loader(p, version), documentLoader, dictionary, version)
+                .catch((err) => {
+                    dictionaryPromisesByVersion.delete(cacheKey);
+                    throw err;
+                });
+            dictionaryPromisesByVersion.set(cacheKey, pending);
+        }
+        await pending;
+    }
     
     return transform(productDoc, options, dictionary);
 }

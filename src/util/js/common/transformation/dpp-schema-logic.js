@@ -69,9 +69,75 @@ function resolveKeystoneImportRelPath(importIri, version) {
 }
 
 /**
+ * Builds a flat CURIE prefix map from a JSON-LD @context object or array.
+ * @param {object|Array|null} context
+ * @returns {Record<string, string>}
+ */
+function extractPrefixMap(context) {
+    const prefixes = {};
+    const merge = (ctx) => {
+        if (!ctx) return;
+        if (Array.isArray(ctx)) {
+            ctx.forEach(merge);
+            return;
+        }
+        if (typeof ctx === 'object') {
+            for (const [key, val] of Object.entries(ctx)) {
+                if (!key.startsWith('@') && typeof val === 'string' && /^(?:https?:\/\/|urn:)/i.test(val)) {
+                    prefixes[key] = val;
+                }
+            }
+        }
+    };
+    merge(context);
+    return prefixes;
+}
+
+/**
+ * Expands a CURIE or full IRI using a prefix map and optional @base.
+ * @param {string} term
+ * @param {Record<string, string>} prefixes
+ * @param {string} [base]
+ * @returns {string}
+ */
+function expandCompactIri(term, prefixes, base) {
+    if (typeof term !== 'string' || !term) return term;
+    if (/^(?:https?:\/\/|urn:)/i.test(term)) return term;
+    const colonIdx = term.indexOf(':');
+    if (colonIdx > 0) {
+        const prefix = term.slice(0, colonIdx);
+        if (Object.prototype.hasOwnProperty.call(prefixes, prefix)) {
+            return prefixes[prefix] + term.slice(colonIdx + 1);
+        }
+        return term;
+    }
+    if (base) return `${base}${term}`;
+    return term;
+}
+
+/**
+ * Extracts English (or fallback) label string from a compact or expanded rdfs:label value.
+ * @param {*} rawLabel
+ * @param {string} fallback
+ * @returns {string}
+ */
+function extractEnglishLabel(rawLabel, fallback) {
+    if (!rawLabel) return fallback;
+    if (typeof rawLabel === 'string') return rawLabel;
+    const arr = Array.isArray(rawLabel) ? rawLabel : [rawLabel];
+    const en = arr.find(l => l && typeof l === 'object' && l['@language'] === 'en' && l['@value'] !== undefined);
+    if (en) return en['@value'];
+    const first = arr[0];
+    if (typeof first === 'string') return first;
+    if (first && typeof first === 'object' && first['@value'] !== undefined) return first['@value'];
+    return fallback;
+}
+
+/**
  * Parses ontology files to build a dictionary of indicator metadata.
  * Recursively follows local/Keystone owl:imports while ignoring external URIs.
- * This is a generic function that accepts a loader for environment-specific data fetching.
+ * Uses direct @context CURIE expansion on @graph ontologies to avoid expanding
+ * 24-language comments/sources via jsonld.expand during server cold starts.
  * @param {string[]} ontologyPaths - An array of paths or URLs to ontology files.
  * @param {Function} loader - An async function that takes a path and returns the JSON content.
  * @param {Function} documentLoader - The JSON-LD document loader.
@@ -102,6 +168,35 @@ export async function buildDictionary(ontologyPaths, loader, documentLoader, dic
         queue.push({ path: ontologyPath, baseDir, isImport: false });
     }
 
+    const recordUnitAndIndicator = (id, unitSymbolVal, unitEntry, rawLabel, prefixes, base) => {
+        if (!id) return;
+        if (unitSymbolVal !== undefined) {
+            unitMap[normalizeUnitId(id)] = unitSymbolVal;
+        }
+        if (unitEntry) {
+            const label = extractEnglishLabel(rawLabel, id);
+            let unitStr = typeof unitEntry === 'string' ? undefined : unitEntry['@value'];
+            let unitId = null;
+            if (unitStr === undefined) {
+                const rawUnitId = typeof unitEntry === 'string' ? unitEntry : unitEntry['@id'];
+                if (rawUnitId) {
+                    unitId = normalizeUnitId(prefixes ? expandCompactIri(rawUnitId, prefixes, base) : rawUnitId);
+                    if (unitMap[unitId]) {
+                        unitStr = unitMap[unitId];
+                    } else {
+                        pendingUnits.push({ id, unitId });
+                        const parts = unitId.split('#');
+                        unitStr = parts[parts.length - 1];
+                    }
+                }
+            }
+            dictionary[id] = {
+                unit: unitStr,
+                label: label
+            };
+        }
+    };
+
     while (queue.length > 0) {
         const { path: currentPath, baseDir, isImport } = queue.shift();
         if (visited.has(currentPath)) continue;
@@ -116,18 +211,9 @@ export async function buildDictionary(ontologyPaths, loader, documentLoader, dic
         }
         if (!ontology || typeof ontology !== 'object') continue;
 
-        let expanded;
-        try {
-            expanded = await jsonld.expand(ontology, { documentLoader });
-        } catch (err) {
-            if (isImport) continue;
-            throw err;
-        }
-
         const rawImports =
             ontology['owl:imports'] ??
-            ontology['http://www.w3.org/2002/07/owl#imports'] ??
-            expanded[0]?.['http://www.w3.org/2002/07/owl#imports'];
+            ontology['http://www.w3.org/2002/07/owl#imports'];
         const importList = Array.isArray(rawImports) ? rawImports : (rawImports ? [rawImports] : []);
         for (const entry of importList) {
             const importIri = typeof entry === 'string' ? entry : (entry?.['@id'] || entry?.['@value']);
@@ -139,46 +225,54 @@ export async function buildDictionary(ontologyPaths, loader, documentLoader, dic
             }
         }
 
-        const nodes = expanded[0]?.['@graph'] || expanded;
+        // Fast path: standard compact JSON-LD ontology with @graph (or header-only owl:imports file)
+        if (Array.isArray(ontology['@graph']) || importList.length > 0) {
+            const graphNodes = Array.isArray(ontology['@graph']) ? ontology['@graph'] : [];
+            if (graphNodes.length === 0) continue;
 
+            const prefixes = extractPrefixMap(ontology['@context']);
+            const base = typeof ontology['@context']?.['@base'] === 'string' ? ontology['@context']['@base'] : undefined;
+
+            for (const node of graphNodes) {
+                if (!node || typeof node !== 'object' || !node['@id']) continue;
+                const id = expandCompactIri(node['@id'], prefixes, base);
+
+                const rawUnitSymbol = node['dppk:unitSymbol'] ?? node[`${termsBase}unitSymbol`];
+                let unitSymbolVal;
+                if (typeof rawUnitSymbol === 'string') {
+                    unitSymbolVal = rawUnitSymbol;
+                } else if (Array.isArray(rawUnitSymbol) && rawUnitSymbol[0]) {
+                    unitSymbolVal = typeof rawUnitSymbol[0] === 'string' ? rawUnitSymbol[0] : rawUnitSymbol[0]['@value'];
+                } else if (rawUnitSymbol && typeof rawUnitSymbol === 'object') {
+                    unitSymbolVal = rawUnitSymbol['@value'];
+                }
+
+                const rawUnit = node['dppk:unit'] ?? node[`${termsBase}unit`];
+                const unitEntry = Array.isArray(rawUnit) ? rawUnit[0] : rawUnit;
+                const rawLabel = node['rdfs:label'] ?? node['http://www.w3.org/2000/01/rdf-schema#label'];
+
+                recordUnitAndIndicator(id, unitSymbolVal, unitEntry, rawLabel, prefixes, base);
+            }
+            continue;
+        }
+
+        // Fallback for non-@graph JSON-LD documents
+        let expanded;
+        try {
+            expanded = await jsonld.expand(ontology, { documentLoader });
+        } catch (err) {
+            if (isImport) continue;
+            throw err;
+        }
+
+        const nodes = expanded[0]?.['@graph'] || expanded;
         nodes.forEach(node => {
             const id = node['@id'];
-            if (!id) return;
-
-            // Extract unitSymbol if this is a Unit node
             const unitSymbolArr = node[`${termsBase}unitSymbol`];
-            if (unitSymbolArr && unitSymbolArr[0] && unitSymbolArr[0]['@value'] !== undefined) {
-                unitMap[normalizeUnitId(id)] = unitSymbolArr[0]['@value'];
-            }
-
+            const unitSymbolVal = unitSymbolArr?.[0]?.['@value'];
             const unitArr = node[`${termsBase}unit`];
             const labelArr = node['http://www.w3.org/2000/01/rdf-schema#label'];
-
-            if (unitArr) {
-                let label = id;
-                if (labelArr) {
-                    const en = labelArr.find(l => l['@language'] === 'en');
-                    label = en ? en['@value'] : (labelArr[0] ? labelArr[0]['@value'] : id);
-                }
-                let unitStr = unitArr[0]['@value'];
-                let unitId = null;
-                if (unitStr === undefined && unitArr[0]['@id']) {
-                    unitId = normalizeUnitId(unitArr[0]['@id']);
-                    if (unitMap[unitId]) {
-                        unitStr = unitMap[unitId];
-                    } else {
-                        pendingUnits.push({ id, unitId });
-                        // Fallback in case it's not found in unitMap later
-                        const parts = unitId.split('#');
-                        unitStr = parts[parts.length - 1];
-                    }
-                }
-                
-                dictionary[id] = {
-                    unit: unitStr,
-                    label: label
-                };
-            }
+            recordUnitAndIndicator(id, unitSymbolVal, unitArr?.[0], labelArr, null, null);
         });
     }
 

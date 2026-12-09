@@ -1,7 +1,8 @@
 import { transform, buildDictionary } from '../common/transformation/dpp-schema-logic.js';
 
-// Version-keyed dictionary cache with memoization to avoid re-building on every call
+// Version-keyed dictionary cache with in-flight promise deduplication
 const dictionariesByVersion = new Map();
+const dictionaryPromisesByVersion = new Map();
 
 /**
  * Loader function for the client-side environment using fetch.
@@ -34,9 +35,20 @@ export async function transformDpp(productDoc, options) {
         dictionary = {};
         dictionariesByVersion.set(cacheKey, dictionary);
     }
-    console.log("DPP Adapter Debug: Building dictionary with paths:", ontologyPaths);
-    await buildDictionary(ontologyPaths, loader, documentLoader, dictionary, version);
-    console.log("DPP Adapter Debug: Dictionary built. Transforming...");
+    if (Object.keys(dictionary).length === 0) {
+        let pending = dictionaryPromisesByVersion.get(cacheKey);
+        if (!pending) {
+            console.log("DPP Adapter Debug: Building dictionary with paths:", ontologyPaths);
+            pending = buildDictionary(ontologyPaths, loader, documentLoader, dictionary, version)
+                .catch((err) => {
+                    dictionaryPromisesByVersion.delete(cacheKey);
+                    throw err;
+                });
+            dictionaryPromisesByVersion.set(cacheKey, pending);
+        }
+        await pending;
+        console.log("DPP Adapter Debug: Dictionary built. Transforming...");
+    }
     
     return transform(productDoc, options, dictionary);
 }
