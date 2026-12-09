@@ -66,8 +66,11 @@ const schemaMapping = {
     'Electronics': ['electronics.schema.json'],
     'IronSteel': ['iron-steel.schema.json'],
     'Textile': ['textile.schema.json'],
+    'Tyre': ['tyre.schema.json'],
     'DoPC': ['dopc.schema.json'],
     'EPD': ['epd.schema.json'],
+    'EPREL': ['eprel.schema.json'],
+    'Signature': ['signature.schema.json'],
     'Organization': ['organization.schema.json', 'postal-address.schema.json'],
     'RelatedResource': ['related-resource.schema.json'],
     'MTC': ['mtc.schema.json'],
@@ -125,19 +128,29 @@ function generateShacl() {
         if (classIds.size === 0) continue;
 
 
+        const shapesContext = {
+            "sh": "http://www.w3.org/ns/shacl#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "dppk": (ontology['@context'] && ontology['@context']['dppk']) || `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+            "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+            "@vocab": "http://www.w3.org/ns/shacl#",
+            "node": { "@type": "@id" },
+            "path": { "@type": "@id" },
+            "targetClass": { "@type": "@id" },
+            "class": { "@type": "@id" },
+            "datatype": { "@type": "@id" }
+        };
+
+        if (ontology['@context'] && typeof ontology['@context'] === 'object') {
+            for (const [prefix, iri] of Object.entries(ontology['@context'])) {
+                if (prefix.startsWith('dppk-') && typeof iri === 'string') {
+                    shapesContext[prefix] = iri;
+                }
+            }
+        }
+
         const shapesGraph = {
-            "@context": {
-                "sh": "http://www.w3.org/ns/shacl#",
-                "xsd": "http://www.w3.org/2001/XMLSchema#",
-                "dppk": (ontology['@context'] && ontology['@context']['dppk']) || `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
-                "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-                "@vocab": "http://www.w3.org/ns/shacl#",
-                "node": { "@type": "@id" },
-                "path": { "@type": "@id" },
-                "targetClass": { "@type": "@id" },
-                "class": { "@type": "@id" },
-                "datatype": { "@type": "@id" }
-            },
+            "@context": shapesContext,
             "@id": `https://dpp-keystone.org${PREVIEW_CHUNK}/spec/validation/${KEYSTONE_VERSION}/shacl/${uriPath}`,
             "@type": "ShapesGraph",
             "@graph": []
@@ -196,7 +209,7 @@ function generateShacl() {
                                     "nodeKind": { "@id": "sh:BlankNodeOrIRI" }
                                 },
                                 {
-                                    "datatype": req.range
+                                    "datatype": targetClass
                                 }
                             ]
                         };

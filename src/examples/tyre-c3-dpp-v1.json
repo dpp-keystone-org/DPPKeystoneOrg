@@ -1,0 +1,325 @@
+// This is a source file. Do not edit the file in the `dist` directory.
+// Fictional Digital Product Passport for a Class C3 heavy-duty retreadable
+// commercial truck tyre, exercising dual/supplementary load & speed ratings,
+// axle/mission enums, authority-only Reg. (EU) 2020/740 Annex VII pt. 2
+// compliance fields, retreading geometry, structured EPD data, and a signed
+// retreading lifecycle event.
+{
+  "@context": "https://dpp-keystone.org/spec/contexts/{{VERSION}}/dpp-tyre.context.jsonld",
+  "@type": [
+    "DigitalProductPassport",
+    "Tyre"
+  ],
+
+  // --- Normative DPP Header ---
+  "digitalProductPassportId": "urn:uuid:7c31f0a8-2b94-4d6e-8120-5e9a4c7b3d12",
+  "uniqueProductIdentifier": "https://dpp-keystone.org/spec/examples/tyre-c3-dpp-v1.json",
+  "granularity": "Item",
+  "dppSchemaVersion": "v3.0",
+  "dppStatus": "Active",
+  "lastUpdate": "2026-11-12T14:30:00Z",
+  "economicOperatorId": "urn:gln:8012345000023",
+  "facilityId": "urn:gln:8012345000085",
+  "hsCode": "4011.20.90",
+  "contentSpecificationIds": [
+    "urn:dpp-keystone:{{VERSION}}:sector:tyre"
+  ],
+
+  // --- Core Product Identification & Traceability ---
+  "productName": {
+    "en": "VeloceTrans LongLine Pro 315/80 R22.5 156/150L",
+    "de": "VeloceTrans LongLine Pro 315/80 R22.5 156/150L"
+  },
+  "description": "Fictional Class C3 heavy-duty commercial truck steer and all-position radial tyre engineered for multiple retreading cycles.",
+  "brand": "VeloceTrans Tyres",
+  "gtin": "08012345002256",
+  "batchNumber": "VT-2025-W38-117",
+  "serialNumber": "VT-31580225-2538-00019204",
+  "countryOfOrigin": "IT",
+  "netWeight": 68.2,
+  "manufacturingDate": "2025-09-18",
+  "image": [
+    {
+      "resourceTitle": "VeloceTrans LongLine Pro 315/80 R22.5",
+      "url": "/spec/examples/images/tyre-c3.jpg",
+      "contentType": "image/jpeg"
+    }
+  ],
+
+  // --- Economic Operators & Customer Care ---
+  "manufacturer": {
+    "organizationName": "VeloceTrans Commercial Tyres S.p.A.",
+    "tradingName": "VeloceTrans Tyres",
+    "gln": "8012345000023",
+    "eori": "IT01234567890",
+    "address": {
+      "streetAddress": "Via dell'Industria Pneumatica 18",
+      "postalCode": "40129",
+      "addressLocality": "Bologna",
+      "addressCountry": "IT"
+    },
+    "email": "homologation@velocetrans-tyres.example",
+    "telephone": "+39-051-555-0200",
+    "website": "https://velocetrans-tyres.example"
+  },
+  "economicOperator": {
+    "organizationName": "VeloceTrans Commercial Tyres S.p.A.",
+    "gln": "8012345000023",
+    "email": "dpp@velocetrans-tyres.example",
+    "website": "https://velocetrans-tyres.example"
+  },
+  "importer": {
+    "organizationName": "AlpenFleet Commercial Distribution AG",
+    "eori": "AT99887766554",
+    "address": {
+      "streetAddress": "Transportstrasse 5",
+      "postalCode": "5020",
+      "addressLocality": "Salzburg",
+      "addressCountry": "AT"
+    },
+    "email": "imports@alpenfleet.example"
+  },
+  "customerCareService": {
+    "organizationName": "VeloceTrans Fleet Technical Desk",
+    "email": "fleet-care@velocetrans-tyres.example",
+    "telephone": "+39-051-555-0299",
+    "website": "https://fleet.velocetrans-tyres.example"
+  },
+
+  // --- EPREL Identification & Optional Registration Record ---
+  "eprelSupplierOrTrademark": "VeloceTrans Tyres",
+  "eprelRegistration": {
+    "registrationNumber": "9005678",
+    "productUrl": "https://eprel.ec.europa.eu/qr/9005678",
+    "labelIcon": {
+      "resourceTitle": "EPREL Fuel Efficiency Rating Icon (Class B)",
+      "url": "https://eprel.ec.europa.eu/assets/images/label/thumbnails/tyres/B.svg",
+      "contentType": "image/svg+xml"
+    },
+    "label": {
+      "resourceTitle": "EU Tyre Label (Reg. (EU) 2020/740)",
+      "url": "https://eprel.ec.europa.eu/labels/tyres/Label_9005678.svg",
+      "contentType": "image/svg+xml"
+    },
+    "productInformationSheet": {
+      "resourceTitle": "EPREL Product Information Sheet (EN)",
+      "url": "https://eprel.ec.europa.eu/fiches/tyres/Fiche_9005678_EN.pdf",
+      "contentType": "application/pdf",
+      "language": "en"
+    },
+    "onMarketStartDate": "2025-10-01",
+    "onMarketEndDate": "2029-12-31"
+  },
+
+  // --- Reg. (EU) 2020/740 Mandatory Tyre Identification, Dimensions & Label ---
+  "tyreTypeIdentifier": "VT-LLP-31580225-156L",
+  "tyreClass": "C3",
+  "tyreSizeDesignation": "315/80 R22.5",
+  "tyreSectionWidth": 315,
+  "tyreAspectRatio": 80,
+  "tyreRimDiameter": 22.5,
+  "tyreLoadCapacityIndexSingle": 156,
+  "tyreLoadCapacityIndexDual": 150,
+  "tyreSpeedCategorySymbol": "L",
+  "tyreAdditionalLoadCapacityIndexSingle": 154,
+  "tyreAdditionalLoadCapacityIndexDual": 150,
+  "tyreAdditionalSpeedCategorySymbol": "M",
+  "tyreLoadCapacityIndicator": "HD",
+  "tyreFuelEfficiencyClass": "B",
+  "tyreWetGripClass": "B",
+  "tyreExternalRollingNoiseClass": "A",
+  "tyreDeclaredExternalRollingNoise": 71,
+  "severeSnowTyre": true,
+  "iceGripTyre": false,
+  "mudSnowTyre": true,
+  "tyreProductionStartDate": "2025-09-01",
+  "tyreProductionEndDate": "2028-12-31",
+
+  // --- EPREL Complementary Usage & Fitment Details ---
+  "tyreSpecialUse": "Regional and mixed highway commercial service",
+  "tyreAxlePositions": [
+    "Steer",
+    "AllPosition"
+  ],
+  "tyreIntendedMissions": [
+    "LongHaul",
+    "Regional",
+    "OnAndOffRoad"
+  ],
+
+  // --- Reg. (EU) 2020/740 Annex VII pt. 2 Compliance (Authority-Only) ---
+  "rollingResistanceCoefficient": 4.82,
+  "wetGripIndex": 1.28,
+  "tyreMeasuredExternalRollingNoise": 70.6,
+  "snowGripIndex": 1.19,
+  "equivalentTyreTypeIdentifiers": [
+    "VT-LLP-31580225-156L-OEM"
+  ],
+  "tyreTestingProtocols": [
+    {
+      "resourceTitle": "UNECE R117 Annex 6 Rolling Resistance Laboratory Report",
+      "url": "https://msa-vault.velocetrans-tyres.example/9005678/rrc-protocol.pdf",
+      "contentType": "application/pdf",
+      "language": "en"
+    },
+    {
+      "resourceTitle": "UNECE R117 Annex 3, 5, and 7 Wet, Noise, and Snow Test Reports",
+      "url": "https://msa-vault.velocetrans-tyres.example/9005678/grip-noise-protocols.pdf",
+      "contentType": "application/pdf",
+      "language": "en"
+    }
+  ],
+  "tyreSpecificPrecautions": {
+    "resourceTitle": "Annex VII Point 2(d) Mounting and Test-Rig Compliance Precautions",
+    "url": "https://msa-vault.velocetrans-tyres.example/9005678/compliance-precautions.pdf",
+    "contentType": "application/pdf",
+    "language": "en"
+  },
+  "tyreParameterCalculations": [
+    {
+      "resourceTitle": "Annex V Alignment and Grading Calculation Sheet",
+      "url": "https://msa-vault.velocetrans-tyres.example/9005678/parameter-calculations.pdf",
+      "contentType": "application/pdf",
+      "language": "en"
+    }
+  ],
+
+  // --- Compliance, Safety & Structured EPD Data ---
+  "declarationOfConformity": {
+    "resourceTitle": "EU Declaration of Conformity - VT-LLP-31580225-156L",
+    "url": "https://velocetrans-tyres.example/docs/doc-vt-llp-31580225.pdf",
+    "contentType": "application/pdf",
+    "language": "en"
+  },
+  "safeUseInstructions": {
+    "resourceTitle": "Heavy Commercial Tyre Safe Fitment and Regrooving Manual",
+    "url": "https://velocetrans-tyres.example/docs/safe-use-c3.pdf",
+    "contentType": "application/pdf",
+    "language": "en"
+  },
+  "epd": {
+    "gwp": {
+      "a1": 210.4,
+      "a2": 18.2,
+      "a3": 85.6,
+      "total": 314.2
+    }
+  },
+
+  // --- Draft Euro 7 Tyre Abrasion ---
+  "euro7AbrasionClass": "B",
+  "euro7AbrasionIndex": 0.94,
+
+  // --- Draft ESPR Retreadability, Casing Geometry & Screening ---
+  "tyreRetreadable": true,
+  "tyreBuffingRadius": 610.0,
+  "tyreTreadWidth": 252.0,
+  "tyreOptimalBuffingDepth": 11.5,
+  "tyreReinforcementTextileClass": "All-steel radial carcass and belts",
+  "tyreNaturalRubberPresent": true,
+  "tyreBromobutylRubberPresent": true,
+  "tyreChlorobutylRubberAbove5Percent": false,
+  "tyreCadmiumLeadInZincOxide": false,
+  "tyreSilicaContent": 9.8,
+
+  // --- Draft ESPR Material Content Declarations ---
+  "tyreMaterialContents": [
+    {
+      "@type": "TyreMaterialContentDeclaration",
+      "materialCategory": "Steel cord",
+      "recycledShare": 42.0,
+      "preConsumerShare": 12.0,
+      "postConsumerShare": 30.0,
+      "bioBasedShare": 0.0,
+      "allocationMethodology": "Physical segregation"
+    },
+    {
+      "@type": "TyreMaterialContentDeclaration",
+      "materialCategory": "Natural and synthetic rubber",
+      "recycledShare": 10.0,
+      "preConsumerShare": 2.0,
+      "postConsumerShare": 8.0,
+      "bioBasedShare": 34.0,
+      "allocationMethodology": "Mass balance"
+    }
+  ],
+
+  // --- Draft ESPR Substances of Concern ---
+  "substancesOfConcern": [
+    {
+      "name": "Cobalt carboxylate adhesion promoter",
+      "casNumber": "13586-82-8",
+      "ecNumber": "237-015-9",
+      "locationInProduct": "Steel belt skim compound",
+      "category": "ClpHarmonised",
+      "concentration": 0.15,
+      "concentrationUnit": "% w/w",
+      "safeUseInstructions": {
+        "resourceTitle": "Belt Compound Processing Safety Note",
+        "url": "https://velocetrans-tyres.example/docs/soc-cobalt-safe-use.pdf",
+        "contentType": "application/pdf",
+        "language": "en"
+      }
+    }
+  ],
+
+  // --- Draft ESPR Recycling Hindrances ---
+  "tyreRecyclingHindrances": [
+    {
+      "@type": "TyreRecyclingHindrance",
+      "hindranceType": "Integrated RFID and TPMS battery sensor module",
+      "present": true,
+      "removalInstructions": {
+        "resourceTitle": "Casing Sensor Detachment Guide Before Retreading or Shredding",
+        "url": "https://velocetrans-tyres.example/docs/sensor-removal-c3.pdf",
+        "contentType": "application/pdf",
+        "language": "en"
+      }
+    }
+  ],
+
+  // --- Draft ESPR Lifecycle State & Signed Lifecycle Events ---
+  "tyreLifecycleState": "Retreaded",
+  "tyreLifecycleEvents": [
+    {
+      "@type": "TyreLifecycleEvent",
+      "eventKind": "PlacedOnMarket",
+      "eventDate": "2025-10-05T07:30:00Z",
+      "eventActor": {
+        "organizationName": "VeloceTrans Commercial Tyres S.p.A.",
+        "gln": "8012345000023"
+      },
+      "resultingState": "Active",
+      "notes": "First placement of new C3 tyre casing on the Union market."
+    },
+    {
+      "@type": "TyreLifecycleEvent",
+      "eventKind": "Retreaded",
+      "eventDate": "2026-11-10T16:15:00Z",
+      "eventActor": {
+        "organizationName": "EuroRetread Services GmbH",
+        "gln": "4098765000012",
+        "address": {
+          "streetAddress": "Werkstrasse 9",
+          "postalCode": "86153",
+          "addressLocality": "Augsburg",
+          "addressCountry": "DE"
+        }
+      },
+      "resultingState": "Retreaded",
+      "notes": "First hot-cure retread cycle completed after shearography casing inspection.",
+      "signatory": "Marco Bellini",
+      "signatoryPosition": "Retread Quality Manager",
+      "placeOfSignature": "Augsburg, Germany",
+      "dateOfSignature": "2026-11-10",
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-rdfc-2022",
+        "created": "2026-11-10T16:16:00Z",
+        "verificationMethod": "did:web:euroretread.example#retread-key-2",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z5K9mNpQrStUvWxYzEXAMPLEFICTIONALRETREADPROOFVALUE7aB8cD9eF"
+      }
+    }
+  ]
+}
