@@ -12,7 +12,10 @@
   },
   "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource.jsonld",
   "@type": "owl:Ontology",
-  "owl:imports": { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },
+  "owl:imports": [
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Visibility.jsonld" }
+  ],
   "owl:versionInfo": "{{VERSION}}",
   "dcterms:title": [
     { "@language": "en", "@value": "DPP Core Ontology - Related Resource" },
@@ -766,7 +769,7 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR — substances of concern)" }
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(d)" }
         ]
       },
       "skos:broadMatch": { "@id": "gs1:referencedFile" },

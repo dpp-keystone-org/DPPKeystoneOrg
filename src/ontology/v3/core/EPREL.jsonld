@@ -17,9 +17,7 @@
   "@type": "owl:Ontology",
   "owl:versionInfo": "{{VERSION}}",
   "owl:imports": [
-    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Header.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },
-    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Organization.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Compliance.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Visibility.jsonld" }
@@ -53,7 +51,7 @@
           { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)" }
         ]
       },
-      "skos:closeMatch": [
+      "skos:broadMatch": [
         { "@id": "schema:Certification" },
         { "@id": "gs1:CertificationDetails" }
       ]
@@ -77,8 +75,10 @@
           { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)" }
         ]
       },
-      "skos:closeMatch": { "@id": "schema:hasCertification" },
-      "skos:relatedMatch": { "@id": "gs1:certification" }
+      "skos:broadMatch": [
+        { "@id": "schema:hasCertification" },
+        { "@id": "gs1:certification" }
+      ]
     },
     {
       "@id": "dppk-eprel:eprelRegistrationNumber",
@@ -99,7 +99,10 @@
           { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)" }
         ]
       },
-      "skos:relatedMatch": { "@id": "schema:identifier" }
+      "skos:broadMatch": [
+        { "@id": "schema:certificationIdentification" },
+        { "@id": "gs1:certificationIdentification" }
+      ]
     },
     {
       "@id": "dppk-eprel:eprelProductUrl",
@@ -120,7 +123,7 @@
           { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public record and QR URL)" }
         ]
       },
-      "skos:relatedMatch": { "@id": "schema:url" }
+      "skos:broadMatch": { "@id": "schema:url" }
     },
     {
       "@id": "dppk-eprel:eprelLabelIcon",
@@ -180,7 +183,7 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4 and Art. 12 (EPREL product information sheet)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4, Art. 12, and Annex I, point 1(e) (EPREL product information sheet)" }
         ]
       },
       "skos:broadMatch": { "@id": "gs1:referencedFile" }
@@ -232,7 +235,7 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4(1) and Art. 12 (EPREL public parameters)" }
         ]
       },
       "skos:relatedMatch": { "@id": "schema:releaseDate" }
@@ -256,7 +259,7 @@
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
         "rdfs:label": [
-          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)" }
+          { "@language": "en", "@value": "Regulation (EU) 2017/1369, Art. 4(4) and Art. 12 (EPREL public parameters)" }
         ]
       },
       "skos:relatedMatch": { "@id": "schema:availabilityEnds" }

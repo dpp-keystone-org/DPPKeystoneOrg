@@ -67,11 +67,12 @@
     { "@language": "sv", "@value": "Definierar horisontella begrepp relaterade till dokument, certifieringar, farliga ämnen, ekodesign, förpackningar och produktionssteg." }
   ],
   "owl:versionInfo": "{{VERSION}}",
-  // Import Product and Organization ontologies as they are used in the domain/range of properties here.
+  // Import Product, Organization, RelatedResource, and Visibility ontologies as they are used in the domain/range/visibility of properties here.
   "owl:imports": [
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },
     { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Organization.jsonld" },
-    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource.jsonld" }
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Visibility.jsonld" }
   ],
 
   "@graph": [
@@ -1867,7 +1868,7 @@
         "dcterms:source": {
           "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
           "rdfs:label": [
-            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR)" }
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 44 and Annex V" }
           ]
         },
         "skos:broadMatch": { "@id": "gs1:referencedFile" },
@@ -1975,7 +1976,7 @@
         "dcterms:source": {
           "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
           "rdfs:label": [
-            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(c)" }
           ]
         },
         "skos:relatedMatch": { "@id": "schema:value" }
@@ -1996,7 +1997,7 @@
         "dcterms:source": {
           "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
           "rdfs:label": [
-            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(c)" }
           ]
         },
         "skos:relatedMatch": { "@id": "schema:maxValue" }
@@ -2016,10 +2017,10 @@
         "dcterms:source": {
           "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
           "rdfs:label": [
-            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(c)" }
           ]
         },
-        "skos:closeMatch": { "@id": "schema:unitText" }
+        "skos:broadMatch": { "@id": "schema:unitText" }
     },
     {
         "@id": "dppk:substanceConcentrationRange",
@@ -2036,7 +2037,7 @@
         "dcterms:source": {
           "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
           "rdfs:label": [
-            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(c)" }
           ]
         },
         "skos:relatedMatch": { "@id": "schema:additionalProperty" }

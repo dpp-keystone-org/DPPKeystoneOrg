@@ -909,7 +909,7 @@
         "dcterms:source": {
           "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
           "rdfs:label": [
-            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 2(27)" }
+            { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(a)" }
           ]
         },
         "skos:closeMatch": { "@id": "schema:alternateName" }
