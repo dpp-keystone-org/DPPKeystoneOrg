@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'path';
 import fs from 'fs';
-import { KEYSTONE_VERSION } from '../../../src/lib/keystone-version.js';
+import { KEYSTONE_VERSION, getSectorSpecId } from '../../../src/lib/keystone-version.js';
 
 test.describe('CSV DPP Adapter E2E', () => {
 
@@ -291,5 +291,209 @@ test.describe('CSV DPP Adapter E2E', () => {
         const firstDPP = dpps[0];
         expect(firstDPP['@context']).toContain(`https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-battery.context.jsonld`);
         expect(firstDPP).toHaveProperty('digitalProductPassportId');
+    });
+
+    test('Tyre sector CSV mapping, wire-enum validation, and batch export', async ({ page }) => {
+        const tyreSpecId = getSectorSpecId('tyre');
+        const consoleMessages = [];
+        page.on('console', msg => consoleMessages.push(msg.text()));
+
+        // Select Tyre sector and wait for tyre schema + ontology loading to finish
+        await page.getByLabel('Tyre').check();
+        await expect(async () => {
+            const startIdx = consoleMessages.findIndex(m => m.includes('Loading schemas for: dpp, general-product, tyre'));
+            expect(startIdx).toBeGreaterThanOrEqual(0);
+            expect(consoleMessages.slice(startIdx + 1).some(m => /Loaded \d+ unique fields\./.test(m))).toBe(true);
+        }).toPass({ timeout: 15000 });
+
+        // Phase 1: Upload CSV with invalid tyreClass enum value ("C9") to prove wire-enum preservation (C1, C2, C3)
+        const invalidEnumCsv = [
+            'tyreClass,tyreFuelEfficiencyClass',
+            'C9,B'
+        ].join('\n');
+
+        await page.locator('#csv-file-input').setInputFiles({
+            name: 'tyre-invalid-enum.csv',
+            mimeType: 'text/csv',
+            buffer: Buffer.from(invalidEnumCsv, 'utf-8')
+        });
+
+        await expect(page.locator('#file-name')).toHaveText('tyre-invalid-enum.csv');
+        const invalidTyreClassInput = page.locator('#mapping-tbody tr')
+            .filter({ has: page.getByText('tyreClass', { exact: true }) })
+            .locator('input.dpp-field-input');
+        await expect(invalidTyreClassInput).toBeVisible();
+        if ((await invalidTyreClassInput.inputValue()) !== 'tyreClass') {
+            await invalidTyreClassInput.fill('tyreClass');
+            await invalidTyreClassInput.blur();
+        }
+
+        await expect(page.locator('#show-errors-btn')).toBeVisible();
+        await page.locator('#show-errors-btn').click();
+
+        const errorModal = page.locator('.error-summary-modal');
+        await expect(errorModal).toBeVisible();
+        const modalErrorTexts = await errorModal.locator('li').allTextContents();
+        expect(modalErrorTexts.some(text =>
+            text.includes('tyreClass') &&
+            text.includes('C9') &&
+            text.includes('C1, C2, C3')
+        )).toBe(true);
+
+        await errorModal.locator('.modal-close-btn').click();
+        await expect(errorModal).toBeHidden();
+
+        // Phase 2: Upload valid 2-row CSV covering all required Core header + all 13 required Tyre fields
+        const headers = [
+            'digitalProductPassportId',
+            'uniqueProductIdentifier',
+            'granularity',
+            'dppSchemaVersion',
+            'dppStatus',
+            'lastUpdate',
+            'economicOperatorId',
+            'contentSpecificationIds',
+            'eprelSupplierOrTrademark',
+            'tyreTypeIdentifier',
+            'tyreClass',
+            'tyreSizeDesignation',
+            'tyreLoadCapacityIndexSingle',
+            'tyreSpeedCategorySymbol',
+            'tyreFuelEfficiencyClass',
+            'tyreWetGripClass',
+            'tyreExternalRollingNoiseClass',
+            'tyreDeclaredExternalRollingNoise',
+            'severeSnowTyre',
+            'iceGripTyre',
+            'tyreProductionStartDate'
+        ];
+
+        const validRows = [
+            [
+                'urn:uuid:a4b9c2d1-6e3f-48a2-9c51-7f1e2d3c4b5a',
+                'https://example.com/tyres/ks-c1-001',
+                'Item',
+                'v3.0',
+                'Active',
+                '2026-04-18T09:15:00Z',
+                'urn:gln:4012345000018',
+                tyreSpecId,
+                'Keystone',
+                'KS-C1-2055517-95V',
+                'C1',
+                '205/55 R17',
+                '95',
+                'V',
+                'B',
+                'A',
+                'B',
+                '70',
+                'true',
+                'false',
+                '2026-01-15'
+            ],
+            [
+                'urn:uuid:7c31f0a8-2b94-4d6e-8120-5e9a4c7b3d12',
+                'https://example.com/tyres/ks-c3-002',
+                'Item',
+                'v3.0',
+                'Active',
+                '2026-11-12T14:30:00Z',
+                'urn:gln:8012345000023',
+                tyreSpecId,
+                'Keystone',
+                'KS-C3-31580225-156L',
+                'C3',
+                '315/80 R22.5',
+                '156',
+                'L',
+                'A',
+                'B',
+                'A',
+                '71',
+                'true',
+                'false',
+                '2025-09-01'
+            ]
+        ];
+
+        const validTyreCsv = [headers.join(','), ...validRows.map(r => r.join(','))].join('\n');
+
+        await page.locator('#csv-file-input').setInputFiles({
+            name: 'tyre-products.csv',
+            mimeType: 'text/csv',
+            buffer: Buffer.from(validTyreCsv, 'utf-8')
+        });
+
+        await expect(page.locator('#file-name')).toHaveText('tyre-products.csv');
+        await expect(page.locator('#row-count')).toHaveText('2');
+        await expect(page.locator('#mapping-tbody tr')).toHaveCount(headers.length);
+
+        // Fill any column missed by the auto-mapper
+        for (const header of headers) {
+            const input = page.locator('#mapping-tbody tr')
+                .filter({ has: page.getByText(header, { exact: true }) })
+                .locator('input.dpp-field-input');
+            const currentVal = await input.inputValue();
+            if (!currentVal) {
+                const targetPath = header === 'contentSpecificationIds' ? 'contentSpecificationIds[0]' : header;
+                await input.fill(targetPath);
+                await input.blur();
+            }
+        }
+
+        // Verify zero validation errors (wire enums C1/C3/A/B validate cleanly)
+        try {
+            await expect(page.locator('#show-errors-btn')).toBeHidden({ timeout: 5000 });
+            await expect(page.locator('#generate-btn')).toBeVisible();
+        } catch (e) {
+            if (await page.locator('#show-errors-btn').isVisible()) {
+                await page.locator('#show-errors-btn').click();
+                const errors = await page.locator('.error-summary-modal ul').innerText();
+                throw new Error(`Tyre CSV validation errors remained:\n${errors}`);
+            }
+            throw e;
+        }
+
+        // Approve all review checkboxes and generate batch JSON download
+        await page.locator('#approve-all-btn').click();
+        await expect(page.locator('.review-checkbox:not(:checked)')).toHaveCount(0);
+        await expect(page.locator('#generate-btn')).toBeEnabled();
+
+        const downloadPromise = page.waitForEvent('download');
+        await page.locator('#generate-btn').click();
+        const download = await downloadPromise;
+
+        const dppPath = path.resolve(process.cwd(), 'tmp/tyre-dpp-output.json');
+        if (!fs.existsSync(path.dirname(dppPath))) {
+            fs.mkdirSync(path.dirname(dppPath), { recursive: true });
+        }
+        await download.saveAs(dppPath);
+
+        const dpps = JSON.parse(fs.readFileSync(dppPath, 'utf8'));
+        expect(Array.isArray(dpps)).toBe(true);
+        expect(dpps).toHaveLength(2);
+
+        const expectedTyreContext = `https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-tyre.context.jsonld`;
+
+        expect(dpps[0]['@context']).toContain(expectedTyreContext);
+        expect(dpps[0].tyreClass).toBe('C1');
+        expect(dpps[0].tyreFuelEfficiencyClass).toBe('B');
+        expect(dpps[0].tyreWetGripClass).toBe('A');
+        expect(dpps[0].tyreExternalRollingNoiseClass).toBe('B');
+        expect(dpps[0].tyreLoadCapacityIndexSingle).toBe(95);
+        expect(dpps[0].tyreDeclaredExternalRollingNoise).toBe(70);
+        expect(dpps[0].severeSnowTyre).toBe(true);
+        expect(dpps[0].iceGripTyre).toBe(false);
+        expect(dpps[0].contentSpecificationIds).toEqual([tyreSpecId]);
+
+        expect(dpps[1]['@context']).toContain(expectedTyreContext);
+        expect(dpps[1].tyreClass).toBe('C3');
+        expect(dpps[1].tyreFuelEfficiencyClass).toBe('A');
+        expect(dpps[1].tyreWetGripClass).toBe('B');
+        expect(dpps[1].tyreExternalRollingNoiseClass).toBe('A');
+        expect(dpps[1].tyreLoadCapacityIndexSingle).toBe(156);
+        expect(dpps[1].tyreDeclaredExternalRollingNoise).toBe(71);
+        expect(dpps[1].contentSpecificationIds).toEqual([tyreSpecId]);
     });
 });
