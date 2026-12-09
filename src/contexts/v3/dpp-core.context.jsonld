@@ -193,7 +193,7 @@
           "@type": "@vocab",
           "@context": {
             "SVHC": "dppk:SocCategorySvhc",
-            "CLP harmonised": "dppk:SocCategoryClpHarmonised",
+            "ClpHarmonised": "dppk:SocCategoryClpHarmonised",
             "POP": "dppk:SocCategoryPop",
             "Other": "dppk:SocCategoryOther"
           }

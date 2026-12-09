@@ -1046,7 +1046,7 @@
       "@id": "dppk-tyre:TyreMissionOnOffRoad",
       "@type": "dppk-tyre:TyreIntendedMissionValue",
       "rdfs:label": [
-        { "@language": "en", "@value": "On/off-road" }
+        { "@language": "en", "@value": "On- and off-road" }
       ],
       "rdfs:comment": [
         { "@language": "en", "@value": "Mixed paved highway and unpaved construction, forestry, or off-road service mission." }

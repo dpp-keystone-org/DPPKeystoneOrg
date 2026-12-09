@@ -136,9 +136,9 @@
         "@id": "dppk-tyre:tyreUnrestrictedMobility",
         "@type": "@vocab",
         "@context": {
-          "Run-flat": "dppk-tyre:TyreMobilityRunFlat",
-          "Extended mobility": "dppk-tyre:TyreMobilityExtended",
-          "Self-sealing": "dppk-tyre:TyreMobilitySelfSealing",
+          "RunFlat": "dppk-tyre:TyreMobilityRunFlat",
+          "ExtendedMobility": "dppk-tyre:TyreMobilityExtended",
+          "SelfSealing": "dppk-tyre:TyreMobilitySelfSealing",
           "Other": "dppk-tyre:TyreMobilityOther"
         }
       },
@@ -150,7 +150,7 @@
           "Steer": "dppk-tyre:TyreAxleSteer",
           "Drive": "dppk-tyre:TyreAxleDrive",
           "Trailer": "dppk-tyre:TyreAxleTrailer",
-          "All-position": "dppk-tyre:TyreAxleAllPosition"
+          "AllPosition": "dppk-tyre:TyreAxleAllPosition"
         }
       },
       "tyreIntendedMissions": {
@@ -158,10 +158,10 @@
         "@type": "@vocab",
         "@container": "@set",
         "@context": {
-          "Long-haul": "dppk-tyre:TyreMissionLongHaul",
+          "LongHaul": "dppk-tyre:TyreMissionLongHaul",
           "Regional": "dppk-tyre:TyreMissionRegional",
           "Urban": "dppk-tyre:TyreMissionUrban",
-          "On/off-road": "dppk-tyre:TyreMissionOnOffRoad",
+          "OnAndOffRoad": "dppk-tyre:TyreMissionOnOffRoad",
           "Coach": "dppk-tyre:TyreMissionCoach",
           "Winter": "dppk-tyre:TyreMissionWinter",
           "Other": "dppk-tyre:TyreMissionOther"
@@ -401,11 +401,11 @@
             "@id": "dppk-tyre:tyreLifecycleEventKind",
             "@type": "@vocab",
             "@context": {
-              "Placed on market": "dppk-tyre:TyrePlacedOnMarket",
+              "PlacedOnMarket": "dppk-tyre:TyrePlacedOnMarket",
               "Repaired": "dppk-tyre:TyreRepaired",
               "Retreaded": "dppk-tyre:TyreRetreaded",
               "Damaged": "dppk-tyre:TyreDamaged",
-              "End of life": "dppk-tyre:TyreEndOfLife"
+              "EndOfLife": "dppk-tyre:TyreEndOfLife"
             }
           },
           "eventDate": {
