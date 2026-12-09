@@ -82,7 +82,7 @@ describe('DPP HTML Renderer - Pure Localization', () => {
     });
 
     describe('renderProductPage productName resolution & hero title', () => {
-        it('should use the plain string productName when no language map is provided', () => {
+        it('should use the plain string productName in <title> when no language map is provided', () => {
             const html = renderProductPage({
                 dppData: {
                     digitalProductPassportId: 'urn:uuid:plain',
@@ -91,7 +91,7 @@ describe('DPP HTML Renderer - Pure Localization', () => {
             });
 
             expect(html).toContain('<title>Keystone AllSeason Tyre - Digital Product Passport</title>');
-            expect(html).toContain('<h1>Keystone AllSeason Tyre</h1>');
+            expect(html).toContain('<h1>Digital Product Passport</h1>');
         });
 
         it('should select the requested language from a localized productName map', () => {
@@ -107,7 +107,6 @@ describe('DPP HTML Renderer - Pure Localization', () => {
             });
 
             expect(html).toContain('<title>Keystone Nutzfahrzeugreifen - Digital Product Passport</title>');
-            expect(html).toContain('<h1>Keystone Nutzfahrzeugreifen</h1>');
             expect(html).not.toContain('[object Object]');
         });
 
@@ -124,7 +123,6 @@ describe('DPP HTML Renderer - Pure Localization', () => {
             });
 
             expect(html).toContain('<title>Keystone Nutzfahrzeugreifen - Digital Product Passport</title>');
-            expect(html).toContain('<h1>Keystone Nutzfahrzeugreifen</h1>');
         });
 
         it('should default to English when no language is specified or when target language is missing', () => {
@@ -141,7 +139,6 @@ describe('DPP HTML Renderer - Pure Localization', () => {
 
             const missingLangHtml = renderProductPage({ dppData: dpp, language: 'fr' });
             expect(missingLangHtml).toContain('<title>Keystone Commercial Tyre - Digital Product Passport</title>');
-            expect(missingLangHtml).toContain('<h1>Keystone Commercial Tyre</h1>');
         });
 
         it('should fall back to the only available language when English is absent from the productName map', () => {
@@ -156,7 +153,6 @@ describe('DPP HTML Renderer - Pure Localization', () => {
             });
 
             expect(html).toContain('<title>Pneumatico Commerciale Keystone - Digital Product Passport</title>');
-            expect(html).toContain('<h1>Pneumatico Commerciale Keystone</h1>');
         });
 
         it('should fall back to Untitled Product and Digital Product Passport when productName is missing or empty', () => {

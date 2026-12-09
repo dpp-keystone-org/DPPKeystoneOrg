@@ -492,7 +492,6 @@ ${jsonLd.replace(/</g, '\\u003c')}
     const model = dppData.model || "";
     if (brand && model) productTitle = `${brand} ${model}`;
     else if (model) productTitle = model;
-    else if (rawProductName) productTitle = rawProductName;
     const safeProductTitle = escapeHtml(productTitle);
 
     const heroHtml = `
