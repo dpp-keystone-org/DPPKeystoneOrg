@@ -252,18 +252,37 @@ Complete authoritative controlled vocabulary lists (e.g., all materialCategory, 
     *   Brand-less placeholder images: `src/examples/images/tyre.jpg` and `src/examples/images/tyre-c3.jpg`.
 *   [x] **Step 6.3 — User generated HTML examples, ran renderer unit tests (passed), and rebuilt `dist/`.**
 
-### [IN PROGRESS] Step 7: Test Harness Wiring & Automated Tests
+### [COMPLETED] Step 7: Test Harness Wiring & Automated Tests
 *   [x] **Step 7.1 — Register URL mappings (`testing/scripts/test-helpers.mjs`):** Added `dpp-eprel.context.jsonld`, `dpp-tyre.context.jsonld`, `core/EPREL.jsonld`, and `sectors/Tyre.jsonld` to `CONTEXT_URL_TO_LOCAL_PATH_MAP`.
 *   [x] **Step 7.2 — Schema, activation/inactivation, EPREL, and Signature mixin tests (`testing/integration/dpp-examples.schema.test.js`):** Added `tyre-dpp-v1.json` and `tyre-c3-dpp-v1.json` validation, conditional activation/inactivation tests, optional/invalid `eprelRegistration`, invalid `epd` `oneOf`, and all deferred `shared/signature.schema.json` mixin tests (single vs. array `proof`, empty array failure, conditional `cryptosuite` for `DataIntegrityProof` vs. other proof types, invalid `proofPurpose`, missing `proofValue`).
 *   [x] **Step 7.3 — JSON-LD 1.1 expansion & SHACL validation tests (`testing/integration/simple-expand.test.js` & `testing/integration/dpp-examples.validation.test.js`):** Added explicit IRI-level expansion assertions for `tyre-dpp-v1.json` and `tyre-c3-dpp-v1.json` (proving zero enum collisions across `C1`/`B`/`Other`/`OnAndOffRoad`, EPREL, SoC, localized `productName`, structured EPD, and W3C signature mixin), and registered both examples in SHACL conformance tests.
 *   [x] **Step 7.4 — Index generation assertions (`testing/integration/index-html-generation.test.js`):** Verified `dist/index.html` links for Tyre & EPREL contexts, ontologies, schemas, examples, and SHACL shapes.
-*   [ ] **Step 7.5 — User runs `npm run build && (cd testing && npm test)` to confirm full Jest + Playwright regression suite passes.**
+*   [x] **Step 7.5 — Full Jest + Playwright regression suite verified green by user (reverted unrequested hero `<h1>` override in `dpp-html-renderer.js`; fixed preview-branch `owl:imports` normalization in `api/src/lib/server-resource-loader.js` and relative `../images/` paths in `scripts/generate-example-html.mjs`).**
 
-### [PENDING] Step 8: 24-Language Translations (Subagent Machine-Consensus)
-*To be broken into detailed sub-steps after English terms are finalized and approved.*
-*   [ ] Partition all new ontology terms in `src/ontology/v3/sectors/Tyre.jsonld` (plus its file `dcterms:title`/`dcterms:description`, `core/EPREL.jsonld` [10 terms + title/description], `dppk:customerCareService` in `core/Organization.jsonld`, `dppk:declarationOfConformity` + 10 SoC terms in `core/Compliance.jsonld`, `dppk:substanceSafeUseInstructions` in `core/RelatedResource.jsonld`, and `dppk:batchNumber`/`dppk:serialNumber`/`dppk:componentAlternateNames` in `core/Product.jsonld`; `Unit.jsonld` and `Signature.jsonld` already reached 24-language consensus in Step 2.5) into chunks of **at most 10 terms**.
-*   [ ] Dispatch translation worker subagents (with explicit no-shell-commands instructions) per `docs/translation-workflow.md`.
-*   [ ] Run iterative Auditor subagents on each chunk until every chunk reaches zero-change consensus ("perfect").
+### [IN PROGRESS — Awaiting User `npm test` Verification] Step 8: 24-Language Translations (Subagent Machine-Consensus)
+*Per `docs/translation-workflow.md`: all 24 official EU languages (`en, bg, cs, da, de, el, es, et, fi, fr, ga, hr, hu, it, lt, lv, mt, nl, pl, pt, ro, sk, sl, sv`), chunks of `<= 10` terms, zero shell commands, Worker → iterative Auditor loop until `PERFECT` (zero changes). All 18/18 chunks reached zero-change `STATUS: PERFECT` consensus (Pass 2 or Pass 3), and all 13 Tyre chunks were spliced verbatim into `src/ontology/v3/sectors/Tyre.jsonld` (`2,069 → 7,129` lines, exact `+5,060` net lines = `110 × 2 × 23`).*
+*   **Core Ontology Chunks (26 terms + 1 header):**
+    *   [x] **C1 (5 terms):** `core/Product.jsonld` (`componentAlternateNames`, `batchNumber`, `serialNumber`), `core/Organization.jsonld` (`customerCareService`), `core/RelatedResource.jsonld` (`substanceSafeUseInstructions`) — `STATUS: PERFECT` (Pass 2)
+    *   [x] **C2a (header + 5 terms):** `core/EPREL.jsonld` (`dcterms:title`/`description`, `EprelRegistration`, `eprelRegistration`, `eprelRegistrationNumber`, `eprelProductUrl`, `eprelLabelIcon`) — `STATUS: PERFECT` (Pass 2)
+    *   [x] **C2b (5 terms):** `core/EPREL.jsonld` (`eprelLabel`, `eprelProductInformationSheet`, `eprelSupplierOrTrademark`, `eprelOnMarketStartDate`, `eprelOnMarketEndDate`) — `STATUS: PERFECT` (Pass 2)
+    *   [x] **C3a (6 terms):** `core/Compliance.jsonld` (`declarationOfConformity`, `SubstanceOfConcernCategoryValue`, `SocCategorySvhc`, `SocCategoryClpHarmonised`, `SocCategoryPop`, `SocCategoryOther`) — `STATUS: PERFECT` (Pass 2)
+    *   [x] **C3b (5 terms):** `core/Compliance.jsonld` (`substanceOfConcernCategory`, `substanceConcentration`, `substanceConcentrationMax`, `substanceConcentrationUnit`, `substanceConcentrationRange`) — `STATUS: PERFECT` (Pass 2)
+*   **Tyre Sector Ontology Chunks (`sectors/Tyre.jsonld`, header + 109 terms):**
+    *   [x] **T1 (header + 7 terms):** `dcterms:title`/`description` + `Tyre` .. `TyreClassC3` — `STATUS: PERFECT` (Pass 3)
+    *   [x] **T2 (10 terms):** `tyreSizeDesignation` .. `tyreAdditionalSpeedCategorySymbol` — `STATUS: PERFECT` (Pass 3)
+    *   [x] **T3 (9 terms):** `tyreLoadCapacityIndicator`, `TyreLabelGradeValue`, `TyreLabelGradeA..E`, `tyreFuelEfficiencyClass`, `tyreWetGripClass` — `STATUS: PERFECT` (Pass 2)
+    *   [x] **T4 (9 terms):** `TyreNoiseClassValue`, `TyreNoiseClassA..C`, `tyreExternalRollingNoiseClass`, `tyreDeclaredExternalRollingNoise`, `severeSnowTyre`, `iceGripTyre`, `mudSnowTyre` — `STATUS: PERFECT` (Pass 2)
+    *   [x] **T5 (10 terms):** `tyreProductionStartDate` .. `TyreMobilityOther` — `STATUS: PERFECT` (Pass 2)
+    *   [x] **T6 (6 terms):** `tyreAxlePositions` .. `TyreAxleAllPosition` — `STATUS: PERFECT` (Pass 2)
+    *   [x] **T7 (9 terms):** `tyreIntendedMissions` .. `TyreMissionOther` — `STATUS: PERFECT` (Pass 2)
+    *   [x] **T8 (9 terms):** `rollingResistanceCoefficient` .. `tyreParameterCalculations` — `STATUS: PERFECT` (Pass 2)
+    *   [x] **T9 (7 terms):** `euro7AbrasionClass` .. `tyreReinforcementTextileClass` — `STATUS: PERFECT` (Pass 3)
+    *   [x] **T10 (10 terms):** `tyreNaturalRubberPresent` .. `tyrePreConsumerShare` — `STATUS: PERFECT` (Pass 3)
+    *   [x] **T11 (9 terms):** `tyrePostConsumerShare` .. `tyreRecyclingHindranceRemovalInstructions` — `STATUS: PERFECT` (Pass 2)
+    *   [x] **T12 (7 terms):** `TyreLifecycleEvent` .. `TyreEndOfLife` — `STATUS: PERFECT` (Pass 2)
+    *   [x] **T13 (7 terms):** `tyreLifecycleState` .. `tyreLifecycleEventNotes` — `STATUS: PERFECT` (Pass 2)
+    *   [x] Splice all consensus-approved `T1`–`T13` chunks verbatim into `src/ontology/v3/sectors/Tyre.jsonld` (5 sequential splicers, zero shell commands, exact `+5,060` net lines).
+    *   [ ] User verification: run `node scripts/strip-ontology-annotations.mjs && npm test` to verify 100% 24-language ontology integrity, i18n validation, Jest, and Playwright suites.
 
 ### [PENDING] Step 9: Optional UI / Adapter Integration & Final Verification
 *To be broken into detailed sub-steps if in scope.*
