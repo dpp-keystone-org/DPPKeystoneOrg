@@ -9,17 +9,23 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '../../../');
 
+async function loadExample(filename) {
+    const distExample = path.join(PROJECT_ROOT, 'dist/spec/examples', filename);
+    const srcExample = path.join(PROJECT_ROOT, 'src/examples', filename);
+    const examplePath = existsSync(distExample) ? distExample : srcExample;
+    const content = (await fs.readFile(examplePath, 'utf-8')).replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION);
+    return jsoncParse(content, [], { allowComments: true, allowTrailingComma: true });
+}
+
 describe('HTTP API - POST /v1/render/html (Integration Test)', () => {
     let testServer;
     let baseUrl;
     let validBatteryDpp;
+    let validTyreC3Dpp;
 
     beforeAll(async () => {
-        const distExample = path.join(PROJECT_ROOT, 'dist/spec/examples/battery-dpp-v1.json');
-        const srcExample = path.join(PROJECT_ROOT, 'src/examples/battery-dpp-v1.json');
-        const examplePath = existsSync(distExample) ? distExample : srcExample;
-        const content = (await fs.readFile(examplePath, 'utf-8')).replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION);
-        validBatteryDpp = jsoncParse(content, [], { allowComments: true, allowTrailingComma: true });
+        validBatteryDpp = await loadExample('battery-dpp-v1.json');
+        validTyreC3Dpp = await loadExample('tyre-c3-dpp-v1.json');
 
         testServer = await startTestServer();
         baseUrl = testServer.baseUrl;
@@ -235,5 +241,99 @@ describe('HTTP API - POST /v1/render/html (Integration Test)', () => {
             const json2 = await response2.json();
             expect(json2.code).toBe('INVALID_VERSION');
         }
+    });
+
+    it('should render a valid Tyre C3 DPP with public-only Schema.org JSON-LD when includeSchema is true', async () => {
+        const response = await fetch(`${baseUrl}/render/html`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'text/html'
+            },
+            body: JSON.stringify({
+                dpp: validTyreC3Dpp,
+                options: {
+                    includeSchema: true,
+                    language: 'en'
+                }
+            })
+        });
+
+        expect(response.status).toBe(200);
+        expect(response.headers.get('content-type')).toContain('text/html');
+
+        const html = await response.text();
+        expect(html).toContain('<!DOCTYPE html>');
+
+        const match = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+        expect(match).not.toBeNull();
+        const jsonLdRaw = match[1];
+        const parsed = JSON.parse(jsonLdRaw);
+        expect(Array.isArray(parsed)).toBe(true);
+        expect(parsed).toHaveLength(1);
+
+        const product = parsed[0];
+        expect(product['@type']).toBe('Product');
+        expect(product.name).toBe('Keystone Commercial Truck Tyre 315/80 R22.5 156/150L');
+        expect(product.hasCertification.some(c => c.name === 'EPREL Registration')).toBe(true);
+        expect(product.hasCertification.some(c => c.name === 'Environmental Product Declaration')).toBe(true);
+
+        // Must not leak AuthorityOnly / LegitimateInterest / LegitimateInterestOrAuthority values into JSON-LD
+        expect(jsonLdRaw).not.toContain('4.82');
+        expect(jsonLdRaw).not.toContain('70.6');
+        expect(jsonLdRaw).not.toContain('0.94');
+        expect(jsonLdRaw).not.toContain('msa-vault');
+        expect(jsonLdRaw).not.toContain('shearography');
+        expect(jsonLdRaw).not.toContain('610');
+    });
+
+    it('should render localized German Tyre C3 HTML when options.language is "de"', async () => {
+        const response = await fetch(`${baseUrl}/render/html`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                dpp: validTyreC3Dpp,
+                options: {
+                    language: 'de'
+                }
+            })
+        });
+
+        expect(response.status).toBe(200);
+        expect(response.headers.get('content-type')).toContain('text/html');
+
+        const html = await response.text();
+        expect(html).toContain('<html lang="de">');
+        expect(html).toContain('Keystone Nutzfahrzeugreifen 315/80 R22.5 156/150L');
+        expect(html).toContain('Reifentypkennung');
+        expect(html).toContain('Reifenklasse');
+        expect(html).toContain('Reifengrößenbezeichnung');
+    });
+
+    it('should return 422 VALIDATION_FAILED when rendering an invalid Tyre DPP', async () => {
+        const invalidTyre = structuredClone(validTyreC3Dpp);
+        delete invalidTyre.tyreTypeIdentifier;
+        invalidTyre.tyreClass = 'C9';
+
+        const response = await fetch(`${baseUrl}/render/html`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                dpp: invalidTyre
+            })
+        });
+
+        expect(response.status).toBe(422);
+        expect(response.headers.get('content-type')).toContain('application/json');
+
+        const json = await response.json();
+        expect(json.code).toBe('VALIDATION_FAILED');
+        expect(Array.isArray(json.errors)).toBe(true);
+        expect(json.errors.length).toBeGreaterThan(0);
     });
 });
