@@ -1,0 +1,140 @@
+{
+  "@context": {
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dppk": "https://dpp-keystone.org/spec/v3/terms#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "@vocab": "http://www.w3.org/ns/shacl#",
+    "node": {
+      "@type": "@id"
+    },
+    "path": {
+      "@type": "@id"
+    },
+    "targetClass": {
+      "@type": "@id"
+    },
+    "class": {
+      "@type": "@id"
+    },
+    "datatype": {
+      "@type": "@id"
+    },
+    "dppk-eprel": "https://dpp-keystone.org/spec/v3/terms/eprel#"
+  },
+  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/core/EPREL",
+  "@type": "ShapesGraph",
+  "@graph": [
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-eprel_EprelRegistrationShape",
+      "@type": "NodeShape",
+      "targetClass": "https://dpp-keystone.org/spec/v3/terms/eprel#EprelRegistration",
+      "property": [
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/eprel#eprelRegistrationNumber",
+          "message": "Auto-generated rule for dppk-eprel:eprelRegistrationNumber",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/eprel#eprelProductUrl",
+          "message": "Auto-generated rule for dppk-eprel:eprelProductUrl",
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:anyURI"
+              },
+              {
+                "nodeKind": {
+                  "@id": "sh:IRI"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/eprel#eprelLabelIcon",
+          "message": "Auto-generated rule for dppk-eprel:eprelLabelIcon",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/eprel#eprelLabel",
+          "message": "Auto-generated rule for dppk-eprel:eprelLabel",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/eprel#eprelProductInformationSheet",
+          "message": "Auto-generated rule for dppk-eprel:eprelProductInformationSheet",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_ProductShape",
+      "@type": "NodeShape",
+      "targetClass": "https://dpp-keystone.org/spec/v3/terms#Product",
+      "property": [
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms#eprelRegistration",
+          "message": "Auto-generated rule for dppk:eprelRegistration",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-eprel_EprelRegistrationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/eprel#EprelRegistration"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

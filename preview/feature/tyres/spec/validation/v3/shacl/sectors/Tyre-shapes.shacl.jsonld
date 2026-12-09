@@ -1,0 +1,773 @@
+{
+  "@context": {
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dppk": "https://dpp-keystone.org/spec/v3/terms#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "@vocab": "http://www.w3.org/ns/shacl#",
+    "node": {
+      "@type": "@id"
+    },
+    "path": {
+      "@type": "@id"
+    },
+    "targetClass": {
+      "@type": "@id"
+    },
+    "class": {
+      "@type": "@id"
+    },
+    "datatype": {
+      "@type": "@id"
+    },
+    "dppk-tyre": "https://dpp-keystone.org/spec/v3/terms/tyre#",
+    "dppk-unit": "https://dpp-keystone.org/spec/v3/terms/unit#",
+    "dppk-eprel": "https://dpp-keystone.org/spec/v3/terms/eprel#",
+    "dppk-signature": "https://dpp-keystone.org/spec/v3/terms/signature#"
+  },
+  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/sectors/Tyre",
+  "@type": "ShapesGraph",
+  "@graph": [
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreShape",
+      "@type": "NodeShape",
+      "targetClass": "https://dpp-keystone.org/spec/v3/terms/tyre#Tyre",
+      "property": [
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreTypeIdentifier",
+          "message": "Auto-generated rule for dppk-tyre:tyreTypeIdentifier",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreClass",
+          "message": "Auto-generated rule for dppk-tyre:tyreClass",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreClassValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreClassValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreClassC1"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreClassC2"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreClassC3"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreSizeDesignation",
+          "message": "Auto-generated rule for dppk-tyre:tyreSizeDesignation",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreSectionWidth",
+          "message": "Auto-generated rule for dppk-tyre:tyreSectionWidth",
+          "datatype": "xsd:integer"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreAspectRatio",
+          "message": "Auto-generated rule for dppk-tyre:tyreAspectRatio",
+          "datatype": "xsd:integer"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreRimDiameter",
+          "message": "Auto-generated rule for dppk-tyre:tyreRimDiameter",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLoadCapacityIndexSingle",
+          "message": "Auto-generated rule for dppk-tyre:tyreLoadCapacityIndexSingle",
+          "datatype": "xsd:integer"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLoadCapacityIndexDual",
+          "message": "Auto-generated rule for dppk-tyre:tyreLoadCapacityIndexDual",
+          "datatype": "xsd:integer"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreSpeedCategorySymbol",
+          "message": "Auto-generated rule for dppk-tyre:tyreSpeedCategorySymbol",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreAdditionalLoadCapacityIndexSingle",
+          "message": "Auto-generated rule for dppk-tyre:tyreAdditionalLoadCapacityIndexSingle",
+          "datatype": "xsd:integer"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreAdditionalLoadCapacityIndexDual",
+          "message": "Auto-generated rule for dppk-tyre:tyreAdditionalLoadCapacityIndexDual",
+          "datatype": "xsd:integer"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreAdditionalSpeedCategorySymbol",
+          "message": "Auto-generated rule for dppk-tyre:tyreAdditionalSpeedCategorySymbol",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLoadCapacityIndicator",
+          "message": "Auto-generated rule for dppk-tyre:tyreLoadCapacityIndicator",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreFuelEfficiencyClass",
+          "message": "Auto-generated rule for dppk-tyre:tyreFuelEfficiencyClass",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreLabelGradeValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeA"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeB"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeC"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeD"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeE"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreWetGripClass",
+          "message": "Auto-generated rule for dppk-tyre:tyreWetGripClass",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreLabelGradeValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeA"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeB"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeC"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeD"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLabelGradeE"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreExternalRollingNoiseClass",
+          "message": "Auto-generated rule for dppk-tyre:tyreExternalRollingNoiseClass",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreNoiseClassValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreNoiseClassValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreNoiseClassA"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreNoiseClassB"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreNoiseClassC"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreDeclaredExternalRollingNoise",
+          "message": "Auto-generated rule for dppk-tyre:tyreDeclaredExternalRollingNoise",
+          "datatype": "xsd:integer"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#severeSnowTyre",
+          "message": "Auto-generated rule for dppk-tyre:severeSnowTyre",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#iceGripTyre",
+          "message": "Auto-generated rule for dppk-tyre:iceGripTyre",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#mudSnowTyre",
+          "message": "Auto-generated rule for dppk-tyre:mudSnowTyre",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreProductionStartDate",
+          "message": "Auto-generated rule for dppk-tyre:tyreProductionStartDate",
+          "datatype": "xsd:date"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreProductionEndDate",
+          "message": "Auto-generated rule for dppk-tyre:tyreProductionEndDate",
+          "datatype": "xsd:date"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreSpecialUse",
+          "message": "Auto-generated rule for dppk-tyre:tyreSpecialUse",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreOriginalEquipmentMarking",
+          "message": "Auto-generated rule for dppk-tyre:tyreOriginalEquipmentMarking",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreUnrestrictedMobility",
+          "message": "Auto-generated rule for dppk-tyre:tyreUnrestrictedMobility",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreUnrestrictedMobilityValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreUnrestrictedMobilityValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMobilityRunFlat"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMobilityExtended"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMobilitySelfSealing"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMobilityOther"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreAxlePositions",
+          "message": "Auto-generated rule for dppk-tyre:tyreAxlePositions",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreAxlePositionValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreAxlePositionValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreAxleSteer"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreAxleDrive"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreAxleTrailer"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreAxleAllPosition"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreIntendedMissions",
+          "message": "Auto-generated rule for dppk-tyre:tyreIntendedMissions",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreIntendedMissionValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreIntendedMissionValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMissionLongHaul"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMissionRegional"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMissionUrban"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMissionOnOffRoad"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMissionCoach"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMissionWinter"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMissionOther"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#rollingResistanceCoefficient",
+          "message": "Auto-generated rule for dppk-tyre:rollingResistanceCoefficient",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#wetGripIndex",
+          "message": "Auto-generated rule for dppk-tyre:wetGripIndex",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreMeasuredExternalRollingNoise",
+          "message": "Auto-generated rule for dppk-tyre:tyreMeasuredExternalRollingNoise",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#snowGripIndex",
+          "message": "Auto-generated rule for dppk-tyre:snowGripIndex",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#iceGripIndex",
+          "message": "Auto-generated rule for dppk-tyre:iceGripIndex",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#equivalentTyreTypeIdentifiers",
+          "message": "Auto-generated rule for dppk-tyre:equivalentTyreTypeIdentifiers",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreTestingProtocols",
+          "message": "Auto-generated rule for dppk-tyre:tyreTestingProtocols",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreSpecificPrecautions",
+          "message": "Auto-generated rule for dppk-tyre:tyreSpecificPrecautions",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreParameterCalculations",
+          "message": "Auto-generated rule for dppk-tyre:tyreParameterCalculations",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#euro7AbrasionClass",
+          "message": "Auto-generated rule for dppk-tyre:euro7AbrasionClass",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#euro7AbrasionIndex",
+          "message": "Auto-generated rule for dppk-tyre:euro7AbrasionIndex",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreRetreadable",
+          "message": "Auto-generated rule for dppk-tyre:tyreRetreadable",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreBuffingRadius",
+          "message": "Auto-generated rule for dppk-tyre:tyreBuffingRadius",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreTreadWidth",
+          "message": "Auto-generated rule for dppk-tyre:tyreTreadWidth",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreOptimalBuffingDepth",
+          "message": "Auto-generated rule for dppk-tyre:tyreOptimalBuffingDepth",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreReinforcementTextileClass",
+          "message": "Auto-generated rule for dppk-tyre:tyreReinforcementTextileClass",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreNaturalRubberPresent",
+          "message": "Auto-generated rule for dppk-tyre:tyreNaturalRubberPresent",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreBromobutylRubberPresent",
+          "message": "Auto-generated rule for dppk-tyre:tyreBromobutylRubberPresent",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreChlorobutylRubberAbove5Percent",
+          "message": "Auto-generated rule for dppk-tyre:tyreChlorobutylRubberAbove5Percent",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreCadmiumLeadInZincOxide",
+          "message": "Auto-generated rule for dppk-tyre:tyreCadmiumLeadInZincOxide",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreSilicaContent",
+          "message": "Auto-generated rule for dppk-tyre:tyreSilicaContent",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreMaterialContents",
+          "message": "Auto-generated rule for dppk-tyre:tyreMaterialContents",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreMaterialContentDeclarationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMaterialContentDeclaration"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreRecyclingHindrances",
+          "message": "Auto-generated rule for dppk-tyre:tyreRecyclingHindrances",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreRecyclingHindranceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreRecyclingHindrance"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLifecycleState",
+          "message": "Auto-generated rule for dppk-tyre:tyreLifecycleState",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLifecycleEvents",
+          "message": "Auto-generated rule for dppk-tyre:tyreLifecycleEvents",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreLifecycleEventShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLifecycleEvent"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreMaterialContentDeclarationShape",
+      "@type": "NodeShape",
+      "targetClass": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreMaterialContentDeclaration",
+      "property": [
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreMaterialCategory",
+          "message": "Auto-generated rule for dppk-tyre:tyreMaterialCategory",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreRecycledShare",
+          "message": "Auto-generated rule for dppk-tyre:tyreRecycledShare",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyrePreConsumerShare",
+          "message": "Auto-generated rule for dppk-tyre:tyrePreConsumerShare",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyrePostConsumerShare",
+          "message": "Auto-generated rule for dppk-tyre:tyrePostConsumerShare",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreBioBasedShare",
+          "message": "Auto-generated rule for dppk-tyre:tyreBioBasedShare",
+          "datatype": "xsd:double"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreAllocationMethodology",
+          "message": "Auto-generated rule for dppk-tyre:tyreAllocationMethodology",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreMaterialContentCertification",
+          "message": "Auto-generated rule for dppk-tyre:tyreMaterialContentCertification",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_CertificationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#Certification"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreRecyclingHindranceShape",
+      "@type": "NodeShape",
+      "targetClass": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreRecyclingHindrance",
+      "property": [
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreRecyclingHindranceType",
+          "message": "Auto-generated rule for dppk-tyre:tyreRecyclingHindranceType",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreRecyclingHindrancePresent",
+          "message": "Auto-generated rule for dppk-tyre:tyreRecyclingHindrancePresent",
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreRecyclingHindranceRemovalInstructions",
+          "message": "Auto-generated rule for dppk-tyre:tyreRecyclingHindranceRemovalInstructions",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreLifecycleEventShape",
+      "@type": "NodeShape",
+      "targetClass": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLifecycleEvent",
+      "property": [
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLifecycleEventKind",
+          "message": "Auto-generated rule for dppk-tyre:tyreLifecycleEventKind",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk-tyre_TyreLifecycleEventKindValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreLifecycleEventKindValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyrePlacedOnMarket"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreRepaired"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreRetreaded"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreDamaged"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/tyre#TyreEndOfLife"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLifecycleEventDate",
+          "message": "Auto-generated rule for dppk-tyre:tyreLifecycleEventDate",
+          "datatype": "xsd:dateTime"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLifecycleEventActor",
+          "message": "Auto-generated rule for dppk-tyre:tyreLifecycleEventActor",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/shacl/shapes#dppk_OrganizationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#Organization"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLifecycleEventResultingState",
+          "message": "Auto-generated rule for dppk-tyre:tyreLifecycleEventResultingState",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/tyre#tyreLifecycleEventNotes",
+          "message": "Auto-generated rule for dppk-tyre:tyreLifecycleEventNotes",
+          "datatype": "xsd:string"
+        }
+      ]
+    }
+  ]
+}

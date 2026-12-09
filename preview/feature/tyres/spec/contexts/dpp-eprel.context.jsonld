@@ -1,0 +1,68 @@
+{
+  "@context": {
+    "dppk": "https://dpp-keystone.org/spec/v3/terms#",
+    "dppk-eprel": "https://dpp-keystone.org/spec/v3/terms/eprel#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "EprelRegistration": "dppk-eprel:EprelRegistration",
+    "eprelSupplierOrTrademark": "dppk-eprel:eprelSupplierOrTrademark",
+    "eprelRegistration": {
+      "@id": "dppk:eprelRegistration",
+      "@context": {
+        "@propagate": false,
+        "registrationNumber": "dppk-eprel:eprelRegistrationNumber",
+        "productUrl": {
+          "@id": "dppk-eprel:eprelProductUrl",
+          "@type": "xsd:anyURI"
+        },
+        "labelIcon": {
+          "@id": "dppk-eprel:eprelLabelIcon",
+          "@context": {
+            "@propagate": false,
+            "resourceTitle": "dppk:resourceTitle",
+            "contentType": "dppk:contentType",
+            "language": "dppk:language",
+            "url": {
+              "@id": "dppk:url",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        "label": {
+          "@id": "dppk-eprel:eprelLabel",
+          "@context": {
+            "@propagate": false,
+            "resourceTitle": "dppk:resourceTitle",
+            "contentType": "dppk:contentType",
+            "language": "dppk:language",
+            "url": {
+              "@id": "dppk:url",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        "productInformationSheet": {
+          "@id": "dppk-eprel:eprelProductInformationSheet",
+          "@context": {
+            "@propagate": false,
+            "resourceTitle": "dppk:resourceTitle",
+            "contentType": "dppk:contentType",
+            "language": "dppk:language",
+            "url": {
+              "@id": "dppk:url",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        "onMarketStartDate": {
+          "@id": "dppk-eprel:eprelOnMarketStartDate",
+          "@type": "xsd:date"
+        },
+        "onMarketEndDate": {
+          "@id": "dppk-eprel:eprelOnMarketEndDate",
+          "@type": "xsd:date"
+        }
+      }
+    }
+  },
+  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/contexts/v3/dpp-eprel"
+}

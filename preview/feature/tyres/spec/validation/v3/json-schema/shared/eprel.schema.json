@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/json-schema/shared/eprel.schema.json",
+  "title": "EPREL Registration",
+  "description": "A product model's official registration and regulatory label declaration in the European Product Registry for Energy Labelling (EPREL) under Regulation (EU) 2017/1369.",
+  "type": "object",
+  "properties": {
+    "registrationNumber": {
+      "type": "string",
+      "minLength": 1
+    },
+    "productUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "labelIcon": {
+      "$ref": "related-resource.schema.json"
+    },
+    "label": {
+      "$ref": "related-resource.schema.json"
+    },
+    "productInformationSheet": {
+      "$ref": "related-resource.schema.json"
+    },
+    "onMarketStartDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "onMarketEndDate": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "registrationNumber"
+  ]
+}

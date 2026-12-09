@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpp-keystone.org/preview/feature/tyres/spec/validation/v3/json-schema/shared/signature.schema.json",
+  "title": "Signature",
+  "description": "Reusable mixin schema combining optional legal attestation metadata with an embedded W3C Verifiable Credential Data Integrity 1.0 proof (object or array).",
+  "type": "object",
+  "properties": {
+    "signatory": {
+      "type": "string"
+    },
+    "signatoryPosition": {
+      "type": "string"
+    },
+    "placeOfSignature": {
+      "type": "string"
+    },
+    "dateOfSignature": {
+      "type": "string",
+      "format": "date"
+    },
+    "proof": {
+      "$ref": "#/$defs/Proof"
+    }
+  },
+  "$defs": {
+    "Proof": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/CryptographicProof"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CryptographicProof"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "CryptographicProof": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "type": {
+          "type": "string"
+        },
+        "cryptosuite": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verificationMethod": {
+          "type": "string",
+          "format": "uri"
+        },
+        "proofPurpose": {
+          "type": "string",
+          "enum": [
+            "assertionMethod",
+            "authentication",
+            "keyAgreement",
+            "capabilityInvocation",
+            "capabilityDelegation"
+          ]
+        },
+        "proofValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "challenge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previousProof": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "minItems": 1
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "verificationMethod",
+        "proofPurpose",
+        "proofValue"
+      ],
+      "if": {
+        "properties": {
+          "type": {
+            "const": "DataIntegrityProof"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "cryptosuite"
+        ]
+      }
+    }
+  }
+}

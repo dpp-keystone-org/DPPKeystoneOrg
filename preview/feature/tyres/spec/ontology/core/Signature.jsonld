@@ -1,0 +1,4975 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dppk": "https://dpp-keystone.org/spec/v3/terms#",
+    "dppk-signature": "https://dpp-keystone.org/spec/v3/terms/signature#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "http://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sec": "https://w3id.org/security#"
+  },
+  "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/ontology/v3/core/Signature.jsonld",
+  "@type": "owl:Ontology",
+  "dcterms:title": [
+    {
+      "@language": "en",
+      "@value": "DPP Core Ontology - Signature"
+    },
+    {
+      "@language": "bg",
+      "@value": "Основна онтология на DPP - Подпис"
+    },
+    {
+      "@language": "cs",
+      "@value": "Základní ontologie DPP - Podpis"
+    },
+    {
+      "@language": "da",
+      "@value": "DPP Kerneontologi - Signatur"
+    },
+    {
+      "@language": "de",
+      "@value": "DPP-Kernontologie - Signatur"
+    },
+    {
+      "@language": "el",
+      "@value": "Βασική οντολογία DPP - Υπογραφή"
+    },
+    {
+      "@language": "es",
+      "@value": "Ontología central de DPP - Firma"
+    },
+    {
+      "@language": "et",
+      "@value": "DPP tuumontoloogia - Allkiri"
+    },
+    {
+      "@language": "fi",
+      "@value": "DPP-ydinontologia - Allekirjoitus"
+    },
+    {
+      "@language": "fr",
+      "@value": "Ontologie de base du DPP - Signature"
+    },
+    {
+      "@language": "ga",
+      "@value": "Bunteangeolaíocht DPP - Síniú"
+    },
+    {
+      "@language": "hr",
+      "@value": "Osnovna ontologija DPP-a - Potpis"
+    },
+    {
+      "@language": "hu",
+      "@value": "DPP alapontológia - Aláírás"
+    },
+    {
+      "@language": "it",
+      "@value": "Ontologia centrale DPP - Firma"
+    },
+    {
+      "@language": "lt",
+      "@value": "DPP pagrindinė ontologija - Parašas"
+    },
+    {
+      "@language": "lv",
+      "@value": "DPP pamata ontoloģija - Paraksts"
+    },
+    {
+      "@language": "mt",
+      "@value": "Ontoloġija Ewlenija DPP - Firma"
+    },
+    {
+      "@language": "nl",
+      "@value": "DPP kernontologie - Handtekening"
+    },
+    {
+      "@language": "pl",
+      "@value": "Główna ontologia DPP - Podpis"
+    },
+    {
+      "@language": "pt",
+      "@value": "Ontologia principal do DPP - Assinatura"
+    },
+    {
+      "@language": "ro",
+      "@value": "Ontologia centrală DPP - Semnătură"
+    },
+    {
+      "@language": "sk",
+      "@value": "Základná ontológia DPP - Podpis"
+    },
+    {
+      "@language": "sl",
+      "@value": "Jedrna ontologija DPP - Podpis"
+    },
+    {
+      "@language": "sv",
+      "@value": "DPP kärnontologi - Signatur"
+    }
+  ],
+  "dcterms:description": [
+    {
+      "@language": "en",
+      "@value": "Defines the classes and properties required for representing legal and cryptographic signatures."
+    },
+    {
+      "@language": "bg",
+      "@value": "Дефинира класовете и свойствата, необходими за представяне на правни и криптографски подписи."
+    },
+    {
+      "@language": "cs",
+      "@value": "Definuje třídy a vlastnosti požadované pro reprezentaci právních a kryptografických podpisů."
+    },
+    {
+      "@language": "da",
+      "@value": "Definerer de klasser og egenskaber, der kræves for at repræsentere juridiske og kryptografiske signaturer."
+    },
+    {
+      "@language": "de",
+      "@value": "Definiert die Klassen und Eigenschaften, die zur Darstellung von rechtlichen und kryptografischen Signaturen erforderlich sind."
+    },
+    {
+      "@language": "el",
+      "@value": "Ορίζει τις κλάσεις και τις ιδιότητες που απαιτούνται για την αναπαράσταση νομικών και κρυπτογραφικών υπογραφών."
+    },
+    {
+      "@language": "es",
+      "@value": "Define las clases y propiedades necesarias para representar firmas legales y criptográficas."
+    },
+    {
+      "@language": "et",
+      "@value": "Määratleb klassid ja omadused, mis on vajalikud õiguslike ja krüptograafiliste allkirjade esitamiseks."
+    },
+    {
+      "@language": "fi",
+      "@value": "Määrittää luokat ja ominaisuudet, joita tarvitaan laillisten ja kryptografisten allekirjoitusten esittämiseen."
+    },
+    {
+      "@language": "fr",
+      "@value": "Définit les classes et les propriétés requises pour représenter les signatures légales et cryptographiques."
+    },
+    {
+      "@language": "ga",
+      "@value": "Sainmhíníonn sé na haicmí agus na hairíonna is gá chun sínithe dlíthiúla agus cripteagrafacha a léiriú."
+    },
+    {
+      "@language": "hr",
+      "@value": "Definira klase i svojstva potrebna za predstavljanje pravnih i kriptografskih potpisa."
+    },
+    {
+      "@language": "hu",
+      "@value": "Meghatározza a jogi és kriptográfiai aláírások ábrázolásához szükséges osztályokat és tulajdonságokat."
+    },
+    {
+      "@language": "it",
+      "@value": "Definisce le classi e le proprietà necessarie per rappresentare le firme legali e crittografiche."
+    },
+    {
+      "@language": "lt",
+      "@value": "Apibrėžia klases ir savybes, reikalingas teisiniams ir kriptografiniams parašams atvaizduoti."
+    },
+    {
+      "@language": "lv",
+      "@value": "Nosaka klases un rekvizītus, kas nepieciešami juridisko un kriptogrāfisko parakstu attēlošanai."
+    },
+    {
+      "@language": "mt",
+      "@value": "Jiddefinixxi l-klassijiet u l-proprjetajiet meħtieġa għar-rappreżentazzjoni tal-firem legali u kriptografiċi."
+    },
+    {
+      "@language": "nl",
+      "@value": "Definieert de klassen en eigenschappen die vereist zijn voor het weergeven van wettelijke en cryptografische handtekeningen."
+    },
+    {
+      "@language": "pl",
+      "@value": "Definiuje klasy i właściwości wymagane do reprezentowania podpisów prawnych i kryptograficznych."
+    },
+    {
+      "@language": "pt",
+      "@value": "Define as classes e propriedades necessárias para representar assinaturas legais e criptográficas."
+    },
+    {
+      "@language": "ro",
+      "@value": "Definește clasele și proprietățile necesare pentru reprezentarea semnăturilor legale și criptografice."
+    },
+    {
+      "@language": "sk",
+      "@value": "Definuje triedy a vlastnosti potrebné na reprezentáciu právnych a kryptografických podpisov."
+    },
+    {
+      "@language": "sl",
+      "@value": "Določa razrede in lastnosti, potrebne za predstavitev pravnih in kriptografskih podpisov."
+    },
+    {
+      "@language": "sv",
+      "@value": "Definierar de klasser och egenskaper som krävs för att representera juridiska och kryptografiska signaturer."
+    }
+  ],
+  "owl:versionInfo": "v3",
+  "owl:imports": [
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/tyres/spec/ontology/v3/core/Header.jsonld"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "dppk-signature:placeOfSignature",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Place of Signature"
+        },
+        {
+          "@language": "bg",
+          "@value": "Място на подписване"
+        },
+        {
+          "@language": "cs",
+          "@value": "Místo podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Sted for signatur"
+        },
+        {
+          "@language": "de",
+          "@value": "Ort der Unterzeichnung"
+        },
+        {
+          "@language": "el",
+          "@value": "Τόπος υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "Lugar de la firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjastamise koht"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoituspaikka"
+        },
+        {
+          "@language": "fr",
+          "@value": "Lieu de signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Áit Sínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Mjesto potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás helye"
+        },
+        {
+          "@language": "it",
+          "@value": "Luogo della firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirašymo vieta"
+        },
+        {
+          "@language": "lv",
+          "@value": "Parakstīšanas vieta"
+        },
+        {
+          "@language": "mt",
+          "@value": "Post tal-Firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Plaats van ondertekening"
+        },
+        {
+          "@language": "pl",
+          "@value": "Miejsce podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Local da Assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "Locul semnăturii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Miesto podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Kraj podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Plats för underskrift"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Place in which the signature took place."
+        },
+        {
+          "@language": "bg",
+          "@value": "Място, на което е положен подписът."
+        },
+        {
+          "@language": "cs",
+          "@value": "Místo, kde k podpisu došlo."
+        },
+        {
+          "@language": "da",
+          "@value": "Stedet, hvor signaturen fandt sted."
+        },
+        {
+          "@language": "de",
+          "@value": "Ort, an dem die Unterzeichnung stattfand."
+        },
+        {
+          "@language": "el",
+          "@value": "Τόπος στον οποίο πραγματοποιήθηκε η υπογραφή."
+        },
+        {
+          "@language": "es",
+          "@value": "Lugar en el que tuvo lugar la firma."
+        },
+        {
+          "@language": "et",
+          "@value": "Koht, kus allkirjastamine toimus."
+        },
+        {
+          "@language": "fi",
+          "@value": "Paikka, jossa allekirjoitus tapahtui."
+        },
+        {
+          "@language": "fr",
+          "@value": "Lieu où la signature a eu lieu."
+        },
+        {
+          "@language": "ga",
+          "@value": "An áit ina ndearnadh an síniú."
+        },
+        {
+          "@language": "hr",
+          "@value": "Mjesto na kojem se potpis dogodio."
+        },
+        {
+          "@language": "hu",
+          "@value": "A hely, ahol az aláírás történt."
+        },
+        {
+          "@language": "it",
+          "@value": "Luogo in cui è avvenuta la firma."
+        },
+        {
+          "@language": "lt",
+          "@value": "Vieta, kurioje buvo pasirašyta."
+        },
+        {
+          "@language": "lv",
+          "@value": "Vieta, kurā notika parakstīšana."
+        },
+        {
+          "@language": "mt",
+          "@value": "Post fejn saret il-firma."
+        },
+        {
+          "@language": "nl",
+          "@value": "Plaats waar de ondertekening plaatsvond."
+        },
+        {
+          "@language": "pl",
+          "@value": "Miejsce, w którym złożono podpis."
+        },
+        {
+          "@language": "pt",
+          "@value": "Local onde a assinatura teve lugar."
+        },
+        {
+          "@language": "ro",
+          "@value": "Locul în care a avut loc semnătura."
+        },
+        {
+          "@language": "sk",
+          "@value": "Miesto, kde k podpisu došlo."
+        },
+        {
+          "@language": "sl",
+          "@value": "Kraj, kjer je bil podpis opravljen."
+        },
+        {
+          "@language": "sv",
+          "@value": "Plats där underskriften ägde rum."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatory",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signatory"
+        },
+        {
+          "@language": "bg",
+          "@value": "Подписало лице"
+        },
+        {
+          "@language": "cs",
+          "@value": "Podepsaná osoba"
+        },
+        {
+          "@language": "da",
+          "@value": "Underskriver"
+        },
+        {
+          "@language": "de",
+          "@value": "Unterzeichner"
+        },
+        {
+          "@language": "el",
+          "@value": "Υπογράφων"
+        },
+        {
+          "@language": "es",
+          "@value": "Firmante"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjastaja"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoittaja"
+        },
+        {
+          "@language": "fr",
+          "@value": "Signataire"
+        },
+        {
+          "@language": "ga",
+          "@value": "Sínitheoir"
+        },
+        {
+          "@language": "hr",
+          "@value": "Potpisnik"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláíró"
+        },
+        {
+          "@language": "it",
+          "@value": "Firmatario"
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirašantis asmuo"
+        },
+        {
+          "@language": "lv",
+          "@value": "Parakstītājs"
+        },
+        {
+          "@language": "mt",
+          "@value": "Firmatarju"
+        },
+        {
+          "@language": "nl",
+          "@value": "Ondertekenaar"
+        },
+        {
+          "@language": "pl",
+          "@value": "Sygnatariusz"
+        },
+        {
+          "@language": "pt",
+          "@value": "Signatário"
+        },
+        {
+          "@language": "ro",
+          "@value": "Semnatar"
+        },
+        {
+          "@language": "sk",
+          "@value": "Podpisujúca osoba"
+        },
+        {
+          "@language": "sl",
+          "@value": "Podpisnik"
+        },
+        {
+          "@language": "sv",
+          "@value": "Undertecknare"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Name of the signatory."
+        },
+        {
+          "@language": "bg",
+          "@value": "Име на подписалото лице."
+        },
+        {
+          "@language": "cs",
+          "@value": "Jméno podepsané osoby."
+        },
+        {
+          "@language": "da",
+          "@value": "Navn på underskriveren."
+        },
+        {
+          "@language": "de",
+          "@value": "Name des Unterzeichners."
+        },
+        {
+          "@language": "el",
+          "@value": "Όνομα του υπογράφοντος."
+        },
+        {
+          "@language": "es",
+          "@value": "Nombre del firmante."
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjastaja nimi."
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoittajan nimi."
+        },
+        {
+          "@language": "fr",
+          "@value": "Nom du signataire."
+        },
+        {
+          "@language": "ga",
+          "@value": "Ainm an tsínitheora."
+        },
+        {
+          "@language": "hr",
+          "@value": "Ime potpisnika."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az aláíró neve."
+        },
+        {
+          "@language": "it",
+          "@value": "Nome del firmatario."
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirašančio asmens vardas ir pavardė."
+        },
+        {
+          "@language": "lv",
+          "@value": "Parakstītāja vārds."
+        },
+        {
+          "@language": "mt",
+          "@value": "Isem il-firmatarju."
+        },
+        {
+          "@language": "nl",
+          "@value": "Naam van de ondertekenaar."
+        },
+        {
+          "@language": "pl",
+          "@value": "Imię i nazwisko sygnatariusza."
+        },
+        {
+          "@language": "pt",
+          "@value": "Nome do signatário."
+        },
+        {
+          "@language": "ro",
+          "@value": "Numele semnatarului."
+        },
+        {
+          "@language": "sk",
+          "@value": "Meno podpisujúcej osoby."
+        },
+        {
+          "@language": "sl",
+          "@value": "Ime podpisnika."
+        },
+        {
+          "@language": "sv",
+          "@value": "Undertecknarens namn."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatoryPosition",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signatory Position"
+        },
+        {
+          "@language": "bg",
+          "@value": "Длъжност на подписалото лице"
+        },
+        {
+          "@language": "cs",
+          "@value": "Pozice podepsané osoby"
+        },
+        {
+          "@language": "da",
+          "@value": "Underskrivers stilling"
+        },
+        {
+          "@language": "de",
+          "@value": "Position des Unterzeichners"
+        },
+        {
+          "@language": "el",
+          "@value": "Θέση υπογράφοντος"
+        },
+        {
+          "@language": "es",
+          "@value": "Cargo del firmante"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjastaja ametikoht"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoittajan asema"
+        },
+        {
+          "@language": "fr",
+          "@value": "Fonction du signataire"
+        },
+        {
+          "@language": "ga",
+          "@value": "Seasamh an tSínitheora"
+        },
+        {
+          "@language": "hr",
+          "@value": "Položaj potpisnika"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláíró beosztása"
+        },
+        {
+          "@language": "it",
+          "@value": "Posizione del firmatario"
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirašančiojo pareigos"
+        },
+        {
+          "@language": "lv",
+          "@value": "Parakstītāja amats"
+        },
+        {
+          "@language": "mt",
+          "@value": "Pożizzjoni tal-Firmatarju"
+        },
+        {
+          "@language": "nl",
+          "@value": "Functie van de ondertekenaar"
+        },
+        {
+          "@language": "pl",
+          "@value": "Stanowisko sygnatariusza"
+        },
+        {
+          "@language": "pt",
+          "@value": "Cargo do signatário"
+        },
+        {
+          "@language": "ro",
+          "@value": "Funcția semnatarului"
+        },
+        {
+          "@language": "sk",
+          "@value": "Pozícia podpisujúcej osoby"
+        },
+        {
+          "@language": "sl",
+          "@value": "Položaj podpisnika"
+        },
+        {
+          "@language": "sv",
+          "@value": "Undertecknarens befattning"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Position or function of the signatory."
+        },
+        {
+          "@language": "bg",
+          "@value": "Длъжност или функция на подписалото лице."
+        },
+        {
+          "@language": "cs",
+          "@value": "Pozice nebo funkce podepsané osoby."
+        },
+        {
+          "@language": "da",
+          "@value": "Underskriverens stilling eller funktion."
+        },
+        {
+          "@language": "de",
+          "@value": "Position oder Funktion des Unterzeichners."
+        },
+        {
+          "@language": "el",
+          "@value": "Θέση ή λειτουργία του υπογράφοντος."
+        },
+        {
+          "@language": "es",
+          "@value": "Cargo o función del firmante."
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjastaja ametikoht või funktsioon."
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoittajan asema tai tehtävä."
+        },
+        {
+          "@language": "fr",
+          "@value": "Fonction ou rôle du signataire."
+        },
+        {
+          "@language": "ga",
+          "@value": "Seasamh nó feidhm an tsínitheora."
+        },
+        {
+          "@language": "hr",
+          "@value": "Položaj ili funkcija potpisnika."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az aláíró beosztása vagy funkciója."
+        },
+        {
+          "@language": "it",
+          "@value": "Posizione o funzione del firmatario."
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirašančio asmens pareigos arba funkcija."
+        },
+        {
+          "@language": "lv",
+          "@value": "Parakstītāja amats vai funkcija."
+        },
+        {
+          "@language": "mt",
+          "@value": "Pożizzjoni jew funzjoni tal-firmatarju."
+        },
+        {
+          "@language": "nl",
+          "@value": "Functie of rol van de ondertekenaar."
+        },
+        {
+          "@language": "pl",
+          "@value": "Stanowisko lub funkcja sygnatariusza."
+        },
+        {
+          "@language": "pt",
+          "@value": "Cargo ou função do signatário."
+        },
+        {
+          "@language": "ro",
+          "@value": "Funcția sau rolul semnatarului."
+        },
+        {
+          "@language": "sk",
+          "@value": "Pozícia alebo funkcia podpisujúcej osoby."
+        },
+        {
+          "@language": "sl",
+          "@value": "Položaj ali funkcija podpisnika."
+        },
+        {
+          "@language": "sv",
+          "@value": "Undertecknarens befattning eller funktion."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:dateOfSignature",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:range": "xsd:date",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Date of Signature"
+        },
+        {
+          "@language": "bg",
+          "@value": "Дата на подписване"
+        },
+        {
+          "@language": "cs",
+          "@value": "Datum podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Dato for signatur"
+        },
+        {
+          "@language": "de",
+          "@value": "Datum der Unterzeichnung"
+        },
+        {
+          "@language": "el",
+          "@value": "Ημερομηνία υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "Fecha de la firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjastamise kuupäev"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoituspäivä"
+        },
+        {
+          "@language": "fr",
+          "@value": "Date de signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Dáta Sínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Datum potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás dátuma"
+        },
+        {
+          "@language": "it",
+          "@value": "Data della firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirašymo data"
+        },
+        {
+          "@language": "lv",
+          "@value": "Parakstīšanas datums"
+        },
+        {
+          "@language": "mt",
+          "@value": "Data tal-Firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Datum van ondertekening"
+        },
+        {
+          "@language": "pl",
+          "@value": "Data podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Data da Assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "Data semnăturii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Dátum podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Datum podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Datum för underskrift"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Date of the signature."
+        },
+        {
+          "@language": "bg",
+          "@value": "Дата на полагане на подписа."
+        },
+        {
+          "@language": "cs",
+          "@value": "Datum podpisu."
+        },
+        {
+          "@language": "da",
+          "@value": "Datoen for signaturen."
+        },
+        {
+          "@language": "de",
+          "@value": "Datum der Unterzeichnung."
+        },
+        {
+          "@language": "el",
+          "@value": "Ημερομηνία της υπογραφής."
+        },
+        {
+          "@language": "es",
+          "@value": "Fecha de la firma."
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjastamise kuupäev."
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoituksen päivämäärä."
+        },
+        {
+          "@language": "fr",
+          "@value": "Date de la signature."
+        },
+        {
+          "@language": "ga",
+          "@value": "Dáta an tsínithe."
+        },
+        {
+          "@language": "hr",
+          "@value": "Datum potpisa."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az aláírás dátuma."
+        },
+        {
+          "@language": "it",
+          "@value": "Data della firma."
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirašymo data."
+        },
+        {
+          "@language": "lv",
+          "@value": "Parakstīšanas datums."
+        },
+        {
+          "@language": "mt",
+          "@value": "Data tal-firma."
+        },
+        {
+          "@language": "nl",
+          "@value": "Datum van de ondertekening."
+        },
+        {
+          "@language": "pl",
+          "@value": "Data złożenia podpisu."
+        },
+        {
+          "@language": "pt",
+          "@value": "Data da assinatura."
+        },
+        {
+          "@language": "ro",
+          "@value": "Data semnăturii."
+        },
+        {
+          "@language": "sk",
+          "@value": "Dátum podpisu."
+        },
+        {
+          "@language": "sl",
+          "@value": "Datum podpisa."
+        },
+        {
+          "@language": "sv",
+          "@value": "Datum för underskriften."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:CryptographicProof",
+      "@type": "rdfs:Class",
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:closeMatch": {
+        "@id": "sec:DataIntegrityProof"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Cryptographic Proof"
+        },
+        {
+          "@language": "bg",
+          "@value": "Криптографско доказателство"
+        },
+        {
+          "@language": "cs",
+          "@value": "Kryptografický důkaz"
+        },
+        {
+          "@language": "da",
+          "@value": "Kryptografisk bevis"
+        },
+        {
+          "@language": "de",
+          "@value": "Kryptografischer Nachweis"
+        },
+        {
+          "@language": "el",
+          "@value": "Κρυπτογραφική απόδειξη"
+        },
+        {
+          "@language": "es",
+          "@value": "Prueba criptográfica"
+        },
+        {
+          "@language": "et",
+          "@value": "Krüptograafiline tõend"
+        },
+        {
+          "@language": "fi",
+          "@value": "Kryptografinen todiste"
+        },
+        {
+          "@language": "fr",
+          "@value": "Preuve cryptographique"
+        },
+        {
+          "@language": "ga",
+          "@value": "Cruthúnas cripteagrafach"
+        },
+        {
+          "@language": "hr",
+          "@value": "Kriptografski dokaz"
+        },
+        {
+          "@language": "hu",
+          "@value": "Kriptográfiai bizonyíték"
+        },
+        {
+          "@language": "it",
+          "@value": "Prova crittografica"
+        },
+        {
+          "@language": "lt",
+          "@value": "Kriptografinis įrodymas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Kriptogrāfisks pierādījums"
+        },
+        {
+          "@language": "mt",
+          "@value": "Prova kriptografika"
+        },
+        {
+          "@language": "nl",
+          "@value": "Cryptografisch bewijs"
+        },
+        {
+          "@language": "pl",
+          "@value": "Dowód kryptograficzny"
+        },
+        {
+          "@language": "pt",
+          "@value": "Prova criptográfica"
+        },
+        {
+          "@language": "ro",
+          "@value": "Dovadă criptografică"
+        },
+        {
+          "@language": "sk",
+          "@value": "Kryptografický dôkaz"
+        },
+        {
+          "@language": "sl",
+          "@value": "Kriptografsko dokazilo"
+        },
+        {
+          "@language": "sv",
+          "@value": "Kryptografiskt bevis"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "A cryptographic digital signature block."
+        },
+        {
+          "@language": "bg",
+          "@value": "Блок с криптографски цифров подпис."
+        },
+        {
+          "@language": "cs",
+          "@value": "Blok kryptografického digitálního podpisu."
+        },
+        {
+          "@language": "da",
+          "@value": "En kryptografisk digital signaturblok."
+        },
+        {
+          "@language": "de",
+          "@value": "Ein kryptografischer digitaler Signaturblock."
+        },
+        {
+          "@language": "el",
+          "@value": "Ένα μπλοκ κρυπτογραφικής ψηφιακής υπογραφής."
+        },
+        {
+          "@language": "es",
+          "@value": "Un bloque de firma digital criptográfica."
+        },
+        {
+          "@language": "et",
+          "@value": "Krüptograafilise digitaalallkirja plokk."
+        },
+        {
+          "@language": "fi",
+          "@value": "Kryptografinen digitaalinen allekirjoituslohko."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un bloc de signature numérique cryptographique."
+        },
+        {
+          "@language": "ga",
+          "@value": "Bloc sínithe digitigh cripteagrafaigh."
+        },
+        {
+          "@language": "hr",
+          "@value": "Blok kriptografskog digitalnog potpisa."
+        },
+        {
+          "@language": "hu",
+          "@value": "Kriptográfiai digitális aláírási blokk."
+        },
+        {
+          "@language": "it",
+          "@value": "Un blocco di firma digitale crittografica."
+        },
+        {
+          "@language": "lt",
+          "@value": "Kriptografinio skaitmeninio parašo blokas."
+        },
+        {
+          "@language": "lv",
+          "@value": "Kriptogrāfiskā digitālā paraksta bloks."
+        },
+        {
+          "@language": "mt",
+          "@value": "Blokk ta' firma diġitali kriptografika."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een cryptografisch digitaal handtekeningblok."
+        },
+        {
+          "@language": "pl",
+          "@value": "Blok kryptograficznego podpisu cyfrowego."
+        },
+        {
+          "@language": "pt",
+          "@value": "Um bloco de assinatura digital criptográfica."
+        },
+        {
+          "@language": "ro",
+          "@value": "Un bloc de semnătură digitală criptografică."
+        },
+        {
+          "@language": "sk",
+          "@value": "Blok kryptografického digitálneho podpisu."
+        },
+        {
+          "@language": "sl",
+          "@value": "Blok kriptografskega digitalnega podpisa."
+        },
+        {
+          "@language": "sv",
+          "@value": "Ett kryptografiskt digitalt signaturblock."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:cryptographicProof",
+      "@type": "owl:ObjectProperty",
+      "rdfs:range": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:proof"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Cryptographic Proof Object"
+        },
+        {
+          "@language": "bg",
+          "@value": "Обект за криптографско доказателство"
+        },
+        {
+          "@language": "cs",
+          "@value": "Objekt kryptografického důkazu"
+        },
+        {
+          "@language": "da",
+          "@value": "Kryptografisk bevisobjekt"
+        },
+        {
+          "@language": "de",
+          "@value": "Kryptografisches Nachweisobjekt"
+        },
+        {
+          "@language": "el",
+          "@value": "Αντικείμενο κρυπτογραφικής απόδειξης"
+        },
+        {
+          "@language": "es",
+          "@value": "Objeto de prueba criptográfica"
+        },
+        {
+          "@language": "et",
+          "@value": "Krüptograafilise tõendi objekt"
+        },
+        {
+          "@language": "fi",
+          "@value": "Kryptografinen todisteobjekti"
+        },
+        {
+          "@language": "fr",
+          "@value": "Objet de preuve cryptographique"
+        },
+        {
+          "@language": "ga",
+          "@value": "Réad cruthúnais chripteagrafaigh"
+        },
+        {
+          "@language": "hr",
+          "@value": "Objekt kriptografskog dokaza"
+        },
+        {
+          "@language": "hu",
+          "@value": "Kriptográfiai bizonyíték objektum"
+        },
+        {
+          "@language": "it",
+          "@value": "Oggetto di prova crittografica"
+        },
+        {
+          "@language": "lt",
+          "@value": "Kriptografinio įrodymo objektas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Kriptogrāfiska pierādījuma objekts"
+        },
+        {
+          "@language": "mt",
+          "@value": "Oġġett ta' prova kriptografika"
+        },
+        {
+          "@language": "nl",
+          "@value": "Cryptografisch bewijsobject"
+        },
+        {
+          "@language": "pl",
+          "@value": "Obiekt dowodu kryptograficznego"
+        },
+        {
+          "@language": "pt",
+          "@value": "Objeto de prova criptográfica"
+        },
+        {
+          "@language": "ro",
+          "@value": "Obiect de dovadă criptografică"
+        },
+        {
+          "@language": "sk",
+          "@value": "Objekt kryptografického dôkazu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Objekt kriptografskega dokazila"
+        },
+        {
+          "@language": "sv",
+          "@value": "Kryptografiskt bevisobjekt"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Link to the cryptographic digital signature of the document."
+        },
+        {
+          "@language": "bg",
+          "@value": "Връзка към криптографския цифров подпис на документа."
+        },
+        {
+          "@language": "cs",
+          "@value": "Odkaz na kryptografický digitální podpis dokumentu."
+        },
+        {
+          "@language": "da",
+          "@value": "Link til dokumentets kryptografiske digitale signatur."
+        },
+        {
+          "@language": "de",
+          "@value": "Link zur kryptografischen digitalen Signatur des Dokuments."
+        },
+        {
+          "@language": "el",
+          "@value": "Σύνδεσμος προς την κρυπτογραφική ψηφιακή υπογραφή του εγγράφου."
+        },
+        {
+          "@language": "es",
+          "@value": "Enlace a la firma digital criptográfica del documento."
+        },
+        {
+          "@language": "et",
+          "@value": "Viide dokumendi krüptograafilisele digitaalallkirjale."
+        },
+        {
+          "@language": "fi",
+          "@value": "Linkki asiakirjan kryptografiseen digitaaliseen allekirjoitukseen."
+        },
+        {
+          "@language": "fr",
+          "@value": "Lien vers la signature numérique cryptographique du document."
+        },
+        {
+          "@language": "ga",
+          "@value": "Nasc le síniú digiteach cripteagrafach an doiciméid."
+        },
+        {
+          "@language": "hr",
+          "@value": "Poveznica na kriptografski digitalni potpis dokumenta."
+        },
+        {
+          "@language": "hu",
+          "@value": "Hivatkozás a dokumentum kriptográfiai digitális aláírására."
+        },
+        {
+          "@language": "it",
+          "@value": "Collegamento alla firma digitale crittografica del documento."
+        },
+        {
+          "@language": "lt",
+          "@value": "Nuoroda į dokumento kriptografinį skaitmeninį parašą."
+        },
+        {
+          "@language": "lv",
+          "@value": "Saite uz dokumenta kriptogrāfisko digitālo parakstu."
+        },
+        {
+          "@language": "mt",
+          "@value": "Rabta għall-firma diġitali kriptografika tad-dokument."
+        },
+        {
+          "@language": "nl",
+          "@value": "Link naar de cryptografische digitale handtekening van het document."
+        },
+        {
+          "@language": "pl",
+          "@value": "Link do kryptograficznego podpisu cyfrowego dokumentu."
+        },
+        {
+          "@language": "pt",
+          "@value": "Ligação para a assinatura digital criptográfica do documento."
+        },
+        {
+          "@language": "ro",
+          "@value": "Legătură către semnătura digitală criptografică a documentului."
+        },
+        {
+          "@language": "sk",
+          "@value": "Odkaz na kryptografický digitálny podpis dokumentu."
+        },
+        {
+          "@language": "sl",
+          "@value": "Povezava do kriptografskega digitalnega podpisa dokumenta."
+        },
+        {
+          "@language": "sv",
+          "@value": "Länk till dokumentets kryptografiska digitala signatur."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureType",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": "xsd:string",
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:relatedMatch": {
+        "@id": "rdf:type"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signature Type"
+        },
+        {
+          "@language": "bg",
+          "@value": "Тип подпис"
+        },
+        {
+          "@language": "cs",
+          "@value": "Typ podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Signaturtype"
+        },
+        {
+          "@language": "de",
+          "@value": "Signaturtyp"
+        },
+        {
+          "@language": "el",
+          "@value": "Τύπος υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "Tipo de firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirja tüüp"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoitustyyppi"
+        },
+        {
+          "@language": "fr",
+          "@value": "Type de signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Cineál sínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Vrsta potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás típusa"
+        },
+        {
+          "@language": "it",
+          "@value": "Tipo di firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Parašo tipas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Paraksta tips"
+        },
+        {
+          "@language": "mt",
+          "@value": "Tip ta' firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Handtekeningtype"
+        },
+        {
+          "@language": "pl",
+          "@value": "Typ podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Tipo de assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "Tip de semnătură"
+        },
+        {
+          "@language": "sk",
+          "@value": "Typ podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Vrsta podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Signaturtyp"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Element of the digital signature indicating its type."
+        },
+        {
+          "@language": "bg",
+          "@value": "Елемент от цифровия подпис, указващ неговия тип."
+        },
+        {
+          "@language": "cs",
+          "@value": "Prvek digitálního podpisu označující jeho typ."
+        },
+        {
+          "@language": "da",
+          "@value": "Element i den digitale signatur, der angiver dens type."
+        },
+        {
+          "@language": "de",
+          "@value": "Element der digitalen Signatur, das deren Typ angibt."
+        },
+        {
+          "@language": "el",
+          "@value": "Στοιχείο της ψηφιακής υπογραφής που υποδεικνύει τον τύπο της."
+        },
+        {
+          "@language": "es",
+          "@value": "Elemento de la firma digital que indica su tipo."
+        },
+        {
+          "@language": "et",
+          "@value": "Digitaalallkirja element, mis näitab selle tüüpi."
+        },
+        {
+          "@language": "fi",
+          "@value": "Digitaalisen allekirjoituksen elementti, joka osoittaa sen tyypin."
+        },
+        {
+          "@language": "fr",
+          "@value": "Élément de la signature numérique indiquant son type."
+        },
+        {
+          "@language": "ga",
+          "@value": "Eilimint den síniú digiteach a léiríonn a chineál."
+        },
+        {
+          "@language": "hr",
+          "@value": "Element digitalnog potpisa koji označava njegovu vrstu."
+        },
+        {
+          "@language": "hu",
+          "@value": "A digitális aláírás típust jelző eleme."
+        },
+        {
+          "@language": "it",
+          "@value": "Elemento della firma digitale che ne indica il tipo."
+        },
+        {
+          "@language": "lt",
+          "@value": "Skaitmeninio parašo elementas, nurodantis jo tipą."
+        },
+        {
+          "@language": "lv",
+          "@value": "Digitālā paraksta elements, kas norāda tā tipu."
+        },
+        {
+          "@language": "mt",
+          "@value": "Element tal-firma diġitali li jindika t-tip tagħha."
+        },
+        {
+          "@language": "nl",
+          "@value": "Element van de digitale handtekening dat het type aangeeft."
+        },
+        {
+          "@language": "pl",
+          "@value": "Element podpisu cyfrowego wskazujący jego typ."
+        },
+        {
+          "@language": "pt",
+          "@value": "Elemento da assinatura digital que indica o seu tipo."
+        },
+        {
+          "@language": "ro",
+          "@value": "Element al semnăturii digitale care indică tipul acesteia."
+        },
+        {
+          "@language": "sk",
+          "@value": "Prvok digitálneho podpisu označujúci jeho typ."
+        },
+        {
+          "@language": "sl",
+          "@value": "Element digitalnega podpisa, ki označuje njegovo vrsto."
+        },
+        {
+          "@language": "sv",
+          "@value": "Element i den digitala signaturen som anger dess typ."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:cryptosuite",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:cryptosuite"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Cryptosuite"
+        },
+        {
+          "@language": "bg",
+          "@value": "Криптографски пакет"
+        },
+        {
+          "@language": "cs",
+          "@value": "Kryptografická sada"
+        },
+        {
+          "@language": "da",
+          "@value": "Kryptografisk suite"
+        },
+        {
+          "@language": "de",
+          "@value": "Kryptografische Suite"
+        },
+        {
+          "@language": "el",
+          "@value": "Κρυπτογραφική σουίτα"
+        },
+        {
+          "@language": "es",
+          "@value": "Conjunto criptográfico"
+        },
+        {
+          "@language": "et",
+          "@value": "Krüptograafiline komplekt"
+        },
+        {
+          "@language": "fi",
+          "@value": "Kryptografinen paketti"
+        },
+        {
+          "@language": "fr",
+          "@value": "Suite cryptographique"
+        },
+        {
+          "@language": "ga",
+          "@value": "Sraith chripteagrafach"
+        },
+        {
+          "@language": "hr",
+          "@value": "Kriptografski paket"
+        },
+        {
+          "@language": "hu",
+          "@value": "Kriptográfiai csomag"
+        },
+        {
+          "@language": "it",
+          "@value": "Suite crittografica"
+        },
+        {
+          "@language": "lt",
+          "@value": "Kriptografinis rinkinys"
+        },
+        {
+          "@language": "lv",
+          "@value": "Kriptogrāfiskais komplekts"
+        },
+        {
+          "@language": "mt",
+          "@value": "Sett kriptografiku"
+        },
+        {
+          "@language": "nl",
+          "@value": "Cryptografische suite"
+        },
+        {
+          "@language": "pl",
+          "@value": "Pakiet kryptograficzny"
+        },
+        {
+          "@language": "pt",
+          "@value": "Conjunto criptográfico"
+        },
+        {
+          "@language": "ro",
+          "@value": "Suită criptografică"
+        },
+        {
+          "@language": "sk",
+          "@value": "Kryptografická súprava"
+        },
+        {
+          "@language": "sl",
+          "@value": "Kriptografski nabor"
+        },
+        {
+          "@language": "sv",
+          "@value": "Kryptografisk svit"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Identifier of the cryptographic suite specifying the canonicalization, hashing, and signing algorithms used for the proof (e.g., 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "bg",
+          "@value": "Идентификатор на криптографския пакет, определящ алгоритмите за канонизиране, хеширане и подписване, използвани за доказателството (напр. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "cs",
+          "@value": "Identifikátor kryptografické sady určující algoritmy kanonizace, hašování a podepisování použité pro důkaz (např. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "da",
+          "@value": "Identifikator for den kryptografiske suite, der angiver de kanoniserings-, hashing- og signeringsalgoritmer, som anvendes til beviset (f.eks. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "de",
+          "@value": "Kennung der kryptografischen Suite, welche die für den Nachweis verwendeten Kanonisierungs-, Hash- und Signaturalgorithmen festlegt (z. B. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "el",
+          "@value": "Αναγνωριστικό της κρυπτογραφικής σουίτας που καθορίζει τους αλγορίθμους κανονικοποίησης, κατακερματισμού και υπογραφής οι οποίοι χρησιμοποιούνται για την απόδειξη (π.χ. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "es",
+          "@value": "Identificador del conjunto criptográfico que especifica los algoritmos de canonización, hash y firma utilizados para la prueba (p. ej., 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "et",
+          "@value": "Krüptograafilise komplekti identifikaator, mis määrab tõendi jaoks kasutatavad kanoniseerimis-, räsimis- ja allkirjastamisalgoritmid (nt 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "fi",
+          "@value": "Kryptografisen paketin tunniste, joka määrittää todisteessa käytettävät kanonisointi-, tiiviste- ja allekirjoitusalgoritmit (esim. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "fr",
+          "@value": "Identifiant de la suite cryptographique spécifiant les algorithmes de canonisation, de hachage et de signature utilisés pour la preuve (par ex. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aitheantóir na sraithe cripteagrafaí a shonraíonn na halgartaim le haghaidh canónaithe, haiseála agus sínithe a úsáidtear don chruthúnas (m.sh. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "hr",
+          "@value": "Identifikator kriptografskog paketa koji određuje algoritme kanonizacije, sažimanja i potpisivanja upotrijebljene za dokaz (npr. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "hu",
+          "@value": "A bizonyítékhoz használt kanonizálási, kivonatolási és aláírási algoritmusokat meghatározó kriptográfiai csomag azonosítója (pl. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "it",
+          "@value": "Identificativo della suite crittografica che specifica gli algoritmi di canonicalizzazione, hashing e firma utilizzati per la prova (ad es. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "lt",
+          "@value": "Kriptografinio rinkinio identifikatorius, nurodantis įrodymui naudojamus kanonizavimo, maišos ir pasirašymo algoritmus (pvz., 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "lv",
+          "@value": "Kriptogrāfiskā komplekta identifikators, kas nosaka pierādījumam izmantotos kanonizēšanas, jaukšanas un parakstīšanas algoritmus (piem., 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "mt",
+          "@value": "Identifikatur tas-sett kriptografiku li jispeċifika l-algoritmi ta' kanonikalizzazzjoni, hashing u ffirmar użati għall-prova (eż. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "nl",
+          "@value": "Identificatie van de cryptografische suite die de canonicalisatie-, hash- en ondertekeningsalgoritmen voor het bewijs specificeert (bijv. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "pl",
+          "@value": "Identyfikator pakietu kryptograficznego określający algorytmy kanonizacji, skrótu i podpisywania stosowane w dowodzie (np. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "pt",
+          "@value": "Identificador do conjunto criptográfico que especifica os algoritmos de canonização, hash e assinatura utilizados para a prova (por ex., 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "ro",
+          "@value": "Identificatorul suitei criptografice care specifică algoritmii de canonizare, hashing și semnare utilizați pentru dovadă (de ex., 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "sk",
+          "@value": "Identifikátor kryptografickej súpravy určujúci algoritmy kanonizácie, hašovania a podpisovania použité pre dôkaz (napr. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "sl",
+          "@value": "Identifikator kriptografskega nabora, ki določa algoritme kanonizacije, zgoščevanja in podpisovanja, uporabljene za dokaz (npr. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        },
+        {
+          "@language": "sv",
+          "@value": "Identifierare för den kryptografiska svit som anger de kanoniserings-, hash- och signeringsalgoritmer som används för beviset (t.ex. 'eddsa-rdfc-2022', 'eddsa-jcs-2022')."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:proofPurpose",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": {
+        "@id": "dppk-signature:ProofPurposeValue"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:proofPurpose"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Proof Purpose"
+        },
+        {
+          "@language": "bg",
+          "@value": "Цел на доказателството"
+        },
+        {
+          "@language": "cs",
+          "@value": "Účel důkazu"
+        },
+        {
+          "@language": "da",
+          "@value": "Bevisformål"
+        },
+        {
+          "@language": "de",
+          "@value": "Nachweiszweck"
+        },
+        {
+          "@language": "el",
+          "@value": "Σκοπός απόδειξης"
+        },
+        {
+          "@language": "es",
+          "@value": "Propósito de la prueba"
+        },
+        {
+          "@language": "et",
+          "@value": "Tõendi eesmärk"
+        },
+        {
+          "@language": "fi",
+          "@value": "Todisteen tarkoitus"
+        },
+        {
+          "@language": "fr",
+          "@value": "Finalité de la preuve"
+        },
+        {
+          "@language": "ga",
+          "@value": "Cuspóir an chruthúnais"
+        },
+        {
+          "@language": "hr",
+          "@value": "Svrha dokaza"
+        },
+        {
+          "@language": "hu",
+          "@value": "Bizonyíték célja"
+        },
+        {
+          "@language": "it",
+          "@value": "Finalità della prova"
+        },
+        {
+          "@language": "lt",
+          "@value": "Įrodymo tikslas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Pierādījuma mērķis"
+        },
+        {
+          "@language": "mt",
+          "@value": "Għan tal-prova"
+        },
+        {
+          "@language": "nl",
+          "@value": "Bewijsdoel"
+        },
+        {
+          "@language": "pl",
+          "@value": "Cel dowodu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Finalidade da prova"
+        },
+        {
+          "@language": "ro",
+          "@value": "Scopul dovezii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Účel dôkazu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Namen dokaza"
+        },
+        {
+          "@language": "sv",
+          "@value": "Bevissyfte"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "The intended operational reason for which the cryptographic proof was created (e.g., 'assertionMethod')."
+        },
+        {
+          "@language": "bg",
+          "@value": "Предвидената оперативна причина, поради която е създадено криптографското доказателство (напр. 'assertionMethod')."
+        },
+        {
+          "@language": "cs",
+          "@value": "Zamýšlený provozní důvod, pro který byl kryptografický důkaz vytvořen (např. 'assertionMethod')."
+        },
+        {
+          "@language": "da",
+          "@value": "Den tilsigtede operationelle årsag til, at det kryptografiske bevis blev oprettet (f.eks. 'assertionMethod')."
+        },
+        {
+          "@language": "de",
+          "@value": "Der beabsichtigte betriebliche Grund, aus dem der kryptografische Nachweis erstellt wurde (z. B. 'assertionMethod')."
+        },
+        {
+          "@language": "el",
+          "@value": "Ο επιδιωκόμενος επιχειρησιακός λόγος για τον οποίο δημιουργήθηκε η κρυπτογραφική απόδειξη (π.χ. 'assertionMethod')."
+        },
+        {
+          "@language": "es",
+          "@value": "Motivo operativo previsto por el cual se creó la prueba criptográfica (p. ej., 'assertionMethod')."
+        },
+        {
+          "@language": "et",
+          "@value": "Kavandatud toimimispõhjus, miks krüptograafiline tõend loodi (nt 'assertionMethod')."
+        },
+        {
+          "@language": "fi",
+          "@value": "Aiottu toiminnallinen syy, jonka vuoksi kryptografinen todiste on luotu (esim. 'assertionMethod')."
+        },
+        {
+          "@language": "fr",
+          "@value": "Raison opérationnelle prévue pour laquelle la preuve cryptographique a été créée (par ex. 'assertionMethod')."
+        },
+        {
+          "@language": "ga",
+          "@value": "An fáth oibríochtúil beartaithe ar cruthaíodh an cruthúnas cripteagrafach (m.sh. 'assertionMethod')."
+        },
+        {
+          "@language": "hr",
+          "@value": "Predviđeni operativni razlog zbog kojeg je kriptografski dokaz izrađen (npr. 'assertionMethod')."
+        },
+        {
+          "@language": "hu",
+          "@value": "A kriptográfiai bizonyíték létrehozásának tervezett működési oka (pl. 'assertionMethod')."
+        },
+        {
+          "@language": "it",
+          "@value": "Motivo operativo previsto per il quale è stata creata la prova crittografica (ad es. 'assertionMethod')."
+        },
+        {
+          "@language": "lt",
+          "@value": "Numatyta veiklos priežastis, dėl kurios buvo sukurtas kriptografinis įrodymas (pvz., 'assertionMethod')."
+        },
+        {
+          "@language": "lv",
+          "@value": "Paredzētais darbības iemesls, kura dēļ tika izveidots kriptogrāfiskais pierādījums (piem., 'assertionMethod')."
+        },
+        {
+          "@language": "mt",
+          "@value": "Ir-raġuni operattiva maħsuba li għaliha nħolqot il-prova kriptografika (eż. 'assertionMethod')."
+        },
+        {
+          "@language": "nl",
+          "@value": "De beoogde operationele reden waarom het cryptografische bewijs is aangemaakt (bijv. 'assertionMethod')."
+        },
+        {
+          "@language": "pl",
+          "@value": "Zamierzony powód operacyjny, dla którego utworzono dowód kryptograficzny (np. 'assertionMethod')."
+        },
+        {
+          "@language": "pt",
+          "@value": "Motivo operacional previsto pelo qual a prova criptográfica foi criada (por ex., 'assertionMethod')."
+        },
+        {
+          "@language": "ro",
+          "@value": "Motivul operațional preconizat pentru care a fost creată dovada criptografică (de ex., 'assertionMethod')."
+        },
+        {
+          "@language": "sk",
+          "@value": "Zamýšľaný prevádzkový dôvod, pre ktorý bol kryptografický dôkaz vytvorený (napr. 'assertionMethod')."
+        },
+        {
+          "@language": "sl",
+          "@value": "Predvideni operativni razlog, zaradi katerega je bil ustvarjen kriptografski dokaz (npr. 'assertionMethod')."
+        },
+        {
+          "@language": "sv",
+          "@value": "Det avsedda operativa skälet till att det kryptografiska beviset skapades (t.ex. 'assertionMethod')."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:ProofPurposeValue",
+      "@type": "rdfs:Class",
+      "rdfs:subClassOf": {
+        "@id": "rdfs:Resource"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "owl:oneOf": [
+        {
+          "@id": "dppk-signature:assertionMethod"
+        },
+        {
+          "@id": "dppk-signature:authentication"
+        },
+        {
+          "@id": "dppk-signature:keyAgreement"
+        },
+        {
+          "@id": "dppk-signature:capabilityInvocation"
+        },
+        {
+          "@id": "dppk-signature:capabilityDelegation"
+        }
+      ],
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Proof Purpose Value"
+        },
+        {
+          "@language": "bg",
+          "@value": "Стойност на целта на доказателството"
+        },
+        {
+          "@language": "cs",
+          "@value": "Hodnota účelu důkazu"
+        },
+        {
+          "@language": "da",
+          "@value": "Værdi for bevisformål"
+        },
+        {
+          "@language": "de",
+          "@value": "Wert des Nachweiszwecks"
+        },
+        {
+          "@language": "el",
+          "@value": "Τιμή σκοπού απόδειξης"
+        },
+        {
+          "@language": "es",
+          "@value": "Valor del propósito de la prueba"
+        },
+        {
+          "@language": "et",
+          "@value": "Tõendi eesmärgi väärtus"
+        },
+        {
+          "@language": "fi",
+          "@value": "Todisteen tarkoituksen arvo"
+        },
+        {
+          "@language": "fr",
+          "@value": "Valeur de finalité de la preuve"
+        },
+        {
+          "@language": "ga",
+          "@value": "Luach chuspóir an chruthúnais"
+        },
+        {
+          "@language": "hr",
+          "@value": "Vrijednost svrhe dokaza"
+        },
+        {
+          "@language": "hu",
+          "@value": "Bizonyíték céljának értéke"
+        },
+        {
+          "@language": "it",
+          "@value": "Valore della finalità della prova"
+        },
+        {
+          "@language": "lt",
+          "@value": "Įrodymo tikslo reikšmė"
+        },
+        {
+          "@language": "lv",
+          "@value": "Pierādījuma mērķa vērtība"
+        },
+        {
+          "@language": "mt",
+          "@value": "Valur tal-għan tal-prova"
+        },
+        {
+          "@language": "nl",
+          "@value": "Waarde van het bewijsdoel"
+        },
+        {
+          "@language": "pl",
+          "@value": "Wartość celu dowodu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Valor da finalidade da prova"
+        },
+        {
+          "@language": "ro",
+          "@value": "Valoarea scopului dovezii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Hodnota účelu dôkazu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Vrednost namena dokaza"
+        },
+        {
+          "@language": "sv",
+          "@value": "Värde för bevissyfte"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Enumeration of standard verification relationships allowed as the purpose of a cryptographic proof."
+        },
+        {
+          "@language": "bg",
+          "@value": "Изброяване на стандартните връзки за проверка, допустими като цел на криптографско доказателство."
+        },
+        {
+          "@language": "cs",
+          "@value": "Výčet standardních ověřovacích vztahů povolených jako účel kryptografického důkazu."
+        },
+        {
+          "@language": "da",
+          "@value": "Opregning af standardverifikationsrelationer, der er tilladt som formål for et kryptografisk bevis."
+        },
+        {
+          "@language": "de",
+          "@value": "Aufzählung der standardmäßigen Verifizierungsbeziehungen, die als Zweck eines kryptografischen Nachweises zulässig sind."
+        },
+        {
+          "@language": "el",
+          "@value": "Απαρίθμηση των τυπικών σχέσεων επαλήθευσης που επιτρέπονται ως σκοπός μιας κρυπτογραφικής απόδειξης."
+        },
+        {
+          "@language": "es",
+          "@value": "Enumeración de las relaciones de verificación estándar permitidas como propósito de una prueba criptográfica."
+        },
+        {
+          "@language": "et",
+          "@value": "Standardsete verifitseerimisseoste loetelu, mis on lubatud krüptograafilise tõendi eesmärgina."
+        },
+        {
+          "@language": "fi",
+          "@value": "Luettelo standardinmukaisista varmennussuhteista, jotka ovat sallittuja kryptografisen todisteen tarkoituksena."
+        },
+        {
+          "@language": "fr",
+          "@value": "Énumération des relations de vérification standard autorisées comme finalité d'une preuve cryptographique."
+        },
+        {
+          "@language": "ga",
+          "@value": "Áireamh ar na caidrimh fhíoraithe chaighdeánacha a cheadaítear mar chuspóir cruthúnais chripteagrafaigh."
+        },
+        {
+          "@language": "hr",
+          "@value": "Popis standardnih odnosa provjere dopuštenih kao svrha kriptografskog dokaza."
+        },
+        {
+          "@language": "hu",
+          "@value": "A kriptográfiai bizonyíték céljaként engedélyezett szabványos ellenőrzési kapcsolatok felsorolása."
+        },
+        {
+          "@language": "it",
+          "@value": "Enumerazione delle relazioni di verifica standard consentite come finalità di una prova crittografica."
+        },
+        {
+          "@language": "lt",
+          "@value": "Standartinių tikrinimo ryšių, leidžiamų kaip kriptografinio įrodymo tikslas, išvardijimas."
+        },
+        {
+          "@language": "lv",
+          "@value": "Standarta verifikācijas attiecību uzskaitījums, kas atļautas kā kriptogrāfiska pierādījuma mērķis."
+        },
+        {
+          "@language": "mt",
+          "@value": "Enumerazzjoni tar-relazzjonijiet standard ta' verifika permessi bħala l-għan ta' prova kriptografika."
+        },
+        {
+          "@language": "nl",
+          "@value": "Opsomming van standaardverificatierelaties die zijn toegestaan als doel van een cryptografisch bewijs."
+        },
+        {
+          "@language": "pl",
+          "@value": "Wyliczenie standardowych relacji weryfikacji dozwolonych jako cel dowodu kryptograficznego."
+        },
+        {
+          "@language": "pt",
+          "@value": "Enumeração das relações de verificação padrão permitidas como finalidade de uma prova criptográfica."
+        },
+        {
+          "@language": "ro",
+          "@value": "Enumerarea relațiilor standard de verificare permise ca scop al unei dovezi criptografice."
+        },
+        {
+          "@language": "sk",
+          "@value": "Vymenovanie štandardných overovacích vzťahov povolených ako účel kryptografického dôkazu."
+        },
+        {
+          "@language": "sl",
+          "@value": "Seznam standardnih razmerij preverjanja, dovoljenih kot namen kriptografskega dokaza."
+        },
+        {
+          "@language": "sv",
+          "@value": "Uppräkning av standardiserade verifieringsrelationer som är tillåtna som syfte för ett kryptografiskt bevis."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:assertionMethod",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": {
+        "@id": "sec:assertionMethod"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Assertion Method"
+        },
+        {
+          "@language": "bg",
+          "@value": "Метод за утвърждаване"
+        },
+        {
+          "@language": "cs",
+          "@value": "Metoda tvrzení"
+        },
+        {
+          "@language": "da",
+          "@value": "Påstandsmetode"
+        },
+        {
+          "@language": "de",
+          "@value": "Zusicherungsmethode"
+        },
+        {
+          "@language": "el",
+          "@value": "Μέθοδος ισχυρισμού"
+        },
+        {
+          "@language": "es",
+          "@value": "Método de aserción"
+        },
+        {
+          "@language": "et",
+          "@value": "Kinnitusmeetod"
+        },
+        {
+          "@language": "fi",
+          "@value": "Väittämämenetelmä"
+        },
+        {
+          "@language": "fr",
+          "@value": "Méthode d'assertion"
+        },
+        {
+          "@language": "ga",
+          "@value": "Modh dearbhaithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Metoda tvrdnje"
+        },
+        {
+          "@language": "hu",
+          "@value": "Állítási módszer"
+        },
+        {
+          "@language": "it",
+          "@value": "Metodo di asserzione"
+        },
+        {
+          "@language": "lt",
+          "@value": "Tvirtinimo metodas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Apgalvojuma metode"
+        },
+        {
+          "@language": "mt",
+          "@value": "Metodu ta' asserzjoni"
+        },
+        {
+          "@language": "nl",
+          "@value": "Assertiemethode"
+        },
+        {
+          "@language": "pl",
+          "@value": "Metoda asercji"
+        },
+        {
+          "@language": "pt",
+          "@value": "Método de asserção"
+        },
+        {
+          "@language": "ro",
+          "@value": "Metodă de aserțiune"
+        },
+        {
+          "@language": "sk",
+          "@value": "Metóda tvrdenia"
+        },
+        {
+          "@language": "sl",
+          "@value": "Metoda trditve"
+        },
+        {
+          "@language": "sv",
+          "@value": "Påståendemetod"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Proof expresses claims or statements asserted by the signing party."
+        },
+        {
+          "@language": "bg",
+          "@value": "Доказателството изразява твърдения или изявления, утвърдени от подписващата страна."
+        },
+        {
+          "@language": "cs",
+          "@value": "Důkaz vyjadřuje tvrzení nebo prohlášení uváděná podepisující stranou."
+        },
+        {
+          "@language": "da",
+          "@value": "Beviset udtrykker påstande eller erklæringer fremsat af den signerende part."
+        },
+        {
+          "@language": "de",
+          "@value": "Der Nachweis drückt Behauptungen oder Aussagen aus, die von der signierenden Partei zugesichert werden."
+        },
+        {
+          "@language": "el",
+          "@value": "Η απόδειξη εκφράζει ισχυρισμούς ή δηλώσεις που διατυπώνονται από το υπογράφον μέρος."
+        },
+        {
+          "@language": "es",
+          "@value": "La prueba expresa afirmaciones o declaraciones aseveradas por la parte firmante."
+        },
+        {
+          "@language": "et",
+          "@value": "Tõend väljendab väiteid või avaldusi, mida allkirjastav pool on kinnitanud."
+        },
+        {
+          "@language": "fi",
+          "@value": "Todiste ilmaisee allekirjoittavan osapuolen esittämiä väitteitä tai lausumia."
+        },
+        {
+          "@language": "fr",
+          "@value": "La preuve exprime des revendications ou des déclarations affirmées par la partie signataire."
+        },
+        {
+          "@language": "ga",
+          "@value": "Cuireann an cruthúnas éilimh nó ráitis in iúl atá dearbhaithe ag an bpáirtí sínithe."
+        },
+        {
+          "@language": "hr",
+          "@value": "Dokaz izražava tvrdnje ili izjave koje iznosi strana potpisnica."
+        },
+        {
+          "@language": "hu",
+          "@value": "A bizonyíték az aláíró fél által tett állításokat vagy nyilatkozatokat fejez ki."
+        },
+        {
+          "@language": "it",
+          "@value": "La prova esprime affermazioni o dichiarazioni asserite dalla parte firmataria."
+        },
+        {
+          "@language": "lt",
+          "@value": "Įrodymas išreiškia pasirašančiosios šalies tvirtinamus teiginius ar pareiškimus."
+        },
+        {
+          "@language": "lv",
+          "@value": "Pierādījums pauž apgalvojumus vai paziņojumus, ko apliecina parakstošā puse."
+        },
+        {
+          "@language": "mt",
+          "@value": "Il-prova tesprimi pretensjonijiet jew dikjarazzjonijiet asseriti mill-parti firmatarja."
+        },
+        {
+          "@language": "nl",
+          "@value": "Het bewijs drukt beweringen of verklaringen uit die door de ondertekenende partij worden gesteld."
+        },
+        {
+          "@language": "pl",
+          "@value": "Dowód wyraża twierdzenia lub oświadczenia złożone przez stronę podpisującą."
+        },
+        {
+          "@language": "pt",
+          "@value": "A prova expressa afirmações ou declarações asseveradas pela parte signatária."
+        },
+        {
+          "@language": "ro",
+          "@value": "Dovada exprimă afirmații sau declarații susținute de partea semnatară."
+        },
+        {
+          "@language": "sk",
+          "@value": "Dôkaz vyjadruje tvrdenia alebo vyhlásenia uvádzané podpisujúcou stranou."
+        },
+        {
+          "@language": "sl",
+          "@value": "Dokaz izraža trditve ali izjave, ki jih navaja podpisujoča stranka."
+        },
+        {
+          "@language": "sv",
+          "@value": "Beviset uttrycker påståenden eller uttalanden som framförs av den signerande parten."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:authentication",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": {
+        "@id": "sec:authentication"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Authentication"
+        },
+        {
+          "@language": "bg",
+          "@value": "Автентикация"
+        },
+        {
+          "@language": "cs",
+          "@value": "Autentizace"
+        },
+        {
+          "@language": "da",
+          "@value": "Autentificering"
+        },
+        {
+          "@language": "de",
+          "@value": "Authentifizierung"
+        },
+        {
+          "@language": "el",
+          "@value": "Αυθεντικοποίηση"
+        },
+        {
+          "@language": "es",
+          "@value": "Autenticación"
+        },
+        {
+          "@language": "et",
+          "@value": "Autentimine"
+        },
+        {
+          "@language": "fi",
+          "@value": "Todentaminen"
+        },
+        {
+          "@language": "fr",
+          "@value": "Authentification"
+        },
+        {
+          "@language": "ga",
+          "@value": "Fíordheimhniú"
+        },
+        {
+          "@language": "hr",
+          "@value": "Autentifikacija"
+        },
+        {
+          "@language": "hu",
+          "@value": "Hitelesítés"
+        },
+        {
+          "@language": "it",
+          "@value": "Autenticazione"
+        },
+        {
+          "@language": "lt",
+          "@value": "Autentifikavimas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Autentifikācija"
+        },
+        {
+          "@language": "mt",
+          "@value": "Awtentikazzjoni"
+        },
+        {
+          "@language": "nl",
+          "@value": "Authenticatie"
+        },
+        {
+          "@language": "pl",
+          "@value": "Uwierzytelnianie"
+        },
+        {
+          "@language": "pt",
+          "@value": "Autenticação"
+        },
+        {
+          "@language": "ro",
+          "@value": "Autentificare"
+        },
+        {
+          "@language": "sk",
+          "@value": "Autentifikácia"
+        },
+        {
+          "@language": "sl",
+          "@value": "Avtentikacija"
+        },
+        {
+          "@language": "sv",
+          "@value": "Autentisering"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Proof authenticates the identity or controller of the verification method."
+        },
+        {
+          "@language": "bg",
+          "@value": "Доказателството удостоверява самоличността или контролиращия субект на метода за проверка."
+        },
+        {
+          "@language": "cs",
+          "@value": "Důkaz autentizuje identitu nebo správce ověřovací metody."
+        },
+        {
+          "@language": "da",
+          "@value": "Beviset autentificerer identiteten eller den kontrollerende part for verifikationsmetoden."
+        },
+        {
+          "@language": "de",
+          "@value": "Der Nachweis authentifiziert die Identität oder die kontrollierende Instanz der Verifizierungsmethode."
+        },
+        {
+          "@language": "el",
+          "@value": "Η απόδειξη αυθεντικοποιεί την ταυτότητα ή το μέρος που ελέγχει τη μέθοδο επαλήθευσης."
+        },
+        {
+          "@language": "es",
+          "@value": "La prueba autentica la identidad o la entidad controladora del método de verificación."
+        },
+        {
+          "@language": "et",
+          "@value": "Tõend autendib identiteeti või verifitseerimismeetodi kontrollijat."
+        },
+        {
+          "@language": "fi",
+          "@value": "Todiste todentaa identiteetin tai varmennusmenetelmän hallinnoijan."
+        },
+        {
+          "@language": "fr",
+          "@value": "La preuve authentifie l'identité ou le contrôleur de la méthode de vérification."
+        },
+        {
+          "@language": "ga",
+          "@value": "Fíordheimhníonn an cruthúnas céannacht nó rialaitheoir an mhodha fhíoraithe."
+        },
+        {
+          "@language": "hr",
+          "@value": "Dokaz autentificira identitet ili upravitelja metode provjere."
+        },
+        {
+          "@language": "hu",
+          "@value": "A bizonyíték az identitást vagy az ellenőrzési módszer irányítóját hitelesíti."
+        },
+        {
+          "@language": "it",
+          "@value": "La prova autentica l'identità o il controllore del metodo di verifica."
+        },
+        {
+          "@language": "lt",
+          "@value": "Įrodymas autentifikuoja tapatybę arba tikrinimo metodo valdytoją."
+        },
+        {
+          "@language": "lv",
+          "@value": "Pierādījums autentificē identitāti vai verifikācijas metodes kontrolieri."
+        },
+        {
+          "@language": "mt",
+          "@value": "Il-prova tawtentika l-identità jew il-kontrollur tal-metodu ta' verifika."
+        },
+        {
+          "@language": "nl",
+          "@value": "Het bewijs authenticeert de identiteit of de beheerder van de verificatiemethode."
+        },
+        {
+          "@language": "pl",
+          "@value": "Dowód uwierzytelnia tożsamość lub podmiot kontrolujący metodę weryfikacji."
+        },
+        {
+          "@language": "pt",
+          "@value": "A prova autentica a identidade ou a entidade controladora do método de verificação."
+        },
+        {
+          "@language": "ro",
+          "@value": "Dovada autentifică identitatea sau entitatea care controlează metoda de verificare."
+        },
+        {
+          "@language": "sk",
+          "@value": "Dôkaz autentifikuje identitu alebo správcu overovacej metódy."
+        },
+        {
+          "@language": "sl",
+          "@value": "Dokaz avtenticira identiteto ali upravljavca metode preverjanja."
+        },
+        {
+          "@language": "sv",
+          "@value": "Beviset autentiserar identiteten eller den kontrollerande parten för verifieringsmetoden."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:keyAgreement",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": {
+        "@id": "sec:keyAgreement"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Key Agreement"
+        },
+        {
+          "@language": "bg",
+          "@value": "Споразумение за ключове"
+        },
+        {
+          "@language": "cs",
+          "@value": "Dohoda o klíči"
+        },
+        {
+          "@language": "da",
+          "@value": "Nøgleaftale"
+        },
+        {
+          "@language": "de",
+          "@value": "Schlüsselvereinbarung"
+        },
+        {
+          "@language": "el",
+          "@value": "Συμφωνία κλειδιού"
+        },
+        {
+          "@language": "es",
+          "@value": "Acuerdo de claves"
+        },
+        {
+          "@language": "et",
+          "@value": "Võtmelepe"
+        },
+        {
+          "@language": "fi",
+          "@value": "Avainsopimus"
+        },
+        {
+          "@language": "fr",
+          "@value": "Accord de clé"
+        },
+        {
+          "@language": "ga",
+          "@value": "Comhaontú eochrach"
+        },
+        {
+          "@language": "hr",
+          "@value": "Dogovor o ključu"
+        },
+        {
+          "@language": "hu",
+          "@value": "Kulcsmegállapodás"
+        },
+        {
+          "@language": "it",
+          "@value": "Accordo sulle chiavi"
+        },
+        {
+          "@language": "lt",
+          "@value": "Susitarimas dėl rakto"
+        },
+        {
+          "@language": "lv",
+          "@value": "Vienošanās par atslēgu"
+        },
+        {
+          "@language": "mt",
+          "@value": "Ftehim dwar iċ-ċwievet"
+        },
+        {
+          "@language": "nl",
+          "@value": "Sleutelovereenkomst"
+        },
+        {
+          "@language": "pl",
+          "@value": "Uzgadnianie kluczy"
+        },
+        {
+          "@language": "pt",
+          "@value": "Acordo de chaves"
+        },
+        {
+          "@language": "ro",
+          "@value": "Acord de chei"
+        },
+        {
+          "@language": "sk",
+          "@value": "Dohoda o kľúči"
+        },
+        {
+          "@language": "sl",
+          "@value": "Dogovor o ključu"
+        },
+        {
+          "@language": "sv",
+          "@value": "Nyckelöverenskommelse"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Proof is used to establish shared cryptographic key material."
+        },
+        {
+          "@language": "bg",
+          "@value": "Доказателството се използва за установяване на споделен криптографски ключов материал."
+        },
+        {
+          "@language": "cs",
+          "@value": "Důkaz slouží k ustavení sdíleného kryptografického klíčového materiálu."
+        },
+        {
+          "@language": "da",
+          "@value": "Beviset anvendes til at etablere fælles kryptografisk nøglemateriale."
+        },
+        {
+          "@language": "de",
+          "@value": "Der Nachweis wird verwendet, um gemeinsames kryptografisches Schlüsselmaterial festzulegen."
+        },
+        {
+          "@language": "el",
+          "@value": "Η απόδειξη χρησιμοποιείται για την εγκαθίδρυση κοινού κρυπτογραφικού υλικού κλειδιού."
+        },
+        {
+          "@language": "es",
+          "@value": "La prueba se utiliza para establecer material de clave criptográfica compartido."
+        },
+        {
+          "@language": "et",
+          "@value": "Tõendit kasutatakse ühise krüptograafilise võtmematerjali kehtestamiseks."
+        },
+        {
+          "@language": "fi",
+          "@value": "Todistetta käytetään jaetun kryptografisen avainmateriaalin muodostamiseen."
+        },
+        {
+          "@language": "fr",
+          "@value": "La preuve est utilisée pour établir un matériel de clé cryptographique partagé."
+        },
+        {
+          "@language": "ga",
+          "@value": "Úsáidtear an cruthúnas chun ábhar comhroinnte eochrach cripteagrafaí a bhunú."
+        },
+        {
+          "@language": "hr",
+          "@value": "Dokaz se upotrebljava za uspostavu zajedničkog kriptografskog materijala za ključeve."
+        },
+        {
+          "@language": "hu",
+          "@value": "A bizonyíték közös kriptográfiai kulcsanyag létrehozására szolgál."
+        },
+        {
+          "@language": "it",
+          "@value": "La prova è utilizzata per stabilire materiale condiviso per chiavi crittografiche."
+        },
+        {
+          "@language": "lt",
+          "@value": "Įrodymas naudojamas bendrai kriptografinių raktų medžiagai nustatyti."
+        },
+        {
+          "@language": "lv",
+          "@value": "Pierādījumu izmanto kopīga kriptogrāfiska atslēgas materiāla izveidei."
+        },
+        {
+          "@language": "mt",
+          "@value": "Il-prova tintuża biex tistabbilixxi materjal kondiviż ta' ċwievet kriptografiċi."
+        },
+        {
+          "@language": "nl",
+          "@value": "Het bewijs wordt gebruikt om gedeeld cryptografisch sleutelmateriaal tot stand te brengen."
+        },
+        {
+          "@language": "pl",
+          "@value": "Dowód służy do ustanawiania wspólnego kryptograficznego materiału kluczowego."
+        },
+        {
+          "@language": "pt",
+          "@value": "A prova é utilizada para estabelecer material de chave criptográfica partilhado."
+        },
+        {
+          "@language": "ro",
+          "@value": "Dovada este utilizată pentru a stabili material criptografic partajat pentru chei."
+        },
+        {
+          "@language": "sk",
+          "@value": "Dôkaz slúži na ustanovenie zdieľaného kryptografického kľúčového materiálu."
+        },
+        {
+          "@language": "sl",
+          "@value": "Dokaz se uporablja za vzpostavitev skupnega gradiva za kriptografske ključe."
+        },
+        {
+          "@language": "sv",
+          "@value": "Beviset används för att upprätta delat kryptografiskt nyckelmaterial."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:capabilityInvocation",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": {
+        "@id": "sec:capabilityInvocation"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Capability Invocation"
+        },
+        {
+          "@language": "bg",
+          "@value": "Извикване на пълномощие"
+        },
+        {
+          "@language": "cs",
+          "@value": "Vyvolání oprávnění"
+        },
+        {
+          "@language": "da",
+          "@value": "Kald af beføjelse"
+        },
+        {
+          "@language": "de",
+          "@value": "Befugnisaufruf"
+        },
+        {
+          "@language": "el",
+          "@value": "Επίκληση δυνατότητας"
+        },
+        {
+          "@language": "es",
+          "@value": "Invocación de capacidad"
+        },
+        {
+          "@language": "et",
+          "@value": "Volituse väljakutsumine"
+        },
+        {
+          "@language": "fi",
+          "@value": "Valtuuden kutsuminen"
+        },
+        {
+          "@language": "fr",
+          "@value": "Invocation de capacité"
+        },
+        {
+          "@language": "ga",
+          "@value": "Gairm chumais"
+        },
+        {
+          "@language": "hr",
+          "@value": "Pozivanje ovlasti"
+        },
+        {
+          "@language": "hu",
+          "@value": "Képesség meghívása"
+        },
+        {
+          "@language": "it",
+          "@value": "Invocazione di capacità"
+        },
+        {
+          "@language": "lt",
+          "@value": "Galimybės iškvietimas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Pilnvaras izsaukšana"
+        },
+        {
+          "@language": "mt",
+          "@value": "Invokazzjoni ta' kapaċità"
+        },
+        {
+          "@language": "nl",
+          "@value": "Bevoegdheidsaanroep"
+        },
+        {
+          "@language": "pl",
+          "@value": "Wywołanie uprawnienia"
+        },
+        {
+          "@language": "pt",
+          "@value": "Invocação de capacidade"
+        },
+        {
+          "@language": "ro",
+          "@value": "Invocare de capacitate"
+        },
+        {
+          "@language": "sk",
+          "@value": "Vyvolanie oprávnenia"
+        },
+        {
+          "@language": "sl",
+          "@value": "Klic pooblastila"
+        },
+        {
+          "@language": "sv",
+          "@value": "Anrop av befogenhet"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Proof invokes a cryptographic authorization capability."
+        },
+        {
+          "@language": "bg",
+          "@value": "Доказателството извиква криптографско пълномощие за оторизация."
+        },
+        {
+          "@language": "cs",
+          "@value": "Důkaz vyvolává kryptografické autorizační oprávnění."
+        },
+        {
+          "@language": "da",
+          "@value": "Beviset kalder en kryptografisk autorisationsbeføjelse."
+        },
+        {
+          "@language": "de",
+          "@value": "Der Nachweis ruft eine kryptografische Autorisierungsbefugnis auf."
+        },
+        {
+          "@language": "el",
+          "@value": "Η απόδειξη επικαλείται μια κρυπτογραφική δυνατότητα εξουσιοδότησης."
+        },
+        {
+          "@language": "es",
+          "@value": "La prueba invoca una capacidad criptográfica de autorización."
+        },
+        {
+          "@language": "et",
+          "@value": "Tõend kutsub välja krüptograafilise autoriseerimisvolituse."
+        },
+        {
+          "@language": "fi",
+          "@value": "Todiste kutsuu kryptografista käyttövaltuutta."
+        },
+        {
+          "@language": "fr",
+          "@value": "La preuve invoque une capacité cryptographique d'autorisation."
+        },
+        {
+          "@language": "ga",
+          "@value": "Gaireann an cruthúnas cumas údaraithe cripteagrafach."
+        },
+        {
+          "@language": "hr",
+          "@value": "Dokaz poziva kriptografsku ovlast za autorizaciju."
+        },
+        {
+          "@language": "hu",
+          "@value": "A bizonyíték egy kriptográfiai engedélyezési képességet hív meg."
+        },
+        {
+          "@language": "it",
+          "@value": "La prova invoca una capacità crittografica di autorizzazione."
+        },
+        {
+          "@language": "lt",
+          "@value": "Įrodymas iškviečia kriptografinę autorizavimo galimybę."
+        },
+        {
+          "@language": "lv",
+          "@value": "Pierādījums izsauc kriptogrāfisku autorizācijas pilnvaru."
+        },
+        {
+          "@language": "mt",
+          "@value": "Il-prova tinvoka kapaċità kriptografika ta' awtorizzazzjoni."
+        },
+        {
+          "@language": "nl",
+          "@value": "Het bewijs roept een cryptografische autorisatiebevoegdheid aan."
+        },
+        {
+          "@language": "pl",
+          "@value": "Dowód wywołuje kryptograficzne uprawnienie autoryzacyjne."
+        },
+        {
+          "@language": "pt",
+          "@value": "A prova invoca uma capacidade criptográfica de autorização."
+        },
+        {
+          "@language": "ro",
+          "@value": "Dovada invocă o capacitate criptografică de autorizare."
+        },
+        {
+          "@language": "sk",
+          "@value": "Dôkaz vyvoláva kryptografické autorizačné oprávnenie."
+        },
+        {
+          "@language": "sl",
+          "@value": "Dokaz kliče kriptografsko avtorizacijsko pooblastilo."
+        },
+        {
+          "@language": "sv",
+          "@value": "Beviset anropar en kryptografisk auktoriseringsbefogenhet."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:capabilityDelegation",
+      "@type": "dppk-signature:ProofPurposeValue",
+      "skos:exactMatch": {
+        "@id": "sec:capabilityDelegation"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Capability Delegation"
+        },
+        {
+          "@language": "bg",
+          "@value": "Делегиране на пълномощие"
+        },
+        {
+          "@language": "cs",
+          "@value": "Delegování oprávnění"
+        },
+        {
+          "@language": "da",
+          "@value": "Delegering af beføjelse"
+        },
+        {
+          "@language": "de",
+          "@value": "Befugnisdelegierung"
+        },
+        {
+          "@language": "el",
+          "@value": "Εκχώρηση δυνατότητας"
+        },
+        {
+          "@language": "es",
+          "@value": "Delegación de capacidad"
+        },
+        {
+          "@language": "et",
+          "@value": "Volituse delegeerimine"
+        },
+        {
+          "@language": "fi",
+          "@value": "Valtuuden delegointi"
+        },
+        {
+          "@language": "fr",
+          "@value": "Délégation de capacité"
+        },
+        {
+          "@language": "ga",
+          "@value": "Tarmligean cumais"
+        },
+        {
+          "@language": "hr",
+          "@value": "Delegiranje ovlasti"
+        },
+        {
+          "@language": "hu",
+          "@value": "Képesség delegálása"
+        },
+        {
+          "@language": "it",
+          "@value": "Delega di capacità"
+        },
+        {
+          "@language": "lt",
+          "@value": "Galimybės delegavimas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Pilnvaras deleģēšana"
+        },
+        {
+          "@language": "mt",
+          "@value": "Delega ta' kapaċità"
+        },
+        {
+          "@language": "nl",
+          "@value": "Bevoegdheidsdelegatie"
+        },
+        {
+          "@language": "pl",
+          "@value": "Delegowanie uprawnienia"
+        },
+        {
+          "@language": "pt",
+          "@value": "Delegação de capacidade"
+        },
+        {
+          "@language": "ro",
+          "@value": "Delegare de capacitate"
+        },
+        {
+          "@language": "sk",
+          "@value": "Delegovanie oprávnenia"
+        },
+        {
+          "@language": "sl",
+          "@value": "Delegiranje pooblastila"
+        },
+        {
+          "@language": "sv",
+          "@value": "Delegering av befogenhet"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Proof delegates a cryptographic authorization capability to another party."
+        },
+        {
+          "@language": "bg",
+          "@value": "Доказателството делегира криптографско пълномощие за оторизация на друга страна."
+        },
+        {
+          "@language": "cs",
+          "@value": "Důkaz deleguje kryptografické autorizační oprávnění na jinou stranu."
+        },
+        {
+          "@language": "da",
+          "@value": "Beviset delegerer en kryptografisk autorisationsbeføjelse til en anden part."
+        },
+        {
+          "@language": "de",
+          "@value": "Der Nachweis delegiert eine kryptografische Autorisierungsbefugnis an eine andere Partei."
+        },
+        {
+          "@language": "el",
+          "@value": "Η απόδειξη εκχωρεί μια κρυπτογραφική δυνατότητα εξουσιοδότησης σε άλλο μέρος."
+        },
+        {
+          "@language": "es",
+          "@value": "La prueba delega una capacidad criptográfica de autorización en otra parte."
+        },
+        {
+          "@language": "et",
+          "@value": "Tõend delegeerib krüptograafilise autoriseerimisvolituse teisele osapoolele."
+        },
+        {
+          "@language": "fi",
+          "@value": "Todiste delegoi kryptografisen käyttövaltuuden toiselle osapuolelle."
+        },
+        {
+          "@language": "fr",
+          "@value": "La preuve délègue une capacité cryptographique d'autorisation à une autre partie."
+        },
+        {
+          "@language": "ga",
+          "@value": "Tarmligeann an cruthúnas cumas údaraithe cripteagrafach chuig páirtí eile."
+        },
+        {
+          "@language": "hr",
+          "@value": "Dokaz delegira kriptografsku ovlast za autorizaciju drugoj strani."
+        },
+        {
+          "@language": "hu",
+          "@value": "A bizonyíték egy kriptográfiai engedélyezési képességet delegál egy másik félnek."
+        },
+        {
+          "@language": "it",
+          "@value": "La prova delega una capacità crittografica di autorizzazione a un'altra parte."
+        },
+        {
+          "@language": "lt",
+          "@value": "Įrodymas deleguoja kriptografinę autorizavimo galimybę kitai šaliai."
+        },
+        {
+          "@language": "lv",
+          "@value": "Pierādījums deleģē kriptogrāfisku autorizācijas pilnvaru citai pusei."
+        },
+        {
+          "@language": "mt",
+          "@value": "Il-prova tiddelega kapaċità kriptografika ta' awtorizzazzjoni lil parti oħra."
+        },
+        {
+          "@language": "nl",
+          "@value": "Het bewijs delegeert een cryptografische autorisatiebevoegdheid aan een andere partij."
+        },
+        {
+          "@language": "pl",
+          "@value": "Dowód deleguje kryptograficzne uprawnienie autoryzacyjne na inną stronę."
+        },
+        {
+          "@language": "pt",
+          "@value": "A prova delega uma capacidade criptográfica de autorização a outra parte."
+        },
+        {
+          "@language": "ro",
+          "@value": "Dovada deleagă o capacitate criptografică de autorizare unei alte părți."
+        },
+        {
+          "@language": "sk",
+          "@value": "Dôkaz deleguje kryptografické autorizačné oprávnenie na inú stranu."
+        },
+        {
+          "@language": "sl",
+          "@value": "Dokaz delegira kriptografsko avtorizacijsko pooblastilo drugi stranki."
+        },
+        {
+          "@language": "sv",
+          "@value": "Beviset delegerar en kryptografisk auktoriseringsbefogenhet till en annan part."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureKeyId",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": {
+        "@id": "xsd:anyURI"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:verificationMethod"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signature Key ID"
+        },
+        {
+          "@language": "bg",
+          "@value": "Идентификатор на ключа за подпис"
+        },
+        {
+          "@language": "cs",
+          "@value": "ID klíče podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Signaturnøgle-id"
+        },
+        {
+          "@language": "de",
+          "@value": "Signaturschlüssel-ID"
+        },
+        {
+          "@language": "el",
+          "@value": "Αναγνωριστικό κλειδιού υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "ID de clave de firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjavõtme ID"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoitusavaimen tunnus"
+        },
+        {
+          "@language": "fr",
+          "@value": "ID de clé de signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Aitheantóir eochrach sínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "ID ključa potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírási kulcs azonosítója"
+        },
+        {
+          "@language": "it",
+          "@value": "ID chiave di firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Parašo rakto ID"
+        },
+        {
+          "@language": "lv",
+          "@value": "Paraksta atslēgas ID"
+        },
+        {
+          "@language": "mt",
+          "@value": "ID taċ-ċavetta tal-firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Handtekeningsleutel-ID"
+        },
+        {
+          "@language": "pl",
+          "@value": "ID klucza podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "ID da chave de assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "ID cheie de semnătură"
+        },
+        {
+          "@language": "sk",
+          "@value": "ID kľúča podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "ID ključa podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Signaturnyckel-ID"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Identifier for the key used to sign."
+        },
+        {
+          "@language": "bg",
+          "@value": "Идентификатор за ключа, използван за подписване."
+        },
+        {
+          "@language": "cs",
+          "@value": "Identifikátor pro klíč použitý k podepsání."
+        },
+        {
+          "@language": "da",
+          "@value": "Identifikator for den nøgle, der bruges til at signere."
+        },
+        {
+          "@language": "de",
+          "@value": "Kennung für den zum Signieren verwendeten Schlüssel."
+        },
+        {
+          "@language": "el",
+          "@value": "Αναγνωριστικό για το κλειδί που χρησιμοποιήθηκε για την υπογραφή."
+        },
+        {
+          "@language": "es",
+          "@value": "Identificador de la clave utilizada para firmar."
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirjastamiseks kasutatud võtme identifikaator."
+        },
+        {
+          "@language": "fi",
+          "@value": "Tunniste avaimelle, jota käytettiin allekirjoittamiseen."
+        },
+        {
+          "@language": "fr",
+          "@value": "Identifiant de la clé utilisée pour signer."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aitheantóir don eochair a úsáideadh chun síniú."
+        },
+        {
+          "@language": "hr",
+          "@value": "Identifikator za ključ koji se koristi za potpisivanje."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az aláíráshoz használt kulcs azonosítója."
+        },
+        {
+          "@language": "it",
+          "@value": "Identificatore della chiave utilizzata per firmare."
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirašyti naudoto rakto identifikatorius."
+        },
+        {
+          "@language": "lv",
+          "@value": "Identifikators atslēgai, kas izmantota parakstīšanai."
+        },
+        {
+          "@language": "mt",
+          "@value": "Identifikatur għaċ-ċavetta użata għall-iffirmar."
+        },
+        {
+          "@language": "nl",
+          "@value": "Identificatie voor de sleutel gebruikt voor ondertekening."
+        },
+        {
+          "@language": "pl",
+          "@value": "Identyfikator klucza użytego do podpisania."
+        },
+        {
+          "@language": "pt",
+          "@value": "Identificador da chave utilizada para assinar."
+        },
+        {
+          "@language": "ro",
+          "@value": "Identificator pentru cheia utilizată pentru semnare."
+        },
+        {
+          "@language": "sk",
+          "@value": "Identifikátor pre kľúč použitý na podpísanie."
+        },
+        {
+          "@language": "sl",
+          "@value": "Identifikator ključa, uporabljenega za podpis."
+        },
+        {
+          "@language": "sv",
+          "@value": "Identifierare för den nyckel som används för att signera."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureCreated",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": "xsd:dateTime",
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:created"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signature Created"
+        },
+        {
+          "@language": "bg",
+          "@value": "Подписът е създаден"
+        },
+        {
+          "@language": "cs",
+          "@value": "Podpis vytvořen"
+        },
+        {
+          "@language": "da",
+          "@value": "Signatur oprettet"
+        },
+        {
+          "@language": "de",
+          "@value": "Signatur erstellt"
+        },
+        {
+          "@language": "el",
+          "@value": "Δημιουργήθηκε υπογραφή"
+        },
+        {
+          "@language": "es",
+          "@value": "Firma creada"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkiri loodud"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoitus luotu"
+        },
+        {
+          "@language": "fr",
+          "@value": "Signature créée"
+        },
+        {
+          "@language": "ga",
+          "@value": "Síniú cruthaithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Potpis izrađen"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás létrehozva"
+        },
+        {
+          "@language": "it",
+          "@value": "Firma creata"
+        },
+        {
+          "@language": "lt",
+          "@value": "Parašas sukurtas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Paraksts izveidots"
+        },
+        {
+          "@language": "mt",
+          "@value": "Firma maħluqa"
+        },
+        {
+          "@language": "nl",
+          "@value": "Handtekening aangemaakt"
+        },
+        {
+          "@language": "pl",
+          "@value": "Podpis utworzono"
+        },
+        {
+          "@language": "pt",
+          "@value": "Assinatura criada"
+        },
+        {
+          "@language": "ro",
+          "@value": "Semnătură creată"
+        },
+        {
+          "@language": "sk",
+          "@value": "Podpis vytvorený"
+        },
+        {
+          "@language": "sl",
+          "@value": "Podpis ustvarjen"
+        },
+        {
+          "@language": "sv",
+          "@value": "Signatur skapad"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Timestamp when the signature was created."
+        },
+        {
+          "@language": "bg",
+          "@value": "Времеви печат кога е създаден подписът."
+        },
+        {
+          "@language": "cs",
+          "@value": "Časové razítko, kdy byl podpis vytvořen."
+        },
+        {
+          "@language": "da",
+          "@value": "Tidsstempel for, hvornår signaturen blev oprettet."
+        },
+        {
+          "@language": "de",
+          "@value": "Zeitstempel, wann die Signatur erstellt wurde."
+        },
+        {
+          "@language": "el",
+          "@value": "Χρονική σήμανση για το πότε δημιουργήθηκε η υπογραφή."
+        },
+        {
+          "@language": "es",
+          "@value": "Marca de tiempo de cuándo se creó la firma."
+        },
+        {
+          "@language": "et",
+          "@value": "Ajatempel allkirja loomise aja kohta."
+        },
+        {
+          "@language": "fi",
+          "@value": "Aikaleima, jolloin allekirjoitus luotiin."
+        },
+        {
+          "@language": "fr",
+          "@value": "Horodatage de la création de la signature."
+        },
+        {
+          "@language": "ga",
+          "@value": "Stampa ama nuair a cruthaíodh an síniú."
+        },
+        {
+          "@language": "hr",
+          "@value": "Vremenska oznaka kada je potpis izrađen."
+        },
+        {
+          "@language": "hu",
+          "@value": "Időbélyeg, amikor az aláírás létrejött."
+        },
+        {
+          "@language": "it",
+          "@value": "Marca temporale in cui è stata creata la firma."
+        },
+        {
+          "@language": "lt",
+          "@value": "Laiko žyma, kada buvo sukurtas parašas."
+        },
+        {
+          "@language": "lv",
+          "@value": "Laika zīmogs, kad paraksts tika izveidots."
+        },
+        {
+          "@language": "mt",
+          "@value": "Timbru tal-ħin ta' meta nħolqot il-firma."
+        },
+        {
+          "@language": "nl",
+          "@value": "Tijdstempel van wanneer de handtekening is aangemaakt."
+        },
+        {
+          "@language": "pl",
+          "@value": "Znacznik czasu utworzenia podpisu."
+        },
+        {
+          "@language": "pt",
+          "@value": "Carimbo de data e hora de quando a assinatura foi criada."
+        },
+        {
+          "@language": "ro",
+          "@value": "Marca temporală când a fost creată semnătura."
+        },
+        {
+          "@language": "sk",
+          "@value": "Časová pečiatka, kedy bol podpis vytvorený."
+        },
+        {
+          "@language": "sl",
+          "@value": "Časovni žig, ko je bil podpis ustvarjen."
+        },
+        {
+          "@language": "sv",
+          "@value": "Tidsstämpel för när signaturen skapades."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureValue",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": "xsd:string",
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:proofValue"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signature Value"
+        },
+        {
+          "@language": "bg",
+          "@value": "Стойност на подписа"
+        },
+        {
+          "@language": "cs",
+          "@value": "Hodnota podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Signaturværdi"
+        },
+        {
+          "@language": "de",
+          "@value": "Signaturwert"
+        },
+        {
+          "@language": "el",
+          "@value": "Τιμή υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "Valor de la firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirja väärtus"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoituksen arvo"
+        },
+        {
+          "@language": "fr",
+          "@value": "Valeur de la signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Luach an tsínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Vrijednost potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás értéke"
+        },
+        {
+          "@language": "it",
+          "@value": "Valore della firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Parašo reikšmė"
+        },
+        {
+          "@language": "lv",
+          "@value": "Paraksta vērtība"
+        },
+        {
+          "@language": "mt",
+          "@value": "Valur tal-firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Handtekeningwaarde"
+        },
+        {
+          "@language": "pl",
+          "@value": "Wartość podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Valor da assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "Valoarea semnăturii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Hodnota podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Vrednost podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Signaturvärde"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "The actual string value of the digital signature."
+        },
+        {
+          "@language": "bg",
+          "@value": "Действителната низова стойност на цифровия подпис."
+        },
+        {
+          "@language": "cs",
+          "@value": "Skutečná řetězcová hodnota digitálního podpisu."
+        },
+        {
+          "@language": "da",
+          "@value": "Den faktiske strengværdi af den digitale signatur."
+        },
+        {
+          "@language": "de",
+          "@value": "Der tatsächliche String-Wert der digitalen Signatur."
+        },
+        {
+          "@language": "el",
+          "@value": "Η πραγματική τιμή συμβολοσειράς της ψηφιακής υπογραφής."
+        },
+        {
+          "@language": "es",
+          "@value": "El valor de cadena real de la firma digital."
+        },
+        {
+          "@language": "et",
+          "@value": "Digitaalallkirja tegelik stringi väärtus."
+        },
+        {
+          "@language": "fi",
+          "@value": "Digitaalisen allekirjoituksen todellinen merkkijonoarvo."
+        },
+        {
+          "@language": "fr",
+          "@value": "La valeur de chaîne réelle de la signature numérique."
+        },
+        {
+          "@language": "ga",
+          "@value": "Luach teaghrán iarbhír an tsínithe digitigh."
+        },
+        {
+          "@language": "hr",
+          "@value": "Stvarna vrijednost niza digitalnog potpisa."
+        },
+        {
+          "@language": "hu",
+          "@value": "A digitális aláírás tényleges karakterlánc-értéke."
+        },
+        {
+          "@language": "it",
+          "@value": "L'effettivo valore stringa della firma digitale."
+        },
+        {
+          "@language": "lt",
+          "@value": "Faktinė skaitmeninio parašo eilutės reikšmė."
+        },
+        {
+          "@language": "lv",
+          "@value": "Digitālā paraksta faktiskā virknes vērtība."
+        },
+        {
+          "@language": "mt",
+          "@value": "Il-valur string attwali tal-firma diġitali."
+        },
+        {
+          "@language": "nl",
+          "@value": "De werkelijke stringwaarde van de digitale handtekening."
+        },
+        {
+          "@language": "pl",
+          "@value": "Rzeczywista wartość łańcuchowa podpisu cyfrowego."
+        },
+        {
+          "@language": "pt",
+          "@value": "O valor de string real da assinatura digital."
+        },
+        {
+          "@language": "ro",
+          "@value": "Valoarea șirului real a semnăturii digitale."
+        },
+        {
+          "@language": "sk",
+          "@value": "Skutočná reťazcová hodnota digitálneho podpisu."
+        },
+        {
+          "@language": "sl",
+          "@value": "Dejanska vrednost niza digitalnega podpisa."
+        },
+        {
+          "@language": "sv",
+          "@value": "Det faktiska strängvärdet för den digitala signaturen."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureExpires",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": {
+        "@id": "xsd:dateTime"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:expires"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signature Expires"
+        },
+        {
+          "@language": "bg",
+          "@value": "Изтичане на подписа"
+        },
+        {
+          "@language": "cs",
+          "@value": "Vypršení platnosti podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Udløb af signatur"
+        },
+        {
+          "@language": "de",
+          "@value": "Ablauf der Signatur"
+        },
+        {
+          "@language": "el",
+          "@value": "Λήξη υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "Expiración de la firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirja aegumine"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoituksen vanheneminen"
+        },
+        {
+          "@language": "fr",
+          "@value": "Expiration de la signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Éag sínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Istek potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás lejárata"
+        },
+        {
+          "@language": "it",
+          "@value": "Scadenza della firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Parašo galiojimo pabaiga"
+        },
+        {
+          "@language": "lv",
+          "@value": "Paraksta derīguma termiņš"
+        },
+        {
+          "@language": "mt",
+          "@value": "Skadenza tal-firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Handtekening verloopt"
+        },
+        {
+          "@language": "pl",
+          "@value": "Wygaśnięcie podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Expiração da assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "Expirarea semnăturii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Vypršanie platnosti podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Potek podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Signaturen löper ut"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Optional timestamp specifying when the cryptographic proof expires (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "bg",
+          "@value": "Незадължителна времева отметка, указваща кога изтича криптографското доказателство (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Volitelné časové razítko určující, kdy vyprší platnost kryptografického důkazu (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "da",
+          "@value": "Valgfrit tidsstempel, der angiver, hvornår det kryptografiske bevis udløber (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "de",
+          "@value": "Optionaler Zeitstempel, der angibt, wann der kryptografische Nachweis abläuft (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "el",
+          "@value": "Προαιρετική χρονοσφραγίδα που καθορίζει πότε λήγει η κρυπτογραφική απόδειξη (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "es",
+          "@value": "Marca de tiempo opcional que especifica cuándo expira la prueba criptográfica (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "et",
+          "@value": "Valikuline ajatempel, mis määrab, millal krüptograafiline tõend aegub (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "fi",
+          "@value": "Valinnainen aikaleima, joka määrittää, milloin kryptografinen todiste vanhenee (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Horodatage facultatif précisant quand la preuve cryptographique expire (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "ga",
+          "@value": "Stampa ama roghnach a shonraíonn cathain a éagann an cruthúnas cripteagrafach (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "hr",
+          "@value": "Neobavezna vremenska oznaka koja određuje kada kriptografski dokaz istječe (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "hu",
+          "@value": "Opcionális időbélyeg, amely meghatározza, mikor jár le a kriptográfiai bizonyíték (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "it",
+          "@value": "Marca temporale facoltativa che specifica quando scade la prova crittografica (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "lt",
+          "@value": "Neprivaloma laiko žyma, nurodanti, kada baigia galioti kriptografinis įrodymas (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "lv",
+          "@value": "Neobligāts laikspiedols, kas norāda, kad beidzas kriptogrāfiskā pierādījuma derīguma termiņš (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "mt",
+          "@value": "Timbru tal-ħin fakultattiv li jispeċifika meta tiskadi l-prova kriptografika (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "nl",
+          "@value": "Optionele tijdstempel die aangeeft wanneer het cryptografische bewijs verloopt (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "pl",
+          "@value": "Opcjonalny znacznik czasu określający, kiedy wygasa dowód kryptograficzny (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "pt",
+          "@value": "Carimbo de data/hora opcional que especifica quando a prova criptográfica expira (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "ro",
+          "@value": "Marcă temporală opțională care specifică momentul în care expiră dovada criptografică (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "sk",
+          "@value": "Voliteľná časová pečiatka určujúca, kedy vyprší platnosť kryptografického dôkazu (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "sl",
+          "@value": "Neobvezni časovni žig, ki določa, kdaj poteče kriptografski dokaz (ISO 8601 xsd:dateTime)."
+        },
+        {
+          "@language": "sv",
+          "@value": "Valfri tidsstämpel som anger när det kryptografiska beviset löper ut (ISO 8601 xsd:dateTime)."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureDomain",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:domain"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signature Domain"
+        },
+        {
+          "@language": "bg",
+          "@value": "Домейн на подписа"
+        },
+        {
+          "@language": "cs",
+          "@value": "Doména podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Signaturdomæne"
+        },
+        {
+          "@language": "de",
+          "@value": "Signaturdomäne"
+        },
+        {
+          "@language": "el",
+          "@value": "Τομέας υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "Dominio de la firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirja domeen"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoituksen toimialue"
+        },
+        {
+          "@language": "fr",
+          "@value": "Domaine de la signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Fearann sínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Domena potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás tartománya"
+        },
+        {
+          "@language": "it",
+          "@value": "Dominio della firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Parašo domenas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Paraksta domēns"
+        },
+        {
+          "@language": "mt",
+          "@value": "Dominju tal-firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Handtekeningdomein"
+        },
+        {
+          "@language": "pl",
+          "@value": "Domena podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Domínio da assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "Domeniul semnăturii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Doména podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Domena podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Signaturdomän"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Optional security domain string or URI restricting the scope within which the proof is valid."
+        },
+        {
+          "@language": "bg",
+          "@value": "Незадължителен низ за домейн на сигурност или URI, ограничаващ обхвата, в който доказателството е валидно."
+        },
+        {
+          "@language": "cs",
+          "@value": "Volitelný řetězec bezpečnostní domény nebo URI omezující rozsah, ve kterém je důkaz platný."
+        },
+        {
+          "@language": "da",
+          "@value": "Valgfri sikkerhedsdomænestreng eller URI, der begrænser det anvendelsesområde, inden for hvilket beviset er gyldigt."
+        },
+        {
+          "@language": "de",
+          "@value": "Optionale Zeichenkette oder URI einer Sicherheitsdomäne, die den Geltungsbereich einschränkt, in dem der Nachweis gültig ist."
+        },
+        {
+          "@language": "el",
+          "@value": "Προαιρετική συμβολοσειρά τομέα ασφαλείας ή URI που περιορίζει το πεδίο εφαρμογής εντός του οποίου ισχύει η απόδειξη."
+        },
+        {
+          "@language": "es",
+          "@value": "Cadena de dominio de seguridad o URI opcional que restringe el ámbito dentro del cual la prueba es válida."
+        },
+        {
+          "@language": "et",
+          "@value": "Valikuline turvadomeeni sõne või URI, mis piirab ulatust, mille piires tõend kehtib."
+        },
+        {
+          "@language": "fi",
+          "@value": "Valinnainen suojaustoimialueen merkkijono tai URI, joka rajoittaa soveltamisalaa, jossa todiste on voimassa."
+        },
+        {
+          "@language": "fr",
+          "@value": "Chaîne de domaine de sécurité ou URI facultatif restreignant le périmètre dans lequel la preuve est valide."
+        },
+        {
+          "@language": "ga",
+          "@value": "Teaghrán fearainn slándála nó URI roghnach a chuireann srian leis an raon feidhme ina bhfuil an cruthúnas bailí."
+        },
+        {
+          "@language": "hr",
+          "@value": "Neobavezni niz sigurnosne domene ili URI koji ograničava opseg unutar kojeg je dokaz valjan."
+        },
+        {
+          "@language": "hu",
+          "@value": "Opcionális, biztonsági tartományt jelölő karakterlánc vagy URI, amely korlátozza azt a hatókört, amelyen belül a bizonyíték érvényes."
+        },
+        {
+          "@language": "it",
+          "@value": "Stringa di dominio di sicurezza o URI facoltativo che limita l'ambito entro il quale la prova è valida."
+        },
+        {
+          "@language": "lt",
+          "@value": "Neprivaloma saugumo domeno eilutė arba URI, ribojanti sritį, kurioje įrodymas galioja."
+        },
+        {
+          "@language": "lv",
+          "@value": "Neobligāta drošības domēna virkne vai URI, kas ierobežo darbības jomu, kurā pierādījums ir derīgs."
+        },
+        {
+          "@language": "mt",
+          "@value": "Sekwenza ta' karattri ta' dominju tas-sigurtà jew URI fakultattiv li jirrestrinġi l-ambitu li fih il-prova hija valida."
+        },
+        {
+          "@language": "nl",
+          "@value": "Optionele beveiligingsdomeinstring of URI die het bereik beperkt waarbinnen het bewijs geldig is."
+        },
+        {
+          "@language": "pl",
+          "@value": "Opcjonalny ciąg znaków domeny bezpieczeństwa lub URI ograniczający zakres, w którym dowód jest ważny."
+        },
+        {
+          "@language": "pt",
+          "@value": "Cadeia de carateres de domínio de segurança ou URI opcional que restringe o âmbito no qual a prova é válida."
+        },
+        {
+          "@language": "ro",
+          "@value": "Șir de caractere al domeniului de securitate sau URI opțional care restrânge sfera în care dovada este validă."
+        },
+        {
+          "@language": "sk",
+          "@value": "Voliteľný reťazec bezpečnostnej domény alebo URI obmedzujúci rozsah, v ktorom je dôkaz platný."
+        },
+        {
+          "@language": "sl",
+          "@value": "Neobvezni niz varnostne domene ali URI, ki omejuje obseg, znotraj katerega je dokaz veljaven."
+        },
+        {
+          "@language": "sv",
+          "@value": "Valfri säkerhetsdomänsträng eller URI som begränsar det omfång inom vilket beviset är giltigt."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureChallenge",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:challenge"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signature Challenge"
+        },
+        {
+          "@language": "bg",
+          "@value": "Предизвикателство на подписа"
+        },
+        {
+          "@language": "cs",
+          "@value": "Výzva podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Signaturudfordring"
+        },
+        {
+          "@language": "de",
+          "@value": "Signatur-Challenge"
+        },
+        {
+          "@language": "el",
+          "@value": "Πρόκληση υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "Desafío de la firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirja väljakutse"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoituksen haaste"
+        },
+        {
+          "@language": "fr",
+          "@value": "Défi de la signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Dúshlán sínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Izazov potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás kihívása"
+        },
+        {
+          "@language": "it",
+          "@value": "Sfida della firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Parašo iššūkis"
+        },
+        {
+          "@language": "lv",
+          "@value": "Paraksta izaicinājums"
+        },
+        {
+          "@language": "mt",
+          "@value": "Sfida tal-firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Handtekening-challenge"
+        },
+        {
+          "@language": "pl",
+          "@value": "Wyzwanie podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Desafio da assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "Provocarea semnăturii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Výzva podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Izziv podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Signaturutmaning"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Optional challenge value supplied by a verifier to mitigate replay attacks."
+        },
+        {
+          "@language": "bg",
+          "@value": "Незадължителна стойност на предизвикателство, предоставена от проверяващ за ограничаване на атаки с повторно предаване."
+        },
+        {
+          "@language": "cs",
+          "@value": "Volitelná hodnota výzvy poskytnutá ověřovatelem ke zmírnění útoků přehráním."
+        },
+        {
+          "@language": "da",
+          "@value": "Valgfri udfordringsværdi leveret af en verifikator for at afbøde gentagelsesangreb."
+        },
+        {
+          "@language": "de",
+          "@value": "Optionaler Challenge-Wert, der von einem Prüfer bereitgestellt wird, um Replay-Angriffe abzumildern."
+        },
+        {
+          "@language": "el",
+          "@value": "Προαιρετική τιμή πρόκλησης που παρέχεται από επαληθευτή για τον μετριασμό επιθέσεων επανάληψης."
+        },
+        {
+          "@language": "es",
+          "@value": "Valor de desafío opcional proporcionado por un verificador para mitigar ataques de repetición."
+        },
+        {
+          "@language": "et",
+          "@value": "Valikuline väljakutse väärtus, mille esitab kontrollija taasesitusrünnete leevendamiseks."
+        },
+        {
+          "@language": "fi",
+          "@value": "Valinnainen haastearvo, jonka todentaja antaa toistohyökkäysten lieventämiseksi."
+        },
+        {
+          "@language": "fr",
+          "@value": "Valeur de défi facultative fournie par un vérificateur pour atténuer les attaques par rejeu."
+        },
+        {
+          "@language": "ga",
+          "@value": "Luach dúshláin roghnach a sholáthraíonn fíoraitheoir chun ionsaithe athsheinnte a mhaolú."
+        },
+        {
+          "@language": "hr",
+          "@value": "Neobavezna vrijednost izazova koju dostavlja provjeravatelj radi ublažavanja napada ponavljanjem."
+        },
+        {
+          "@language": "hu",
+          "@value": "Opcionális kihívásérték, amelyet egy ellenőrző fél ad meg a visszajátszásos támadások mérséklésére."
+        },
+        {
+          "@language": "it",
+          "@value": "Valore di sfida facoltativo fornito da un verificatore per mitigare gli attacchi di replay."
+        },
+        {
+          "@language": "lt",
+          "@value": "Neprivaloma iššūkio reikšmė, kurią tikrintojas pateikia pakartotinio perdavimo atakoms sušvelninti."
+        },
+        {
+          "@language": "lv",
+          "@value": "Neobligāta izaicinājuma vērtība, ko nodrošina pārbaudītājs, lai mazinātu atkārtošanas uzbrukumus."
+        },
+        {
+          "@language": "mt",
+          "@value": "Valur ta' sfida fakultattiv ipprovdut minn verifikatur biex jittaffew l-attakki ta' ripetizzjoni."
+        },
+        {
+          "@language": "nl",
+          "@value": "Optionele challenge-waarde die door een verifieerder wordt verstrekt om replay-aanvallen te beperken."
+        },
+        {
+          "@language": "pl",
+          "@value": "Opcjonalna wartość wyzwania dostarczona przez weryfikatora w celu ograniczenia ataków powtórzeniowych."
+        },
+        {
+          "@language": "pt",
+          "@value": "Valor de desafio opcional fornecido por um verificador para mitigar ataques de repetição."
+        },
+        {
+          "@language": "ro",
+          "@value": "Valoare de provocare opțională furnizată de un verificator pentru a atenua atacurile prin reluare."
+        },
+        {
+          "@language": "sk",
+          "@value": "Voliteľná hodnota výzvy poskytnutá overovateľom na zmiernenie útokov prehraním."
+        },
+        {
+          "@language": "sl",
+          "@value": "Neobvezna vrednost izziva, ki jo zagotovi preverjevalec za ublažitev napadov s ponovitvijo."
+        },
+        {
+          "@language": "sv",
+          "@value": "Valfritt utmaningsvärde som tillhandahålls av en verifierare för att motverka återuppspelningsattacker."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:signatureNonce",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:nonce"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Signature Nonce"
+        },
+        {
+          "@language": "bg",
+          "@value": "Nonce стойност на подписа"
+        },
+        {
+          "@language": "cs",
+          "@value": "Nonce podpisu"
+        },
+        {
+          "@language": "da",
+          "@value": "Signaturnonce"
+        },
+        {
+          "@language": "de",
+          "@value": "Signatur-Nonce"
+        },
+        {
+          "@language": "el",
+          "@value": "Τιμή nonce υπογραφής"
+        },
+        {
+          "@language": "es",
+          "@value": "Nonce de la firma"
+        },
+        {
+          "@language": "et",
+          "@value": "Allkirja nonce"
+        },
+        {
+          "@language": "fi",
+          "@value": "Allekirjoituksen nonce"
+        },
+        {
+          "@language": "fr",
+          "@value": "Nonce de la signature"
+        },
+        {
+          "@language": "ga",
+          "@value": "Nonce sínithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Nonce potpisa"
+        },
+        {
+          "@language": "hu",
+          "@value": "Aláírás nonce-értéke"
+        },
+        {
+          "@language": "it",
+          "@value": "Nonce della firma"
+        },
+        {
+          "@language": "lt",
+          "@value": "Parašo nonce reikšmė"
+        },
+        {
+          "@language": "lv",
+          "@value": "Paraksta nonce vērtība"
+        },
+        {
+          "@language": "mt",
+          "@value": "Nonce tal-firma"
+        },
+        {
+          "@language": "nl",
+          "@value": "Handtekening-nonce"
+        },
+        {
+          "@language": "pl",
+          "@value": "Nonce podpisu"
+        },
+        {
+          "@language": "pt",
+          "@value": "Nonce da assinatura"
+        },
+        {
+          "@language": "ro",
+          "@value": "Nonce-ul semnăturii"
+        },
+        {
+          "@language": "sk",
+          "@value": "Nonce podpisu"
+        },
+        {
+          "@language": "sl",
+          "@value": "Nonce podpisa"
+        },
+        {
+          "@language": "sv",
+          "@value": "Signaturnonce"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Optional arbitrary value supplied by the proof creator to increase uniqueness or entropy."
+        },
+        {
+          "@language": "bg",
+          "@value": "Незадължителна произволна стойност, предоставена от създателя на доказателството за повишаване на уникалността или ентропията."
+        },
+        {
+          "@language": "cs",
+          "@value": "Volitelná libovolná hodnota poskytnutá tvůrcem důkazu ke zvýšení jedinečnosti nebo entropie."
+        },
+        {
+          "@language": "da",
+          "@value": "Valgfri vilkårlig værdi leveret af bevisets opretter for at øge entydighed eller entropi."
+        },
+        {
+          "@language": "de",
+          "@value": "Optionaler beliebiger Wert, der vom Ersteller des Nachweises bereitgestellt wird, um die Eindeutigkeit oder Entropie zu erhöhen."
+        },
+        {
+          "@language": "el",
+          "@value": "Προαιρετική αυθαίρετη τιμή που παρέχεται από τον δημιουργό της απόδειξης για την αύξηση της μοναδικότητας ή της εντροπίας."
+        },
+        {
+          "@language": "es",
+          "@value": "Valor arbitrario opcional proporcionado por el creador de la prueba para aumentar la unicidad o la entropía."
+        },
+        {
+          "@language": "et",
+          "@value": "Valikuline suvaline väärtus, mille esitab tõendi looja unikaalsuse või entroopia suurendamiseks."
+        },
+        {
+          "@language": "fi",
+          "@value": "Valinnainen mielivaltainen arvo, jonka todisteen luoja antaa yksilöllisyyden tai entropian lisäämiseksi."
+        },
+        {
+          "@language": "fr",
+          "@value": "Valeur arbitraire facultative fournie par le créateur de la preuve pour accroître l'unicité ou l'entropie."
+        },
+        {
+          "@language": "ga",
+          "@value": "Luach treallach roghnach a sholáthraíonn cruthaitheoir an chruthúnais chun uathúlacht nó eantrópacht a mhéadú."
+        },
+        {
+          "@language": "hr",
+          "@value": "Neobavezna proizvoljna vrijednost koju dostavlja stvaratelj dokaza radi povećanja jedinstvenosti ili entropije."
+        },
+        {
+          "@language": "hu",
+          "@value": "Opcionális tetszőleges érték, amelyet a bizonyíték létrehozója ad meg az egyediség vagy az entrópia növelésére."
+        },
+        {
+          "@language": "it",
+          "@value": "Valore arbitrario facoltativo fornito dal creatore della prova per aumentare l'unicità o l'entropia."
+        },
+        {
+          "@language": "lt",
+          "@value": "Neprivaloma laisvai pasirenkama reikšmė, kurią įrodymo kūrėjas pateikia unikalumui arba entropijai padidinti."
+        },
+        {
+          "@language": "lv",
+          "@value": "Neobligāta patvaļīga vērtība, ko nodrošina pierādījuma veidotājs, lai palielinātu unikalitāti vai entropiju."
+        },
+        {
+          "@language": "mt",
+          "@value": "Valur arbitrarju fakultattiv ipprovdut minn min ħoloq il-prova biex tiżdied l-uniċità jew l-entropija."
+        },
+        {
+          "@language": "nl",
+          "@value": "Optionele willekeurige waarde die door de maker van het bewijs wordt verstrekt om de uniciteit of entropie te vergroten."
+        },
+        {
+          "@language": "pl",
+          "@value": "Opcjonalna dowolna wartość dostarczona przez twórcę dowodu w celu zwiększenia unikalności lub entropii."
+        },
+        {
+          "@language": "pt",
+          "@value": "Valor arbitrário opcional fornecido pelo criador da prova para aumentar a unicidade ou a entropia."
+        },
+        {
+          "@language": "ro",
+          "@value": "Valoare arbitrară opțională furnizată de creatorul dovezii pentru a crește unicitatea sau entropia."
+        },
+        {
+          "@language": "sk",
+          "@value": "Voliteľná ľubovoľná hodnota poskytnutá tvorcom dôkazu na zvýšenie jedinečnosti alebo entropie."
+        },
+        {
+          "@language": "sl",
+          "@value": "Neobvezna poljubna vrednost, ki jo zagotovi ustvarjalec dokaza za povečanje edinstvenosti ali entropije."
+        },
+        {
+          "@language": "sv",
+          "@value": "Valfritt godtyckligt värde som tillhandahålls av bevisets skapare för att öka unikheten eller entropin."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-signature:previousProof",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "dppk-signature:CryptographicProof"
+      },
+      "rdfs:range": {
+        "@id": "xsd:anyURI"
+      },
+      "dppk:governedBy": "W3C Verifiable Credential Data Integrity 1.0",
+      "skos:exactMatch": {
+        "@id": "sec:previousProof"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Previous Proof"
+        },
+        {
+          "@language": "bg",
+          "@value": "Предишно доказателство"
+        },
+        {
+          "@language": "cs",
+          "@value": "Předchozí důkaz"
+        },
+        {
+          "@language": "da",
+          "@value": "Forrige bevis"
+        },
+        {
+          "@language": "de",
+          "@value": "Vorheriger Nachweis"
+        },
+        {
+          "@language": "el",
+          "@value": "Προηγούμενη απόδειξη"
+        },
+        {
+          "@language": "es",
+          "@value": "Prueba anterior"
+        },
+        {
+          "@language": "et",
+          "@value": "Eelmine tõend"
+        },
+        {
+          "@language": "fi",
+          "@value": "Edellinen todiste"
+        },
+        {
+          "@language": "fr",
+          "@value": "Preuve précédente"
+        },
+        {
+          "@language": "ga",
+          "@value": "Cruthúnas roimhe seo"
+        },
+        {
+          "@language": "hr",
+          "@value": "Prethodni dokaz"
+        },
+        {
+          "@language": "hu",
+          "@value": "Előző bizonyíték"
+        },
+        {
+          "@language": "it",
+          "@value": "Prova precedente"
+        },
+        {
+          "@language": "lt",
+          "@value": "Ankstesnis įrodymas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Iepriekšējais pierādījums"
+        },
+        {
+          "@language": "mt",
+          "@value": "Prova preċedenti"
+        },
+        {
+          "@language": "nl",
+          "@value": "Vorig bewijs"
+        },
+        {
+          "@language": "pl",
+          "@value": "Poprzedni dowód"
+        },
+        {
+          "@language": "pt",
+          "@value": "Prova anterior"
+        },
+        {
+          "@language": "ro",
+          "@value": "Dovadă anterioară"
+        },
+        {
+          "@language": "sk",
+          "@value": "Predchádzajúci dôkaz"
+        },
+        {
+          "@language": "sl",
+          "@value": "Prejšnji dokaz"
+        },
+        {
+          "@language": "sv",
+          "@value": "Föregående bevis"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Optional URI referencing one or more preceding cryptographic proofs in a proof chain or lifecycle event sequence."
+        },
+        {
+          "@language": "bg",
+          "@value": "Незадължителен URI, препращащ към едно или повече предходни криптографски доказателства във верига от доказателства или поредица от събития от жизнения цикъл."
+        },
+        {
+          "@language": "cs",
+          "@value": "Volitelné URI odkazující na jeden nebo více předchozích kryptografických důkazů v řetězci důkazů nebo v posloupnosti událostí životního cyklu."
+        },
+        {
+          "@language": "da",
+          "@value": "Valgfri URI, der henviser til et eller flere forudgående kryptografiske beviser i en beviskæde eller en sekvens af livscyklushændelser."
+        },
+        {
+          "@language": "de",
+          "@value": "Optionale URI, die auf einen oder mehrere vorhergehende kryptografische Nachweise in einer Nachweiskette oder einer Abfolge von Lebenszyklusereignissen verweist."
+        },
+        {
+          "@language": "el",
+          "@value": "Προαιρετικό URI που παραπέμπει σε μία ή περισσότερες προηγούμενες κρυπτογραφικές αποδείξεις σε μια αλυσίδα αποδείξεων ή σε μια ακολουθία συμβάντων κύκλου ζωής."
+        },
+        {
+          "@language": "es",
+          "@value": "URI opcional que hace referencia a una o más pruebas criptográficas precedentes en una cadena de pruebas o en una secuencia de eventos del ciclo de vida."
+        },
+        {
+          "@language": "et",
+          "@value": "Valikuline URI, mis viitab ühele või mitmele eelnevale krüptograafilisele tõendile tõendiahelas või olelusringi sündmuste jadas."
+        },
+        {
+          "@language": "fi",
+          "@value": "Valinnainen URI, joka viittaa yhteen tai useampaan edeltävään kryptografiseen todisteeseen todisteketjussa tai elinkaaritapahtumien sarjassa."
+        },
+        {
+          "@language": "fr",
+          "@value": "URI facultatif faisant référence à une ou plusieurs preuves cryptographiques précédentes dans une chaîne de preuves ou une séquence d'événements du cycle de vie."
+        },
+        {
+          "@language": "ga",
+          "@value": "URI roghnach a dhéanann tagairt do chruthúnas cripteagrafach amháin nó níos mó roimhe sin i slabhra cruthúnas nó i seicheamh imeachtaí saolré."
+        },
+        {
+          "@language": "hr",
+          "@value": "Neobavezni URI koji upućuje na jedan ili više prethodnih kriptografskih dokaza u lancu dokaza ili nizu događaja životnog ciklusa."
+        },
+        {
+          "@language": "hu",
+          "@value": "Opcionális URI, amely egy vagy több megelőző kriptográfiai bizonyítékra hivatkozik egy bizonyítékláncban vagy életciklus-eseménysorozatban."
+        },
+        {
+          "@language": "it",
+          "@value": "URI facoltativo che fa riferimento a una o più prove crittografiche precedenti in una catena di prove o in una sequenza di eventi del ciclo de vita."
+        },
+        {
+          "@language": "lt",
+          "@value": "Neprivalomas URI, nurodantis vieną ar daugiau ankstesnių kriptografinių įrodymų įrodymų grandinėje arba gyvavimo ciklo įvykių sekoje."
+        },
+        {
+          "@language": "lv",
+          "@value": "Neobligāts URI, kas atsaucas uz vienu vai vairākiem iepriekšējiem kriptogrāfiskiem pierādījumiem pierādījumu ķēdē vai dzīves cikla notikumu secībā."
+        },
+        {
+          "@language": "mt",
+          "@value": "URI fakultattiv li jirreferi għal prova kriptografika preċedenti waħda jew aktar f'katina ta' provi jew f'sekwenza ta' avvenimenti taċ-ċiklu tal-ħajja."
+        },
+        {
+          "@language": "nl",
+          "@value": "Optionele URI die verwijst naar een of meer voorafgaande cryptografische bewijzen in een bewijsketen of een reeks levenscyclusgebeurtenissen."
+        },
+        {
+          "@language": "pl",
+          "@value": "Opcjonalny URI odwołujący się do jednego lub większej liczby poprzednich dowodów kryptograficznych w łańcuchu dowodów lub sekwencji zdarzeń cyklu życia."
+        },
+        {
+          "@language": "pt",
+          "@value": "URI opcional que referencia uma ou mais provas criptográficas precedentes numa cadeia de provas ou sequência de eventos do ciclo de vida."
+        },
+        {
+          "@language": "ro",
+          "@value": "URI opțional care face referire la una sau mai multe dovezi criptografice precedente dintr-un lanț de dovezi sau dintr-o secvență de evenimente ale ciclului de viață."
+        },
+        {
+          "@language": "sk",
+          "@value": "Voliteľné URI odkazujúce na jeden alebo viac predchádzajúcich kryptografických dôkazov v reťazci dôkazov alebo v postupnosti udalostí životného cyklu."
+        },
+        {
+          "@language": "sl",
+          "@value": "Neobvezni URI, ki se sklicuje na enega ali več predhodnih kriptografskih dokazov v verigi dokazov ali zaporedju dogodkov življenjskega cikla."
+        },
+        {
+          "@language": "sv",
+          "@value": "Valfri URI som hänvisar till ett eller flera föregående kryptografiska bevis i en beviskedja eller en sekvens av livscykelhändelser."
+        }
+      ]
+    }
+  ]
+}
