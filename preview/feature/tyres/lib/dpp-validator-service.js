@@ -1,7 +1,7 @@
-import { validateDpp } from '../util/js/common/validation/schema-validator.js?v=1796828904863';
-import { validateAgainstOntology } from '../util/js/common/validation/ontology-validator.js?v=1796828904863';
-import { validateContextAwarePayload } from '../util/js/common/validation/context-semantic-validator.js?v=1796828904863';
-import { getServerSchemaContext, getServerOntologyMap, createServerDocumentLoader } from './server-resource-loader.js?v=1796828904863';
+import { validateDpp } from '../util/js/common/validation/schema-validator.js?v=1796840269629';
+import { validateAgainstOntology } from '../util/js/common/validation/ontology-validator.js?v=1796840269629';
+import { validateContextAwarePayload } from '../util/js/common/validation/context-semantic-validator.js?v=1796840269629';
+import { getServerSchemaContext, getServerOntologyMap, createServerDocumentLoader } from './server-resource-loader.js?v=1796840269629';
 
 /**
  * Validates a DPP JSON object against both structural JSON Schema and semantic Ontology rules on the server.
