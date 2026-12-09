@@ -48,6 +48,7 @@ export async function validateDppPayload(dppData, options = {}) {
                     else if (specId.includes('steel') || specId.includes('iron')) sector = 'iron-steel';
                     else if (specId.includes('construction')) sector = 'construction';
                     else if (specId.includes('electronic')) sector = 'electronics';
+                    else if (specId.includes('tyre')) sector = 'tyre';
                 }
             }
 

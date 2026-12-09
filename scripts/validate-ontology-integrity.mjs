@@ -17,15 +17,51 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { KEYSTONE_VERSION, normalizeSpecUrl } from '../src/lib/keystone-version.js';
+import { CANONICAL_SPEC_URL, KEYSTONE_VERSION, normalizeSpecUrl } from '../src/lib/keystone-version.js';
 import { validateTermTranslations } from '../src/util/js/common/validation/ontology-validator.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.join(__dirname, '..');
-const ONTOLOGY_ROOT = path.join(PROJECT_ROOT, 'dist', 'spec', 'ontology');
-const CONTEXT_ROOT = path.join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION);
-const SCHEMA_ROOT = path.join(PROJECT_ROOT, 'dist', 'spec', 'validation', KEYSTONE_VERSION, 'json-schema');
+const SPEC_ROOT = path.join(PROJECT_ROOT, 'dist', 'spec');
+const ONTOLOGY_ROOT = path.join(SPEC_ROOT, 'ontology');
+const CONTEXT_ROOT = path.join(SPEC_ROOT, 'contexts', KEYSTONE_VERSION);
+const SCHEMA_ROOT = path.join(SPEC_ROOT, 'validation', KEYSTONE_VERSION, 'json-schema');
+const DPPK_CURIE_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
+const SPEC_FILE_SECTIONS = new Set(['ontology', 'contexts', 'validation', 'examples']);
+const LEGACY_KEYSTONE_HOST_REGEX = /^https?:\/\/(?:keystone\.dpp\.org|keystone\.digitalproductpassport\.org)(?:\/|$)/i;
+const TEXT_LITERAL_KEYS = new Set(['@language', '@value', 'rdfs:label', 'rdfs:comment', 'dcterms:title', 'dcterms:description']);
+
+function isExistingFile(filePath) {
+    try {
+        return fs.statSync(filePath).isFile();
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * Maps a canonical or preview Keystone spec document URL (under contexts, ontology,
+ * validation, or examples) to its expected local file path inside `specRoot`.
+ * Returns null for conceptual vocabulary IRIs (e.g. `.../terms#...`), external URLs,
+ * CURIEs, or URLs containing parent-directory traversal segments.
+ */
+export function resolveLocalSpecFile(uri, specRoot = SPEC_ROOT) {
+    if (typeof uri !== 'string') return null;
+    const cleanUri = uri.split('#')[0].split('?')[0];
+    const normalized = normalizeSpecUrl(cleanUri);
+    if (!normalized.startsWith(CANONICAL_SPEC_URL)) return null;
+
+    const rel = normalized.slice(CANONICAL_SPEC_URL.length);
+    if (!rel) return null;
+    const segments = rel.split('/');
+    if (!SPEC_FILE_SECTIONS.has(segments[0]) || segments.includes('..')) return null;
+
+    const resolvedRoot = path.resolve(specRoot);
+    const resolvedPath = path.resolve(resolvedRoot, rel);
+    if (!resolvedPath.startsWith(resolvedRoot + path.sep)) return null;
+    return resolvedPath;
+}
 
 // --- Reporter Class ---
 export class IntegrityReporter {
@@ -121,7 +157,7 @@ function loadOntologyFile(filePath) {
     if (loadedFiles.has(filePath)) return;
     loadedFiles.add(filePath);
 
-    if (!fs.existsSync(filePath)) {
+    if (!isExistingFile(filePath)) {
         console.warn(`Warning: Could not find ontology file: ${filePath}`);
         return;
     }
@@ -229,7 +265,7 @@ export function processContextBlock(ctxBlock, filePath, inheritedPrefixes = {}) 
                 // Expand CURIE prefixes dynamically (supporting both dppk* and declared external bridge prefixes)
                 const parts = id.split(':');
                 if (parts.length === 2 && !id.startsWith('http://') && !id.startsWith('https://') && !id.startsWith('urn:')) {
-                    if (parts[0].startsWith('dppk')) {
+                    if (parts[0] === 'dppk' || parts[0].startsWith('dppk-')) {
                         const prefixUrl = activePrefixes[parts[0]] || `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms${parts[0] === 'dppk' ? '' : '/' + parts[0].replace('dppk-', '')}#`;
                         id = prefixUrl + parts[1];
                     } else if (activePrefixes[parts[0]]) {
@@ -261,17 +297,22 @@ function isJsonLdKeyword(value) {
 
 function getCompactIRI(iri) {
     const normalizedIri = normalizeSpecUrl(iri);
-    if (normalizedIri.startsWith(`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/`)) {
-        const sub = normalizedIri.split('/terms/')[1].split('#')[0];
-        return normalizedIri.replace(`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/${sub}#`, `dppk-${sub}:`);
-    } else if (normalizedIri.startsWith(`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`)) {
-        return normalizedIri.replace(`https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`, 'dppk:');
+    const termsSlashPrefix = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/`;
+    const termsHashPrefix = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`;
+    if (normalizedIri.startsWith(termsSlashPrefix)) {
+        const hashIndex = normalizedIri.indexOf('#');
+        if (hashIndex > termsSlashPrefix.length) {
+            const sub = normalizedIri.slice(termsSlashPrefix.length, hashIndex).replace(/\//g, '-');
+            return `dppk-${sub}:${normalizedIri.slice(hashIndex + 1)}`;
+        }
+    } else if (normalizedIri.startsWith(termsHashPrefix)) {
+        return `dppk:${normalizedIri.slice(termsHashPrefix.length)}`;
     }
     return normalizedIri;
 }
 
 function isDppkTerm(id) {
-    return id.startsWith('dppk:') || id.startsWith('dppk-') || id.startsWith('https://dpp-keystone.org/');
+    return typeof id === 'string' && (DPPK_CURIE_REGEX.test(id) || id.startsWith('https://dpp-keystone.org/'));
 }
 
 function reportTranslationIssues(reporter, entityIdentifier, transResult, relativePath) {
@@ -382,6 +423,181 @@ function auditOntologyMetadata(reporter) {
                 'FAIL',
                 `The 'owl:Ontology' declaration is missing an 'owl:versionInfo'.`,
                 relativePath
+            );
+        }
+    });
+}
+
+function collectDocumentUriRefs(value, refs = new Set()) {
+    if (typeof value === 'string') {
+        if (!/\s/.test(value) && (value.startsWith('https://dpp-keystone.org/') || LEGACY_KEYSTONE_HOST_REGEX.test(value))) {
+            refs.add(value);
+        }
+        return refs;
+    }
+    if (Array.isArray(value)) {
+        value.forEach(item => collectDocumentUriRefs(item, refs));
+        return refs;
+    }
+    if (!value || typeof value !== 'object') return refs;
+
+    if (typeof value['@id'] === 'string') {
+        refs.add(value['@id']);
+    }
+    for (const [key, nested] of Object.entries(value)) {
+        if (key === '@context' || key === '@id' || key === 'owl:imports' || TEXT_LITERAL_KEYS.has(key)) continue;
+        collectDocumentUriRefs(nested, refs);
+    }
+    return refs;
+}
+
+export function auditDocumentUriResolvability(
+    reporter,
+    { files = ontologyFileContents, specRoot = SPEC_ROOT, ontologyRoot = ONTOLOGY_ROOT } = {}
+) {
+    const specRootLabel = path.relative(PROJECT_ROOT, specRoot) || specRoot;
+
+    files.forEach((content, filePath) => {
+        const json = typeof content === 'string' ? JSON.parse(content) : content;
+        const relativePath = path.relative(PROJECT_ROOT, filePath);
+        const expectedRel = path.relative(ontologyRoot, filePath).split(path.sep).join('/');
+        const expectedCanonicalId = `${CANONICAL_SPEC_URL}ontology/${expectedRel}`;
+
+        // 1. Validate ontology root @id matches its built document URI and exists as a file
+        const rootId = json['@id'];
+        if (!rootId || typeof rootId !== 'string') {
+            reporter.report(
+                'URI Resolvability',
+                'FAIL',
+                `Ontology root is missing an '@id' URI (expected '${expectedCanonicalId}').`,
+                relativePath
+            );
+        } else if (normalizeSpecUrl(rootId) !== expectedCanonicalId) {
+            reporter.report(
+                'URI Resolvability',
+                'FAIL',
+                `Ontology root '@id' is '${rootId}', which does not match its resolvable document URI '${expectedCanonicalId}'.`,
+                relativePath
+            );
+        } else {
+            const resolvedRoot = resolveLocalSpecFile(rootId, specRoot);
+            if (!resolvedRoot || !isExistingFile(resolvedRoot)) {
+                reporter.report(
+                    'URI Resolvability',
+                    'FAIL',
+                    `Ontology root '@id' '${rootId}' does not resolve to an existing file in '${specRootLabel}'.`,
+                    relativePath
+                );
+            }
+        }
+
+        // 2. Validate owl:imports targets resolve locally for Keystone/relative URIs
+        if (json['owl:imports'] !== undefined) {
+            const imports = Array.isArray(json['owl:imports']) ? json['owl:imports'] : [json['owl:imports']];
+            imports.forEach(imp => {
+                const importUrl = typeof imp === 'string' ? imp : imp?.['@id'];
+                if (!importUrl || typeof importUrl !== 'string') {
+                    reporter.report(
+                        'URI Resolvability',
+                        'FAIL',
+                        `Ontology 'owl:imports' contains an entry without a valid URI '@id'.`,
+                        relativePath
+                    );
+                    return;
+                }
+                if (importUrl.startsWith('.')) {
+                    const resolvedRel = path.resolve(path.dirname(filePath), importUrl);
+                    if (!isExistingFile(resolvedRel)) {
+                        reporter.report(
+                            'URI Resolvability',
+                            'FAIL',
+                            `Relative owl:import '${importUrl}' does not resolve to an existing local file.`,
+                            relativePath
+                        );
+                    }
+                    return;
+                }
+                const normalizedImport = normalizeSpecUrl(importUrl);
+                if (LEGACY_KEYSTONE_HOST_REGEX.test(normalizedImport)) {
+                    reporter.report(
+                        'URI Resolvability',
+                        'FAIL',
+                        `owl:import '${importUrl}' uses a legacy Keystone host; expected a URI under '${CANONICAL_SPEC_URL}ontology/'.`,
+                        relativePath
+                    );
+                    return;
+                }
+                if (normalizedImport.startsWith('https://dpp-keystone.org/')) {
+                    const resolvedImport = resolveLocalSpecFile(importUrl, specRoot);
+                    if (!resolvedImport || !isExistingFile(resolvedImport)) {
+                        reporter.report(
+                            'URI Resolvability',
+                            'FAIL',
+                            `owl:import '${importUrl}' does not resolve to an existing file in '${specRootLabel}'.`,
+                            relativePath
+                        );
+                    }
+                }
+            });
+        }
+
+        // 3. Validate any other Keystone document URI references (outside @context, root @id, owl:imports)
+        const refs = new Set();
+        for (const [key, value] of Object.entries(json)) {
+            if (key === '@context' || key === '@id' || key === 'owl:imports' || TEXT_LITERAL_KEYS.has(key)) continue;
+            collectDocumentUriRefs(value, refs);
+        }
+        refs.forEach(ref => {
+            if (LEGACY_KEYSTONE_HOST_REGEX.test(ref)) {
+                reporter.report(
+                    'URI Resolvability',
+                    'FAIL',
+                    `Reference '${ref}' uses a legacy Keystone host.`,
+                    relativePath
+                );
+                return;
+            }
+            const resolvedRef = resolveLocalSpecFile(ref, specRoot);
+            if (resolvedRef && !isExistingFile(resolvedRef)) {
+                reporter.report(
+                    'URI Resolvability',
+                    'FAIL',
+                    `Keystone document URI '${ref}' does not resolve to an existing file in '${specRootLabel}'.`,
+                    relativePath
+                );
+            }
+        });
+    });
+}
+
+function collectJsonLdFiles(dir, results = []) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            collectJsonLdFiles(fullPath, results);
+        } else if (entry.isFile() && entry.name.endsWith('.jsonld')) {
+            results.push(fullPath);
+        }
+    }
+    return results;
+}
+
+export function auditUnimportedOntologyFiles(
+    reporter,
+    { versionOntologyRoot = path.join(ONTOLOGY_ROOT, KEYSTONE_VERSION), loaded = loadedFiles } = {}
+) {
+    if (!fs.existsSync(versionOntologyRoot)) return;
+    const resolvedLoaded = new Set(Array.from(loaded, f => path.resolve(f)));
+    const allFiles = collectJsonLdFiles(versionOntologyRoot).sort();
+    allFiles.forEach(filePath => {
+        if (!resolvedLoaded.has(path.resolve(filePath))) {
+            const relFromVersion = path.relative(versionOntologyRoot, filePath).split(path.sep).join('/');
+            reporter.report(
+                'Unimported Ontology Files',
+                'FAIL',
+                `Ontology file '${relFromVersion}' is not imported (directly or transitively) from dpp-ontology.jsonld.`,
+                path.relative(PROJECT_ROOT, filePath)
             );
         }
     });
@@ -578,9 +794,10 @@ function auditDeadCode(reporter, schemaUsedIRIs, contextMappedIRIs) {
         for (const [key, value] of Object.entries(term)) {
             // Check the key (predicate) - e.g. "dppk:unit"
             if (isDppkTerm(key)) {
-                if (ontologyGraph.has(key) && !aliveIRIs.has(key)) {
-                    aliveIRIs.add(key);
-                    queue.push(key);
+                const resolvedKey = ontologyGraph.has(key) ? key : getCompactIRI(key);
+                if (ontologyGraph.has(resolvedKey) && !aliveIRIs.has(resolvedKey)) {
+                    aliveIRIs.add(resolvedKey);
+                    queue.push(resolvedKey);
                 }
             }
 
@@ -590,16 +807,17 @@ function auditDeadCode(reporter, schemaUsedIRIs, contextMappedIRIs) {
                 let target = null;
                 if (typeof item === 'string') {
                     target = item;
-                } else if (typeof item === 'object' && item['@id']) {
+                } else if (item && typeof item === 'object' && item['@id']) {
                     target = item['@id'];
                 }
 
                 if (target) {
                     // Check if target is a dppk term
                     if (isDppkTerm(target)) {
-                         if (ontologyGraph.has(target) && !aliveIRIs.has(target)) {
-                            aliveIRIs.add(target);
-                            queue.push(target);
+                        const resolvedTarget = ontologyGraph.has(target) ? target : getCompactIRI(target);
+                        if (ontologyGraph.has(resolvedTarget) && !aliveIRIs.has(resolvedTarget)) {
+                            aliveIRIs.add(resolvedTarget);
+                            queue.push(resolvedTarget);
                         }
                     }
                 }
@@ -610,7 +828,7 @@ function auditDeadCode(reporter, schemaUsedIRIs, contextMappedIRIs) {
     // 3. Report dead terms
     ontologyGraph.forEach((term, id) => {
         // Skip some common infrastructure terms if needed
-        if (id.startsWith('dppk:') || id.startsWith('dppk-')) {
+        if (DPPK_CURIE_REGEX.test(id)) {
             if (isDeprecated(term)) return;
             if (!aliveIRIs.has(id)) {
                  const relativePath = path.relative(PROJECT_ROOT, term._definedIn);
@@ -628,7 +846,7 @@ function auditDeadCode(reporter, schemaUsedIRIs, contextMappedIRIs) {
 function auditTranslations(reporter) {
     ontologyGraph.forEach((term, id) => {
         // Only validate our own terms
-        if (id.startsWith('dppk:') || id.startsWith('dppk-')) {
+        if (DPPK_CURIE_REGEX.test(id)) {
             const result = validateTermTranslations(term);
             const relativePath = path.relative(PROJECT_ROOT, term._definedIn);
             reportTranslationIssues(reporter, id, result, relativePath);
@@ -686,6 +904,10 @@ function auditSelfContainedImports(reporter) {
             }
         });
 
+        const fileContext = (json['@context'] && typeof json['@context'] === 'object' && !Array.isArray(json['@context']))
+            ? json['@context']
+            : {};
+
         const graph = json['@graph'] || [];
         graph.forEach(term => {
             const termId = term['@id'] || 'unknown';
@@ -694,18 +916,27 @@ function auditSelfContainedImports(reporter) {
 
             refs.forEach(ref => {
                 let expanded = ref;
-                if (ref.startsWith('dppk-')) {
-                    const sub = ref.split(':')[0].replace('dppk-', '');
-                    expanded = ref.replace(`dppk-${sub}:`, `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/${sub}#`);
-                } else if (ref.startsWith('dppk:')) {
-                    expanded = ref.replace('dppk:', `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`);
+                if (DPPK_CURIE_REGEX.test(ref)) {
+                    const colonIndex = ref.indexOf(':');
+                    const prefix = ref.slice(0, colonIndex);
+                    const localName = ref.slice(colonIndex + 1);
+                    const declaredBase = fileContext[prefix];
+                    if (typeof declaredBase === 'string' && (declaredBase.endsWith('#') || declaredBase.endsWith('/'))) {
+                        expanded = `${declaredBase}${localName}`;
+                    } else if (prefix === 'dppk') {
+                        expanded = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#${localName}`;
+                    } else {
+                        const sub = prefix.slice('dppk-'.length);
+                        expanded = `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/${sub}#${localName}`;
+                    }
                 }
                 
                 const compact = getCompactIRI(expanded);
+                const resolvedTerm = ontologyGraph.get(ref) || ontologyGraph.get(expanded) || ontologyGraph.get(compact);
                 
-                if (ontologyGraph.has(expanded) || ontologyGraph.has(compact)) {
-                    if (!allowedTerms.has(expanded) && !allowedTerms.has(compact)) {
-                        const definingFile = (ontologyGraph.get(expanded) || ontologyGraph.get(compact))._definedIn;
+                if (resolvedTerm) {
+                    if (!allowedTerms.has(ref) && !allowedTerms.has(expanded) && !allowedTerms.has(compact)) {
+                        const definingFile = resolvedTerm._definedIn;
                         const definingFileName = definingFile ? path.basename(definingFile) : 'an unknown file';
                         
                         reporter.report(
@@ -782,6 +1013,8 @@ async function run() {
     auditTermCollisions(reporter);
     auditInconsistentTypes(reporter);
     auditOntologyMetadata(reporter);
+    auditDocumentUriResolvability(reporter);
+    auditUnimportedOntologyFiles(reporter);
     auditNumericUnits(reporter);
     const usedIRIs = auditSchemaMappings(reporter);
     

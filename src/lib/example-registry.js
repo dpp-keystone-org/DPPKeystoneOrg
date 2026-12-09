@@ -14,5 +14,7 @@ export const EXAMPLES = {
     'Drill (Private)': '../spec/examples/drill-dpp-v1-private.json',
     'Iron & Steel': '../spec/examples/iron-steel-dpp-v1.json',
     'Rail': '../spec/examples/rail-dpp-v1.json',
-    'Textile (Sock)': '../spec/examples/sock-dpp-v2.json'
+    'Textile (Sock)': '../spec/examples/sock-dpp-v2.json',
+    'Tyre (C1 Passenger)': '../spec/examples/tyre-dpp-v1.json',
+    'Tyre (C3 Commercial)': '../spec/examples/tyre-c3-dpp-v1.json'
 };

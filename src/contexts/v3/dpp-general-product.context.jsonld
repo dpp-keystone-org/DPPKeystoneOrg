@@ -10,6 +10,8 @@
     "gtin": "dppk:gtin",
     "brand": "dppk:brand",
     "model": "dppk:model",
+    "batchNumber": "dppk:batchNumber",
+    "serialNumber": "dppk:serialNumber",
     "color": "dppk:color",
     "countryOfOrigin": "dppk:countryOfOrigin",
     "netWeight": {

@@ -343,5 +343,80 @@ describe('Ontology Validator', () => {
             const result = validateTermTranslations(term);
             expect(result.valid).toBe(true);
         });
+
+        test('should reject plain string rdfs:label inside dcterms:source object', () => {
+            const term = {
+                "@id": "dppk:test",
+                "dcterms:source": {
+                    "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+                    "rdfs:label": "Regulation (EU) 2024/1781"
+                }
+            };
+            const result = validateTermTranslations(term);
+            expect(result.valid).toBe(false);
+            expect(result.errors[0]).toContain("dcterms:source.rdfs:label");
+            expect(result.errors[0]).toContain("plain string");
+        });
+
+        test('should reject incomplete language arrays inside dcterms:source object and array', () => {
+            const termObj = {
+                "@id": "dppk:test",
+                "dcterms:source": {
+                    "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/oj",
+                    "rdfs:label": [{ "@language": "en", "@value": "Regulation (EU) 2020/740" }]
+                }
+            };
+            const resObj = validateTermTranslations(termObj);
+            expect(resObj.valid).toBe(false);
+            expect(resObj.errors[0]).toContain("dcterms:source.rdfs:label");
+            expect(resObj.errors[0]).toContain("missing 23 required languages");
+
+            const rootWithArray = {
+                "@type": "owl:Ontology",
+                "dcterms:source": [
+                    {
+                        "@id": "https://eur-lex.europa.eu/eli/reg/2020/740/oj",
+                        "rdfs:label": [{ "@language": "en", "@value": "Reg 2020/740" }]
+                    },
+                    {
+                        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+                        "rdfs:label": "Plain String Source"
+                    }
+                ]
+            };
+            const resArr = validateTermTranslations(rootWithArray, undefined, ['dcterms:title', 'dcterms:description']);
+            expect(resArr.valid).toBe(false);
+            expect(resArr.errors).toHaveLength(2);
+            expect(resArr.errors[0]).toContain("dcterms:source[0].rdfs:label");
+            expect(resArr.errors[1]).toContain("dcterms:source[1].rdfs:label");
+        });
+
+        test('should allow fully translated dcterms:source.rdfs:label and ignore bare URL or label-less sources', () => {
+            const fullLangs = [
+                'en', 'bg', 'cs', 'da', 'de', 'el', 'es', 'et', 'fi', 'fr', 'ga', 'hr',
+                'hu', 'it', 'lt', 'lv', 'mt', 'nl', 'pl', 'pt', 'ro', 'sk', 'sl', 'sv'
+            ].map(lang => ({ "@language": lang, "@value": `Source (${lang})` }));
+
+            const validTerm = {
+                "@id": "dppk:test",
+                "dcterms:source": {
+                    "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+                    "rdfs:label": fullLangs
+                }
+            };
+            expect(validateTermTranslations(validTerm)).toEqual({ valid: true, errors: [] });
+
+            const bareUrlTerm = {
+                "@id": "dppk:testBare",
+                "dcterms:source": "http://data.europa.eu/eli/reg/2024/3110/oj"
+            };
+            expect(validateTermTranslations(bareUrlTerm)).toEqual({ valid: true, errors: [] });
+
+            const idOnlyTerm = {
+                "@id": "dppk:testIdOnly",
+                "dcterms:source": { "@id": "https://example.org/spec" }
+            };
+            expect(validateTermTranslations(idOnlyTerm)).toEqual({ valid: true, errors: [] });
+        });
     });
 });

@@ -10,9 +10,12 @@
     "dcterms": "http://purl.org/dc/terms/",
     "skos": "http://www.w3.org/2004/02/skos/core#"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/RelatedResource.jsonld",
   "@type": "owl:Ontology",
-  "owl:imports": { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },
+  "owl:imports": [
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },
+    { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Visibility.jsonld" }
+  ],
   "owl:versionInfo": "{{VERSION}}",
   "dcterms:title": [
     { "@language": "en", "@value": "DPP Core Ontology - Related Resource" },
@@ -748,6 +751,100 @@
       "skos:exactMatch": [
         { "@id": "schema:careInstructions" },
         { "@id": "gs1:consumerHandlingInstructions" }
+      ]
+    },
+    {
+      "@id": "dppk:substanceSafeUseInstructions",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        { "@language": "en", "@value": "Substance Safe Use Instructions" },
+        { "@language": "bg", "@value": "Инструкции за безопасна употреба на веществото" },
+        { "@language": "cs", "@value": "Pokyny pro bezpečné používání látky" },
+        { "@language": "da", "@value": "Anvisninger om sikker anvendelse af stoffet" },
+        { "@language": "de", "@value": "Anweisungen für die sichere Verwendung des Stoffs" },
+        { "@language": "el", "@value": "Οδηγίες ασφαλούς χρήσης της ουσίας" },
+        { "@language": "es", "@value": "Instrucciones de uso seguro de la sustancia" },
+        { "@language": "et", "@value": "Aine ohutu kasutamise juhised" },
+        { "@language": "fi", "@value": "Aineen turvallisen käytön ohjeet" },
+        { "@language": "fr", "@value": "Instructions d'utilisation sûre de la substance" },
+        { "@language": "ga", "@value": "Treoracha maidir le húsáid shábháilte na substainte" },
+        { "@language": "hr", "@value": "Upute za sigurnu uporabu tvari" },
+        { "@language": "hu", "@value": "Az anyag biztonságos használatára vonatkozó utasítások" },
+        { "@language": "it", "@value": "Istruzioni per l'uso sicuro della sostanza" },
+        { "@language": "lt", "@value": "Medžiagos saugaus naudojimo instrukcijos" },
+        { "@language": "lv", "@value": "Vielas drošas lietošanas norādījumi" },
+        { "@language": "mt", "@value": "Struzzjonijiet għall-użu sikur tas-sustanza" },
+        { "@language": "nl", "@value": "Instructies voor veilig gebruik van de stof" },
+        { "@language": "pl", "@value": "Instrukcje dotyczące bezpiecznego stosowania substancji" },
+        { "@language": "pt", "@value": "Instruções de utilização segura da substância" },
+        { "@language": "ro", "@value": "Instrucțiuni de utilizare în condiții de siguranță a substanței" },
+        { "@language": "sk", "@value": "Pokyny na bezpečné používanie látky" },
+        { "@language": "sl", "@value": "Navodila za varno uporabo snovi" },
+        { "@language": "sv", "@value": "Anvisningar för säker användning av ämnet" }
+      ],
+      "rdfs:comment": [
+        { "@language": "en", "@value": "Reference to instructions and guidelines for the safe handling, use, or risk management of a specific constituent substance or component (such as a substance of concern)." },
+        { "@language": "bg", "@value": "Препратка към инструкции и насоки за безопасно боравене, употреба или управление на риска за конкретно съставно вещество или компонент (като например вещество, пораждащо безпокойство)." },
+        { "@language": "cs", "@value": "Odkaz na pokyny a vodítka pro bezpečné zacházení, používání nebo řízení rizik konkrétní obsažené látky nebo součásti (například látky vzbuzující obavy)." },
+        { "@language": "da", "@value": "Henvisning til anvisninger og retningslinjer for sikker håndtering, anvendelse eller risikostyring af et specifikt indholdsstof eller en specifik komponent (f.eks. et problematisk stof)." },
+        { "@language": "de", "@value": "Verweis auf Anweisungen und Leitlinien für die sichere Handhabung, Verwendung oder das Risikomanagement eines bestimmten Inhaltsstoffs oder einer bestimmten Komponente (z. B. eines besorgniserregenden Stoffs)." },
+        { "@language": "el", "@value": "Αναφορά σε οδηγίες και κατευθυντήριες γραμμές για τον ασφαλή χειρισμό, τη χρήση ή τη διαχείριση κινδύνων μιας συγκεκριμένης συστατικής ουσίας ή ενός εξαρτήματος (όπως μιας ουσίας που προκαλεί ανησυχία)." },
+        { "@language": "es", "@value": "Referencia a instrucciones y directrices para la manipulación segura, el uso o la gestión de riesgos de una sustancia constituyente o un componente específicos (como una sustancia preocupante)." },
+        { "@language": "et", "@value": "Viide konkreetse koostisaine või komponendi (näiteks probleemse aine) ohutu käitlemise, kasutamise või riskijuhtimise juhistele ja suunistele." },
+        { "@language": "fi", "@value": "Viittaus ohjeisiin ja suuntaviivoihin tietyn ainesosan tai komponentin (kuten huolta aiheuttavan aineen) turvallista käsittelyä, käyttöä tai riskinhallintaa varten." },
+        { "@language": "fr", "@value": "Référence aux instructions et lignes directrices relatives à la manipulation sûre, à l'utilisation ou à la gestion des risques d'une substance constitutive ou d'un composant spécifique (telle qu'une substance préoccupante)." },
+        { "@language": "ga", "@value": "Tagairt do threoracha agus do threoirlínte maidir le láimhseáil shábháilte, úsáid shábháilte, nó bainistiú riosca comhshubstainte nó comhpháirte ar leith (amhail substaint is ábhar imní)." },
+        { "@language": "hr", "@value": "Upućivanje na upute i smjernice za sigurno rukovanje, uporabu ili upravljanje rizicima određene sastavne tvari ili komponente (kao što je zabrinjavajuća tvar)." },
+        { "@language": "hu", "@value": "Hivatkozás egy adott összetevő anyag vagy alkatrész (például aggodalomra okot adó anyag) biztonságos kezelésére, használatára vagy kockázatkezelésére vonatkozó utasításokra és iránymutatásokra." },
+        { "@language": "it", "@value": "Riferimento a istruzioni e linee guida per la manipolazione sicura, l'uso o la gestione dei rischi di una specifica sostanza costitutiva o di un componente (come una sostanza che desta preoccupazione)." },
+        { "@language": "lt", "@value": "Nuoroda į konkrečios sudedamosios medžiagos ar komponento (pvz., susirūpinimą keliančios medžiagos) saugaus tvarkymo, naudojimo ar rizikos valdymo instrukcijas ir gaires." },
+        { "@language": "lv", "@value": "Atsauce uz norādījumiem un vadlīnijām par konkrētas sastāvvielas vai komponenta (piemēram, vielas, kas rada bažas) drošu lietošanu, riska pārvaldību vai drošu apiešanos ar to." },
+        { "@language": "mt", "@value": "Referenza għal struzzjonijiet u linji gwida għall-immaniġġjar sikur, l-użu, jew il-ġestjoni tar-riskju ta' sustanza kostitwenti jew komponent speċifiku (bħal sustanza ta' tħassib)." },
+        { "@language": "nl", "@value": "Verwijzing naar instructies en richtsnoeren voor de veilige hantering, het veilige gebruik of het risicobeheer van een specifieke samenstellende stof of een specifiek onderdeel (zoals een zorgwekkende stof)." },
+        { "@language": "pl", "@value": "Odniesienie do instrukcji i wytycznych dotyczących bezpiecznego obchodzenia się, stosowania lub zarządzania ryzykiem w odniesieniu do określonej substancji składowej lub komponentu (takiej jak substancja potencjalnie niebezpieczna)." },
+        { "@language": "pt", "@value": "Referência a instruções e orientações para o manuseamento seguro, a utilização ou a gestão de riscos de uma substância constituinte ou de um componente específico (como uma substância que suscita preocupação)." },
+        { "@language": "ro", "@value": "Trimitere la instrucțiuni și orientări privind manipularea în condiții de siguranță, utilizarea sau gestionarea riscurilor unei anumite substanțe constitutive sau componente (cum ar fi o substanță care prezintă motive de îngrijorare)." },
+        { "@language": "sk", "@value": "Odkaz na pokyny a usmernenia pre bezpečné zaobchádzanie, používanie alebo riadenie rizík konkrétnej obsiahnutej látky alebo komponentu (napríklad látky vzbudzujúcej obavy)." },
+        { "@language": "sl", "@value": "Sklic na navodila in smernice za varno ravnanje, uporabo ali obvladovanje tveganj določene sestavne snovi ali sestavnega dela (kot je skrb vzbujajoča snov)." },
+        { "@language": "sv", "@value": "Hänvisning till anvisningar och riktlinjer för säker hantering, användning eller riskhantering av ett specifikt ingående ämne eller en specifik komponent (t.ex. ett ämne som inger betänkligheter)." }
+      ],
+      "dppk:visibility": { "@id": "dppk:Public" },
+      "schema:domainIncludes": { "@id": "dppk:Component" },
+      "rdfs:range": { "@id": "dppk:RelatedResource" },
+      "rdfs:subPropertyOf": { "@id": "schema:subjectOf" },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj",
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) 2024/1781 (ESPR), Art. 7(5)(d)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) 2024/1781 (ESPR), чл. 7, пар. 5, буква г)" },
+          { "@language": "cs", "@value": "Nařízení (EU) 2024/1781 (ESPR), čl. 7 odst. 5 písm. d)" },
+          { "@language": "da", "@value": "Forordning (EU) 2024/1781 (ESPR), art. 7, stk. 5, litra d)" },
+          { "@language": "de", "@value": "Verordnung (EU) 2024/1781 (ESPR), Art. 7 Abs. 5 Buchst. d" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) 2024/1781 (ESPR), άρθρο 7 παράγραφος 5 στοιχείο δ)" },
+          { "@language": "es", "@value": "Reglamento (UE) 2024/1781 (ESPR), art. 7, apartado 5, letra d)" },
+          { "@language": "et", "@value": "Määrus (EL) 2024/1781 (ESPR), artikli 7 lõike 5 punkt d" },
+          { "@language": "fi", "@value": "Asetus (EU) 2024/1781 (ESPR), 7 artiklan 5 kohdan d alakohta" },
+          { "@language": "fr", "@value": "Règlement (UE) 2024/1781 (ESPR), art. 7, paragraphe 5, point d)" },
+          { "@language": "ga", "@value": "Rialachán (AE) 2024/1781 (ESPR), Airt. 7(5)(d)" },
+          { "@language": "hr", "@value": "Uredba (EU) 2024/1781 (ESPR), čl. 7. st. 5. t. (d)" },
+          { "@language": "hu", "@value": "(EU) 2024/1781 rendelet (ESPR), 7. cikk (5) bekezdés d) pont" },
+          { "@language": "it", "@value": "Regolamento (UE) 2024/1781 (ESPR), art. 7, paragrafo 5, lettera d)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) 2024/1781 (ESPR), 7 str. 5 d. d p." },
+          { "@language": "lv", "@value": "Regula (ES) 2024/1781 (ESPR), 7. panta 5. punkta d) apakšpunkts" },
+          { "@language": "mt", "@value": "Regolament (UE) 2024/1781 (ESPR), Art. 7(5)(d)" },
+          { "@language": "nl", "@value": "Verordening (EU) 2024/1781 (ESPR), art. 7, lid 5, punt d)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) 2024/1781 (ESPR), art. 7 ust. 5 lit. d)" },
+          { "@language": "pt", "@value": "Regulamento (UE) 2024/1781 (ESPR), art. 7.º, n.º 5, alínea d)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) 2024/1781 (ESPR), art. 7 alin. (5) lit. (d)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) 2024/1781 (ESPR), čl. 7 ods. 5 písm. d)" },
+          { "@language": "sl", "@value": "Uredba (EU) 2024/1781 (ESPR), člen 7(5), točka (d)" },
+          { "@language": "sv", "@value": "Förordning (EU) 2024/1781 (ESPR), art. 7.5 d" }
+        ]
+      },
+      "skos:broadMatch": { "@id": "gs1:referencedFile" },
+      "skos:relatedMatch": [
+        { "@id": "dppk:safeUseInstructions" },
+        { "@id": "gs1:safetyInfo" }
       ]
     }
   ]

@@ -11,7 +11,7 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "gs1": "https://gs1.org/voc/"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/DoPC",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/DoPC.jsonld",
   "@type": "owl:Ontology",
   "dcterms:title": [
     { "@language": "en", "@value": "DPP Core Ontology - Declaration of Performance and Conformity (DoPC)" },

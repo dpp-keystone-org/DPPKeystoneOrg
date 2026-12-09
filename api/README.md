@@ -41,7 +41,7 @@ api/
 ## 2. Endpoints & Dual-Bundle Semantics
 
 ### `POST /validate/keystone` (alias `POST /v3/validate/keystone`)
-Validates **any** DPP Keystone JSON / JSON-LD payload (battery, electronics, construction, textile, iron & steel, or general core) against Keystone JSON Schema Draft 2020-12 and Ontology / JSON-LD Context semantic rules.
+Validates **any** DPP Keystone JSON / JSON-LD payload (battery, electronics, construction, textile, iron & steel, tyre, or general core) against Keystone JSON Schema Draft 2020-12 and Ontology / JSON-LD Context semantic rules.
 * **Body:** Either a raw Keystone DPP JSON object or `{ "dpp": { ... }, "options": { "version": "v3" } }`.
 * **Options / Query Params:**
   * `version`: Optional Keystone specification version (currently only bundled `v3` is supported; unbundled legacy versions return `400 INVALID_VERSION`; multi-version bundling is tracked in Issue #60).

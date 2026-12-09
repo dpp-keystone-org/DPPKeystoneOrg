@@ -106,6 +106,14 @@ describe('DPP SHACL Validation', () => {
             name: 'Construction DPP (rail-dpp-v1.json)',
             exampleFile: 'rail-dpp-v1.json'
         },
+        {
+            name: 'Tyre DPP - C1 Passenger (tyre-dpp-v1.json)',
+            exampleFile: 'tyre-dpp-v1.json'
+        },
+        {
+            name: 'Tyre DPP - C3 Commercial (tyre-c3-dpp-v1.json)',
+            exampleFile: 'tyre-c3-dpp-v1.json'
+        },
     ];
 
     // Use test.each to run the same validation logic for each test case.

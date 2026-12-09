@@ -85,7 +85,7 @@ test('wizard UI should be themed by keystone-style.css', async ({ page }) => {
   expect(box.width).toBeGreaterThan(800);
 });
 
-const sectors = ['battery-ev', 'battery-lmv', 'battery-industrial', 'construction', 'electronics', 'iron-steel', 'textile'];
+const sectors = ['battery-ev', 'battery-lmv', 'battery-industrial', 'construction', 'electronics', 'iron-steel', 'textile', 'tyre'];
 
 for (const sector of sectors) {
   test(`loads ${sector} sector form`, async ({ page }) => {
@@ -297,6 +297,52 @@ for (const sector of sectors) {
         await careInstTextInput.fill('Machine wash at 30°C');
         await expect(careInstTextInput).toHaveValue('Machine wash at 30°C');
         break;
+      case 'tyre': {
+        // Mandatory Tyre fields and enums
+        await expect(page.locator('input[name="tyreTypeIdentifier"]')).toBeVisible();
+
+        const tyreClassSelect = page.locator('select[name="tyreClass"]');
+        await expect(tyreClassSelect).toBeVisible();
+        await tyreClassSelect.selectOption('C1');
+        await expect(tyreClassSelect).toHaveValue('C1');
+
+        const fuelEfficiencySelect = page.locator('select[name="tyreFuelEfficiencyClass"]');
+        await expect(fuelEfficiencySelect).toBeVisible();
+        await fuelEfficiencySelect.selectOption('B');
+        await expect(fuelEfficiencySelect).toHaveValue('B');
+
+        const wetGripSelect = page.locator('select[name="tyreWetGripClass"]');
+        await expect(wetGripSelect).toBeVisible();
+        await wetGripSelect.selectOption('A');
+        await expect(wetGripSelect).toHaveValue('A');
+
+        const noiseClassSelect = page.locator('select[name="tyreExternalRollingNoiseClass"]');
+        await expect(noiseClassSelect).toBeVisible();
+        await noiseClassSelect.selectOption('B');
+        await expect(noiseClassSelect).toHaveValue('B');
+
+        await expect(page.locator('input[name="tyreDeclaredExternalRollingNoise"]')).toBeVisible();
+
+        // Optional nested EPREL registration object
+        await page.locator('button[data-optional-object="eprelRegistration"]').click();
+        await expect(page.locator('input[name="eprelRegistration.registrationNumber"]')).toBeVisible();
+        await expect(page.locator('input[name="eprelRegistration.productUrl"]')).toBeVisible();
+
+        // Plain string productName input (matching general-product.schema.json)
+        await expect(page.locator('input[name="productName"]')).toBeVisible();
+
+        // Repeatable arrays: tyreMaterialContents and tyreLifecycleEvents (including signature mixin)
+        await page.locator('button[data-array-name="tyreMaterialContents"]').click();
+        await expect(page.locator('input[name="tyreMaterialContents.0.materialCategory"]')).toBeVisible();
+
+        await page.locator('button[data-array-name="tyreLifecycleEvents"]').click();
+        const eventKindSelect = page.locator('select[name="tyreLifecycleEvents.0.eventKind"]');
+        await expect(eventKindSelect).toBeVisible();
+        await eventKindSelect.selectOption('PlacedOnMarket');
+        await expect(eventKindSelect).toHaveValue('PlacedOnMarket');
+        await expect(page.locator('input[name="tyreLifecycleEvents.0.signatory"]')).toBeVisible();
+        break;
+      }
     }
     }
   });
@@ -817,6 +863,32 @@ test('language selector dropdown should be visible', async ({ page }) => {
       await page.goto('/wizard/index.html');
   const languageSelector = page.locator('#language-selector');
   await expect(languageSelector).toBeVisible();
+});
+
+test('should translate grid column headers when switching languages and preserve localization after rerender', async ({ page }) => {
+  await page.goto('/wizard/index.html');
+
+  const languageSelector = page.locator('#language-selector');
+  await expect(languageSelector).toBeVisible();
+  await expect(page.locator('input[name="digitalProductPassportId"]')).toBeVisible();
+
+  await page.locator('button[data-sector="tyre"]').click();
+  await expect(page.locator('#sector-form-tyre')).toBeVisible();
+  await expect(page.locator('input[name="tyreTypeIdentifier"]')).toBeVisible();
+
+  const coreHeaders = page.locator('#core-form-container .grid-header[data-i18n-key]');
+  const tyreHeaders = page.locator('#sector-form-tyre .grid-header[data-i18n-key]');
+
+  await expect(coreHeaders).toHaveText(['Field', 'Value', 'Unit', 'Label']);
+  await expect(tyreHeaders).toHaveText(['Field', 'Value', 'Unit', 'Label']);
+
+  await languageSelector.selectOption('de');
+
+  // Verify rerenderAllForms() localized both ontology labels and grid column headers
+  const tyreTypeLabel = page.locator('#sector-form-tyre .grid-row:has(input[name="tyreTypeIdentifier"]) .label-cell');
+  await expect(tyreTypeLabel).toHaveText('Reifentypkennung');
+  await expect(coreHeaders).toHaveText(['Feld', 'Wert', 'Einheit', 'Bezeichnung']);
+  await expect(tyreHeaders).toHaveText(['Feld', 'Wert', 'Einheit', 'Bezeichnung']);
 });
 
 test('should show and hide an error summary', async ({ page }) => {

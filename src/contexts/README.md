@@ -23,5 +23,9 @@ The context file is responsible for telling the JSON-LD parser how to interpret 
 *   **Object References:** Use `"@type": "@id"` for fields that contain URIs linking to other objects (e.g., `sourceDocument`).
 *   **Arrays/Sets:** Use `"@container": "@set"` for properties that should always be treated as arrays of items (e.g., `substancesOfConcern`).
 
-### 4. Version Placeholders
+### 4. Enumeration Value Casing
+*   **Regulated / Standard-Mandated Values:** When an EU regulation or technical standard mandates exact string values (for example, `C1`/`C2`/`C3`, `A`–`E`, W3C `assertionMethod`, or PEFCR category strings), represent them verbatim in the context and JSON Schema.
+*   **Keystone-Defined / Provisional Enum Values:** Otherwise, use **PascalCase** without whitespace or special characters (matching `dpp-core.context.jsonld`, e.g., `Model`, `Batch`, `Item`, `RunFlat`, `OnAndOffRoad`, `PlacedOnMarket`). Reserve human-readable prose and 24-language display labels for `rdfs:label` in the ontology. Where an external API (such as EPREL) later publishes verified official codes, additional aliases may be added alongside the PascalCase terms in the property-scoped `@context` or via an adapter.
+
+### 5. Version Placeholders
 You will notice the `{{VERSION}}` placeholder in the `@id` and URL strings. **Leave these as-is.** The build scripts automatically replace these placeholders with the current `KEYSTONE_VERSION` during compilation.

@@ -4,6 +4,79 @@ const getNode = (node, property) => node?.[property]?.[0];
 const getId = (node, property) => node?.[property]?.[0]?.['@id'];
 
 /**
+ * Extracts a localized string value from an expanded JSON-LD property,
+ * preferring the requested language, then untagged values, then the first entry.
+ * @param {object} node - Expanded JSON-LD node.
+ * @param {string} property - Full predicate IRI.
+ * @param {string} [preferredLang='en'] - Preferred BCP 47 language tag.
+ * @returns {string|undefined}
+ */
+function getLocalizedValue(node, property, preferredLang = 'en') {
+    const arr = node?.[property];
+    if (!Array.isArray(arr) || arr.length === 0) return undefined;
+    const preferred = arr.find(entry => entry && entry['@language'] === preferredLang && entry['@value'] !== undefined);
+    if (preferred) return preferred['@value'];
+    const untagged = arr.find(entry => entry && !entry['@language'] && entry['@value'] !== undefined);
+    if (untagged) return untagged['@value'];
+    return arr[0]?.['@value'];
+}
+
+const TYRE_ENUM_LABELS = {
+    TyreClassC1: 'C1',
+    TyreClassC2: 'C2',
+    TyreClassC3: 'C3',
+    TyreLabelGradeA: 'A',
+    TyreLabelGradeB: 'B',
+    TyreLabelGradeC: 'C',
+    TyreLabelGradeD: 'D',
+    TyreLabelGradeE: 'E',
+    TyreNoiseClassA: 'A',
+    TyreNoiseClassB: 'B',
+    TyreNoiseClassC: 'C',
+    TyreMobilityRunFlat: 'Run-flat',
+    TyreMobilityExtended: 'Extended mobility',
+    TyreMobilitySelfSealing: 'Self-sealing',
+    TyreMobilityOther: 'Other',
+    TyreAxleSteer: 'Steer',
+    TyreAxleDrive: 'Drive',
+    TyreAxleTrailer: 'Trailer',
+    TyreAxleAllPosition: 'All-position',
+    TyreMissionLongHaul: 'Long-haul',
+    TyreMissionRegional: 'Regional',
+    TyreMissionUrban: 'Urban',
+    TyreMissionOnOffRoad: 'On/off-road',
+    TyreMissionCoach: 'Coach',
+    TyreMissionWinter: 'Winter',
+    TyreMissionOther: 'Other',
+};
+
+function decodeTyreEnumEntry(entry) {
+    if (!entry) return undefined;
+    if (entry['@id']) {
+        const iri = entry['@id'];
+        const hashIdx = iri.lastIndexOf('#');
+        const slashIdx = iri.lastIndexOf('/');
+        const fragment = hashIdx >= 0 ? iri.slice(hashIdx + 1) : (slashIdx >= 0 ? iri.slice(slashIdx + 1) : iri);
+        return Object.prototype.hasOwnProperty.call(TYRE_ENUM_LABELS, fragment)
+            ? TYRE_ENUM_LABELS[fragment]
+            : fragment;
+    }
+    return entry['@value'];
+}
+
+function getTyreEnumValue(node, property) {
+    const arr = node?.[property];
+    if (!Array.isArray(arr) || arr.length === 0) return undefined;
+    return decodeTyreEnumEntry(arr[0]);
+}
+
+function getTyreEnumValues(node, property) {
+    const arr = node?.[property];
+    if (!Array.isArray(arr) || arr.length === 0) return [];
+    return arr.map(decodeTyreEnumEntry).filter(v => v !== undefined);
+}
+
+/**
  * Transforms a DPP manufacturer node into a schema.org Organization.
  * @param {object} manufacturerNode - The expanded JSON-LD node for the manufacturer.
  * @returns {object} A schema.org Organization object.
@@ -19,12 +92,15 @@ function toSchemaOrgOrganization(manufacturerNode, termsBase) {
         "addressLocality": getValue(addressNode, `${termsBase}addressLocality`),
         "addressCountry": getValue(addressNode, `${termsBase}addressCountry`),
     } : null;
+    if (address) {
+        Object.keys(address).forEach(key => address[key] === undefined && delete address[key]);
+    }
 
     const org = {
         "@type": "Organization",
         "name": getValue(manufacturerNode, `${termsBase}organizationName`),
         "alternateName": getValue(manufacturerNode, `${termsBase}tradingName`),
-        "url": getValue(manufacturerNode, `${termsBase}website`) || getValue(manufacturerNode, 'https://schema.org/url'),
+        "url": getValue(manufacturerNode, `${termsBase}website`) || getId(manufacturerNode, `${termsBase}website`) || getValue(manufacturerNode, 'https://schema.org/url') || getId(manufacturerNode, 'https://schema.org/url'),
         "email": getValue(manufacturerNode, `${termsBase}email`) || getValue(manufacturerNode, 'https://schema.org/email'),
         "telephone": getValue(manufacturerNode, `${termsBase}telephone`) || getValue(manufacturerNode, 'https://schema.org/telephone'),
         "globalLocationNumber": getValue(manufacturerNode, `${termsBase}gln`),
@@ -53,25 +129,38 @@ function toSchemaOrgOrganization(manufacturerNode, termsBase) {
 function toSchemaOrgDigitalDocument(docNode, termsBase) {
     if (!docNode) return null;
 
-    return {
+    const doc = {
         "@type": "DigitalDocument",
         "name": getValue(docNode, `${termsBase}resourceTitle`),
         // The context maps the DPP 'url' property to 'dppk:url', which is equivalent to 'schema:url'
-        "url": getValue(docNode, `${termsBase}url`),
+        "url": getValue(docNode, `${termsBase}url`) || getId(docNode, `${termsBase}url`),
         "encodingFormat": getValue(docNode, `${termsBase}contentType`),
         "inLanguage": getValue(docNode, `${termsBase}language`),
     };
+    Object.keys(doc).forEach(key => doc[key] === undefined && delete doc[key]);
+    return doc;
 }
 
 /**
- * Transforms a DPP QuantitativeValue node into a schema.org QuantitativeValue.
- * @param {object} node - The expanded JSON-LD node.
- * @returns {object} A schema.org QuantitativeValue object.
+ * Transforms a DPP QuantitativeValue node (or typed scalar literal) into a schema.org QuantitativeValue.
+ * @param {object} node - The expanded JSON-LD node or value object.
+ * @param {string} termsBase - The terms namespace base URI.
+ * @param {string} [defaultUnitCode] - Optional fallback UN/CEFACT unit code (e.g., 'KGM').
+ * @returns {object|undefined} A schema.org QuantitativeValue object.
  */
-function toSchemaQuantitativeValue(node, termsBase) {
+function toSchemaQuantitativeValue(node, termsBase, defaultUnitCode) {
     if (!node) return undefined;
+    if (node['@value'] !== undefined) {
+        const numericValue = Number(node['@value']);
+        if (Number.isNaN(numericValue)) return undefined;
+        return {
+            "@type": "QuantitativeValue",
+            "value": numericValue,
+            ...(defaultUnitCode ? { "unitCode": defaultUnitCode } : {})
+        };
+    }
     const value = getValue(node, `${termsBase}value`);
-    const unitCode = getValue(node, `${termsBase}unitCode`);
+    const unitCode = getValue(node, `${termsBase}unitCode`) || defaultUnitCode;
     
     if (value !== undefined) {
         return {
@@ -89,7 +178,7 @@ function flattenImage(rootNode, termsBase) {
     
     // images is an array of objects (RelatedResource nodes)
     return images.map(imgNode => {
-        return getValue(imgNode, `${termsBase}url`);
+        return getValue(imgNode, `${termsBase}url`) || getId(imgNode, `${termsBase}url`);
     }).filter(url => url);
 }
 
@@ -168,17 +257,58 @@ function dppToSchemaOrgProduct(sourceData, dictionary, rootNode, version) {
         "@context": "http://schema.org",
         "@type": "Product",
         "@id": getId(rootNode, `${termsBase}uniqueProductIdentifier`),
-        "name": getValue(rootNode, `${termsBase}productName`),
+        "name": getLocalizedValue(rootNode, `${termsBase}productName`),
         "description": getValue(rootNode, `${termsBase}description`),
         "model": getValue(rootNode, `${termsBase}model`),
         "brand": getValue(rootNode, `${termsBase}brand`),
         "gtin": getValue(rootNode, `${termsBase}gtin`),
         "sku": getValue(rootNode, `${termsBase}sku`),
         "image": flattenImage(rootNode, termsBase),
-        "weight": toSchemaQuantitativeValue(getNode(rootNode, `${termsBase}netWeight`), termsBase),
+        "weight": toSchemaQuantitativeValue(getNode(rootNode, `${termsBase}netWeight`), termsBase, 'KGM'),
         "width": toSchemaQuantitativeValue(getNode(rootNode, `${termsBase}width`), termsBase),
         "height": toSchemaQuantitativeValue(getNode(rootNode, `${termsBase}height`), termsBase),
         "depth": toSchemaQuantitativeValue(getNode(rootNode, `${termsBase}depth`), termsBase),
+    };
+
+    const addCertifications = (certs) => {
+        if (!certs || certs.length === 0) return;
+        if (!product.hasCertification) {
+            product.hasCertification = [...certs];
+        } else if (Array.isArray(product.hasCertification)) {
+            product.hasCertification.push(...certs);
+        } else {
+            product.hasCertification = [product.hasCertification, ...certs];
+        }
+    };
+
+    const addSubjectOf = (docs) => {
+        if (!docs || docs.length === 0) return;
+        if (!product.subjectOf) {
+            product.subjectOf = [...docs];
+        } else if (Array.isArray(product.subjectOf)) {
+            product.subjectOf.push(...docs);
+        } else {
+            product.subjectOf = [product.subjectOf, ...docs];
+        }
+    };
+
+    const addIdentifier = (idObj) => {
+        if (!idObj) return;
+        if (!product.identifier) {
+            product.identifier = [idObj];
+        } else if (Array.isArray(product.identifier)) {
+            product.identifier.push(idObj);
+        } else {
+            product.identifier = [product.identifier, idObj];
+        }
+    };
+
+    const addAdditionalProperty = (propObj) => {
+        if (!propObj) return;
+        if (!product.additionalProperty) {
+            product.additionalProperty = [];
+        }
+        product.additionalProperty.push(propObj);
     };
 
     // Generic dppk:identifier
@@ -826,14 +956,238 @@ function dppToSchemaOrgProduct(sourceData, dictionary, rootNode, version) {
     if (safetySheetNode) {
         product.safetyDataSheet = toSchemaOrgDigitalDocument(safetySheetNode, termsBase);
     }
+
+    // --- Promoted Core Additions (Public / untagged) ---
+    const serialNumber = getValue(rootNode, `${termsBase}serialNumber`);
+    if (serialNumber !== undefined) {
+        product.serialNumber = serialNumber;
+    }
+
+    const batchNumber = getValue(rootNode, `${termsBase}batchNumber`);
+    if (batchNumber !== undefined) {
+        addIdentifier({
+            "@type": "PropertyValue",
+            "propertyID": "Batch Number",
+            "value": batchNumber
+        });
+    }
+
+    addInstructionsToSubjectOf('declarationOfConformity');
+    addInstructionsToSubjectOf('safeUseInstructions');
+
+    const customerCareNode = getNode(rootNode, `${termsBase}customerCareService`);
+    if (customerCareNode) {
+        const contactPoint = {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "name": getValue(customerCareNode, `${termsBase}organizationName`),
+            "email": getValue(customerCareNode, `${termsBase}email`) || getValue(customerCareNode, 'https://schema.org/email'),
+            "telephone": getValue(customerCareNode, `${termsBase}telephone`) || getValue(customerCareNode, 'https://schema.org/telephone'),
+            "url": getValue(customerCareNode, `${termsBase}website`) || getId(customerCareNode, `${termsBase}website`) || getValue(customerCareNode, 'https://schema.org/url') || getId(customerCareNode, 'https://schema.org/url'),
+        };
+        Object.keys(contactPoint).forEach(key => contactPoint[key] === undefined && delete contactPoint[key]);
+
+        if (product.manufacturer) {
+            product.manufacturer.contactPoint = contactPoint;
+        } else {
+            const summaryParts = [contactPoint.name, contactPoint.email, contactPoint.telephone, contactPoint.url].filter(Boolean);
+            if (summaryParts.length > 0) {
+                addAdditionalProperty({
+                    "@type": "PropertyValue",
+                    "name": "Customer Care Service",
+                    "value": summaryParts.join(' | ')
+                });
+            }
+        }
+    }
+
+    // --- EPREL Additions (dppk-eprel:*, all Public) ---
+    const eprelTermsBase = `https://dpp-keystone.org/spec/${version}/terms/eprel#`;
+    const eprelSupplier = getValue(rootNode, `${eprelTermsBase}eprelSupplierOrTrademark`);
+    if (eprelSupplier && !product.brand) {
+        product.brand = eprelSupplier;
+    }
+
+    const eprelNode = getNode(rootNode, `${termsBase}eprelRegistration`);
+    if (eprelNode) {
+        const eprelCert = {
+            "@type": "Certification",
+            "name": "EPREL Registration",
+            "certificationIdentification": getValue(eprelNode, `${eprelTermsBase}eprelRegistrationNumber`),
+            "url": getValue(eprelNode, `${eprelTermsBase}eprelProductUrl`) || getId(eprelNode, `${eprelTermsBase}eprelProductUrl`),
+            "issuedBy": {
+                "@type": "Organization",
+                "name": "European Product Registry for Energy Labelling (EPREL)"
+            },
+            "validFrom": getValue(eprelNode, `${eprelTermsBase}eprelOnMarketStartDate`),
+            "expires": getValue(eprelNode, `${eprelTermsBase}eprelOnMarketEndDate`),
+        };
+        Object.keys(eprelCert).forEach(key => eprelCert[key] === undefined && delete eprelCert[key]);
+        addCertifications([eprelCert]);
+
+        const eprelDocs = [
+            getNode(eprelNode, `${eprelTermsBase}eprelLabel`),
+            getNode(eprelNode, `${eprelTermsBase}eprelProductInformationSheet`),
+            getNode(eprelNode, `${eprelTermsBase}eprelLabelIcon`),
+        ]
+            .map(node => toSchemaOrgDigitalDocument(node, termsBase))
+            .filter(Boolean);
+        addSubjectOf(eprelDocs);
+    }
+
+    // --- Tyre Sector Additions (dppk-tyre:*, STRICTLY dppk:Public ONLY) ---
+    // AuthorityOnly, LegitimateInterest, and LegitimateInterestOrAuthority fields
+    // are intentionally excluded from public Schema.org output.
+    const tyreTermsBase = `https://dpp-keystone.org/spec/${version}/terms/tyre#`;
+
+    const tyreTypeId = getValue(rootNode, `${tyreTermsBase}tyreTypeIdentifier`);
+    if (tyreTypeId && !product.model) {
+        product.model = tyreTypeId;
+    }
+
+    const tyreClass = getTyreEnumValue(rootNode, `${tyreTermsBase}tyreClass`);
+    if (tyreClass && !product.category) {
+        product.category = tyreClass;
+    }
+
+    const tyreSize = getValue(rootNode, `${tyreTermsBase}tyreSizeDesignation`);
+    if (tyreSize && !product.size) {
+        product.size = tyreSize;
+    }
+
+    const tyreSectionWidth = getValue(rootNode, `${tyreTermsBase}tyreSectionWidth`);
+    if (tyreSectionWidth !== undefined && !product.width) {
+        product.width = {
+            "@type": "QuantitativeValue",
+            "value": Number(tyreSectionWidth),
+            "unitCode": "MMT"
+        };
+    }
+
+    const tyreProdStart = getValue(rootNode, `${tyreTermsBase}tyreProductionStartDate`);
+    if (tyreProdStart && !product.productionDate) {
+        product.productionDate = tyreProdStart;
+    }
+
+    const tyrePublicProps = [
+        { term: 'tyreAspectRatio', label: 'Tyre Aspect Ratio', unitText: '%', numeric: true },
+        { term: 'tyreRimDiameter', label: 'Tyre Rim Diameter', unitText: 'in', numeric: true },
+        { term: 'tyreLoadCapacityIndexSingle', label: 'Tyre Load Capacity Index (Single)', numeric: true },
+        { term: 'tyreLoadCapacityIndexDual', label: 'Tyre Load Capacity Index (Dual)', numeric: true },
+        { term: 'tyreSpeedCategorySymbol', label: 'Tyre Speed Category Symbol' },
+        { term: 'tyreAdditionalLoadCapacityIndexSingle', label: 'Tyre Additional Load Capacity Index (Single)', numeric: true },
+        { term: 'tyreAdditionalLoadCapacityIndexDual', label: 'Tyre Additional Load Capacity Index (Dual)', numeric: true },
+        { term: 'tyreAdditionalSpeedCategorySymbol', label: 'Tyre Additional Speed Category Symbol' },
+        { term: 'tyreLoadCapacityIndicator', label: 'Tyre Load Capacity Indicator' },
+        { term: 'tyreFuelEfficiencyClass', label: 'Tyre Fuel Efficiency Class', isEnum: true },
+        { term: 'tyreWetGripClass', label: 'Tyre Wet Grip Class', isEnum: true },
+        { term: 'tyreExternalRollingNoiseClass', label: 'Tyre External Rolling Noise Class', isEnum: true },
+        { term: 'tyreDeclaredExternalRollingNoise', label: 'Tyre Declared External Rolling Noise', unitText: 'dB(A)', numeric: true },
+        { term: 'severeSnowTyre', label: 'Severe Snow Tyre' },
+        { term: 'iceGripTyre', label: 'Ice Grip Tyre' },
+        { term: 'mudSnowTyre', label: 'Mud and Snow (M+S) Tyre' },
+        { term: 'tyreProductionEndDate', label: 'Tyre Production End Date' },
+        { term: 'tyreSpecialUse', label: 'Tyre Special Use' },
+        { term: 'tyreOriginalEquipmentMarking', label: 'Tyre Original Equipment Marking' },
+        { term: 'tyreUnrestrictedMobility', label: 'Tyre Unrestricted Mobility', isEnum: true },
+        { term: 'tyreAxlePositions', label: 'Tyre Axle Positions', isMultiEnum: true },
+        { term: 'tyreIntendedMissions', label: 'Tyre Intended Missions', isMultiEnum: true },
+        { term: 'euro7AbrasionClass', label: 'Euro 7 Tyre Abrasion Class' },
+        { term: 'tyreRetreadable', label: 'Tyre Retreadable' },
+    ];
+
+    tyrePublicProps.forEach(prop => {
+        const iri = `${tyreTermsBase}${prop.term}`;
+        let val;
+        if (prop.isMultiEnum) {
+            const values = getTyreEnumValues(rootNode, iri);
+            if (values.length > 0) val = values.join(', ');
+        } else if (prop.isEnum) {
+            val = getTyreEnumValue(rootNode, iri);
+        } else {
+            val = getValue(rootNode, iri);
+            if (val !== undefined && prop.numeric) {
+                val = Number(val);
+            }
+        }
+
+        if (val !== undefined) {
+            const propObj = {
+                "@type": "PropertyValue",
+                "name": prop.label,
+                "value": val
+            };
+            if (prop.unitText) propObj.unitText = prop.unitText;
+            addAdditionalProperty(propObj);
+        }
+    });
+
+    const tyreMaterialContents = rootNode[`${tyreTermsBase}tyreMaterialContents`];
+    if (Array.isArray(tyreMaterialContents)) {
+        tyreMaterialContents.forEach(decl => {
+            const category = getValue(decl, `${tyreTermsBase}tyreMaterialCategory`);
+            const suffix = category ? ` (${category})` : '';
+
+            const shareProps = [
+                { term: 'tyreRecycledShare', label: `Tyre Recycled Share${suffix}`, unitText: '%', numeric: true },
+                { term: 'tyrePreConsumerShare', label: `Tyre Pre-Consumer Recycled Share${suffix}`, unitText: '%', numeric: true },
+                { term: 'tyrePostConsumerShare', label: `Tyre Post-Consumer Recycled Share${suffix}`, unitText: '%', numeric: true },
+                { term: 'tyreBioBasedShare', label: `Tyre Bio-Based Share${suffix}`, unitText: '%', numeric: true },
+                { term: 'tyreAllocationMethodology', label: `Tyre Allocation Methodology${suffix}` },
+            ];
+
+            shareProps.forEach(sp => {
+                let val = getValue(decl, `${tyreTermsBase}${sp.term}`);
+                if (val !== undefined) {
+                    if (sp.numeric) val = Number(val);
+                    const propObj = {
+                        "@type": "PropertyValue",
+                        "name": sp.label,
+                        "value": val
+                    };
+                    if (sp.unitText) propObj.unitText = sp.unitText;
+                    addAdditionalProperty(propObj);
+                }
+            });
+
+            const matCerts = decl[`${tyreTermsBase}tyreMaterialContentCertification`];
+            if (Array.isArray(matCerts)) {
+                matCerts.forEach(certNode => {
+                    const bodyName = getValue(certNode, `${termsBase}certificationBodyName`);
+                    const certObj = {
+                        "@type": "Certification",
+                        "name": getValue(certNode, `${termsBase}certificationName`) || (category ? `Tyre Material Content Certification (${category})` : "Tyre Material Content Certification"),
+                        "certificationIdentification": getValue(certNode, `${termsBase}certificationId`),
+                        "url": getValue(certNode, `${termsBase}certificationUrl`) || getId(certNode, `${termsBase}certificationUrl`),
+                        ...(bodyName ? { "issuedBy": { "@type": "Organization", "name": bodyName } } : {}),
+                        "validFrom": getValue(certNode, `${termsBase}certificationStartDate`),
+                        "expires": getValue(certNode, `${termsBase}certificationEndDate`),
+                    };
+                    Object.keys(certObj).forEach(key => certObj[key] === undefined && delete certObj[key]);
+                    addCertifications([certObj]);
+
+                    const certDocs = certNode[`${termsBase}documents`];
+                    if (Array.isArray(certDocs)) {
+                        const docs = certDocs.map(docNode => toSchemaOrgDigitalDocument(docNode, termsBase)).filter(Boolean);
+                        addSubjectOf(docs);
+                    }
+                });
+            }
+        });
+    }
     
-    // Nest EPD Certifications
-    const epdTermsBase = `https://dpp-keystone.org/spec/${version}/terms/epd#`;
+    // Nest EPD Certifications or map linked RelatedResource EPD to subjectOf
     const epdNode = getNode(rootNode, `${termsBase}epd`);
     if (epdNode) {
-        const certifications = epdToSchemaOrgCertifications(epdNode, dictionary, rootNode, termsBase);
-        if (certifications && certifications.length > 0) {
-            product.hasCertification = certifications;
+        const epdUrl = getValue(epdNode, `${termsBase}url`) || getId(epdNode, `${termsBase}url`);
+        if (epdUrl) {
+            const epdDoc = toSchemaOrgDigitalDocument(epdNode, termsBase);
+            if (epdDoc) addSubjectOf([epdDoc]);
+        } else {
+            const certifications = epdToSchemaOrgCertifications(epdNode, dictionary, rootNode, termsBase);
+            if (certifications && certifications.length > 0) {
+                addCertifications(certifications);
+            }
         }
     }
 

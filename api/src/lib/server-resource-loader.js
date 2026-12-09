@@ -244,8 +244,9 @@ async function loadAndParseOntologyFile(filePath, ontologyMap, loadedPaths) {
                 // Map URI to file path
                 let targetPath = null;
                 const PROD_ONTOLOGY_PREFIX = 'https://dpp-keystone.org/spec/ontology/';
-                if (importUri.startsWith(PROD_ONTOLOGY_PREFIX)) {
-                    const relativeOntology = importUri.replace(PROD_ONTOLOGY_PREFIX, '');
+                const normalizedImportUri = normalizeSpecUrl(importUri);
+                if (normalizedImportUri.startsWith(PROD_ONTOLOGY_PREFIX)) {
+                    const relativeOntology = normalizedImportUri.replace(PROD_ONTOLOGY_PREFIX, '');
                     targetPath = path.join(PROJECT_ROOT, 'src/ontology', relativeOntology.replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION));
                 } else if (importUri.startsWith('http://localhost') || importUri.startsWith('..')) {
                     const marker = 'ontology/';

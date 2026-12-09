@@ -381,5 +381,121 @@ test.describe('DPP Validator', () => {
     await expect(page.locator('.result-box.error')).toContainText('EC Battery export requires a Battery DPP');
   });
 
+  test('Example Loader validates both Tyre C1 and Tyre C3 examples', async ({ page }) => {
+    // Load and validate Tyre C1 Passenger example
+    await page.locator('#example-selector').selectOption({ label: 'Tyre (C1 Passenger)' });
+    await expect(page.locator('#json-input')).toHaveValue(/tyreTypeIdentifier/);
+
+    await page.locator('#validate-btn').click();
+    await expect(page.locator('.result-box.success')).toBeVisible();
+    await expect(page.locator('.result-box.success')).toContainText('Validation Successful');
+
+    // Load and validate Tyre C3 Commercial example
+    await page.locator('#example-selector').selectOption({ label: 'Tyre (C3 Commercial)' });
+    await expect(page.locator('#json-input')).toHaveValue(/315\/80 R22\.5/);
+
+    await page.locator('#validate-btn').click();
+    await expect(page.locator('.result-box.success')).toBeVisible();
+    await expect(page.locator('.result-box.success')).toContainText('Validation Successful');
+  });
+
+  test('Invalid Tyre DPP fails validation in UI', async ({ page }) => {
+    const invalidTyreDpp = {
+      digitalProductPassportId: 'urn:uuid:12345678-1234-1234-1234-123456789012',
+      uniqueProductIdentifier: 'https://example.com/tyres/invalid-01',
+      granularity: 'Item',
+      dppSchemaVersion: 'v3.0',
+      dppStatus: 'Active',
+      lastUpdate: '2026-04-18T09:15:00Z',
+      economicOperatorId: 'urn:gln:4012345000018',
+      contentSpecificationIds: [getSectorSpecId('tyre')],
+      eprelSupplierOrTrademark: 'Keystone',
+      // Intentionally missing mandatory Reg. (EU) 2020/740 fields (e.g. tyreTypeIdentifier)
+      // and providing an invalid tyreClass enum value
+      tyreClass: 'C9'
+    };
+
+    await page.locator('#json-input').fill(JSON.stringify(invalidTyreDpp));
+    await page.locator('#validate-btn').click();
+
+    const errorBox = page.locator('.result-box.error');
+    await expect(errorBox).toBeVisible();
+    await expect(errorBox).toContainText('Validation Failed');
+    await expect(errorBox).toContainText('tyreTypeIdentifier');
+    await expect(errorBox).toContainText('tyreClass');
+  });
+
+  test('Tyre C3 HTML preview (with & without Schema.org) and direct Schema.org JSON-LD', async ({ page, context }) => {
+    await page.locator('#example-selector').selectOption({ label: 'Tyre (C3 Commercial)' });
+    await expect(page.locator('#json-input')).toHaveValue(/315\/80 R22\.5/);
+
+    // 1. HTML preview WITH Schema.org JSON-LD
+    const schemaPreviewPromise = context.waitForEvent('page');
+    await page.locator('#preview-schema-btn').click();
+    const schemaPreviewPage = await schemaPreviewPromise;
+    await schemaPreviewPage.waitForLoadState();
+
+    expect(await schemaPreviewPage.title()).toContain('Keystone Commercial Truck Tyre 315/80 R22.5 156/150L');
+    await expect(schemaPreviewPage.locator('body')).toContainText('Tyre Type Identifier');
+    await expect(schemaPreviewPage.locator('body')).toContainText('Tyre Class');
+
+    const embeddedJsonLd = await schemaPreviewPage.locator('script[type="application/ld+json"]').textContent() || '';
+    const parsedEmbedded = JSON.parse(embeddedJsonLd);
+    expect(Array.isArray(parsedEmbedded)).toBe(true);
+    const embeddedProduct = parsedEmbedded[0];
+    expect(embeddedProduct['@type']).toBe('Product');
+    expect(embeddedProduct.name).toBe('Keystone Commercial Truck Tyre 315/80 R22.5 156/150L');
+    expect(embeddedProduct.category).toBe('C3');
+    expect(Array.isArray(embeddedProduct.hasCertification)).toBe(true);
+    const certNames = embeddedProduct.hasCertification.map(c => c.name);
+    expect(certNames).toContain('EPREL Registration');
+    expect(certNames).toContain('Environmental Product Declaration');
+
+    // Verify no AuthorityOnly / LegitimateInterest / LegitimateInterestOrAuthority leakage
+    expect(embeddedJsonLd).not.toContain('4.82');
+    expect(embeddedJsonLd).not.toContain('70.6');
+    expect(embeddedJsonLd).not.toContain('0.94');
+    expect(embeddedJsonLd).not.toContain('msa-vault');
+    expect(embeddedJsonLd).not.toContain('shearography');
+    expect(embeddedJsonLd).not.toContain('610');
+
+    await schemaPreviewPage.close();
+
+    // 2. HTML preview WITHOUT Schema.org JSON-LD
+    const noSchemaPreviewPromise = context.waitForEvent('page');
+    await page.locator('#preview-no-schema-btn').click();
+    const noSchemaPreviewPage = await noSchemaPreviewPromise;
+    await noSchemaPreviewPage.waitForLoadState();
+
+    expect(await noSchemaPreviewPage.title()).toContain('Keystone Commercial Truck Tyre 315/80 R22.5 156/150L');
+    await expect(noSchemaPreviewPage.locator('h1')).toContainText('Digital Product Passport');
+    await expect(noSchemaPreviewPage.locator('body')).toContainText('Tyre Type Identifier');
+    await expect(noSchemaPreviewPage.locator('body')).toContainText('KS-C3-31580225-156L');
+    expect(await noSchemaPreviewPage.locator('script[type="application/ld+json"]').count()).toBe(0);
+
+    await noSchemaPreviewPage.close();
+
+    // 3. Direct Schema.org JSON-LD preview
+    const directSchemaPromise = context.waitForEvent('page');
+    await page.locator('#schema-btn').click();
+    const directSchemaPage = await directSchemaPromise;
+    await directSchemaPage.waitForLoadState();
+
+    const directContent = await directSchemaPage.locator('body').textContent() || '';
+    const directParsed = JSON.parse(directContent);
+    expect(Array.isArray(directParsed)).toBe(true);
+    const directProduct = directParsed[0];
+    expect(directProduct['@type']).toBe('Product');
+    expect(directProduct.model).toBe('KS-C3-31580225-156L');
+    expect(directProduct.category).toBe('C3');
+    expect(directProduct.size).toBe('315/80 R22.5');
+
+    expect(directContent).not.toContain('4.82');
+    expect(directContent).not.toContain('0.94');
+    expect(directContent).not.toContain('msa-vault');
+
+    await directSchemaPage.close();
+  });
+
 });
 

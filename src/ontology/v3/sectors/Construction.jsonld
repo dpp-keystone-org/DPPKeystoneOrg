@@ -13,7 +13,7 @@
     "@base": "https://dpp-keystone.org/spec/{{VERSION}}/terms",
     "skos": "http://www.w3.org/2004/02/skos/core#"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Construction",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/Construction.jsonld",
   "@type": "owl:Ontology",
   "owl:versionInfo": "{{VERSION}}",
   "dcterms:title": [
@@ -134,7 +134,32 @@
       ],
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0305",
-        "rdfs:label": "Regulation (EU) No 305/2011 (Construction Products Regulation - CPR)"
+        "rdfs:label": [
+          { "@language": "en", "@value": "Regulation (EU) No 305/2011 (Construction Products Regulation - CPR)" },
+          { "@language": "bg", "@value": "Регламент (ЕС) № 305/2011 (Регламент за строителните продукти - CPR)" },
+          { "@language": "cs", "@value": "Nařízení (EU) č. 305/2011 (Nařízení o stavebních výrobcích - CPR)" },
+          { "@language": "da", "@value": "Forordning (EU) nr. 305/2011 (Byggevareforordningen - CPR)" },
+          { "@language": "de", "@value": "Verordnung (EU) Nr. 305/2011 (Bauproduktenverordnung - CPR)" },
+          { "@language": "el", "@value": "Κανονισμός (ΕΕ) αριθ. 305/2011 (Κανονισμός για τα δομικά προϊόντα - CPR)" },
+          { "@language": "es", "@value": "Reglamento (UE) n.º 305/2011 (Reglamento de Productos de Construcción - CPR)" },
+          { "@language": "et", "@value": "Määrus (EL) nr 305/2011 (Ehitustoodete määrus - CPR)" },
+          { "@language": "fi", "@value": "Asetus (EU) N:o 305/2011 (Rakennustuoteasetus - CPR)" },
+          { "@language": "fr", "@value": "Règlement (UE) n° 305/2011 (Règlement sur les produits de construction - CPR)" },
+          { "@language": "ga", "@value": "Rialachán (AE) Uimh. 305/2011 (Rialachán maidir le Táirgí Foirgníochta - CPR)" },
+          { "@language": "hr", "@value": "Uredba (EU) br. 305/2011 (Uredba o građevnim proizvodima - CPR)" },
+          { "@language": "hu", "@value": "305/2011/EU rendelet (Építési termékekről szóló rendelet - CPR)" },
+          { "@language": "it", "@value": "Regolamento (UE) n. 305/2011 (Regolamento sui prodotti da costruzione - CPR)" },
+          { "@language": "lt", "@value": "Reglamentas (ES) Nr. 305/2011 (Statybos produktų reglamentas - CPR)" },
+          { "@language": "lv", "@value": "Regula (ES) Nr. 305/2011 (Būvizstrādājumu regula - CPR)" },
+          { "@language": "mt", "@value": "Regolament (UE) Nru 305/2011 (Regolament dwar il-Prodotti għall-Kostruzzjoni - CPR)" },
+          { "@language": "nl", "@value": "Verordening (EU) nr. 305/2011 (Verordening bouwproducten - CPR)" },
+          { "@language": "pl", "@value": "Rozporządzenie (UE) nr 305/2011 (Rozporządzenie w sprawie wyrobów budowlanych - CPR)" },
+          { "@language": "pt", "@value": "Regulamento (UE) n.º 305/2011 (Regulamento dos Produtos de Construção - CPR)" },
+          { "@language": "ro", "@value": "Regulamentul (UE) nr. 305/2011 (Regulamentul privind produsele pentru construcții - CPR)" },
+          { "@language": "sk", "@value": "Nariadenie (EÚ) č. 305/2011 (Nariadenie o stavebných výrobkoch - CPR)" },
+          { "@language": "sl", "@value": "Uredba (EU) št. 305/2011 (Uredba o gradbenih proizvodih - CPR)" },
+          { "@language": "sv", "@value": "Förordning (EU) nr 305/2011 (Byggproduktförordningen - CPR)" }
+        ]
       },
       "rdfs:subClassOf": { "@id": "dppk:Product" },
       "skos:closeMatch": [
@@ -261,7 +286,32 @@
       ],
       "dcterms:source": {
         "@id": "https://single-market-economy.ec.europa.eu/sectors/construction/construction-products-regulation-cpr/notified-bodies_en",
-        "rdfs:label": "Notified bodies - Internal Market, Industry, Entrepreneurship and SMEs"
+        "rdfs:label": [
+          { "@language": "en", "@value": "Notified bodies - Internal Market, Industry, Entrepreneurship and SMEs" },
+          { "@language": "bg", "@value": "Нотифицирани органи - Вътрешен пазар, промишленост, предприемачество и МСП" },
+          { "@language": "cs", "@value": "Oznámené subjekty - Vnitřní trh, průmysl, podnikání a malé a střední podniky" },
+          { "@language": "da", "@value": "Bemyndigede organer - Det Indre Marked, Erhvervspolitik, Iværksætteri og SMV'er" },
+          { "@language": "de", "@value": "Notifizierte Stellen - Binnenmarkt, Industrie, Unternehmertum und KMU" },
+          { "@language": "el", "@value": "Κοινοποιημένοι οργανισμοί - Εσωτερική Αγορά, Βιομηχανία, Επιχειρηματικότητα και ΜΜΕ" },
+          { "@language": "es", "@value": "Organismos notificados - Mercado Interior, Industria, Emprendimiento y Pymes" },
+          { "@language": "et", "@value": "Teavitatud asutused - Siseturg, tööstus, ettevõtlus ja VKEd" },
+          { "@language": "fi", "@value": "Ilmoitetut laitokset - Sisämarkkinat, teollisuus, yrittäjyys ja pk-yritystoiminta" },
+          { "@language": "fr", "@value": "Organismes notifiés - Marché intérieur, industrie, entrepreneuriat et PME" },
+          { "@language": "ga", "@value": "Comhlachtaí dá dtugtar fógra - An Margadh Inmheánach, Tionscal, Fiontraíocht agus FBManna" },
+          { "@language": "hr", "@value": "Prijavljena tijela - Unutarnje tržište, industrija, poduzetništvo te mala i srednja poduzeća" },
+          { "@language": "hu", "@value": "Bejelentett szervezetek - Belső piac, ipar, vállalkozáspolitika és kkv-k" },
+          { "@language": "it", "@value": "Organismi notificati - Mercato interno, industria, imprenditoria e PMI" },
+          { "@language": "lt", "@value": "Notifikuotosios įstaigos - Vidaus rinka, pramonė, verslumas ir MVĮ" },
+          { "@language": "lv", "@value": "Paziņotās iestādes - Iekšējais tirgus, rūpniecība, uzņēmējdarbība un MVU" },
+          { "@language": "mt", "@value": "Korpi notifikati - Suq Intern, Industrija, Intraprenditorija u SMEs" },
+          { "@language": "nl", "@value": "Aangemelde instanties - Interne Markt, Industrie, Ondernemerschap en Midden- en Kleinbedrijf" },
+          { "@language": "pl", "@value": "Jednostki notyfikowane - Rynek Wewnętrzny, Przemysł, Przedsiębiorczość i MŚP" },
+          { "@language": "pt", "@value": "Organismos notificados - Mercado Interno, Indústria, Empreendedorismo e PME" },
+          { "@language": "ro", "@value": "Organisme notificate - Piață internă, industrie, antreprenoriat și IMM-uri" },
+          { "@language": "sk", "@value": "Notifikované osoby - Vnútorný trh, priemysel, podnikanie a MSP" },
+          { "@language": "sl", "@value": "Priglašeni organi - Notranji trg, industrija, podjetništvo ter mala in srednja podjetja" },
+          { "@language": "sv", "@value": "Anmälda organ - Inre marknaden, industri, entreprenörskap samt små och medelstora företag" }
+        ]
       },
       "rdfs:domain": { "@id": "dppk:ConstructionProduct" },
       "rdfs:range": { "@id": "dppk:Organization" },

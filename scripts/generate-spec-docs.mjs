@@ -12,6 +12,15 @@ import { join, basename, dirname, resolve, relative } from 'path';
 import { parse as jsoncParse } from 'jsonc-parser';
 import { KEYSTONE_VERSION } from '../src/lib/keystone-version.js';
 
+const DPPK_PREFIX_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
+const isDppkCurie = (value) => typeof value === 'string' && DPPK_PREFIX_REGEX.test(value);
+const PROPERTY_TYPES = new Set([
+    'owl:ObjectProperty',
+    'owl:DatatypeProperty',
+    'owl:AnnotationProperty',
+    'rdf:Property'
+]);
+
 export const getFragment = (id) => {
     if (id.includes('#')) {
         return id.substring(id.lastIndexOf('#') + 1);
@@ -136,9 +145,13 @@ export function parseOntologyMetadata(content) {
         .filter(node => {
             const t = node['@type'];
             if (!t) return false;
-            if (t === 'rdfs:Class' || t === 'owl:NamedIndividual') return true;
-            if (typeof t === 'string' && t.startsWith('dppk:') && t !== 'dppk:governedBy') return true;
-            return false;
+            const types = Array.isArray(t) ? t : [t];
+            if (types.some(type => PROPERTY_TYPES.has(type))) return false;
+            return types.some(type =>
+                type === 'rdfs:Class' ||
+                type === 'owl:NamedIndividual' ||
+                (isDppkCurie(type) && type !== 'dppk:governedBy')
+            );
         })
         .map(node => {
             const classId = node['@id'];
@@ -311,7 +324,7 @@ export function generateMermaidDiagram(c, allMetadata, currentHtmlPath, ontology
     c.properties.forEach(p => {
         const propName = getFragment(p.id);
         diagram += `  ${className} : +${propName}\n`;
-        if (p.range && (p.range.startsWith('dppk:') || p.range.includes('#'))) {
+        if (p.range && (isDppkCurie(p.range) || (typeof p.range === 'string' && p.range.includes('#')))) {
             const rangeName = getFragment(p.range);
             diagram += `  ${className} --|> ${rangeName} : ${propName}\n`;
             if (p.range !== c.id) {
@@ -431,13 +444,13 @@ function generateIndividualClassPageHtml(c, fileMetadata, allMetadata, currentHt
         }
 
         const displayValue = processValue(value, context, currentHtmlPath, ontologyDir, allMetadata);
-        return `<p><strong>${key.replace('dppk:', '').replace('rdfs:', '').replace('owl:', '')}:</strong> ${displayValue}</p>`;
+        return `<p><strong>${key.replace(DPPK_PREFIX_REGEX, '').replace('rdfs:', '').replace('owl:', '')}:</strong> ${displayValue}</p>`;
     }).join('');
 
     const mermaidDiagram = generateMermaidDiagram(c, allMetadata, currentHtmlPath, ontologyDir);
 
     const rawType = Array.isArray(c.type) ? c.type[0] : (c.type || 'Concept');
-    const displayType = rawType.replace('rdfs:', '').replace('owl:', '').replace('dppk:', '');
+    const displayType = rawType.replace('rdfs:', '').replace('owl:', '').replace(DPPK_PREFIX_REGEX, '');
 
     return `
 <!DOCTYPE html>
@@ -482,7 +495,7 @@ function generateIndividualClassPageHtml(c, fileMetadata, allMetadata, currentHt
                                 <th><span data-i18n-key="property-column">Property</span></th>
                                 <th><span data-i18n-key="description-column">Description</span></th>
                                 <th>Type</th>
-                                ${extraColumns.map(col => `<th>${col.replace('dppk:', '').replace('owl:','').replace('rdfs:','')}</th>`).join('')}
+                                ${extraColumns.map(col => `<th>${col.replace(DPPK_PREFIX_REGEX, '').replace('owl:','').replace('rdfs:','')}</th>`).join('')}
                             </tr>
                         </thead>
                         <tbody>
@@ -659,7 +672,7 @@ export function generateModuleIndexHtml(fileMetadata, currentHtmlPath, distDir, 
                         <th><span data-i18n-key="description-column">Description</span></th>
                         <th>Domain</th>
                         <th>Range</th>
-                        ${extraColumns.map(col => `<th>${col.replace('dppk:', '').replace('owl:','').replace('rdfs:','')}</th>`).join('')}
+                        ${extraColumns.map(col => `<th>${col.replace(DPPK_PREFIX_REGEX, '').replace('owl:','').replace('rdfs:','')}</th>`).join('')}
                     </tr>
                 </thead>
                 <tbody>
