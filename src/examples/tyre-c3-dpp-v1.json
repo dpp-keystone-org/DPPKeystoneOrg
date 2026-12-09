@@ -30,10 +30,7 @@
   ],
 
   // --- Core Product Identification & Traceability ---
-  "productName": {
-    "en": "Keystone Commercial Truck Tyre 315/80 R22.5 156/150L",
-    "de": "Keystone Nutzfahrzeugreifen 315/80 R22.5 156/150L"
-  },
+  "productName": "Keystone Commercial Truck Tyre 315/80 R22.5 156/150L",
   "description": "Fictional Class C3 heavy-duty commercial truck steer and all-position radial tyre engineered for multiple retreading cycles.",
   "brand": "Keystone",
   "gtin": "08012345002256",

@@ -133,7 +133,6 @@ describe('Server-Side DPP HTML Generator (Unit Test)', () => {
         expect(typeof htmlGerman).toBe('string');
         expect(htmlGerman).toContain('<!DOCTYPE html>');
         expect(htmlGerman).toContain('<html lang="de">');
-        expect(htmlGerman).toContain('Keystone Nutzfahrzeugreifen 315/80 R22.5 156/150L');
         // Exact German rdfs:label entries from src/ontology/v3/sectors/Tyre.jsonld
         expect(htmlGerman).toContain('Reifentypkennung');
         expect(htmlGerman).toContain('Reifenklasse');

@@ -306,7 +306,6 @@ describe('HTTP API - POST /v1/render/html (Integration Test)', () => {
 
         const html = await response.text();
         expect(html).toContain('<html lang="de">');
-        expect(html).toContain('Keystone Nutzfahrzeugreifen 315/80 R22.5 156/150L');
         expect(html).toContain('Reifentypkennung');
         expect(html).toContain('Reifenklasse');
         expect(html).toContain('Reifengrößenbezeichnung');

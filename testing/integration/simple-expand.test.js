@@ -79,7 +79,7 @@ describe('Simple DPP Expansion', () => {
         expect(proof[`${SIG}signatureValue`]).toHaveLength(1);
     });
 
-    test('should expand tyre-c3-dpp-v1.json with C3 enums (OnAndOffRoad), localized productName, and structured EPD', async () => {
+    test('should expand tyre-c3-dpp-v1.json with C3 enums (OnAndOffRoad), productName, and structured EPD', async () => {
         const exampleFilePath = path.join(PROJECT_ROOT, 'dist', 'spec', 'examples', 'tyre-c3-dpp-v1.json');
         const dppJson = JSON.parse(await fs.readFile(exampleFilePath, 'utf-8'));
 
@@ -97,12 +97,9 @@ describe('Simple DPP Expansion', () => {
         expect(root[`${TYRE}tyreAxlePositions`]).toEqual(
             expect.arrayContaining([{ '@id': `${TYRE}TyreAxleSteer` }, { '@id': `${TYRE}TyreAxleAllPosition` }])
         );
-        expect(root[`${DPPK}productName`]).toEqual(
-            expect.arrayContaining([
-                { '@language': 'en', '@value': 'Keystone Commercial Truck Tyre 315/80 R22.5 156/150L' },
-                { '@language': 'de', '@value': 'Keystone Nutzfahrzeugreifen 315/80 R22.5 156/150L' }
-            ])
-        );
+        expect(root[`${DPPK}productName`]).toEqual([
+            { '@value': 'Keystone Commercial Truck Tyre 315/80 R22.5 156/150L' }
+        ]);
         expect(root[`${DPPK}epd`]).toHaveLength(1);
     });
 });

@@ -1014,9 +1014,14 @@ describe('DPP Schema Logic (Unit)', () => {
         expect(serialized).not.toContain('shearography');              // tyreLifecycleEvents notes
         expect(serialized).not.toContain('eddsa-rdfc-2022');           // lifecycle proof
 
-        // Fallback test: productionDate falls back to tyreProductionStartDate, brand falls back to eprelSupplierOrTrademark,
+        // Fallback & localized productName test: English preferred over German in language-map payloads,
+        // productionDate falls back to tyreProductionStartDate, brand falls back to eprelSupplierOrTrademark,
         // customerCareService falls back to additionalProperty when manufacturer is omitted, and @type inferred from contentSpecificationIds
         const c3Fallback = await loadExampleDpp('tyre-c3-dpp-v1.json');
+        c3Fallback.productName = {
+            de: 'Keystone Nutzfahrzeugreifen 315/80 R22.5 156/150L',
+            en: 'Keystone Commercial Truck Tyre 315/80 R22.5 156/150L'
+        };
         delete c3Fallback.manufacturingDate;
         delete c3Fallback.brand;
         delete c3Fallback.manufacturer;
@@ -1030,6 +1035,7 @@ describe('DPP Schema Logic (Unit)', () => {
 
         const fallbackProduct = fallbackResult[0];
         expect(fallbackProduct['@type']).toBe('Product');
+        expect(fallbackProduct.name).toBe('Keystone Commercial Truck Tyre 315/80 R22.5 156/150L');
         expect(fallbackProduct.productionDate).toBe('2025-09-01');
         expect(fallbackProduct.brand).toBe('Keystone');
         const careProp = fallbackProduct.additionalProperty?.find(p => p.name === 'Customer Care Service');

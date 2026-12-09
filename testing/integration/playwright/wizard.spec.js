@@ -328,16 +328,7 @@ for (const sector of sectors) {
         await expect(page.locator('input[name="eprelRegistration.registrationNumber"]')).toBeVisible();
         await expect(page.locator('input[name="eprelRegistration.productUrl"]')).toBeVisible();
 
-        // productName oneOf selector
-        await page.locator('button[data-optional-object="productName"]').click();
-        const productNameTypeSelect = page.locator('select.type-selector[data-pending-optional-object="productName"]');
-        await expect(productNameTypeSelect).toBeVisible();
-        await expect(productNameTypeSelect.locator('option')).toHaveText([
-          'Select Type...',
-          'Product Name',
-          'Localized Product Name',
-        ]);
-        await productNameTypeSelect.selectOption({ label: 'Product Name' });
+        // Plain string productName input (matching general-product.schema.json)
         await expect(page.locator('input[name="productName"]')).toBeVisible();
 
         // Repeatable arrays: tyreMaterialContents and tyreLifecycleEvents (including signature mixin)
