@@ -1,0 +1,146 @@
+{
+  "@context": {
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dppk": "https://dpp-keystone.org/spec/v3/terms#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "@vocab": "http://www.w3.org/ns/shacl#",
+    "node": {
+      "@type": "@id"
+    },
+    "path": {
+      "@type": "@id"
+    },
+    "targetClass": {
+      "@type": "@id"
+    },
+    "class": {
+      "@type": "@id"
+    },
+    "datatype": {
+      "@type": "@id"
+    },
+    "dppk-signature": "https://dpp-keystone.org/spec/v3/terms/signature#"
+  },
+  "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/validation/v3/shacl/core/Signature",
+  "@type": "ShapesGraph",
+  "@graph": [
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/validation/v3/shacl/shapes#dppk-signature_CryptographicProofShape",
+      "@type": "NodeShape",
+      "targetClass": "https://dpp-keystone.org/spec/v3/terms/signature#CryptographicProof",
+      "property": [
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#signatureType",
+          "message": "Auto-generated rule for dppk-signature:signatureType",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#cryptosuite",
+          "message": "Auto-generated rule for dppk-signature:cryptosuite",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#proofPurpose",
+          "message": "Auto-generated rule for dppk-signature:proofPurpose",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/validation/v3/shacl/shapes#dppk-signature_ProofPurposeValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/signature#ProofPurposeValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/signature#assertionMethod"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/signature#authentication"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/signature#keyAgreement"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/signature#capabilityInvocation"
+              },
+              {
+                "@id": "https://dpp-keystone.org/spec/v3/terms/signature#capabilityDelegation"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#signatureKeyId",
+          "message": "Auto-generated rule for dppk-signature:signatureKeyId",
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:anyURI"
+              },
+              {
+                "nodeKind": {
+                  "@id": "sh:IRI"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#signatureCreated",
+          "message": "Auto-generated rule for dppk-signature:signatureCreated",
+          "datatype": "xsd:dateTime"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#signatureValue",
+          "message": "Auto-generated rule for dppk-signature:signatureValue",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#signatureExpires",
+          "message": "Auto-generated rule for dppk-signature:signatureExpires",
+          "datatype": "xsd:dateTime"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#signatureDomain",
+          "message": "Auto-generated rule for dppk-signature:signatureDomain",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#signatureChallenge",
+          "message": "Auto-generated rule for dppk-signature:signatureChallenge",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#signatureNonce",
+          "message": "Auto-generated rule for dppk-signature:signatureNonce",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/spec/v3/terms/signature#previousProof",
+          "message": "Auto-generated rule for dppk-signature:previousProof",
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:anyURI"
+              },
+              {
+                "nodeKind": {
+                  "@id": "sh:IRI"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3517 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dppk": "https://dpp-keystone.org/spec/v3/terms#",
+    "dppk-eprel": "https://dpp-keystone.org/spec/v3/terms/eprel#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "schema": "https://schema.org/",
+    "gs1": "https://ref.gs1.org/voc/",
+    "unece": "https://vocabulary.uncefact.org/",
+    "@base": "https://dpp-keystone.org/spec/v3/terms"
+  },
+  "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/ontology/v3/core/EPREL.jsonld",
+  "@type": "owl:Ontology",
+  "owl:versionInfo": "v3",
+  "owl:imports": [
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/ontology/v3/core/Product.jsonld"
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/ontology/v3/core/Compliance.jsonld"
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/ontology/v3/core/RelatedResource.jsonld"
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/ontology/v3/core/Visibility.jsonld"
+    }
+  ],
+  "dcterms:title": [
+    {
+      "@language": "en",
+      "@value": "DPP Core Ontology - EPREL Registration and Labelling"
+    },
+    {
+      "@language": "bg",
+      "@value": "Основна онтология на DPP - Регистрация и етикетиране в EPREL"
+    },
+    {
+      "@language": "cs",
+      "@value": "Základní ontologie DPP - Registrace a označování štítky v EPREL"
+    },
+    {
+      "@language": "da",
+      "@value": "DPP Kerneontologi - EPREL-registrering og -mærkning"
+    },
+    {
+      "@language": "de",
+      "@value": "DPP-Kernontologie - EPREL-Registrierung und -Kennzeichnung"
+    },
+    {
+      "@language": "el",
+      "@value": "Βασική οντολογία DPP - Καταχώριση και επισήμανση EPREL"
+    },
+    {
+      "@language": "es",
+      "@value": "Ontología central de DPP - Registro y etiquetado EPREL"
+    },
+    {
+      "@language": "et",
+      "@value": "DPP tuumontoloogia - EPREL-i registreerimine ja märgistamine"
+    },
+    {
+      "@language": "fi",
+      "@value": "DPP-ydinontologia - EPREL-rekisteröinti ja -merkintä"
+    },
+    {
+      "@language": "fr",
+      "@value": "Ontologie de base DPP - Enregistrement et étiquetage EPREL"
+    },
+    {
+      "@language": "ga",
+      "@value": "Príomhointeolaíocht DPP - Clárú agus Lipéadú EPREL"
+    },
+    {
+      "@language": "hr",
+      "@value": "Osnovna ontologija DPP-a - EPREL registracija i označivanje"
+    },
+    {
+      "@language": "hu",
+      "@value": "DPP alapontológia - EPREL-regisztráció és címkézés"
+    },
+    {
+      "@language": "it",
+      "@value": "Ontologia di base DPP - Registrazione ed etichettatura EPREL"
+    },
+    {
+      "@language": "lt",
+      "@value": "DPP pagrindinė ontologija - EPREL registracija ir ženklinimas"
+    },
+    {
+      "@language": "lv",
+      "@value": "DPP pamata ontoloģija - EPREL reģistrācija un marķēšana"
+    },
+    {
+      "@language": "mt",
+      "@value": "Ontoloġija Ewlenija tad-DPP - Reġistrazzjoni u Tikkettar EPREL"
+    },
+    {
+      "@language": "nl",
+      "@value": "DPP Kernontologie - EPREL-registratie en -etikettering"
+    },
+    {
+      "@language": "pl",
+      "@value": "Główna ontologia DPP - Rejestracja i etykietowanie EPREL"
+    },
+    {
+      "@language": "pt",
+      "@value": "Ontologia Central do DPP - Registo e Etiquetagem EPREL"
+    },
+    {
+      "@language": "ro",
+      "@value": "Ontologia de bază DPP - Înregistrare și etichetare EPREL"
+    },
+    {
+      "@language": "sk",
+      "@value": "Základná ontológia DPP - Registrácia a označovanie EPREL"
+    },
+    {
+      "@language": "sl",
+      "@value": "Osnovna ontologija DPP - Registracija in označevanje EPREL"
+    },
+    {
+      "@language": "sv",
+      "@value": "DPP-kärnontologi - EPREL-registrering och -märkning"
+    }
+  ],
+  "dcterms:description": [
+    {
+      "@language": "en",
+      "@value": "Defines horizontal, cross-sector classes and properties for European Product Registry for Energy Labelling (EPREL) registrations, electronic energy/tyre labels, product information sheets, and on-market dates under Regulation (EU) 2017/1369."
+    },
+    {
+      "@language": "bg",
+      "@value": "Определя хоризонтални, междусекторни класове и свойства за регистрации в Европейския продуктов регистър за енергийно етикетиране (EPREL), електронни енергийни етикети и етикети за гуми, информационни листове за продуктите и дати на предлагане на пазара съгласно Регламент (ЕС) 2017/1369."
+    },
+    {
+      "@language": "cs",
+      "@value": "Definuje horizontální meziodvětvové třídy a vlastnosti pro registrace v Evropském registru výrobků pro označování energetickými štítky (EPREL), elektronické energetické štítky a štítky pneumatik, informační listy výrobků a data dostupnosti na trhu podle nařízení (EU) 2017/1369."
+    },
+    {
+      "@language": "da",
+      "@value": "Definerer horisontale, tværsektorielle klasser og egenskaber til registreringer i Det europæiske produktregister for energimærkning (EPREL), elektroniske energi- og dækmærker, produktdatablade samt datoer for markedsføring i henhold til forordning (EU) 2017/1369."
+    },
+    {
+      "@language": "de",
+      "@value": "Definiert horizontale, sektorübergreifende Klassen und Eigenschaften für Registrierungen im Europäischen Produktregister für die Energieverbrauchskennzeichnung (EPREL), elektronische Energie- und Reifenlabel, Produktdatenblätter sowie Marktverfügbarkeitsdaten gemäß Verordnung (EU) 2017/1369."
+    },
+    {
+      "@language": "el",
+      "@value": "Καθορίζει οριζόντιες, διατομεακές κλάσεις και ιδιότητες για καταχωρίσεις στο Ευρωπαϊκό Μητρώο Προϊόντων για την Ενεργειακή Επισήμανση (EPREL), ηλεκτρονικές ετικέτες ενέργειας/ελαστικών, δελτία πληροφοριών προϊόντος και ημερομηνίες διάθεσης στην αγορά βάσει του κανονισμού (ΕΕ) 2017/1369."
+    },
+    {
+      "@language": "es",
+      "@value": "Define clases y propiedades horizontales e intersectoriales para los registros en el Registro Europeo de Productos para el Etiquetado Energético (EPREL), etiquetas electrónicas de energía y neumáticos, fichas de información del producto y fechas de comercialización en virtud del Reglamento (UE) 2017/1369."
+    },
+    {
+      "@language": "et",
+      "@value": "Määratleb horisontaalsed ja sektoriteülesed klassid ning omadused Euroopa energiamärgistuse tooteregistri (EPREL) registreeringute, elektrooniliste energia- ja rehvimärgiste, toote teabelehtede ning turuloleku kuupäevade jaoks vastavalt määrusele (EL) 2017/1369."
+    },
+    {
+      "@language": "fi",
+      "@value": "Määrittää horisontaaliset, monialaiset luokat ja ominaisuudet Eurooppalaisen energiamerkintöjen tuoterekisterin (EPREL) rekisteröinneille, sähköisille energia- ja rengasmerkinnöille, tuoteselosteille sekä markkinoillaolon päivämäärille asetuksen (EU) 2017/1369 mukaisesti."
+    },
+    {
+      "@language": "fr",
+      "@value": "Définit des classes et propriétés horizontales et intersectorielles pour les enregistrements dans le Registre européen des produits pour l'étiquetage énergétique (EPREL), les étiquettes électroniques d'énergie et de pneumatiques, les fiches d'information sur les produits et les dates de présence sur le marché conformément au règlement (UE) 2017/1369."
+    },
+    {
+      "@language": "ga",
+      "@value": "Sainmhíníonn sé aicmí agus airíonna cothrománacha trasearnála do chlárúcháin i gClár Eorpach na dTáirgí don Lipéadú Fuinnimh (EPREL), lipéid leictreonacha fuinnimh/bonn, bileoga faisnéise táirgí, agus dátaí ar an margadh faoi Rialachán (AE) 2017/1369."
+    },
+    {
+      "@language": "hr",
+      "@value": "Definira horizontalne, međusektorske klase i svojstva za registracije u Europskom registru proizvoda za označivanje energetske učinkovitosti (EPREL), elektroničke energetske oznake i oznake guma, informacijske listove proizvoda te datume prisutnosti na tržištu u skladu s Uredbom (EU) 2017/1369."
+    },
+    {
+      "@language": "hu",
+      "@value": "Meghatározza az Európai energiacímkézési terméknyilvántartás (EPREL) regisztrációihoz, az elektronikus energia- és gumiabroncs-címkékhez, a termékismertető adatlapokhoz és a piaci jelenlét dátumaihoz tartozó horizontális, ágazatközi osztályokat és tulajdonságokat az (EU) 2017/1369 rendelet értelmében."
+    },
+    {
+      "@language": "it",
+      "@value": "Definisce classi e proprietà orizzontali e intersettoriali per le registrazioni nel Registro europeo dei prodotti per l'etichettatura energetica (EPREL), le etichette elettroniche energetiche e degli pneumatici, le schede informative dei prodotti e le date di presenza sul mercato ai sensi del regolamento (UE) 2017/1369."
+    },
+    {
+      "@language": "lt",
+      "@value": "Apibrėžia horizontalias, tarpsektorines klases ir savybes, skirtas registracijoms Europos energijos vartojimo efektyvumo ženklinimo gaminių registre (EPREL), elektroninėms energijos vartojimo efektyvumo ir padangų etiketėms, gaminių informacijos lapams ir buvimo rinkoje datoms pagal Reglamentą (ES) 2017/1369."
+    },
+    {
+      "@language": "lv",
+      "@value": "Nosaka horizontālas, starpnozaru klases un īpašības reģistrācijām Eiropas ražojumu reģistrā energomarķējumam (EPREL), elektroniskajiem energomarķējumiem un riepu marķējumiem, ražojumu informācijas lapām un atrašanās tirgū datumiem saskaņā ar Regulu (ES) 2017/1369."
+    },
+    {
+      "@language": "mt",
+      "@value": "Jiddefinixxi klassijiet u proprjetajiet orizzontali u transsettorjali għar-reġistrazzjonijiet fir-Reġistru Ewropew tal-Prodotti għat-Tikkettar tal-Enerġija (EPREL), tikketti elettroniċi tal-enerġija u tat-tajers, skedi informattivi dwar il-prodotti, u dati ta' preżenza fis-suq skont ir-Regolament (UE) 2017/1369."
+    },
+    {
+      "@language": "nl",
+      "@value": "Definieert horizontale, sectoroverschrijdende klassen en eigenschappen voor registraties in het Europees productregister voor energie-etikettering (EPREL), elektronische energie- en bandenetiketten, productinformatiebladen en marktbeschikbaarheidsdata op grond van Verordening (EU) 2017/1369."
+    },
+    {
+      "@language": "pl",
+      "@value": "Definiuje horyzontalne, międzysektorowe klasy i właściwości dla rejestracji w Europejskim rejestrze produktów do celów etykietowania energetycznego (EPREL), elektronicznych etykiet energetycznych i etykiet opon, kart informacyjnych produktów oraz dat obecności na rynku na mocy rozporządzenia (UE) 2017/1369."
+    },
+    {
+      "@language": "pt",
+      "@value": "Define classes e propriedades horizontais e intersetoriais para registos no Registo Europeu de Produtos para a Etiquetagem Energética (EPREL), etiquetas eletrónicas de energia e de pneus, fichas de informação do produto e datas de presença no mercado ao abrigo do Regulamento (UE) 2017/1369."
+    },
+    {
+      "@language": "ro",
+      "@value": "Definește clase și proprietăți orizontale, transsectoriale, pentru înregistrările din Registrul european al produselor pentru etichetarea energetică (EPREL), etichetele electronice energetice și pentru anvelope, fișele cu informații despre produse și datele de prezență pe piață în temeiul Regulamentului (UE) 2017/1369."
+    },
+    {
+      "@language": "sk",
+      "@value": "Definuje horizontálne medziodvetvové triedy a vlastnosti pre registrácie v Európskom registri výrobkov na účely energetického označovania (EPREL), elektronické energetické štítky a štítky pneumatík, informačné listy výrobkov a dátumy dostupnosti na trhu podľa nariadenia (EÚ) 2017/1369."
+    },
+    {
+      "@language": "sl",
+      "@value": "Določa horizontalne, medsektorske razrede in lastnosti za registracije v Evropskem registru izdelkov za označevanje z energijskimi nalepkami (EPREL), elektronske energijske nalepke in nalepke za pnevmatike, informacijske liste izdelkov ter datume prisotnosti na trgu v skladu z Uredbo (EU) 2017/1369."
+    },
+    {
+      "@language": "sv",
+      "@value": "Definierar horisontella, branschöverskridande klasser och egenskaper för registreringar i Europeiska produktregistret för energimärkning (EPREL), elektroniska energi- och däcketiketter, produktinformationsblad samt datum för närvaro på marknaden enligt förordning (EU) 2017/1369."
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+    "rdfs:label": [
+      {
+        "@language": "en",
+        "@value": "Regulation (EU) 2017/1369 (EU Energy Labelling Framework Regulation)"
+      },
+      {
+        "@language": "bg",
+        "@value": "Регламент (ЕС) 2017/1369 (Рамков регламент на ЕС относно енергийното етикетиране)"
+      },
+      {
+        "@language": "cs",
+        "@value": "Nařízení (EU) 2017/1369 (rámcové nařízení EU o označování energetickými štítky)"
+      },
+      {
+        "@language": "da",
+        "@value": "Forordning (EU) 2017/1369 (EU-rammeforordningen om energimærkning)"
+      },
+      {
+        "@language": "de",
+        "@value": "Verordnung (EU) 2017/1369 (EU-Rahmenverordnung zur Energieverbrauchskennzeichnung)"
+      },
+      {
+        "@language": "el",
+        "@value": "Κανονισμός (ΕΕ) 2017/1369 (κανονισμός-πλαίσιο της ΕΕ για την ενεργειακή επισήμανση)"
+      },
+      {
+        "@language": "es",
+        "@value": "Reglamento (UE) 2017/1369 (Reglamento marco de la UE sobre el etiquetado energético)"
+      },
+      {
+        "@language": "et",
+        "@value": "Määrus (EL) 2017/1369 (ELi energiamärgistuse raammäärus)"
+      },
+      {
+        "@language": "fi",
+        "@value": "Asetus (EU) 2017/1369 (EU:n energiamerkinnän puiteasetus)"
+      },
+      {
+        "@language": "fr",
+        "@value": "Règlement (UE) 2017/1369 (règlement-cadre de l'UE sur l'étiquetage énergétique)"
+      },
+      {
+        "@language": "ga",
+        "@value": "Rialachán (AE) 2017/1369 (Rialachán Réime an AE maidir le Lipéadú Fuinnimh)"
+      },
+      {
+        "@language": "hr",
+        "@value": "Uredba (EU) 2017/1369 (Okvirna uredba EU-a o označivanju energetske učinkovitosti)"
+      },
+      {
+        "@language": "hu",
+        "@value": "(EU) 2017/1369 rendelet (uniós energiacímkézési keretrendelet)"
+      },
+      {
+        "@language": "it",
+        "@value": "Regolamento (UE) 2017/1369 (regolamento quadro UE sull'etichettatura energetica)"
+      },
+      {
+        "@language": "lt",
+        "@value": "Reglamentas (ES) 2017/1369 (ES energijos vartojimo efektyvumo ženklinimo pagrindų reglamentas)"
+      },
+      {
+        "@language": "lv",
+        "@value": "Regula (ES) 2017/1369 (ES energomarķējuma pamatregula)"
+      },
+      {
+        "@language": "mt",
+        "@value": "Regolament (UE) 2017/1369 (Regolament Qafas tal-UE dwar it-Tikkettar tal-Enerġija)"
+      },
+      {
+        "@language": "nl",
+        "@value": "Verordening (EU) 2017/1369 (EU-kaderverordening inzake energie-etikettering)"
+      },
+      {
+        "@language": "pl",
+        "@value": "Rozporządzenie (UE) 2017/1369 (ramowe rozporządzenie UE w sprawie etykietowania energetycznego)"
+      },
+      {
+        "@language": "pt",
+        "@value": "Regulamento (UE) 2017/1369 (Regulamento-Quadro da UE relativo à etiquetagem energética)"
+      },
+      {
+        "@language": "ro",
+        "@value": "Regulamentul (UE) 2017/1369 (Regulamentul-cadru al UE privind etichetarea energetică)"
+      },
+      {
+        "@language": "sk",
+        "@value": "Nariadenie (EÚ) 2017/1369 (rámcové nariadenie EÚ o energetickom označovaní)"
+      },
+      {
+        "@language": "sl",
+        "@value": "Uredba (EU) 2017/1369 (Okvirna uredba EU o označevanju z energijskimi nalepkami)"
+      },
+      {
+        "@language": "sv",
+        "@value": "Förordning (EU) 2017/1369 (EU:s ramförordning om energimärkning)"
+      }
+    ]
+  },
+  "@graph": [
+    {
+      "@id": "dppk-eprel:EprelRegistration",
+      "@type": "rdfs:Class",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL Registration"
+        },
+        {
+          "@language": "bg",
+          "@value": "Регистрация в EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Registrace EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "EPREL-registrering"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Registrierung"
+        },
+        {
+          "@language": "el",
+          "@value": "Καταχώριση EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Registro EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i registreering"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-rekisteröinti"
+        },
+        {
+          "@language": "fr",
+          "@value": "Enregistrement EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Clárú EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "EPREL registracija"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL-regisztráció"
+        },
+        {
+          "@language": "it",
+          "@value": "Registrazione EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL registracija"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL reģistrācija"
+        },
+        {
+          "@language": "mt",
+          "@value": "Reġistrazzjoni EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPREL-registratie"
+        },
+        {
+          "@language": "pl",
+          "@value": "Rejestracja EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Registo EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Înregistrare EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Registrácia EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Registracija EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPREL-registrering"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "A product model's official registration and regulatory label declaration in the European Product Registry for Energy Labelling (EPREL), modelled as a specialisation of Certification (including supplier self-declaration roles) to align with schema:Certification."
+        },
+        {
+          "@language": "bg",
+          "@value": "Официалната регистрация и декларация за нормативен етикет на модел продукт в Европейския продуктов регистър за енергийно етикетиране (EPREL), моделирана като специализация на Сертификация (включително роли за самодеклариране от доставчика) с цел съгласуване със schema:Certification."
+        },
+        {
+          "@language": "cs",
+          "@value": "Oficiální registrace a prohlášení o regulačním štítku modelu výrobku v Evropském registru výrobků pro označování energetickými štítky (EPREL), modelovaná jako specializace třídy Certifikace (včetně rolí vlastního prohlášení dodavatele) pro soulad se schema:Certification."
+        },
+        {
+          "@language": "da",
+          "@value": "En produktmodels officielle registrering og lovpligtige mærkningsdeklaration i Det europæiske produktregister for energimærkning (EPREL), modelleret som en specialisering af Certificering (herunder leverandørens egenerklæringsroller) for at stemme overens med schema:Certification."
+        },
+        {
+          "@language": "de",
+          "@value": "Die offizielle Registrierung und regulatorische Kennzeichnungserklärung eines Produktmodells im Europäischen Produktregister für die Energieverbrauchskennzeichnung (EPREL), modelliert als Spezialisierung von Zertifizierung (einschließlich Rollen der Selbsterklärung des Lieferanten) zur Angleichung an schema:Certification."
+        },
+        {
+          "@language": "el",
+          "@value": "Η επίσημη καταχώριση και δήλωση κανονιστικής ετικέτας ενός μοντέλου προϊόντος στο Ευρωπαϊκό Μητρώο Προϊόντων για την Ενεργειακή Επισήμανση (EPREL), η οποία μοντελοποιείται ως εξειδίκευση της Πιστοποίησης (συμπεριλαμβανομένων ρόλων αυτοδήλωσης του προμηθευτή) για ευθυγράμμιση με το schema:Certification."
+        },
+        {
+          "@language": "es",
+          "@value": "Registro oficial y declaración de etiqueta reglamentaria de un modelo de producto en el Registro Europeo de Productos para el Etiquetado Energético (EPREL), modelado como una especialización de Certificación (incluidos los roles de autodeclaración del proveedor) para alinearse con schema:Certification."
+        },
+        {
+          "@language": "et",
+          "@value": "Tootemudeli ametlik registreering ja kohustusliku märgise deklaratsioon Euroopa energiamärgistuse tooteregistris (EPREL), mis on modelleeritud klassi Sertifitseerimine erijuhuna (sh tarnija enesedeklaratsiooni rollid), et ühilduda klassiga schema:Certification."
+        },
+        {
+          "@language": "fi",
+          "@value": "Tuotemallin virallinen rekisteröinti ja lakisääteinen merkintäilmoitus Eurooppalaisessa energiamerkintöjen tuoterekisterissä (EPREL), mallinnettuna Sertifiointi-luokan erikoistumana (mukaan lukien tavarantoimittajan itsevakuutusroolit) yhteensopivuuden varmistamiseksi schema:Certification-luokan kanssa."
+        },
+        {
+          "@language": "fr",
+          "@value": "Enregistrement officiel et déclaration d'étiquette réglementaire d'un modèle de produit dans le Registre européen des produits pour l'étiquetage énergétique (EPREL), modélisé comme une spécialisation de Certification (y compris les rôles d'autodéclaration du fournisseur) afin de s'aligner sur schema:Certification."
+        },
+        {
+          "@language": "ga",
+          "@value": "Clárú oifigiúil agus dearbhú lipéid rialála samhla táirge i gClár Eorpach na dTáirgí don Lipéadú Fuinnimh (EPREL), arna mhúnlú mar speisialú den aicme Deimhniú (lena n-áirítear róil féindearbhaithe soláthróra) chun ailíniú le schema:Certification."
+        },
+        {
+          "@language": "hr",
+          "@value": "Službena registracija i izjava o regulatornoj oznaci modela proizvoda u Europskom registru proizvoda za označivanje energetske učinkovitosti (EPREL), modelirana kao specijalizacija klase Certifikacija (uključujući uloge samoizjave dobavljača) radi usklađivanja sa schema:Certification."
+        },
+        {
+          "@language": "hu",
+          "@value": "Egy termékmodell hivatalos regisztrációja és szabályozási címkenyilatkozata az Európai energiacímkézési terméknyilvántartásban (EPREL), amely a Tanúsítás specializációjaként van modellezve (beleértve a szállítói önbevallási szerepköröket is) a schema:Certification osztállyal való összehangolás érdekében."
+        },
+        {
+          "@language": "it",
+          "@value": "Registrazione ufficiale e dichiarazione dell'etichetta normativa di un modello di prodotto nel Registro europeo dei prodotti per l'etichettatura energetica (EPREL), modellata come specializzazione di Certificazione (inclusi i ruoli di autodichiarazione del fornitore) per allinearsi a schema:Certification."
+        },
+        {
+          "@language": "lt",
+          "@value": "Oficiali gaminio modelio registracija ir privalomos etiketės deklaracija Europos energijos vartojimo efektyvumo ženklinimo gaminių registre (EPREL), modeliuojama kaip klasės Sertifikavimas specializacija (įskaitant tiekėjo savideklaravimo vaidmenis), siekiant suderinamumo su schema:Certification."
+        },
+        {
+          "@language": "lv",
+          "@value": "Ražojuma modeļa oficiālā reģistrācija un normatīvā marķējuma deklarācija Eiropas ražojumu reģistrā energomarķējumam (EPREL), kas modelēta kā klases Sertifikācija specializācija (ietverot piegādātāja pašdeklarēšanas lomas), lai saskaņotu ar schema:Certification."
+        },
+        {
+          "@language": "mt",
+          "@value": "Ir-reġistrazzjoni uffiċjali u d-dikjarazzjoni tat-tikketta regolatorja ta' mudell ta' prodott fir-Reġistru Ewropew tal-Prodotti għat-Tikkettar tal-Enerġija (EPREL), immudellata bħala speċjalizzazzjoni ta' Ċertifikazzjoni (inklużi rwoli ta' awtodikjarazzjoni tal-fornitur) biex tallinja ma' schema:Certification."
+        },
+        {
+          "@language": "nl",
+          "@value": "De officiële registratie en wettelijke etiketteringsverklaring van een productmodel in het Europees productregister voor energie-etikettering (EPREL), gemodelleerd als een specialisatie van Certificering (inclusief rollen voor eigen verklaring door de leverancier) ter afstemming op schema:Certification."
+        },
+        {
+          "@language": "pl",
+          "@value": "Oficjalna rejestracja i deklaracja etykiety regulacyjnej modelu produktu w Europejskim rejestrze produktów do celów etykietowania energetycznego (EPREL), modelowana jako specjalizacja klasy Certyfikacja (w tym ról samodeklaracji dostawcy) w celu zapewnienia zgodności ze schema:Certification."
+        },
+        {
+          "@language": "pt",
+          "@value": "Registo oficial e declaração de etiqueta regulamentar de um modelo de produto no Registo Europeu de Produtos para a Etiquetagem Energética (EPREL), modelado como uma especialização de Certificação (incluindo funções de autodeclaração do fornecedor) para alinhamento com schema:Certification."
+        },
+        {
+          "@language": "ro",
+          "@value": "Înregistrarea oficială și declarația privind eticheta de reglementare a unui model de produs în Registrul european al produselor pentru etichetarea energetică (EPREL), modelată ca o specializare a clasei Certificare (inclusiv rolurile de autodeclarare ale furnizorului) pentru alinierea cu schema:Certification."
+        },
+        {
+          "@language": "sk",
+          "@value": "Oficiálna registrácia a vyhlásenie o regulačnom štítku modelu výrobku v Európskom registri výrobkov na účely energetického označovania (EPREL), modelovaná ako špecializácia triedy Certifikácia (vrátane rolí vlastného vyhlásenia dodávateľa) na zosúladenie so schema:Certification."
+        },
+        {
+          "@language": "sl",
+          "@value": "Uradna registracija in izjava o predpisani nalepki modela izdelka v Evropskem registru izdelkov za označevanje z energijskimi nalepkami (EPREL), modelirana kot specializacija razreda Certificiranje (vključno z vlogami samoizjave dobavitelja) za uskladitev s schema:Certification."
+        },
+        {
+          "@language": "sv",
+          "@value": "En produktmodells officiella registrering och lagstadgade etikettdeklaration i Europeiska produktregistret för energimärkning (EPREL), modellerad som en specialisering av Certifiering (inklusive leverantörens egendeklarationsroller) för att överensstämma med schema:Certification."
+        }
+      ],
+      "rdfs:subClassOf": {
+        "@id": "dppk:Certification"
+      },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 12 (Продуктова база данни - EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 12 (Databáze výrobků - EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 12 (Produktdatabase - EPREL)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 12 (Produktdatenbank - EPREL)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (Βάση δεδομένων για τα προϊόντα - EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 12 (Base de datos de los productos - EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, artikkel 12 (Toodete andmebaas - EPREL)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 12 artikla (Tuotetietokanta - EPREL)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 12 (Base de données sur les produits - EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (Bunachar sonraí táirgí - EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 12. (Baza podataka o proizvodima - EPREL)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 12. cikk (Termékadatbázis - EPREL)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 12 (Banca dati dei prodotti - EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 12 str. (Gaminių duomenų bazė - EPREL)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 12. pants (Ražojumu datubāze - EPREL)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 12 (Bażi tad-data tal-prodotti - EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 12 (Productendatabank - EPREL)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (Baza danych o produktach - EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 12.º (Base de dados de produtos - EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 12 (Baza de date cu produse - EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (Databáza výrobkov - EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 12. člen (Podatkovna zbirka o izdelkih - EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, art. 12 (Produktdatabas - EPREL)"
+          }
+        ]
+      },
+      "skos:broadMatch": [
+        {
+          "@id": "schema:Certification"
+        },
+        {
+          "@id": "gs1:CertificationDetails"
+        }
+      ]
+    },
+    {
+      "@id": "dppk:eprelRegistration",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL Registration"
+        },
+        {
+          "@language": "bg",
+          "@value": "Регистрация в EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Registrace EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "EPREL-registrering"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Registrierung"
+        },
+        {
+          "@language": "el",
+          "@value": "Καταχώριση EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Registro EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i registreering"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-rekisteröinti"
+        },
+        {
+          "@language": "fr",
+          "@value": "Enregistrement EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Clárú EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "EPREL registracija"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL-regisztráció"
+        },
+        {
+          "@language": "it",
+          "@value": "Registrazione EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL registracija"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL reģistrācija"
+        },
+        {
+          "@language": "mt",
+          "@value": "Reġistrazzjoni EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPREL-registratie"
+        },
+        {
+          "@language": "pl",
+          "@value": "Rejestracja EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Registo EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Înregistrare EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Registrácia EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Registracija EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPREL-registrering"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Relates a product to its official registration and label declaration in the European Product Registry for Energy Labelling (EPREL)."
+        },
+        {
+          "@language": "bg",
+          "@value": "Свързва продукт с неговата официална регистрация и декларация за етикет в Европейския продуктов регистър за енергийно етикетиране (EPREL)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Propojuje výrobek s jeho oficiální registrací a prohlášením o štítku v Evropském registru výrobků pro označování energetickými štítky (EPREL)."
+        },
+        {
+          "@language": "da",
+          "@value": "Forbinder et produkt med dets officielle registrering og mærkningsdeklaration i Det europæiske produktregister for energimærkning (EPREL)."
+        },
+        {
+          "@language": "de",
+          "@value": "Verknüpft ein Produkt mit seiner offiziellen Registrierung und Kennzeichnungserklärung im Europäischen Produktregister für die Energieverbrauchskennzeichnung (EPREL)."
+        },
+        {
+          "@language": "el",
+          "@value": "Συσχετίζει ένα προϊόν με την επίσημη καταχώρισή του και τη δήλωση ετικέτας στο Ευρωπαϊκό Μητρώο Προϊόντων για την Ενεργειακή Επισήμανση (EPREL)."
+        },
+        {
+          "@language": "es",
+          "@value": "Relaciona un producto con su registro oficial y declaración de etiqueta en el Registro Europeo de Productos para el Etiquetado Energético (EPREL)."
+        },
+        {
+          "@language": "et",
+          "@value": "Seob toote selle ametliku registreeringu ja märgise deklaratsiooniga Euroopa energiamärgistuse tooteregistris (EPREL)."
+        },
+        {
+          "@language": "fi",
+          "@value": "Liittää tuotteen sen viralliseen rekisteröintiin ja merkintäilmoitukseen Eurooppalaisessa energiamerkintöjen tuoterekisterissä (EPREL)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Relie un produit à son enregistrement officiel et à sa déclaration d'étiquette dans le Registre européen des produits pour l'étiquetage énergétique (EPREL)."
+        },
+        {
+          "@language": "ga",
+          "@value": "Nascann sé táirge lena chlárú oifigiúil agus lena dhearbhú lipéid i gClár Eorpach na dTáirgí don Lipéadú Fuinnimh (EPREL)."
+        },
+        {
+          "@language": "hr",
+          "@value": "Povezuje proizvod s njegovom službenom registracijom i izjavom o oznaci u Europskom registru proizvoda za označivanje energetske učinkovitosti (EPREL)."
+        },
+        {
+          "@language": "hu",
+          "@value": "Egy terméket kapcsol össze annak az Európai energiacímkézési terméknyilvántartásban (EPREL) szereplő hivatalos regisztrációjával és címkenyilatkozatával."
+        },
+        {
+          "@language": "it",
+          "@value": "Collega un prodotto alla sua registrazione ufficiale e dichiarazione dell'etichetta nel Registro europeo dei prodotti per l'etichettatura energetica (EPREL)."
+        },
+        {
+          "@language": "lt",
+          "@value": "Susieja gaminį su jo oficialia registracija ir etiketės deklaracija Europos energijos vartojimo efektyvumo ženklinimo gaminių registre (EPREL)."
+        },
+        {
+          "@language": "lv",
+          "@value": "Sasaista ražojumu ar tā oficiālo reģistrāciju un marķējuma deklarāciju Eiropas ražojumu reģistrā energomarķējumam (EPREL)."
+        },
+        {
+          "@language": "mt",
+          "@value": "Jorbot prodott mar-reġistrazzjoni uffiċjali tiegħu u d-dikjarazzjoni tat-tikketta fir-Reġistru Ewropew tal-Prodotti għat-Tikkettar tal-Enerġija (EPREL)."
+        },
+        {
+          "@language": "nl",
+          "@value": "Koppelt een product aan zijn officiële registratie en etiketteringsverklaring in het Europees productregister voor energie-etikettering (EPREL)."
+        },
+        {
+          "@language": "pl",
+          "@value": "Łączy produkt z jego oficjalną rejestracją i deklaracją etykiety w Europejskim rejestrze produktów do celów etykietowania energetycznego (EPREL)."
+        },
+        {
+          "@language": "pt",
+          "@value": "Associa um produto ao respetivo registo oficial e declaração de etiqueta no Registo Europeu de Produtos para a Etiquetagem Energética (EPREL)."
+        },
+        {
+          "@language": "ro",
+          "@value": "Asociază un produs cu înregistrarea sa oficială și declarația privind eticheta din Registrul european al produselor pentru etichetarea energetică (EPREL)."
+        },
+        {
+          "@language": "sk",
+          "@value": "Prepája výrobok s jeho oficiálnou registráciou a vyhlásením o štítku v Európskom registri výrobkov na účely energetického označovania (EPREL)."
+        },
+        {
+          "@language": "sl",
+          "@value": "Povezuje izdelek z njegovo uradno registracijo in izjavo o nalepki v Evropskem registru izdelkov za označevanje z energijskimi nalepkami (EPREL)."
+        },
+        {
+          "@language": "sv",
+          "@value": "Kopplar en produkt till dess officiella registrering och etikettdeklaration i Europeiska produktregistret för energimärkning (EPREL)."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "dppk:certifications"
+      },
+      "rdfs:domain": {
+        "@id": "dppk:Product"
+      },
+      "rdfs:range": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 12 (Product database - EPREL)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 12 (Продуктова база данни - EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 12 (Databáze výrobků - EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 12 (Produktdatabase - EPREL)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 12 (Produktdatenbank - EPREL)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (Βάση δεδομένων για τα προϊόντα - EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 12 (Base de datos de los productos - EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, artikkel 12 (Toodete andmebaas - EPREL)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 12 artikla (Tuotetietokanta - EPREL)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 12 (Base de données sur les produits - EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (Bunachar sonraí táirgí - EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 12. (Baza podataka o proizvodima - EPREL)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 12. cikk (Termékadatbázis - EPREL)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 12 (Banca dati dei prodotti - EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 12 str. (Gaminių duomenų bazė - EPREL)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 12. pants (Ražojumu datubāze - EPREL)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 12 (Bażi tad-data tal-prodotti - EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 12 (Productendatabank - EPREL)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (Baza danych o produktach - EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 12.º (Base de dados de produtos - EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 12 (Baza de date cu produse - EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (Databáza výrobkov - EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 12. člen (Podatkovna zbirka o izdelkih - EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, art. 12 (Produktdatabas - EPREL)"
+          }
+        ]
+      },
+      "skos:broadMatch": [
+        {
+          "@id": "schema:hasCertification"
+        },
+        {
+          "@id": "gs1:certification"
+        }
+      ]
+    },
+    {
+      "@id": "dppk-eprel:eprelRegistrationNumber",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL Registration Number"
+        },
+        {
+          "@language": "bg",
+          "@value": "Регистрационен номер в EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Registrační číslo EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "EPREL-registreringsnummer"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Registrierungsnummer"
+        },
+        {
+          "@language": "el",
+          "@value": "Αριθμός καταχώρισης EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Número de registro EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i registreerimisnumber"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-rekisteröintinumero"
+        },
+        {
+          "@language": "fr",
+          "@value": "Numéro d'enregistrement EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Uimhir Chláraithe EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "EPREL registracijski broj"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL-regisztrációs szám"
+        },
+        {
+          "@language": "it",
+          "@value": "Numero di registrazione EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL registracijos numeris"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL reģistrācijas numurs"
+        },
+        {
+          "@language": "mt",
+          "@value": "Numru ta' Reġistrazzjoni EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPREL-registratienummer"
+        },
+        {
+          "@language": "pl",
+          "@value": "Numer rejestracyjny EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Número de registo EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Număr de înregistrare EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Registračné číslo EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Registrska številka EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPREL-registreringsnummer"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Registration identifier assigned to a product model in the European Product Registry for Energy Labelling (EPREL)."
+        },
+        {
+          "@language": "bg",
+          "@value": "Регистрационен идентификатор, присвоен на модел продукт в Европейския продуктов регистър за енергийно етикетиране (EPREL)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Registrační identifikátor přidělený modelu výrobku v Evropském registru výrobků pro označování energetickými štítky (EPREL)."
+        },
+        {
+          "@language": "da",
+          "@value": "Registreringsidentifikator tildelt en produktmodel i Det europæiske produktregister for energimærkning (EPREL)."
+        },
+        {
+          "@language": "de",
+          "@value": "Registrierungskennung, die einem Produktmodell im Europäischen Produktregister für die Energieverbrauchskennzeichnung (EPREL) zugewiesen wurde."
+        },
+        {
+          "@language": "el",
+          "@value": "Αναγνωριστικό καταχώρισης που αποδίδεται σε ένα μοντέλο προϊόντος στο Ευρωπαϊκό Μητρώο Προϊόντων για την Ενεργειακή Επισήμανση (EPREL)."
+        },
+        {
+          "@language": "es",
+          "@value": "Identificador de registro asignado a un modelo de producto en el Registro Europeo de Productos para el Etiquetado Energético (EPREL)."
+        },
+        {
+          "@language": "et",
+          "@value": "Registreerimistunnus, mis on määratud tootemudelile Euroopa energiamärgistuse tooteregistris (EPREL)."
+        },
+        {
+          "@language": "fi",
+          "@value": "Rekisteröintitunniste, joka on annettu tuotemallille Eurooppalaisessa energiamerkintöjen tuoterekisterissä (EPREL)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Identifiant d'enregistrement attribué à un modèle de produit dans le Registre européen des produits pour l'étiquetage énergétique (EPREL)."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aitheantóir clárúcháin a shanntar do shamhail táirge i gClár Eorpach na dTáirgí don Lipéadú Fuinnimh (EPREL)."
+        },
+        {
+          "@language": "hr",
+          "@value": "Registracijski identifikator dodijeljen modelu proizvoda u Europskom registru proizvoda za označivanje energetske učinkovitosti (EPREL)."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az Európai energiacímkézési terméknyilvántartásban (EPREL) egy termékmodellhez rendelt regisztrációs azonosító."
+        },
+        {
+          "@language": "it",
+          "@value": "Identificativo di registrazione assegnato a un modello di prodotto nel Registro europeo dei prodotti per l'etichettatura energetica (EPREL)."
+        },
+        {
+          "@language": "lt",
+          "@value": "Registracijos identifikatorius, suteiktas gaminio modeliui Europos energijos vartojimo efektyvumo ženklinimo gaminių registre (EPREL)."
+        },
+        {
+          "@language": "lv",
+          "@value": "Reģistrācijas identifikators, kas piešķirts ražojuma modelim Eiropas ražojumu reģistrā energomarķējumam (EPREL)."
+        },
+        {
+          "@language": "mt",
+          "@value": "Identifikatur tar-reġistrazzjoni assenjat lil mudell ta' prodott fir-Reġistru Ewropew tal-Prodotti għat-Tikkettar tal-Enerġija (EPREL)."
+        },
+        {
+          "@language": "nl",
+          "@value": "Registratie-identificatiecode die aan een productmodel is toegekend in het Europees productregister voor energie-etikettering (EPREL)."
+        },
+        {
+          "@language": "pl",
+          "@value": "Identyfikator rejestracyjny przypisany modelowi produktu w Europejskim rejestrze produktów do celów etykietowania energetycznego (EPREL)."
+        },
+        {
+          "@language": "pt",
+          "@value": "Identificador de registo atribuído a um modelo de produto no Registo Europeu de Produtos para a Etiquetagem Energética (EPREL)."
+        },
+        {
+          "@language": "ro",
+          "@value": "Identificator de înregistrare atribuit unui model de produs în Registrul european al produselor pentru etichetarea energetică (EPREL)."
+        },
+        {
+          "@language": "sk",
+          "@value": "Registračný identifikátor pridelený modelu výrobku v Európskom registri výrobkov na účely energetického označovania (EPREL)."
+        },
+        {
+          "@language": "sl",
+          "@value": "Registracijski identifikator, dodeljen modelu izdelka v Evropskem registru izdelkov za označevanje z energijskimi nalepkami (EPREL)."
+        },
+        {
+          "@language": "sv",
+          "@value": "Registreringsidentifierare som tilldelats en produktmodell i Europeiska produktregistret för energimärkning (EPREL)."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "dppk:certificationId"
+      },
+      "rdfs:domain": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public parameters)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 12 (публични параметри в EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 12 (veřejné parametry EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 12 (offentlige parametre i EPREL)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 12 (öffentliche EPREL-Parameter)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (δημόσιες παράμετροι EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 12 (parámetros públicos de EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, artikkel 12 (EPREL-i avalikud parameetrid)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 12 artikla (EPREL:n julkiset parametrit)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 12 (paramètres publics d'EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (paraiméadair phoiblí EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 12. (javni parametri EPREL-a)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 12. cikk (nyilvános EPREL-paraméterek)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 12 (parametri pubblici di EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 12 str. (EPREL viešieji parametrai)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 12. pants (EPREL publiskie parametri)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 12 (parametri pubbliċi tal-EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 12 (openbare EPREL-parameters)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (publiczne parametry EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 12.º (parâmetros públicos do EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 12 (parametri publici din EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (verejné parametre EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 12. člen (javni parametri EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, art. 12 (offentliga parametrar i EPREL)"
+          }
+        ]
+      },
+      "skos:broadMatch": [
+        {
+          "@id": "schema:certificationIdentification"
+        },
+        {
+          "@id": "gs1:certificationIdentification"
+        }
+      ]
+    },
+    {
+      "@id": "dppk-eprel:eprelProductUrl",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL Product Record URL"
+        },
+        {
+          "@language": "bg",
+          "@value": "URL адрес на записа за продукта в EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "URL záznamu výrobku v EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "URL til EPREL-produktpost"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Produktdatensatz-URL"
+        },
+        {
+          "@language": "el",
+          "@value": "Διεύθυνση URL εγγραφής προϊόντος EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "URL del registro del producto en EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i tootekirje URL"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-tuotetietueen URL-osoite"
+        },
+        {
+          "@language": "fr",
+          "@value": "URL de la fiche produit EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "URL Taifid Táirge EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "URL zapisa proizvoda u EPREL-u"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL termékrekord URL-címe"
+        },
+        {
+          "@language": "it",
+          "@value": "URL della scheda prodotto EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL gaminio įrašo URL"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL ražojuma ieraksta URL"
+        },
+        {
+          "@language": "mt",
+          "@value": "URL tar-Rekord tal-Prodott fl-EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "URL van EPREL-productrecord"
+        },
+        {
+          "@language": "pl",
+          "@value": "Adres URL rekordu produktu EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "URL do registo do produto no EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "URL-ul înregistrării produsului în EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "URL záznamu výrobku v EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "URL zapisa izdelka v EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "URL till EPREL-produktpost"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Public URI linking to the complete product model record in EPREL (for example, the QR code target URL https://eprel.ec.europa.eu/qr/{registrationNumber} or the EPREL public screen URL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "bg",
+          "@value": "Публичен URI, водещ към пълния запис за модела на продукта в EPREL (например целевия URL адрес на QR кода https://eprel.ec.europa.eu/qr/{registrationNumber} или публичния URL адрес на страницата в EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "cs",
+          "@value": "Veřejný URI odkazující na úplný záznam modelu výrobku v EPREL (například cílová URL adresa QR kódu https://eprel.ec.europa.eu/qr/{registrationNumber} nebo veřejná URL adresa obrazovky EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "da",
+          "@value": "Offentlig URI, der linker til den fuldstændige produktmodelpost i EPREL (for eksempel QR-kodens mål-URL https://eprel.ec.europa.eu/qr/{registrationNumber} eller URL'en til EPREL's offentlige visning https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "de",
+          "@value": "Öffentlicher URI, der auf den vollständigen Produktmodelldatensatz in EPREL verweist (zum Beispiel die Ziel-URL des QR-Codes https://eprel.ec.europa.eu/qr/{registrationNumber} oder die URL der öffentlichen EPREL-Ansicht https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "el",
+          "@value": "Δημόσιο URI που συνδέεται με την πλήρη εγγραφή του μοντέλου προϊόντος στο EPREL (για παράδειγμα, η διεύθυνση URL προορισμού του κωδικού QR https://eprel.ec.europa.eu/qr/{registrationNumber} ή η δημόσια διεύθυνση URL προβολής του EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "es",
+          "@value": "URI público que enlaza al registro completo del modelo de producto en EPREL (por ejemplo, la URL de destino del código QR https://eprel.ec.europa.eu/qr/{registrationNumber} o la URL de la pantalla pública de EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "et",
+          "@value": "Avalik URI, mis viitab tootemudeli täielikule kirjele EPREL-is (näiteks QR-koodi siht-URL https://eprel.ec.europa.eu/qr/{registrationNumber} või EPREL-i avaliku vaate URL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "fi",
+          "@value": "Julkinen URI, joka linkittää tuotemallin täydelliseen tietueeseen EPREL-rekisterissä (esimerkiksi QR-koodin kohde-URL https://eprel.ec.europa.eu/qr/{registrationNumber} tai EPREL-rekisterin julkisen näkymän URL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "fr",
+          "@value": "URI public renvoyant vers l'enregistrement complet du modèle de produit dans EPREL (par exemple, l'URL cible du code QR https://eprel.ec.europa.eu/qr/{registrationNumber} ou l'URL de l'écran public EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "ga",
+          "@value": "URI poiblí a nascann le taifead iomlán na samhla táirge in EPREL (mar shampla, URL sprice an chóid QR https://eprel.ec.europa.eu/qr/{registrationNumber} nó URL scáileáin phoiblí EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "hr",
+          "@value": "Javni URI koji vodi do potpunog zapisa modela proizvoda u EPREL-u (na primjer, odredišni URL QR koda https://eprel.ec.europa.eu/qr/{registrationNumber} ili URL javnog prikaza EPREL-a https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "hu",
+          "@value": "Nyilvános URI, amely a termékmodell teljes EPREL-rekordjára mutat (például a QR-kód cél-URL-címe https://eprel.ec.europa.eu/qr/{registrationNumber} vagy az EPREL nyilvános nézetének URL-címe https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "it",
+          "@value": "URI pubblico che rimanda al record completo del modello di prodotto in EPREL (ad esempio, l'URL di destinazione del codice QR https://eprel.ec.europa.eu/qr/{registrationNumber} o l'URL della schermata pubblica EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "lt",
+          "@value": "Viešas URI, nurodantis į išsamų gaminio modelio įrašą EPREL registre (pavyzdžiui, QR kodo tikslinis URL https://eprel.ec.europa.eu/qr/{registrationNumber} arba EPREL viešojo rodinio URL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "lv",
+          "@value": "Publisks URI, kas ved uz pilnu ražojuma modeļa ierakstu EPREL (piemēram, QR koda mērķa URL https://eprel.ec.europa.eu/qr/{registrationNumber} vai EPREL publiskā skata URL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "mt",
+          "@value": "URI pubbliku li jgħaqqad mar-rekord sħiħ tal-mudell tal-prodott fl-EPREL (pereżempju, il-URL tad-destinazzjoni tal-kodiċi QR https://eprel.ec.europa.eu/qr/{registrationNumber} jew il-URL tal-iskrin pubbliku tal-EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "nl",
+          "@value": "Openbare URI die verwijst naar het volledige productmodelrecord in EPREL (bijvoorbeeld de doel-URL van de QR-code https://eprel.ec.europa.eu/qr/{registrationNumber} of de URL van het openbare EPREL-scherm https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "pl",
+          "@value": "Publiczny identyfikator URI prowadzący do pełnego rekordu modelu produktu w bazie EPREL (na przykład docelowy adres URL kodu QR https://eprel.ec.europa.eu/qr/{registrationNumber} lub publiczny adres URL widoku EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "pt",
+          "@value": "URI público que liga ao registo completo do modelo de produto no EPREL (por exemplo, o URL de destino do código QR https://eprel.ec.europa.eu/qr/{registrationNumber} ou o URL do ecrã público do EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "ro",
+          "@value": "URI public care face trimitere la înregistrarea completă a modelului de produs în EPREL (de exemplu, URL-ul destinație al codului QR https://eprel.ec.europa.eu/qr/{registrationNumber} sau URL-ul paginii publice EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "sk",
+          "@value": "Verejný URI odkazujúci na úplný záznam modelu výrobku v EPREL (napríklad cieľová URL adresa QR kódu https://eprel.ec.europa.eu/qr/{registrationNumber} alebo verejná URL adresa obrazovky EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "sl",
+          "@value": "Javni URI, ki vodi do celotnega zapisa modela izdelka v EPREL (na primer ciljni URL kode QR https://eprel.ec.europa.eu/qr/{registrationNumber} ali URL javnega zaslona EPREL https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        },
+        {
+          "@language": "sv",
+          "@value": "Offentlig URI som länkar till den fullständiga produktmodellposten i EPREL (till exempel QR-kodens mål-URL https://eprel.ec.europa.eu/qr/{registrationNumber} eller URL:en till EPREL:s offentliga vy https://eprel.ec.europa.eu/screen/product/{category}/{registrationNumber})."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "dppk:certificationUrl"
+      },
+      "rdfs:domain": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
+      "rdfs:range": {
+        "@id": "xsd:anyURI"
+      },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 12 (EPREL public record and QR URL)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 12 (публичен запис в EPREL и URL адрес на QR код)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 12 (veřejný záznam v EPREL a URL QR kódu)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 12 (offentlig EPREL-post og QR-URL)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 12 (öffentlicher EPREL-Datensatz und QR-URL)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 (δημόσια εγγραφή EPREL και διεύθυνση URL κωδικού QR)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 12 (registro público de EPREL y URL de QR)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, artikkel 12 (EPREL-i avalik kirje ja QR-koodi URL)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 12 artikla (EPREL:n julkinen tietue ja QR-koodin URL)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 12 (enregistrement public EPREL et URL QR)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airteagal 12 (taifead poiblí EPREL agus URL QR)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 12. (javni zapis u EPREL-u i QR URL)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 12. cikk (nyilvános EPREL-rekord és QR URL-cím)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 12 (record pubblico EPREL e URL QR)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 12 str. (EPREL viešasis įrašas ir QR URL)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 12. pants (EPREL publiskais ieraksts un QR URL)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 12 (rekord pubbliku tal-EPREL u URL QR)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 12 (openbaar EPREL-record en QR-URL)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 12 (publiczny rekord EPREL i adres URL QR)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 12.º (registo público do EPREL e URL QR)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 12 (înregistrare publică în EPREL și URL QR)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 (verejný záznam v EPREL a QR URL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 12. člen (javni zapis EPREL in URL QR)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, art. 12 (offentlig EPREL-post och QR-URL)"
+          }
+        ]
+      },
+      "skos:broadMatch": {
+        "@id": "schema:url"
+      }
+    },
+    {
+      "@id": "dppk-eprel:eprelLabelIcon",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL Label Rating Icon"
+        },
+        {
+          "@language": "bg",
+          "@value": "Икона за оценка от етикета на EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Ikona hodnocení štítku EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "EPREL-mærkevurderingsikon"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Label-Bewertungssymbol"
+        },
+        {
+          "@language": "el",
+          "@value": "Εικονίδιο βαθμολογίας ετικέτας EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Icono de clasificación de etiqueta EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i märgise hinnanguikoon"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-merkin luokituskuvake"
+        },
+        {
+          "@language": "fr",
+          "@value": "Icône de classement de l'étiquette EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Deilbhín Rátála Lipéid EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "Ikona ocjene oznake EPREL"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL-címke besorolási ikon"
+        },
+        {
+          "@language": "it",
+          "@value": "Icona di classificazione dell'etichetta EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL etiketės įvertinimo piktograma"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL marķējuma vērtējuma ikona"
+        },
+        {
+          "@language": "mt",
+          "@value": "Ikona tal-Klassifikazzjoni tat-Tikketta EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPREL-labelbeoordelingspictogram"
+        },
+        {
+          "@language": "pl",
+          "@value": "Ikona oceny etykiety EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Ícone de classificação da etiqueta EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Pictogramă de clasificare a etichetei EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Ikona hodnotenia štítka EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Ikona ocene na nalepki EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPREL-etikettens klassificeringsikon"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Reference to the compact EPREL energy-efficiency or performance rating thumbnail icon (for example, an efficiency class arrow graphic hosted under https://eprel.ec.europa.eu/assets/images/label/thumbnails/...) used in product listings and digital previews."
+        },
+        {
+          "@language": "bg",
+          "@value": "Препратка към компактната миниатюрна икона на EPREL за оценка на енергийната ефективност или експлоатационните показатели (например графика със стрелка за клас на ефективност, хоствана на https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), използвана в продуктови списъци и цифрови прегледи."
+        },
+        {
+          "@language": "cs",
+          "@value": "Odkaz na kompaktní miniaturní ikonu hodnocení energetické účinnosti nebo výkonu v EPREL (například grafika šipky třídy účinnosti umístěná na https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), používanou v přehledech výrobků a digitálních náhledech."
+        },
+        {
+          "@language": "da",
+          "@value": "Henvisning til det kompakte EPREL-miniatureikon for energieffektivitets- eller ydeevnevurdering (for eksempel en pilgrafik for effektivitetsklasse hostet under https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), som anvendes i produktlister og digitale forhåndsvisninger."
+        },
+        {
+          "@language": "de",
+          "@value": "Verweis auf das kompakte EPREL-Miniatursymbol für die Energieeffizienz- oder Leistungsbewertung (zum Beispiel eine Effizienzklassen-Pfeilgrafik unter https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), das in Produktlisten und digitalen Vorschauen verwendet wird."
+        },
+        {
+          "@language": "el",
+          "@value": "Αναφορά στο συμπαγές εικονίδιο μικρογραφίας βαθμολογίας ενεργειακής απόδοσης ή επιδόσεων του EPREL (για παράδειγμα, ένα γραφικό βέλους τάξης απόδοσης που φιλοξενείται στη διεύθυνση https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), το οποίο χρησιμοποιείται σε καταχωρίσεις προϊόντων και ψηφιακές προεπισκοπήσεις."
+        },
+        {
+          "@language": "es",
+          "@value": "Referencia al icono en miniatura compacto de clasificación de eficiencia energética o rendimiento de EPREL (por ejemplo, un gráfico de flecha de clase de eficiencia alojado en https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), utilizado en listados de productos y vistas previas digitales."
+        },
+        {
+          "@language": "et",
+          "@value": "Viide kompaktsele EPREL-i energiatõhususe või toimivuse hinnangu pisipildiikoonile (näiteks tõhususklassi noolegraafika aadressil https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), mida kasutatakse tooteloendites ja digitaalsetes eelvaadetes."
+        },
+        {
+          "@language": "fi",
+          "@value": "Viittaus kompaktiin EPREL-energiatehokkuus- tai suorituskykyluokituksen pikkukuvaan (esimerkiksi tehokkuusluokan nuoligrafiikka osoitteessa https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), jota käytetään tuotelistauksissa ja digitaalisissa esikatseluissa."
+        },
+        {
+          "@language": "fr",
+          "@value": "Référence à l'icône miniature compacte de classement d'efficacité énergétique ou de performance EPREL (par exemple, un graphique en flèche de classe d'efficacité hébergé sous https://eprel.ec.europa.eu/assets/images/label/thumbnails/...) utilisée dans les listes de produits et les aperçus numériques."
+        },
+        {
+          "@language": "ga",
+          "@value": "Tagairt don deilbhín mionsamhla dlúth EPREL do rátáil éifeachtúlachta fuinnimh nó feidhmíochta (mar shampla, grafaic saighde aicme éifeachtúlachta a óstáiltear faoi https://eprel.ec.europa.eu/assets/images/label/thumbnails/...) a úsáidtear i liostaí táirgí agus i réamhamhairc dhigiteacha."
+        },
+        {
+          "@language": "hr",
+          "@value": "Upućivanje na kompaktnu minijaturnu ikonu ocjene energetske učinkovitosti ili radnih svojstava iz EPREL-a (na primjer, grafika strelice razreda učinkovitosti pohranjena na https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), koja se upotrebljava u popisima proizvoda i digitalnim pretpregledima."
+        },
+        {
+          "@language": "hu",
+          "@value": "Hivatkozás a kompakt EPREL energiahatékonysági vagy teljesítménybesorolási miniatűr ikonra (például a https://eprel.ec.europa.eu/assets/images/label/thumbnails/... címen elérhető hatékonysági osztályt jelző nyíl grafikára), amelyet termékkatalógusokban és digitális előnézetekben használnak."
+        },
+        {
+          "@language": "it",
+          "@value": "Riferimento all'icona miniatura compatta EPREL di classificazione dell'efficienza energetica o delle prestazioni (ad esempio, un elemento grafico a freccia della classe di efficienza ospitato all'indirizzo https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), utilizzata negli elenchi di prodotti e nelle anteprime digitali."
+        },
+        {
+          "@language": "lt",
+          "@value": "Nuoroda į kompaktišką EPREL energijos vartojimo efektyvumo ar eksploatacinių savybių įvertinimo miniatiūros piktogramą (pavyzdžiui, efektyvumo klasės rodyklės grafiką, patalpintą adresu https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), naudojamą gaminių sąrašuose ir skaitmeninėse peržiūrose."
+        },
+        {
+          "@language": "lv",
+          "@value": "Atsauce uz kompakto EPREL energoefektivitātes vai veiktspējas vērtējuma sīktēla ikonu (piemēram, efektivitātes klases bultas grafiku, kas izvietota adresē https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), ko izmanto ražojumu sarakstos un digitālajos priekšskatījumos."
+        },
+        {
+          "@language": "mt",
+          "@value": "Referenza għall-ikona minjatura kompatta tal-klassifikazzjoni tal-effiċjenza enerġetika jew tal-prestazzjoni tal-EPREL (pereżempju, grafika ta' vleġġa tal-klassi tal-effiċjenza ospitata taħt https://eprel.ec.europa.eu/assets/images/label/thumbnails/...) użata f'listi ta' prodotti u f'previżjonijiet diġitali."
+        },
+        {
+          "@language": "nl",
+          "@value": "Verwijzing naar het compacte EPREL-miniatuurpictogram voor energie-efficiëntie- of prestatiebeoordeling (bijvoorbeeld een pijlgrafiek voor de efficiëntieklasse gehost onder https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), gebruikt in productoverzichten en digitale voorvertoningen."
+        },
+        {
+          "@language": "pl",
+          "@value": "Odniesienie do kompaktowej miniaturowej ikony oceny efektywności energetycznej lub osiągów EPREL (na przykład grafiki strzałki klasy efektywności udostępnianej pod adresem https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), używanej w wykazach produktów i podglądach cyfrowych."
+        },
+        {
+          "@language": "pt",
+          "@value": "Referência ao ícone em miniatura compacto de classificação de eficiência energética ou desempenho do EPREL (por exemplo, um gráfico em seta de classe de eficiência alojado em https://eprel.ec.europa.eu/assets/images/label/thumbnails/...) utilizado em listagens de produtos e pré-visualizações digitais."
+        },
+        {
+          "@language": "ro",
+          "@value": "Trimitere la pictograma miniatură compactă EPREL de clasificare a eficienței energetice sau a performanței (de exemplu, o grafică tip săgeată pentru clasa de eficiență găzduită la https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), utilizată în listele de produse și în previzualizările digitale."
+        },
+        {
+          "@language": "sk",
+          "@value": "Odkaz na kompaktnú miniatúrnu ikonu hodnotenia energetickej účinnosti alebo výkonu EPREL (napríklad grafika šípky triedy účinnosti umiestnená na adrese https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), ktorá sa používa v zoznamoch výrobkov a digitálnych náhľadoch."
+        },
+        {
+          "@language": "sl",
+          "@value": "Sklic na kompaktno miniaturno ikono ocene energijske učinkovitosti ali zmogljivosti iz EPREL (na primer grafika puščice razreda učinkovitosti, ki gostuje na https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), ki se uporablja v seznamih izdelkov in digitalnih predogledih."
+        },
+        {
+          "@language": "sv",
+          "@value": "Referens till den kompakta EPREL-miniatyrikonen för energieffektivitets- eller prestandaklassificering (till exempel en effektivitetsklasspil lagrad under https://eprel.ec.europa.eu/assets/images/label/thumbnails/...), som används i produktlistor och digitala förhandsvisningar."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "schema:subjectOf"
+      },
+      "rdfs:domain": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
+      "rdfs:range": {
+        "@id": "dppk:RelatedResource"
+      },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 6 and Art. 12 (EPREL label rating icon)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 6 и чл. 12 (икона за оценка от етикета на EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 6 a čl. 12 (ikona hodnocení štítku EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 6 og art. 12 (EPREL-mærkevurderingsikon)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 6 und Art. 12 (EPREL-Label-Bewertungssymbol)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 6 και άρθρο 12 (εικονίδιο βαθμολογίας ετικέτας EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 6 y art. 12 (icono de clasificación de etiqueta EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, art 6 ja art 12 (EPREL-i märgise hinnanguikoon)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 6 artikla ja 12 artikla (EPREL-merkin luokituskuvake)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 6 et art. 12 (icône de classement de l'étiquette EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airt. 6 agus Airt. 12 (deilbhín rátála lipéid EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 6. i čl. 12. (ikona ocjene oznake EPREL)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 6. cikk és 12. cikk (EPREL-címke besorolási ikon)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 6 e art. 12 (icona di classificazione dell'etichetta EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 6 str. ir 12 str. (EPREL etiketės įvertinimo piktograma)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 6. pants un 12. pants (EPREL marķējuma vērtējuma ikona)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 6 u Art. 12 (ikona tal-klassifikazzjoni tat-tikketta EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 6 en art. 12 (EPREL-labelbeoordelingspictogram)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 6 i art. 12 (ikona oceny etykiety EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 6.º e art. 12.º (ícone de classificação da etiqueta EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 6 și art. 12 (pictogramă de clasificare a etichetei EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 6 a čl. 12 (ikona hodnotenia štítka EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 6. člen in 12. člen (ikona ocene na nalepki EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, artikel 6 och artikel 12 (EPREL-etikettens klassificeringsikon)"
+          }
+        ]
+      },
+      "skos:broadMatch": {
+        "@id": "gs1:referencedFile"
+      }
+    },
+    {
+      "@id": "dppk-eprel:eprelLabel",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL Electronic Label"
+        },
+        {
+          "@language": "bg",
+          "@value": "Електронен етикет на EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Elektronický štítek EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "Elektronisk EPREL-mærke"
+        },
+        {
+          "@language": "de",
+          "@value": "Elektronisches EPREL-Label"
+        },
+        {
+          "@language": "el",
+          "@value": "Ηλεκτρονική ετικέτα EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Etiqueta electrónica EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i elektrooniline märgis"
+        },
+        {
+          "@language": "fi",
+          "@value": "Sähköinen EPREL-merkki"
+        },
+        {
+          "@language": "fr",
+          "@value": "Étiquette électronique EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Lipéad Leictreonach EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "Elektronička oznaka EPREL"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL elektronikus címke"
+        },
+        {
+          "@language": "it",
+          "@value": "Etichetta elettronica EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL elektroninė etiketė"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL elektroniskais marķējums"
+        },
+        {
+          "@language": "mt",
+          "@value": "Tikketta Elettronika EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "Elektronisch EPREL-etiket"
+        },
+        {
+          "@language": "pl",
+          "@value": "Elektroniczna etykieta EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Etiqueta eletrónica EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Etichetă electronică EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Elektronický štítok EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Elektronska nalepka EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "Elektronisk EPREL-etikett"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Reference to the full electronic EU energy or tyre label hosted in or generated from EPREL (for example, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "bg",
+          "@value": "Препратка към пълния електронен енергиен етикет или етикет за гуми на ЕС, хостван в или генериран от EPREL (например https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Odkaz na úplný elektronický energetický štítek EU nebo štítek pneumatik umístěný v EPREL nebo z něj vygenerovaný (například https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "da",
+          "@value": "Henvisning til det fulde elektroniske EU-energi- eller dækmærke, der hostes i eller genereres fra EPREL (for eksempel https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "de",
+          "@value": "Verweis auf das vollständige elektronische EU-Energie- oder Reifenlabel, das in EPREL gehostet oder daraus generiert wird (zum Beispiel https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "el",
+          "@value": "Αναφορά στην πλήρη ηλεκτρονική ετικέτα ενέργειας ή ελαστικών της ΕΕ που φιλοξενείται στο EPREL ή παράγεται από αυτό (για παράδειγμα, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "es",
+          "@value": "Referencia a la etiqueta electrónica completa de energía o de neumáticos de la UE alojada en EPREL o generada a partir de este (por ejemplo, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "et",
+          "@value": "Viide täielikule ELi elektroonilisele energia- või rehvimärgisele, mida majutatakse EPREL-is või mis on genereeritud EPREL-ist (näiteks https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "fi",
+          "@value": "Viittaus täydelliseen EU:n sähköiseen energia- tai rengasmerkkiin, jota ylläpidetään EPREL-rekisterissä tai joka on luotu EPREL-rekisteristä (esimerkiksi https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Référence à l'étiquette électronique complète d'énergie ou de pneumatique de l'UE hébergée dans EPREL ou générée à partir de celui-ci (par exemple, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "ga",
+          "@value": "Tagairt don lipéad leictreonach iomlán fuinnimh nó boinn de chuid an AE a óstáiltear in EPREL nó a ghintear ó EPREL (mar shampla, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "hr",
+          "@value": "Upućivanje na potpunu elektroničku energetsku oznaku ili oznaku guma EU-a pohranjenu u EPREL-u ili generiranu iz njega (na primjer, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "hu",
+          "@value": "Hivatkozás a teljes elektronikus uniós energia- vagy gumiabroncs-címkére, amelyet az EPREL tárol, vagy amelyet az EPREL-ből generálnak (például https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "it",
+          "@value": "Riferimento all'etichetta elettronica completa energetica o degli pneumatici dell'UE ospitata in EPREL o generata da EPREL (ad esempio, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "lt",
+          "@value": "Nuoroda į visą elektroninę ES energijos vartojimo efektyvumo arba padangų etiketę, talpinamą EPREL registre arba generuojamą iš EPREL (pavyzdžiui, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "lv",
+          "@value": "Atsauce uz pilno elektronisko ES energomarķējumu vai riepu marķējumu, kas izvietots EPREL vai ģenerēts no EPREL (piemēram, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "mt",
+          "@value": "Referenza għat-tikketta elettronika sħiħa tal-enerġija jew tat-tajers tal-UE ospitata fl-EPREL jew iġġenerata mill-EPREL (pereżempju, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "nl",
+          "@value": "Verwijzing naar het volledige elektronische EU-energie- of bandenetiket dat wordt gehost in of gegenereerd vanuit EPREL (bijvoorbeeld https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "pl",
+          "@value": "Odniesienie do pełnej elektronicznej unijnej etykiety energetycznej lub etykiety opony udostępnianej w bazie EPREL lub generowanej z bazy EPREL (na przykład https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "pt",
+          "@value": "Referência à etiqueta eletrónica completa de energia ou de pneus da UE alojada no EPREL ou gerada a partir do EPREL (por exemplo, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "ro",
+          "@value": "Trimitere la eticheta electronică completă energetică sau pentru anvelope a UE găzduită în EPREL sau generată din EPREL (de exemplu, https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "sk",
+          "@value": "Odkaz na úplný elektronický energetický štítok EÚ alebo štítok pneumatík umiestnený v EPREL alebo z neho vygenerovaný (napríklad https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "sl",
+          "@value": "Sklic na celotno elektronsko energijsko nalepko EU ali nalepko za pnevmatike, ki gostuje v EPREL ali je ustvarjena iz EPREL (na primer https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        },
+        {
+          "@language": "sv",
+          "@value": "Referens till den fullständiga elektroniska EU-energi- eller däcketiketten som lagras i eller genereras från EPREL (till exempel https://eprel.ec.europa.eu/labels/{category}/Label_{registrationNumber}.svg)."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "schema:subjectOf"
+      },
+      "rdfs:domain": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
+      "rdfs:range": {
+        "@id": "dppk:RelatedResource"
+      },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 12 and Annex I (EPREL electronic label)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 12 и приложение I (електронен етикет на EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 12 a příloha I (elektronický štítek EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 12 og bilag I (elektronisk EPREL-mærke)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 12 und Anhang I (elektronisches EPREL-Label)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 και παράρτημα I (ηλεκτρονική ετικέτα EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 12 y anexo I (etiqueta electrónica EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, artikkel 12 ja I lisa (EPREL-i elektrooniline märgis)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 12 artikla ja liite I (sähköinen EPREL-merkki)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 12 et annexe I (étiquette électronique EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airteagal 12 agus Iarscríbhinn I (lipéad leictreonach EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 12. i Prilog I. (elektronička oznaka EPREL)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 12. cikk és I. melléklet (EPREL elektronikus címke)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 12 e allegato I (etichetta elettronica EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 12 str. ir I priedas (EPREL elektroninė etiketė)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 12. pants un I pielikums (EPREL elektroniskais marķējums)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 12 u Anness I (tikketta elettronika EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 12 en bijlage I (elektronisch EPREL-etiket)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 12 i załącznik I (elektroniczna etykieta EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 12.º e anexo I (etiqueta eletrónica EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 12 și anexa I (etichetă electronică EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 a príloha I (elektronický štítok EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 12. člen in Priloga I (elektronska nalepka EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, art. 12 och bilaga I (elektronisk EPREL-etikett)"
+          }
+        ]
+      },
+      "skos:broadMatch": {
+        "@id": "gs1:referencedFile"
+      }
+    },
+    {
+      "@id": "dppk-eprel:eprelProductInformationSheet",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL Product Information Sheet"
+        },
+        {
+          "@language": "bg",
+          "@value": "Информационен лист за продукта в EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Informační list výrobku EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "EPREL-produktdatablad"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Produktdatenblatt"
+        },
+        {
+          "@language": "el",
+          "@value": "Δελτίο πληροφοριών προϊόντος EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Ficha de información del producto EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i toote teabeleht"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-tuoteseloste"
+        },
+        {
+          "@language": "fr",
+          "@value": "Fiche d'information sur le produit EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Bileog Fhaisnéise Táirge EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "Informacijski list proizvoda EPREL"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL termékismertető adatlap"
+        },
+        {
+          "@language": "it",
+          "@value": "Scheda informativa del prodotto EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL gaminio informacijos lapas"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL ražojuma informācijas lapa"
+        },
+        {
+          "@language": "mt",
+          "@value": "Skeda Informattiva dwar il-Prodott EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPREL-productinformatieblad"
+        },
+        {
+          "@language": "pl",
+          "@value": "Karta informacyjna produktu EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Ficha de informação do produto EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Fișă cu informații despre produs EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Informačný list výrobku EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Informacijski list izdelka EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPREL-produktinformationsblad"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Reference to the official EPREL-hosted Product Information Sheet document (for example, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf) prepared in accordance with applicable EU energy or tyre labelling rules."
+        },
+        {
+          "@language": "bg",
+          "@value": "Препратка към официалния документ „Информационен лист за продукта“, хостван в EPREL (например https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), изготвен в съответствие с приложимите правила на ЕС за енергийно етикетиране или етикетиране на гуми."
+        },
+        {
+          "@language": "cs",
+          "@value": "Odkaz na oficiální dokument informačního listu výrobku umístěný v EPREL (například https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), vypracovaný v souladu s platnými pravidly EU pro označování energetickými štítky nebo štítky pneumatik."
+        },
+        {
+          "@language": "da",
+          "@value": "Henvisning til det officielle produktdatablad, der hostes i EPREL (for eksempel https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), udarbejdet i overensstemmelse med gældende EU-regler om energi- eller dækmærkning."
+        },
+        {
+          "@language": "de",
+          "@value": "Verweis auf das offizielle, in EPREL gehostete Produktdatenblatt-Dokument (zum Beispiel https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), das gemäß den geltenden EU-Vorschriften für die Energieverbrauchs- oder Reifenkennzeichnung erstellt wurde."
+        },
+        {
+          "@language": "el",
+          "@value": "Αναφορά στο επίσημο έγγραφο δελτίου πληροφοριών προϊόντος που φιλοξενείται στο EPREL (για παράδειγμα, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), το οποίο καταρτίζεται σύμφωνα με τους ισχύοντες κανόνες της ΕΕ για την ενεργειακή επισήμανση ή την επισήμανση ελαστικών."
+        },
+        {
+          "@language": "es",
+          "@value": "Referencia al documento oficial de la ficha de información del producto alojado en EPREL (por ejemplo, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), elaborado de conformidad con las normas aplicables de la UE sobre etiquetado energético o de neumáticos."
+        },
+        {
+          "@language": "et",
+          "@value": "Viide ametlikule EPREL-is majutatavale toote teabelehe dokumendile (näiteks https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), mis on koostatud vastavalt kohaldatavatele ELi energia- või rehvimärgistuse eeskirjadele."
+        },
+        {
+          "@language": "fi",
+          "@value": "Viittaus viralliseen EPREL-rekisterissä ylläpidettävään tuoteselosteasiakirjaan (esimerkiksi https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), joka on laadittu sovellettavien EU:n energia- tai rengasmerkintäsääntöjen mukaisesti."
+        },
+        {
+          "@language": "fr",
+          "@value": "Référence au document officiel de fiche d'information sur le produit hébergé dans EPREL (par exemple, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), établi conformément aux règles applicables de l'UE en matière d'étiquetage énergétique ou d'étiquetage des pneumatiques."
+        },
+        {
+          "@language": "ga",
+          "@value": "Tagairt don doiciméad oifigiúil Bileog Fhaisnéise Táirge a óstáiltear in EPREL (mar shampla, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), arna ullmhú i gcomhréir le rialacha infheidhme an AE maidir le lipéadú fuinnimh nó bonn."
+        },
+        {
+          "@language": "hr",
+          "@value": "Upućivanje na službeni dokument informacijskog lista proizvoda pohranjen u EPREL-u (na primjer, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), izrađen u skladu s primjenjivim pravilima EU-a o označivanju energetske učinkovitosti ili označivanju guma."
+        },
+        {
+          "@language": "hu",
+          "@value": "Hivatkozás az EPREL-ben tárolt hivatalos termékismertető adatlap dokumentumra (például https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), amely a vonatkozó uniós energia- vagy gumiabroncs-címkézési szabályoknak megfelelően készült."
+        },
+        {
+          "@language": "it",
+          "@value": "Riferimento al documento ufficiale della scheda informativa del prodotto ospitato in EPREL (ad esempio, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), redatto in conformità alle norme applicabili dell'UE in materia di etichettatura energetica o degli pneumatici."
+        },
+        {
+          "@language": "lt",
+          "@value": "Nuoroda į oficialų EPREL registre talpinamą gaminio informacijos lapo dokumentą (pavyzdžiui, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), parengtą pagal taikomas ES energijos vartojimo efektyvumo ar padangų ženklinimo taisykles."
+        },
+        {
+          "@language": "lv",
+          "@value": "Atsauce uz oficiālo EPREL izvietoto ražojuma informācijas lapas dokumentu (piemēram, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), kas sagatavots saskaņā ar piemērojamajiem ES energomarķējuma vai riepu marķējuma noteikumiem."
+        },
+        {
+          "@language": "mt",
+          "@value": "Referenza għad-dokument uffiċjali tal-iskeda informattiva dwar il-prodott ospitat fl-EPREL (pereżempju, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), imħejji skont ir-regoli applikabbli tal-UE dwar it-tikkettar tal-enerġija jew tat-tajers."
+        },
+        {
+          "@language": "nl",
+          "@value": "Verwijzing naar het officiële, in EPREL gehoste document van het productinformatieblad (bijvoorbeeld https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), opgesteld in overeenstemming met de toepasselijke EU-regels voor energie- of bandenetikettering."
+        },
+        {
+          "@language": "pl",
+          "@value": "Odniesienie do oficjalnego dokumentu karty informacyjnej produktu udostępnianego w bazie EPREL (na przykład https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), sporządzonego zgodnie z mającymi zastosowanie unijnymi przepisami dotyczącymi etykietowania energetycznego lub etykietowania opon."
+        },
+        {
+          "@language": "pt",
+          "@value": "Referência ao documento oficial da ficha de informação do produto alojado no EPREL (por exemplo, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), elaborado em conformidade com as regras aplicáveis da UE em matéria de etiquetagem energética ou de pneus."
+        },
+        {
+          "@language": "ro",
+          "@value": "Trimitere la documentul oficial al fișei cu informații despre produs găzduit în EPREL (de exemplu, https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), întocmit în conformitate cu normele aplicabile ale UE privind etichetarea energetică sau etichetarea anvelopelor."
+        },
+        {
+          "@language": "sk",
+          "@value": "Odkaz na oficiálny dokument informačného listu výrobku umiestnený v EPREL (napríklad https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), vypracovaný v súlade s uplatniteľnými pravidlami EÚ pre energetické označovanie alebo označovanie pneumatík."
+        },
+        {
+          "@language": "sl",
+          "@value": "Sklic na uradni dokument informacijskega lista izdelka, ki gostuje v EPREL (na primer https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), pripravljen v skladu z veljavnimi pravili EU o označevanju z energijskimi nalepkami ali nalepkami za pnevmatike."
+        },
+        {
+          "@language": "sv",
+          "@value": "Referens till det officiella dokumentet med produktinformationsbladet som lagras i EPREL (till exempel https://eprel.ec.europa.eu/fiches/{category}/Fiche_{registrationNumber}_EN.pdf), utarbetat i enlighet med tillämpliga EU-regler om energi- eller däckmärkning."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "schema:subjectOf"
+      },
+      "rdfs:domain": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
+      "rdfs:range": {
+        "@id": "dppk:RelatedResource"
+      },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 4, Art. 12, and Annex I, point 1(e) (EPREL product information sheet)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 4, чл. 12 и приложение I, точка 1, буква д) (информационен лист за продукта в EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 4, čl. 12 a příloha I bod 1 písm. e) (informační list výrobku EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 4, art. 12 og bilag I, punkt 1, litra e) (EPREL-produktdatablad)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 4, Art. 12 und Anhang I Nummer 1 Buchstabe e (EPREL-Produktdatenblatt)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 4, άρθρο 12 και παράρτημα I σημείο 1 στοιχείο ε) (δελτίο πληροφοριών προϊόντος EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 4, art. 12 y anexo I, punto 1, letra e) (ficha de información del producto EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, art 4, art 12 ja I lisa punkti 1 alapunkt e (EPREL-i toote teabeleht)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 4 artikla, 12 artikla ja liitteen I 1 kohdan e alakohta (EPREL-tuoteseloste)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 4, art. 12 et annexe I, point 1, point e) (fiche d'information sur le produit EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airt. 4, Airt. 12 agus Iarscríbhinn I, pointe 1(e) (bileog fhaisnéise táirge EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 4., čl. 12. i Prilog I. točka 1. podtočka (e) (informacijski list proizvoda EPREL)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 4. cikk, 12. cikk és I. melléklet 1. pont e) alpont (EPREL termékismertető adatlap)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 4, art. 12 e allegato I, punto 1, lettera e) (scheda informativa del prodotto EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 4 str., 12 str. ir I priedo 1 punkto e papunktis (EPREL gaminio informacijos lapas)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 4. pants, 12. pants un I pielikuma 1. punkta e) apakšpunkts (EPREL ražojuma informācijas lapa)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 4, Art. 12 u Anness I, punt 1(e) (skeda informattiva dwar il-prodott EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 4, art. 12 en bijlage I, punt 1, onder e) (EPREL-productinformatieblad)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 4, art. 12 i załącznik I pkt 1 lit. e) (karta informacyjna produktu EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 4.º, art. 12.º e anexo I, ponto 1, alínea e) (ficha de informação do produto EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 4, art. 12 și anexa I punctul 1 litera (e) (fișă cu informații despre produs EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 4, čl. 12 a príloha I bod 1 písm. e) (informačný list výrobku EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 4. člen, 12. člen in Priloga I, točka 1(e) (informacijski list izdelka EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, artikel 4, artikel 12 och bilaga I punkt 1 e (EPREL-produktinformationsblad)"
+          }
+        ]
+      },
+      "skos:broadMatch": {
+        "@id": "gs1:referencedFile"
+      }
+    },
+    {
+      "@id": "dppk-eprel:eprelSupplierOrTrademark",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL Supplier Name or Trademark"
+        },
+        {
+          "@language": "bg",
+          "@value": "Наименование или търговска марка на доставчика в EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Název dodavatele nebo ochranná známka v EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "EPREL-leverandørnavn eller -varemærke"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Lieferantenname oder -Handelsmarke"
+        },
+        {
+          "@language": "el",
+          "@value": "Επωνυμία ή εμπορικό σήμα προμηθευτή EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Nombre del proveedor o marca comercial en EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i tarnija nimi või kaubamärk"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-tavarantoimittajan nimi tai tavaramerkki"
+        },
+        {
+          "@language": "fr",
+          "@value": "Nom du fournisseur ou marque commerciale EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Ainm nó Trádmharc an tSoláthróra EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "Naziv ili žig dobavljača u EPREL-u"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL szállító neve vagy védjegye"
+        },
+        {
+          "@language": "it",
+          "@value": "Nome del fornitore o marchio EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL tiekėjo pavadinimas arba prekės ženklas"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL piegādātāja nosaukums vai preču zīme"
+        },
+        {
+          "@language": "mt",
+          "@value": "Isem jew Trademark tal-Fornitur fl-EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPREL-leveranciersnaam of -handelsmerk"
+        },
+        {
+          "@language": "pl",
+          "@value": "Nazwa lub znak towarowy dostawcy EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Nome ou marca comercial do fornecedor no EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Numele sau marca comercială a furnizorului în EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Názov dodávateľa alebo ochranná známka v EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Ime ali blagovna znamka dobavitelja v EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPREL-leverantörens namn eller varumärke"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Trade name or trademark of the supplier registered in EPREL and displayed on EU energy or tyre labels and product information sheets."
+        },
+        {
+          "@language": "bg",
+          "@value": "Търговско наименование или търговска марка на доставчика, регистрирани в EPREL и показани на енергийните етикети или етикетите за гуми на ЕС и в информационните листове за продуктите."
+        },
+        {
+          "@language": "cs",
+          "@value": "Obchodní jméno nebo ochranná známka dodavatele registrovaná v EPREL a uvedená na energetických štítcích EU nebo štítcích pneumatik a na informačních listech výrobků."
+        },
+        {
+          "@language": "da",
+          "@value": "Handelsnavn eller varemærke for leverandøren, som er registreret i EPREL og vises på EU-energi- eller dækmærker og produktdatablade."
+        },
+        {
+          "@language": "de",
+          "@value": "Handelsname oder Handelsmarke des Lieferanten, der bzw. die in EPREL registriert ist und auf EU-Energie- oder Reifenlabeln sowie Produktdatenblättern angegeben wird."
+        },
+        {
+          "@language": "el",
+          "@value": "Εμπορική επωνυμία ή εμπορικό σήμα του προμηθευτή που έχει καταχωριστεί στο EPREL και αναγράφεται στις ετικέτες ενέργειας ή ελαστικών της ΕΕ και στα δελτία πληροφοριών προϊόντος."
+        },
+        {
+          "@language": "es",
+          "@value": "Nombre comercial o marca comercial del proveedor registrado en EPREL y mostrado en las etiquetas de energía o de neumáticos de la UE y en las fichas de información del producto."
+        },
+        {
+          "@language": "et",
+          "@value": "Tarnija kaubanimi või kaubamärk, mis on registreeritud EPREL-is ja kuvatud ELi energia- või rehvimärgistel ning toote teabelehtedel."
+        },
+        {
+          "@language": "fi",
+          "@value": "Tavarantoimittajan kauppanimi tai tavaramerkki, joka on rekisteröity EPREL-rekisteriin ja esitetty EU:n energia- tai rengasmerkeissä ja tuoteselosteissa."
+        },
+        {
+          "@language": "fr",
+          "@value": "Nom commercial ou marque commerciale du fournisseur enregistré dans EPREL et affiché sur les étiquettes d'énergie ou de pneumatiques de l'UE et sur les fiches d'information sur les produits."
+        },
+        {
+          "@language": "ga",
+          "@value": "Trádainm nó trádmharc an tsoláthróra atá cláraithe in EPREL agus a thaispeántar ar lipéid fuinnimh nó bonn de chuid an AE agus ar bhileoga faisnéise táirgí."
+        },
+        {
+          "@language": "hr",
+          "@value": "Trgovački naziv ili žig dobavljača registriran u EPREL-u i prikazan na energetskim oznakama ili oznakama guma EU-a te informacijskim listovima proizvoda."
+        },
+        {
+          "@language": "hu",
+          "@value": "A szállító EPREL-ben regisztrált, az uniós energia- vagy gumiabroncs-címkéken és termékismertető adatlapokon feltüntetett kereskedelmi neve vagy védjegye."
+        },
+        {
+          "@language": "it",
+          "@value": "Nome commerciale o marchio del fornitore registrato in EPREL e riportato sulle etichette energetiche o degli pneumatici dell'UE e sulle schede informative dei prodotti."
+        },
+        {
+          "@language": "lt",
+          "@value": "Tiekėjo prekybinis pavadinimas arba prekės ženklas, užregistruotas EPREL registre ir nurodomas ES energijos vartojimo efektyvumo ar padangų etiketėse bei gaminių informacijos lapuose."
+        },
+        {
+          "@language": "lv",
+          "@value": "Piegādātāja tirdzniecības nosaukums vai preču zīme, kas reģistrēta EPREL un norādīta uz ES energomarķējumiem vai riepu marķējumiem un ražojumu informācijas lapās."
+        },
+        {
+          "@language": "mt",
+          "@value": "L-isem kummerċjali jew it-trademark tal-fornitur reġistrat fl-EPREL u muri fuq it-tikketti tal-enerġija jew tat-tajers tal-UE u fuq l-iskedi informattivi dwar il-prodotti."
+        },
+        {
+          "@language": "nl",
+          "@value": "Handelsnaam of handelsmerk van de leverancier, geregistreerd in EPREL en weergegeven op EU-energie- of bandenetiketten en productinformatiebladen."
+        },
+        {
+          "@language": "pl",
+          "@value": "Nazwa handlowa lub znak towarowy dostawcy zarejestrowane w bazie EPREL i umieszczane na unijnych etykietach energetycznych lub etykietach opon oraz w kartach informacyjnych produktów."
+        },
+        {
+          "@language": "pt",
+          "@value": "Denominação comercial ou marca comercial do fornecedor registada no EPREL e apresentada nas etiquetas de energia ou de pneus da UE e nas fichas de informação do produto."
+        },
+        {
+          "@language": "ro",
+          "@value": "Denumirea comercială sau marca comercială a furnizorului înregistrată în EPREL și afișată pe etichetele energetice sau pentru anvelope ale UE și pe fișele cu informații despre produse."
+        },
+        {
+          "@language": "sk",
+          "@value": "Obchodné meno alebo ochranná známka dodávateľa registrovaná v EPREL a uvedená na energetických štítkoch EÚ alebo štítkoch pneumatík a na informačných listoch výrobkov."
+        },
+        {
+          "@language": "sl",
+          "@value": "Trgovsko ime ali blagovna znamka dobavitelja, registrirana v EPREL ter prikazana na energijskih nalepkah EU ali nalepkah za pnevmatike in na informacijskih listih izdelkov."
+        },
+        {
+          "@language": "sv",
+          "@value": "Leverantörens handelsnamn eller varumärke som registrerats i EPREL och visas på EU:s energi- eller däcketiketter samt produktinformationsblad."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "schema:domainIncludes": [
+        {
+          "@id": "dppk-eprel:EprelRegistration"
+        },
+        {
+          "@id": "dppk:Product"
+        }
+      ],
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 12 and Annex I (EPREL public parameters)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 12 и приложение I (публични параметри в EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 12 a příloha I (veřejné parametry EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 12 og bilag I (offentlige parametre i EPREL)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 12 und Anhang I (öffentliche EPREL-Parameter)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 12 και παράρτημα I (δημόσιες παράμετροι EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 12 y anexo I (parámetros públicos de EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, artikkel 12 ja I lisa (EPREL-i avalikud parameetrid)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 12 artikla ja liite I (EPREL:n julkiset parametrit)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 12 et annexe I (paramètres publics d'EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airteagal 12 agus Iarscríbhinn I (paraiméadair phoiblí EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 12. i Prilog I. (javni parametri EPREL-a)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 12. cikk és I. melléklet (nyilvános EPREL-paraméterek)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 12 e allegato I (parametri pubblici di EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 12 str. ir I priedas (EPREL viešieji parametrai)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 12. pants un I pielikums (EPREL publiskie parametri)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 12 u Anness I (parametri pubbliċi tal-EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 12 en bijlage I (openbare EPREL-parameters)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 12 i załącznik I (publiczne parametry EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 12.º e anexo I (parâmetros públicos do EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 12 și anexa I (parametri publici din EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 12 a príloha I (verejné parametre EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 12. člen in Priloga I (javni parametri EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, art. 12 och bilaga I (offentliga parametrar i EPREL)"
+          }
+        ]
+      },
+      "skos:closeMatch": [
+        {
+          "@id": "dppk:brand"
+        },
+        {
+          "@id": "schema:brand"
+        },
+        {
+          "@id": "gs1:brandName"
+        },
+        {
+          "@id": "unece:brandName"
+        }
+      ]
+    },
+    {
+      "@id": "dppk-eprel:eprelOnMarketStartDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL On-Market Start Date"
+        },
+        {
+          "@language": "bg",
+          "@value": "Начална дата на предлагане на пазара в EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Počáteční datum dostupnosti na trhu v EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "EPREL-startdato for markedsføring"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Startdatum der Marktverfügbarkeit"
+        },
+        {
+          "@language": "el",
+          "@value": "Ημερομηνία έναρξης διάθεσης στην αγορά EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Fecha de inicio de comercialización en EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i turuloleku alguskuupäev"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-markkinoillaolon alkamispäivä"
+        },
+        {
+          "@language": "fr",
+          "@value": "Date de début de présence sur le marché EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Dáta Tosaigh ar an Margadh EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "Datum početka prisutnosti na tržištu u EPREL-u"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL piaci jelenlét kezdő dátuma"
+        },
+        {
+          "@language": "it",
+          "@value": "Data di inizio presenza sul mercato EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL buvimo rinkoje pradžios data"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL atrašanās tirgū sākuma datums"
+        },
+        {
+          "@language": "mt",
+          "@value": "Data tal-Bidu tal-Preżenza fis-Suq fl-EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPREL-begindatum van marktbeschikbaarheid"
+        },
+        {
+          "@language": "pl",
+          "@value": "Data rozpoczęcia obecności na rynku EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Data de início de presença no mercado no EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Dată de începere a prezenței pe piață în EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Začiatočný dátum dostupnosti na trhu v EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Začetni datum prisotnosti na trgu v EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPREL-startdatum för närvaro på marknaden"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Date on which units of the product model were first placed on the Union market as registered in EPREL, encoded as an ISO 8601 calendar date (YYYY-MM-DD)."
+        },
+        {
+          "@language": "bg",
+          "@value": "Дата, на която единици от модела на продукта са пуснати за първи път на пазара на Съюза, както е регистрирана в EPREL, кодирана като календарна дата по ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Datum, kdy byly kusy modelu výrobku poprvé uvedeny na trh Unie, jak je registrováno v EPREL, zakódované jako kalendářní datum podle ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "da",
+          "@value": "Dato, hvor enheder af produktmodellen første gang blev bragt i omsætning på Unionens marked som registreret i EPREL, kodet som en kalenderdato efter ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "de",
+          "@value": "Datum, an dem Einheiten des Produktmodells gemäß der Registrierung in EPREL erstmals auf dem Unionsmarkt in Verkehr gebracht wurden, codiert als Kalenderdatum nach ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "el",
+          "@value": "Ημερομηνία κατά την οποία μονάδες του μοντέλου προϊόντος διατέθηκαν για πρώτη φορά στην αγορά της Ένωσης, όπως έχει καταχωριστεί στο EPREL, κωδικοποιημένη ως ημερολογιακή ημερομηνία ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "es",
+          "@value": "Fecha en la que se introdujeron por primera vez unidades del modelo de producto en el mercado de la Unión, según lo registrado en EPREL, codificada como fecha de calendario ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "et",
+          "@value": "Kuupäev, mil tootemudeli ühikud lasti EPREL-is registreeritud andmete kohaselt esimest korda liidu turule, kodeerituna ISO 8601 kalendrikuupäevana (YYYY-MM-DD)."
+        },
+        {
+          "@language": "fi",
+          "@value": "Päivämäärä, jona tuotemallin yksiköt saatettiin ensimmäisen kerran unionin markkinoille EPREL-rekisteriin merkityn mukaisesti, koodattuna ISO 8601 -kalenteripäivämääränä (YYYY-MM-DD)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Date à laquelle des unités du modèle de produit ont été mises pour la première fois sur le marché de l'Union, telle qu'enregistrée dans EPREL, encodée au format de date calendaire ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "ga",
+          "@value": "An dáta a cuireadh aonaid den tsamhail táirge ar mhargadh an Aontais den chéad uair mar atá cláraithe in EPREL, arna ionchódú mar dháta féilire ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "hr",
+          "@value": "Datum kada su jedinice modela proizvoda prvi put stavljene na tržište Unije kako je registrirano u EPREL-u, kodiran kao kalendarski datum prema ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az a dátum, amelyen az EPREL-ben regisztráltak szerint a termékmodell egységeit először hozták forgalomba az uniós piacon, ISO 8601 naptári dátumként (YYYY-MM-DD) kódolva."
+        },
+        {
+          "@language": "it",
+          "@value": "Data in cui le unità del modello di prodotto sono state immesse per la prima volta sul mercato dell'Unione come registrato in EPREL, codificata come data di calendario ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "lt",
+          "@value": "Data, kurią gaminio modelio vienetai pirmą kartą pateikti Sąjungos rinkai, kaip užregistruota EPREL registre, užkoduota kaip ISO 8601 kalendorinė data (YYYY-MM-DD)."
+        },
+        {
+          "@language": "lv",
+          "@value": "Datums, kurā ražojuma modeļa vienības pirmo reizi tika laistas Savienības tirgū, kā reģistrēts EPREL, kodēts kā ISO 8601 kalendārais datums (YYYY-MM-DD)."
+        },
+        {
+          "@language": "mt",
+          "@value": "Id-data li fiha unitajiet tal-mudell tal-prodott tqiegħdu għall-ewwel darba fis-suq tal-Unjoni kif irreġistrat fl-EPREL, ikkodifikata bħala data tal-kalendarju ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "nl",
+          "@value": "Datum waarop eenheden van het productmodel voor het eerst in de handel zijn gebracht op de markt van de Unie, zoals geregistreerd in EPREL, gecodeerd als een ISO 8601-kalenderdatum (YYYY-MM-DD)."
+        },
+        {
+          "@language": "pl",
+          "@value": "Data, z którą egzemplarze modelu produktu zostały po raz pierwszy wprowadzone do obrotu na rynku Unii, zgodnie z rejestracją w bazie EPREL, zakodowana jako data kalendarzowa ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "pt",
+          "@value": "Data em que unidades do modelo de produto foram colocadas pela primeira vez no mercado da União, conforme registado no EPREL, codificada como uma data de calendário ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "ro",
+          "@value": "Data la care unitățile modelului de produs au fost introduse pentru prima dată pe piața Uniunii, astfel cum este înregistrată în EPREL, codificată ca dată calendaristică ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "sk",
+          "@value": "Dátum, kedy boli kusy modelu výrobku prvýkrát uvedené na trh Únie, ako je registrované v EPREL, zakódovaný ako kalendárny dátum podľa ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "sl",
+          "@value": "Datum, ko so bile enote modela izdelka prvič dane na trg Unije, kot je registrirano v EPREL, kodiran kot koledarski datum po ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "sv",
+          "@value": "Datum då enheter av produktmodellen först släpptes ut på unionsmarknaden enligt registreringen i EPREL, kodat som ett kalenderdatum enligt ISO 8601 (YYYY-MM-DD)."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "schema:domainIncludes": [
+        {
+          "@id": "dppk-eprel:EprelRegistration"
+        },
+        {
+          "@id": "dppk:Product"
+        }
+      ],
+      "rdfs:range": {
+        "@id": "xsd:date"
+      },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 4(1) and Art. 12 (EPREL public parameters)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 4, параграф 1 и чл. 12 (публични параметри в EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 4 odst. 1 a čl. 12 (veřejné parametry EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 4, stk. 1, og art. 12 (offentlige parametre i EPREL)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 4 Abs. 1 und Art. 12 (öffentliche EPREL-Parameter)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 4 παρ. 1 και άρθρο 12 (δημόσιες παράμετροι EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 4, apartado 1, y art. 12 (parámetros públicos de EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, artikli 4 lõige 1 ja artikkel 12 (EPREL-i avalikud parameetrid)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 4 artiklan 1 kohta ja 12 artikla (EPREL:n julkiset parametrit)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 4, paragraphe 1, et art. 12 (paramètres publics d'EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airteagal 4(1) agus Airteagal 12 (paraiméadair phoiblí EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 4. st. 1. i čl. 12. (javni parametri EPREL-a)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 4. cikk (1) bekezdés és 12. cikk (nyilvános EPREL-paraméterek)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 4, paragrafo 1, e art. 12 (parametri pubblici di EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 4 str. 1 d. ir 12 str. (EPREL viešieji parametrai)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 4. panta 1. punkts un 12. pants (EPREL publiskie parametri)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 4(1) u Art. 12 (parametri pubbliċi tal-EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 4, lid 1, en art. 12 (openbare EPREL-parameters)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 4 ust. 1 i art. 12 (publiczne parametry EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 4.º, n.º 1, e art. 12.º (parâmetros públicos do EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 4 alin. (1) și art. 12 (parametri publici din EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 4 ods. 1 a čl. 12 (verejné parametre EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 1. odstavek 4. člena in 12. člen (javni parametri EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, art. 4.1 och art. 12 (offentliga parametrar i EPREL)"
+          }
+        ]
+      },
+      "skos:relatedMatch": {
+        "@id": "schema:releaseDate"
+      }
+    },
+    {
+      "@id": "dppk-eprel:eprelOnMarketEndDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPREL On-Market End Date"
+        },
+        {
+          "@language": "bg",
+          "@value": "Крайна дата на предлагане на пазара в EPREL"
+        },
+        {
+          "@language": "cs",
+          "@value": "Koncové datum dostupnosti na trhu v EPREL"
+        },
+        {
+          "@language": "da",
+          "@value": "EPREL-slutdato for markedsføring"
+        },
+        {
+          "@language": "de",
+          "@value": "EPREL-Enddatum der Marktverfügbarkeit"
+        },
+        {
+          "@language": "el",
+          "@value": "Ημερομηνία λήξης διάθεσης στην αγορά EPREL"
+        },
+        {
+          "@language": "es",
+          "@value": "Fecha de fin de comercialización en EPREL"
+        },
+        {
+          "@language": "et",
+          "@value": "EPREL-i turuloleku lõppkuupäev"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPREL-markkinoillaolon päättymispäivä"
+        },
+        {
+          "@language": "fr",
+          "@value": "Date de fin de présence sur le marché EPREL"
+        },
+        {
+          "@language": "ga",
+          "@value": "Dáta Deiridh ar an Margadh EPREL"
+        },
+        {
+          "@language": "hr",
+          "@value": "Datum završetka prisutnosti na tržištu u EPREL-u"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPREL piaci jelenlét záró dátuma"
+        },
+        {
+          "@language": "it",
+          "@value": "Data di fine presenza sul mercato EPREL"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPREL buvimo rinkoje pabaigos data"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPREL atrašanās tirgū beigu datums"
+        },
+        {
+          "@language": "mt",
+          "@value": "Data tat-Tmiem tal-Preżenza fis-Suq fl-EPREL"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPREL-einddatum van marktbeschikbaarheid"
+        },
+        {
+          "@language": "pl",
+          "@value": "Data zakończenia obecności na rynku EPREL"
+        },
+        {
+          "@language": "pt",
+          "@value": "Data de fim de presença no mercado no EPREL"
+        },
+        {
+          "@language": "ro",
+          "@value": "Dată de încetare a prezenței pe piață în EPREL"
+        },
+        {
+          "@language": "sk",
+          "@value": "Koncový dátum dostupnosti na trhu v EPREL"
+        },
+        {
+          "@language": "sl",
+          "@value": "Končni datum prisotnosti na trgu v EPREL"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPREL-slutdatum för närvaro på marknaden"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Date on which placing units of the product model on the Union market ceased as registered in EPREL, encoded as an ISO 8601 calendar date (YYYY-MM-DD)."
+        },
+        {
+          "@language": "bg",
+          "@value": "Дата, на която е преустановено пускането на единици от модела на продукта на пазара на Съюза, както е регистрирана в EPREL, кодирана като календарна дата по ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Datum, kdy bylo ukončeno uvádění kusů modelu výrobku na trh Unie, jak je registrováno v EPREL, zakódované jako kalendářní datum podle ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "da",
+          "@value": "Dato, hvor enheder af produktmodellen ophørte med at blive bragt i omsætning på Unionens marked som registreret i EPREL, kodet som en kalenderdato efter ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "de",
+          "@value": "Datum, an dem das Inverkehrbringen von Einheiten des Produktmodells auf dem Unionsmarkt gemäß der Registrierung in EPREL eingestellt wurde, codiert als Kalenderdatum nach ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "el",
+          "@value": "Ημερομηνία κατά την οποία έπαυσε η διάθεση μονάδων του μοντέλου προϊόντος στην αγορά της Ένωσης, όπως έχει καταχωριστεί στο EPREL, κωδικοποιημένη ως ημερολογιακή ημερομηνία ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "es",
+          "@value": "Fecha en la que cesó la introducción de unidades del modelo de producto en el mercado de la Unión, según lo registrado en EPREL, codificada como fecha de calendario ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "et",
+          "@value": "Kuupäev, mil EPREL-is registreeritud andmete kohaselt lõpetati tootemudeli ühikute liidu turule laskmine, kodeerituna ISO 8601 kalendrikuupäevana (YYYY-MM-DD)."
+        },
+        {
+          "@language": "fi",
+          "@value": "Päivämäärä, jona tuotemallin yksiköiden saattaminen unionin markkinoille päättyi EPREL-rekisteriin merkityn mukaisesti, koodattuna ISO 8601 -kalenteripäivämääränä (YYYY-MM-DD)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Date à laquelle la mise sur le marché de l'Union d'unités du modèle de produit a cessé, telle qu'enregistrée dans EPREL, encodée au format de date calendaire ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "ga",
+          "@value": "An dáta a scoireadh d'aonaid den tsamhail táirge a chur ar mhargadh an Aontais mar atá cláraithe in EPREL, arna ionchódú mar dháta féilire ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "hr",
+          "@value": "Datum kada je prestalo stavljanje jedinica modela proizvoda na tržište Unije kako je registrirano u EPREL-u, kodiran kao kalendarski datum prema ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az a dátum, amelyen az EPREL-ben regisztráltak szerint megszűnt a termékmodell egységeinek forgalomba hozatala az uniós piacon, ISO 8601 naptári dátumként (YYYY-MM-DD) kódolva."
+        },
+        {
+          "@language": "it",
+          "@value": "Data in cui è cessata l'immissione sul mercato dell'Unione di unità del modello di prodotto come registrato in EPREL, codificata come data di calendario ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "lt",
+          "@value": "Data, kurią nustota pateikti gaminio modelio vienetus Sąjungos rinkai, kaip užregistruota EPREL registre, užkoduota kaip ISO 8601 kalendorinė data (YYYY-MM-DD)."
+        },
+        {
+          "@language": "lv",
+          "@value": "Datums, kurā tika pārtraukta ražojuma modeļa vienību laišana Savienības tirgū, kā reģistrēts EPREL, kodēts kā ISO 8601 kalendārais datums (YYYY-MM-DD)."
+        },
+        {
+          "@language": "mt",
+          "@value": "Id-data li fiha waqaf it-tqegħid fis-suq tal-Unjoni ta' unitajiet tal-mudell tal-prodott kif irreġistrat fl-EPREL, ikkodifikata bħala data tal-kalendarju ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "nl",
+          "@value": "Datum waarop het in de handel brengen van eenheden van het productmodel op de markt van de Unie is stopgezet, zoals geregistreerd in EPREL, gecodeerd als een ISO 8601-kalenderdatum (YYYY-MM-DD)."
+        },
+        {
+          "@language": "pl",
+          "@value": "Data, z którą zaprzestano wprowadzania egzemplarzy modelu produktu do obrotu na rynku Unii, zgodnie z rejestracją w bazie EPREL, zakodowana jako data kalendarzowa ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "pt",
+          "@value": "Data em que cessou a colocação de unidades do modelo de produto no mercado da União, conforme registado no EPREL, codificada como uma data de calendário ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "ro",
+          "@value": "Data la care a încetat introducerea pe piața Uniunii a unităților modelului de produs, astfel cum este înregistrată în EPREL, codificată ca dată calendaristică ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "sk",
+          "@value": "Dátum, kedy bolo ukončené uvádzanie kusov modelu výrobku na trh Únie, ako je registrované v EPREL, zakódovaný ako kalendárny dátum podľa ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "sl",
+          "@value": "Datum, ko je prenehalo dajanje enot modela izdelka na trg Unije, kot je registrirano v EPREL, kodiran kot koledarski datum po ISO 8601 (YYYY-MM-DD)."
+        },
+        {
+          "@language": "sv",
+          "@value": "Datum då utsläppandet av enheter av produktmodellen på unionsmarknaden upphörde enligt registreringen i EPREL, kodat som ett kalenderdatum enligt ISO 8601 (YYYY-MM-DD)."
+        }
+      ],
+      "dppk:visibility": {
+        "@id": "dppk:Public"
+      },
+      "schema:domainIncludes": [
+        {
+          "@id": "dppk-eprel:EprelRegistration"
+        },
+        {
+          "@id": "dppk:Product"
+        }
+      ],
+      "rdfs:range": {
+        "@id": "xsd:date"
+      },
+      "dppk:governedBy": "ISO 8601",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2017/1369, Art. 4(4) and Art. 12 (EPREL public parameters)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2017/1369, чл. 4, параграф 4 и чл. 12 (публични параметри в EPREL)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2017/1369, čl. 4 odst. 4 a čl. 12 (veřejné parametry EPREL)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2017/1369, art. 4, stk. 4, og art. 12 (offentlige parametre i EPREL)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2017/1369, Art. 4 Abs. 4 und Art. 12 (öffentliche EPREL-Parameter)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2017/1369, άρθρο 4 παρ. 4 και άρθρο 12 (δημόσιες παράμετροι EPREL)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2017/1369, art. 4, apartado 4, y art. 12 (parámetros públicos de EPREL)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2017/1369, artikli 4 lõige 4 ja artikkel 12 (EPREL-i avalikud parameetrid)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2017/1369, 4 artiklan 4 kohta ja 12 artikla (EPREL:n julkiset parametrit)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2017/1369, art. 4, paragraphe 4, et art. 12 (paramètres publics d'EPREL)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2017/1369, Airteagal 4(4) agus Airteagal 12 (paraiméadair phoiblí EPREL)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2017/1369, čl. 4. st. 4. i čl. 12. (javni parametri EPREL-a)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2017/1369 rendelet, 4. cikk (4) bekezdés és 12. cikk (nyilvános EPREL-paraméterek)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2017/1369, art. 4, paragrafo 4, e art. 12 (parametri pubblici di EPREL)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2017/1369, 4 str. 4 d. ir 12 str. (EPREL viešieji parametrai)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2017/1369, 4. panta 4. punkts un 12. pants (EPREL publiskie parametri)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2017/1369, Art. 4(4) u Art. 12 (parametri pubbliċi tal-EPREL)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2017/1369, art. 4, lid 4, en art. 12 (openbare EPREL-parameters)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2017/1369, art. 4 ust. 4 i art. 12 (publiczne parametry EPREL)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2017/1369, art. 4.º, n.º 4, e art. 12.º (parâmetros públicos do EPREL)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2017/1369, art. 4 alin. (4) și art. 12 (parametri publici din EPREL)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2017/1369, čl. 4 ods. 4 a čl. 12 (verejné parametre EPREL)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2017/1369, 4. odstavek 4. člena in 12. člen (javni parametri EPREL)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2017/1369, art. 4.4 och art. 12 (offentliga parametrar i EPREL)"
+          }
+        ]
+      },
+      "skos:relatedMatch": {
+        "@id": "schema:availabilityEnds"
+      }
+    }
+  ]
+}

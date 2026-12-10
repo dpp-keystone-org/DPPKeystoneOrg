@@ -1,0 +1,52 @@
+{
+  "@context": {
+    "dppk-signature": "https://dpp-keystone.org/spec/v3/terms/signature#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "CryptographicProof": "dppk-signature:CryptographicProof",
+    "signatory": "dppk-signature:signatory",
+    "signatoryPosition": "dppk-signature:signatoryPosition",
+    "placeOfSignature": "dppk-signature:placeOfSignature",
+    "dateOfSignature": {
+      "@id": "dppk-signature:dateOfSignature",
+      "@type": "xsd:date"
+    },
+    "proof": {
+      "@id": "dppk-signature:cryptographicProof",
+      "@context": {
+        "id": "@id",
+        "type": "dppk-signature:signatureType",
+        "cryptosuite": "dppk-signature:cryptosuite",
+        "created": {
+          "@id": "dppk-signature:signatureCreated",
+          "@type": "xsd:dateTime"
+        },
+        "expires": {
+          "@id": "dppk-signature:signatureExpires",
+          "@type": "xsd:dateTime"
+        },
+        "verificationMethod": {
+          "@id": "dppk-signature:signatureKeyId",
+          "@type": "@id"
+        },
+        "proofPurpose": {
+          "@id": "dppk-signature:proofPurpose",
+          "@type": "@vocab"
+        },
+        "assertionMethod": "dppk-signature:assertionMethod",
+        "authentication": "dppk-signature:authentication",
+        "keyAgreement": "dppk-signature:keyAgreement",
+        "capabilityInvocation": "dppk-signature:capabilityInvocation",
+        "capabilityDelegation": "dppk-signature:capabilityDelegation",
+        "proofValue": "dppk-signature:signatureValue",
+        "domain": "dppk-signature:signatureDomain",
+        "challenge": "dppk-signature:signatureChallenge",
+        "nonce": "dppk-signature:signatureNonce",
+        "previousProof": {
+          "@id": "dppk-signature:previousProof",
+          "@type": "@id"
+        }
+      }
+    }
+  },
+  "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/contexts/v3/dpp-signature"
+}

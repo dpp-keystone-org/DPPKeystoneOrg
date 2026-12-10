@@ -1,0 +1,270 @@
+{
+  "@context": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/contexts/v3/dpp-tyre.context.jsonld",
+  "@type": [
+    "DigitalProductPassport",
+    "Tyre"
+  ],
+  "digitalProductPassportId": "urn:uuid:a4b9c2d1-6e3f-48a2-9c51-7f1e2d3c4b5a",
+  "uniqueProductIdentifier": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/examples/html/tyre-dpp-v1.html",
+  "granularity": "Item",
+  "dppSchemaVersion": "v3.0",
+  "dppStatus": "Active",
+  "lastUpdate": "2026-04-18T09:15:00Z",
+  "economicOperatorId": "urn:gln:4012345000018",
+  "facilityId": "urn:gln:4012345000094",
+  "hsCode": "4011.10.00",
+  "contentSpecificationIds": [
+    "urn:dpp-keystone:v3:sector:tyre"
+  ],
+  "productName": "Keystone AllSeason Passenger Tyre 205/55 R17 95V XL",
+  "description": "Fictional all-season passenger car radial tyre with severe snow (3PMSF) certification and self-sealing inner liner.",
+  "brand": "Keystone",
+  "gtin": "04012345001714",
+  "batchNumber": "KS-2026-W10-042",
+  "serialNumber": "KS-2055517-2610-00084192",
+  "countryOfOrigin": "DE",
+  "netWeight": 9.4,
+  "manufacturingDate": "2026-03-10",
+  "image": [
+    {
+      "resourceTitle": "Keystone AllSeason Passenger Tyre 205/55 R17",
+      "url": "/spec/examples/images/tyre.jpg",
+      "contentType": "image/jpeg"
+    }
+  ],
+  "manufacturer": {
+    "organizationName": "Keystone Tyre Manufacturing GmbH",
+    "tradingName": "Keystone",
+    "gln": "4012345000018",
+    "eori": "DE9876543210001",
+    "address": {
+      "streetAddress": "Example Ring 42",
+      "postalCode": "30165",
+      "addressLocality": "Hannover",
+      "addressCountry": "DE"
+    },
+    "email": "compliance@example.com",
+    "telephone": "+49-511-555-0100",
+    "website": "https://example.com/keystone-tyres"
+  },
+  "economicOperator": {
+    "organizationName": "Keystone Tyre Manufacturing GmbH",
+    "gln": "4012345000018",
+    "address": {
+      "streetAddress": "Example Ring 42",
+      "postalCode": "30165",
+      "addressLocality": "Hannover",
+      "addressCountry": "DE"
+    },
+    "email": "dpp@example.com",
+    "website": "https://example.com/keystone-tyres"
+  },
+  "customerCareService": {
+    "organizationName": "Keystone Technical Customer Support",
+    "email": "support@example.com",
+    "telephone": "+49-511-555-0199",
+    "website": "https://example.com/keystone-tyres/support"
+  },
+  "eprelSupplierOrTrademark": "Keystone",
+  "eprelRegistration": {
+    "registrationNumber": "9001234",
+    "productUrl": "https://example.com/eprel/qr/9001234",
+    "labelIcon": {
+      "resourceTitle": "EPREL Fuel Efficiency Rating Icon (Class B)",
+      "url": "https://example.com/eprel/assets/images/label/thumbnails/tyres/B.svg",
+      "contentType": "image/svg+xml"
+    },
+    "label": {
+      "resourceTitle": "EU Tyre Label (Reg. (EU) 2020/740)",
+      "url": "https://example.com/eprel/labels/tyres/Label_9001234.svg",
+      "contentType": "image/svg+xml"
+    },
+    "productInformationSheet": {
+      "resourceTitle": "EPREL Product Information Sheet (EN)",
+      "url": "https://example.com/eprel/fiches/tyres/Fiche_9001234_EN.pdf",
+      "contentType": "application/pdf",
+      "language": "en"
+    },
+    "onMarketStartDate": "2026-02-01"
+  },
+  "tyreTypeIdentifier": "KS-C1-2055517-95V",
+  "tyreClass": "C1",
+  "tyreSizeDesignation": "205/55 R17",
+  "tyreSectionWidth": 205,
+  "tyreAspectRatio": 55,
+  "tyreRimDiameter": 17,
+  "tyreLoadCapacityIndexSingle": 95,
+  "tyreSpeedCategorySymbol": "V",
+  "tyreLoadCapacityIndicator": "XL",
+  "tyreFuelEfficiencyClass": "B",
+  "tyreWetGripClass": "A",
+  "tyreExternalRollingNoiseClass": "B",
+  "tyreDeclaredExternalRollingNoise": 70,
+  "severeSnowTyre": true,
+  "iceGripTyre": false,
+  "mudSnowTyre": true,
+  "tyreProductionStartDate": "2026-01-15",
+  "tyreOriginalEquipmentMarking": "OE-K1",
+  "tyreUnrestrictedMobility": "SelfSealing",
+  "tyreIntendedMissions": [
+    "Regional",
+    "Winter"
+  ],
+  "declarationOfConformity": {
+    "resourceTitle": "EU Declaration of Conformity - KS-C1-2055517-95V",
+    "url": "https://example.com/keystone-tyres/docs/doc-ks-c1-2055517.pdf",
+    "contentType": "application/pdf",
+    "language": "en"
+  },
+  "instructionsForUse": {
+    "resourceTitle": "Passenger Tyre Mounting, Inflation, and Care Guide",
+    "url": "https://example.com/keystone-tyres/docs/user-guide-c1.pdf",
+    "contentType": "application/pdf",
+    "language": "en"
+  },
+  "safeUseInstructions": {
+    "resourceTitle": "Tyre Safe Use and Storage Instructions",
+    "url": "https://example.com/keystone-tyres/docs/safe-use-c1.pdf",
+    "contentType": "application/pdf",
+    "language": "en"
+  },
+  "documents": [
+    {
+      "resourceTitle": "UNECE Regulation No 117 Type-Approval Summary",
+      "url": "https://example.com/keystone-tyres/docs/unr117-summary-9001234.pdf",
+      "contentType": "application/pdf",
+      "language": "en"
+    }
+  ],
+  "epd": {
+    "resourceTitle": "Verified Product EPD - Keystone AllSeason Passenger Tyre C1",
+    "url": "https://example.com/keystone-tyres/docs/epd-ks-c1-2055517.pdf",
+    "contentType": "application/pdf",
+    "language": "en"
+  },
+  "euro7AbrasionClass": "A",
+  "euro7AbrasionIndex": 0.88,
+  "tyreRetreadable": false,
+  "tyreReinforcementTextileClass": "Polyester",
+  "tyreNaturalRubberPresent": true,
+  "tyreBromobutylRubberPresent": true,
+  "tyreChlorobutylRubberAbove5Percent": false,
+  "tyreCadmiumLeadInZincOxide": false,
+  "tyreSilicaContent": 24.5,
+  "tyreMaterialContents": [
+    {
+      "@type": "TyreMaterialContentDeclaration",
+      "materialCategory": "Carbon black",
+      "recycledShare": 18,
+      "preConsumerShare": 3,
+      "postConsumerShare": 15,
+      "bioBasedShare": 0,
+      "allocationMethodology": "Mass balance (ISCC PLUS)",
+      "certification": {
+        "name": "ISCC PLUS Circular Carbon Black Certificate",
+        "identifier": "ISCC-PLUS-CERT-DE-2026-00419",
+        "url": "https://example.com/certs/iscc/2026-00419",
+        "certificationBodyName": "Keystone Example Certification Body GmbH",
+        "certificationBodyId": "CB-EU-9901",
+        "certificationBodyRole": "NotifiedBodyRole",
+        "certificationStartDate": "2026-01-01",
+        "certificationEndDate": "2027-01-01",
+        "document": {
+          "resourceTitle": "ISCC PLUS Mass Balance Certificate PDF",
+          "url": "https://example.com/certs/iscc/2026-00419.pdf",
+          "contentType": "application/pdf",
+          "language": "en"
+        }
+      }
+    },
+    {
+      "@type": "TyreMaterialContentDeclaration",
+      "materialCategory": "Elastomer compound",
+      "recycledShare": 6.5,
+      "preConsumerShare": 1.5,
+      "postConsumerShare": 5,
+      "bioBasedShare": 12,
+      "allocationMethodology": "Physical segregation"
+    }
+  ],
+  "substancesOfConcern": [
+    {
+      "name": "6PPD",
+      "alternateNames": [
+        "N-(1,3-dimethylbutyl)-N'-phenyl-p-phenylenediamine"
+      ],
+      "casNumber": "793-24-8",
+      "ecNumber": "212-344-0",
+      "iupacName": "N-(4-methylpentan-2-yl)-N'-phenylbenzene-1,4-diamine",
+      "locationInProduct": "Tread and sidewall rubber compound",
+      "category": "Other",
+      "concentration": 1.2,
+      "concentrationMax": 1.5,
+      "concentrationUnit": "% w/w",
+      "concentrationRange": "1.0-1.5% w/w",
+      "safeUseInstructions": {
+        "resourceTitle": "Safe Handling Guidance for Tyre Antidegradants",
+        "url": "https://example.com/keystone-tyres/docs/soc-6ppd-safe-use.pdf",
+        "contentType": "application/pdf",
+        "language": "en"
+      }
+    },
+    {
+      "name": "Zinc oxide",
+      "alternateNames": [
+        "C.I. Pigment White 4"
+      ],
+      "casNumber": "1314-13-2",
+      "ecNumber": "215-222-5",
+      "iupacName": "oxozinc",
+      "locationInProduct": "Vulcanised rubber matrix",
+      "category": "ClpHarmonised",
+      "concentration": 1.4,
+      "concentrationUnit": "% w/w"
+    }
+  ],
+  "tyreRecyclingHindrances": [
+    {
+      "@type": "TyreRecyclingHindrance",
+      "hindranceType": "Self-sealing butyl sealant layer",
+      "present": true,
+      "removalInstructions": {
+        "resourceTitle": "Sealant Layer Separation Procedure for End-of-Life Recyclers",
+        "url": "https://example.com/keystone-tyres/docs/sealant-removal-guide.pdf",
+        "contentType": "application/pdf",
+        "language": "en"
+      }
+    },
+    {
+      "@type": "TyreRecyclingHindrance",
+      "hindranceType": "Polyurethane acoustic foam",
+      "present": false
+    }
+  ],
+  "tyreLifecycleState": "Active",
+  "tyreLifecycleEvents": [
+    {
+      "@type": "TyreLifecycleEvent",
+      "eventKind": "PlacedOnMarket",
+      "eventDate": "2026-03-20T08:00:00Z",
+      "eventActor": {
+        "organizationName": "Keystone Tyre Manufacturing GmbH",
+        "gln": "4012345000018"
+      },
+      "resultingState": "Active",
+      "notes": "Initial EU market placement following factory QA inspection.",
+      "signatory": "A. Example",
+      "signatoryPosition": "Head of Product Compliance",
+      "placeOfSignature": "Hannover, Germany",
+      "dateOfSignature": "2026-03-20",
+      "proof": {
+        "type": "DataIntegrityProof",
+        "cryptosuite": "eddsa-rdfc-2022",
+        "created": "2026-03-20T08:00:05Z",
+        "verificationMethod": "did:web:example.com#keystone-tyres-key-1",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z3FXQjecWufY46yg1pM2Q3s7bEXAMPLEFICTIONALSIGNATUREVALUE9x8K2mPq"
+      }
+    }
+  ]
+}

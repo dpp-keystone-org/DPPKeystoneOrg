@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TyreAxlePositionValue: Steer</title>
+    <link rel="stylesheet" href="../../../../../branding/css/keystone-style.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 1em; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="../../../../../index.html"><img src="../../../../../branding/images/keystone_logo.png" alt="DPP Keystone Logo" style="height: 60px;"></a>
+            <div>
+                <h1><a href="../index.html">Ontology: sectors</a> / <a href="index.html"><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;DPP Sector Ontology - Tyre&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Секторна онтология на DPP - Гуми&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Odvětvová ontologie DPP - Pneumatiky&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;DPP-sektorontologi - Dæk&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;DPP-Sektorontologie - Reifen&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Τομεακή οντολογία DPP - Ελαστικά&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Ontología sectorial DPP - Neumáticos&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;DPP sektori ontoloogia - Rehvid&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;DPP-sektoriontologia - Renkaat&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Ontologie sectorielle DPP - Pneumatiques&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Ointeolaíocht Earnála DPP - Boinn&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Sektorska ontologija DPP-a - Gume&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;DPP ágazati ontológia - Gumiabroncsok&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Ontologia settoriale DPP - Pneumatici&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;DPP sektoriaus ontologija - Padangos&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;DPP nozares ontoloģija - Riepas&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Ontoloġija Settorjali tad-DPP - Tajers&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;DPP-sectorontologie - Banden&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Ontologia sektorowa DPP - Opony&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Ontologia Setorial DPP - Pneus&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Ontologia sectorială DPP - Pneuri&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Odvetvová ontológia DPP - Pneumatiky&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Sektorska ontologija DPP - Pnevmatike&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;DPP-sektorontologi - Däck&quot;}]">DPP Sector Ontology - Tyre</span></a></h1>
+                <h2 style="margin: 0; color: var(--text-light);">TyreAxlePositionValue: <span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Steer&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Управляема ос&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Řídicí náprava&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Styreaksel&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Lenkachse&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Κατευθυντήριος άξονας&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Eje direccional&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Juhttelg&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Ohjaava akseli&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Essieu directeur&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Acastóir stiúrtha&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Upravljačka osovina&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Kormányzott tengely&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Asse sterzante&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Vairuojamoji ašis&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Stūrējamā ass&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Fus tal-istering&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Stuuras&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Oś kierowana&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Eixo direcional&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Axă directoare&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Riadiaca náprava&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Vodljiva os&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Styraxel&quot;}]">Steer</span> (dppk-tyre:TyreAxleSteer)</h2>
+            </div>
+            <div id="language-widget-wrapper" style="margin-left: auto;"></div>
+        </header>
+        <main>
+            <div class="class-section" id="TyreAxleSteer">
+                <h4>Visual Diagram</h4>
+                <pre class="mermaid">
+                    classDiagram
+  class TyreAxleSteer
+
+                </pre>
+
+                <h4><span data-i18n-key="description-column">Description</span></h4>
+                <p><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Tyre intended for fitment on steering axles.&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Гума, предназначена за монтаж на управляеми оси.&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Pneumatika určená k montáži na řídicí nápravy.&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Dæk beregnet til montering på styreaksler.&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Reifen, der für die Montage auf Lenkachsen vorgesehen ist.&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Ελαστικό που προορίζεται για τοποθέτηση σε κατευθυντήριους άξονες.&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Neumático destinado a su montaje en ejes direccionales.&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Rehv, mis on ette nähtud paigaldamiseks juhttelgedele.&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Rengas, joka on tarkoitettu asennettavaksi ohjaaville akseleille.&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Pneumatique destiné à être monté sur des essieux directeurs.&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Bonn atá beartaithe lena fheistiú ar acastóirí stiúrtha.&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Guma namijenjena ugradnji na upravljačke osovine.&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Kormányzott tengelyekre történő felszerelésre szánt gumiabroncs.&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Pneumatico destinato al montaggio su assi sterzanti.&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Padanga, skirta montuoti ant vairuojamųjų ašių.&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Riepa, kas paredzēta uzstādīšanai uz stūrējamajām asīm.&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Tajer maħsub għat-twaħħil fuq fusijiet tal-istering.&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Band bedoeld voor montage op stuurassen.&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Opona przeznaczona do montażu na osiach kierowanych.&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Pneu destinado à montagem em eixos direcionais.&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Anvelopă destinată montării pe axe directoare.&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Pneumatika určená na montáž na riadiace nápravy.&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Pnevmatika, namenjena za namestitev na vodljive osi.&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Däck avsett för montering på styraxlar.&quot;}]">Tyre intended for fitment on steering axles.</span></p>
+                <p><strong>type:</strong> dppk-tyre:TyreAxlePositionValue</p>
+
+                
+            </div>
+        </main>
+        <footer>
+            <p><small>Part of the <a href="../../../../../index.html">DPP Keystone</a> project. | <a href="../../../../../impressum.html">Impressum / Legal Notice</a></small></p>
+        </footer>
+    </div>
+
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        import { LanguageManager } from '../../../../../lib/language-manager.js';
+        mermaid.initialize({ startOnLoad: true });
+
+        LanguageManager.init('../../../../../index.i18n.json');
+    </script>
+</body>
+</html>
