@@ -41,6 +41,156 @@ Implementation is deliberately phased for safety:
 * **Stripped ontologies for research:** Always read `src/ontology/v3_stripped/` instead of raw 24-language files; never read raw 24-language `.jsonld` files for exploration.
 * **Step-by-step refinement:** Pause at the beginning of each major `Step` to review and agree on atomic sub-steps before modifying code.
 * **Preserve existing tests during Step 1:** Do not alter existing links or remove legacy pages in Step 1 so all existing tests stay green while the new term pages are reviewed.
+* **Multi-session / Subagent consistency:** All sessions implementing Steps 1.0–1.6 MUST strictly follow the **7 Locked Contracts** below (no ad-hoc inline `<style>` blocks, no invented CSS classes, no invented `TermRecord` field names, no unverified `data-i18n-key` values).
+
+---
+
+## Locked Architecture & Implementation Contracts (For Sequential / Parallel Sessions)
+
+### Contract 1: Module Decomposition & File Ownership
+To avoid bloating or colliding inside the existing 1,173-line `scripts/generate-spec-docs.mjs`, all new canonical term documentation code lives in focused ESM (`.mjs`) modules under `scripts/spec-docs/` plus one shared stylesheet:
+
+| File | Owner Step | Responsibility |
+| :--- | :--- | :--- |
+| `src/branding/css/spec-docs.css` | Step 1.0 | Single shared stylesheet for all generated term pages (auto-copied to `dist/branding/css/spec-docs.css` by `build-and-clean.mjs`). **Renderers MUST NOT emit ad-hoc inline `<style>` blocks.** |
+| `scripts/spec-docs/term-registry.mjs` | Step 1.0 | `resolveTermPathInfo`, `classifyTermKind`, full JSON-LD node extraction, duplicate-`@id` merging, `{{VERSION}}`-fixed context reverse index, and cross-reference graph (`buildTermRegistry`). |
+| `scripts/spec-docs/html-helpers.mjs` | Step 1.0 | `escapeHtml`, `escapeAttr`, `renderI18nSpan`, `resolveTermHref` (with `emittedTermIds` gate), shared base page shell (`renderTermPageShell`), `renderBadge`, `renderFactTable`, `renderPropertyTable`, `renderCollapsibleList`, `renderUniversalSections`, `renderCollapsibleJsonLd`. |
+| `scripts/spec-docs/render-property-page.mjs` | Steps 1.1–1.2 | Renders `ObjectProperty`, `DatatypeProperty`, `AnnotationProperty`, and `Property` body content using `html-helpers.mjs`. |
+| `scripts/spec-docs/render-class-page.mjs` | Steps 1.3–1.5 | Renders `Class` and `EnumerationClass` body content (hierarchy breadcrumbs, direct/inherited properties, enum values table, subtypes, range backlinks, readability-capped Mermaid diagram) using `html-helpers.mjs`. |
+| `scripts/spec-docs/render-individual-page.mjs` | Step 1.6 | Renders `Unit`, `EnumerationMember`, and `NamedIndividual` body content using `html-helpers.mjs`. |
+| `scripts/generate-spec-docs.mjs` | Orchestrator | Thin coordinator invoking `buildTermRegistry` and the per-kind renderers during `generateSpecDocs()`. **Preserves all existing exports and signatures.** |
+| `testing/integration/spec-docs-generation.test.js` | Steps 1.0–1.7 | Jest unit, fixture, and full-build integration tests. |
+| `testing/integration/playwright/term-docs.spec.js` | Steps 1.1–1.7 | Playwright browser tests (rendering, navigation, and 24-language `LanguageManager` switching). |
+
+### Contract 2: Locked Data Model (`TermRecord` & `TermRegistry`)
+Every renderer consumes the exact shapes produced by `scripts/spec-docs/term-registry.mjs` (arrays are ALWAYS arrays, never `undefined` or scalar):
+
+```js
+// I18nText
+// { text: string, raw: Array<{ '@language': string, '@value': string }> | null }
+
+// ModuleRef
+// { module: 'core' | 'sectors', dirName: string, fileName: string, title: I18nText, relativeOntologyPath: string }
+
+// SourceEntry
+// { id: string | null, label: I18nText | null }
+
+// ContextMapping
+// { contextFile: string, contextDirName: string, jsonKey: string, jsonPath: string, typeCoercion: string | null, container: string | null }
+
+// TermKind
+// 'Class' | 'EnumerationClass' | 'ObjectProperty' | 'DatatypeProperty' | 'AnnotationProperty' | 'Property' | 'Unit' | 'EnumerationMember' | 'NamedIndividual'
+
+// TermRecord
+// {
+//   curie: string,                  // e.g. 'dppk-tyre:tyreClass' or 'dppk:Product'
+//   canonicalIri: string,           // e.g. 'https://dpp-keystone.org/spec/v3/terms/tyre#tyreClass'
+//   namespace: string,              // '' for default dppk:, 'tyre' for dppk-tyre:, 'unit' for dppk-unit:, etc.
+//   localName: string,              // e.g. 'tyreClass' or 'Product'
+//   relativeOutputPath: string,     // e.g. 'tyre/tyreClass.html' or 'Product.html'
+//   kind: TermKind,
+//   rdfTypes: string[],             // normalized CURIEs/IRIs from @type
+//   isEnumeration: boolean,         // true when owl:oneOf is non-empty
+//   deprecated: boolean,            // true when owl:deprecated === true || 'true'
+//   label: I18nText,
+//   comment: I18nText,
+//   definedInModules: ModuleRef[],  // all ontology files defining this @id
+//   context: Record<string, string>,// merged prefix map from defining file(s)
+//   rawNode: object,                // raw JSON-LD node (merged if duplicate)
+//
+//   // Forward semantic relations (all CURIEs/IRIs normalized as strings)
+//   domains: string[],              // union of rdfs:domain & schema:domainIncludes
+//   ranges: string[],               // union of rdfs:range & schema:rangeIncludes
+//   subClassOf: string[],
+//   subPropertyOf: string[],
+//   equivalentClasses: string[],
+//   equivalentProperties: string[],
+//   inverseOf: string[],
+//   sameAs: string[],
+//   oneOf: string[],
+//   unit: string | null,
+//   unitSymbol: string | null,
+//   visibility: string | null,
+//   governedBy: string[],
+//   sources: SourceEntry[],
+//   skosMatches: {
+//     exactMatch: string[],
+//     closeMatch: string[],
+//     broadMatch: string[],
+//     narrowMatch: string[],
+//     relatedMatch: string[]
+//   },
+//   seeAlso: string[],
+//   extraPredicates: Record<string, any>, // every other predicate on rawNode (zero silent drops)
+//
+//   // Reverse / computed cross-references (populated in registry pass 2)
+//   ancestorChain: string[][],      // root-to-class superclass paths for Schema.org breadcrumbs
+//   subClasses: string[],           // direct subclasses, sorted by curie
+//   directProperties: string[],     // properties whose domains include this class, sorted by curie
+//   inheritedProperties: Array<{ fromClass: string, properties: string[] }>,
+//   usedAsRangeBy: string[],        // properties whose ranges include this class, sorted by curie
+//   instances: string[],            // terms whose rdfTypes include this class, sorted by curie
+//   subProperties: string[],        // properties whose subPropertyOf includes this property, sorted by curie
+//   memberOfEnums: string[],        // enum classes listing this term in oneOf, sorted by curie
+//   usedAsUnitBy: string[],         // properties referencing this term via dppk:unit, sorted by curie
+//   usedAsVisibilityBy: string[],   // properties referencing this term via dppk:visibility, sorted by curie
+//   contextMappings: ContextMapping[]
+// }
+
+// TermRegistry
+// {
+//   version: string,
+//   byCurie: Map<string, TermRecord>,
+//   byIri: Map<string, TermRecord>,
+//   allTerms: TermRecord[],         // sorted by namespace, then localName
+//   prefixMap: Record<string, string>
+// }
+```
+
+### Contract 3: Locked DOM Skeleton, CSS Class Vocabulary & Test Selectors
+Every generated term page is wrapped by `renderTermPageShell(...)` in `html-helpers.mjs` and uses ONLY these CSS classes (defined in `src/branding/css/spec-docs.css`) and stable `data-*` test hooks:
+
+* **Root `<main>` element:** `<main class="term-page" data-term-id="<curie>" data-term-kind="<kind>" data-term-namespace="<ns|'default'>">`
+* **Header card (`.term-card`):**
+  * `.term-breadcrumbs` — namespace breadcrumb (`terms / <ns> / <LocalName>`) and, for classes, Schema.org-style hierarchy breadcrumb (`dppk:Product > dppk-tyre:Tyre`).
+  * `.term-header` — `.term-title` (canonical CURIE + localized `rdfs:label` via `renderI18nSpan`) + `.term-badges` containing `.term-badge` with modifier `.term-badge--class` | `.term-badge--enum` | `.term-badge--property` | `.term-badge--unit` | `.term-badge--individual` | `.term-badge--deprecated`.
+  * `.term-deprecated-banner` — rendered prominently at top of card when `term.deprecated === true`.
+  * `.term-meta-bar` — `.term-iri` (`<code>canonicalIri</code>`) and `.term-defined-in` (links to defining module overview + raw `.jsonld`).
+  * `.term-description` — localized `rdfs:comment` block.
+* **Section elements:** Every content block is `<section class="term-section" data-section="<name>">` using standardized names: `facts`, `enum-values`, `direct-properties`, `inherited-properties`, `subtypes`, `used-as-range`, `used-by-properties`, `diagram`, `context-mappings`, `sources`, `alignments`, `additional-annotations`, `raw-jsonld`.
+* **Tables & Lists:**
+  * `.fact-table` — 2-column key/value summary table (Properties, Units, Individuals).
+  * `.spec-table` — multi-column structured data table (Properties on Class, Enumeration Values, Context Mappings, External Alignments, Additional Annotations).
+  * `.pill-list` / `.pill-link` — compact inline tag links (Subtypes, Referenced-by, Used-by).
+  * `.pending-term-link` — unlinked internal term span used only during intermediate Step 1 slices (see Contract 5).
+  * `.term-collapsible` — `<details class="term-collapsible">` used for high-fan-in reverse lists and raw JSON-LD.
+  * `.mermaid-wrapper` — constrained container for `<pre class="mermaid">`.
+  * `.jsonld-snippet` — `<pre class="jsonld-snippet"><code>...</code></pre>`.
+
+### Contract 4: Explicit Edge-Case Rules
+* **High-fan-in reverse list threshold (`COLLAPSE_THRESHOLD = 12`):** Whenever any reverse-reference list (`usedAsUnitBy`, `usedAsVisibilityBy`, `usedAsRangeBy`, `subClasses`, `instances`) exceeds **12 items**, `renderCollapsibleList(...)` automatically wraps it in `<details class="term-collapsible"><summary>Show all N terms</summary>...</details>`.
+* **Duplicate `@id` across modules** (e.g. `dppk:manufacturingDate` in `Battery.jsonld` & `IronSteel.jsonld`): merge into a single `TermRecord` by taking the union of `definedInModules`, `domains`, `ranges`, `governedBy`, `sources`, `skosMatches`, and `extraPredicates`; keep whichever `label`/`comment` has more language entries.
+* **External CURIE & non-HTTP IRI handling:** Include a built-in standard prefix fallback map (`rdf`, `rdfs`, `owl`, `xsd`, `schema`, `gs1`, `skos`, `dcterms`, `unece`, `qudt`, `sec`, `eudpp`, `cencpr`). If an expanded external IRI begins with `http://` or `https://`, render `<a href="..." target="_blank" rel="noopener noreferrer">CURIE</a>`. If it is a non-HTTP URI (such as `urn:cen:cpr:...`), render `<code>CURIE</code>` rather than a broken relative link.
+* **Raw JSON-LD snippet projection:** Project any 24-language array (`rdfs:label`, `rdfs:comment`, `dcterms:source[].rdfs:label`) down to English-only inside the collapsible `raw-jsonld` section (with an explicit note and link to the raw `.jsonld` file for all 24 EU languages) so generated pages remain lightweight (~10–25 KB).
+* **Zero `[object Object]` invariant:** All arbitrary predicate values MUST pass through a recursive `formatPredicateValue(...)` helper handling strings, numbers, booleans, `{ '@id' }`, `{ '@value', '@language' }`, `{ '@id', 'rdfs:label' }`, arrays, and fallback `<code>JSON.stringify(...)</code>`.
+
+### Contract 5: Staged-Rollout Link Safety (`emittedTermIds` Gate)
+* `generateCanonicalTermPages(registry, { termsRootDir, distDir, ontologyDir, filter })` computes `emittedTermIds = new Set(termsToEmit.map(t => t.curie))` **before** rendering any HTML.
+* `resolveTermHref(...)` checks `emittedTermIds.has(targetCurie)` for internal Keystone terms:
+  * If **present** → emits `<a href="<relativeHref>">...</a>`.
+  * If **absent** (because that term kind belongs to a later Step 1 slice) → emits `<span class="pending-term-link" title="Term page generated in a subsequent step">...</span>` instead of a dead 404 link.
+* Once Step 1.6 enables all kinds, `emittedTermIds` contains 100% of Keystone terms and Step 1.7 asserts **zero** `.pending-term-link` elements exist in `dist/spec/{{VERSION}}/terms/`.
+
+### Contract 6: Mermaid Diagram Readability Cap
+* Render Mermaid ONLY on `Class` and `EnumerationClass` pages that have at least one structural relationship (`subClassOf` internal, `subClasses`, or internal object-property `ranges`). Never render empty 1-box diagrams on Units, Individuals, or Properties.
+* Display structural relationships (`SuperClass <|-- Class`, `Class <|-- SubClass`, `Class --> RangeClass : propName`). Inside the class box itself, cap displayed direct properties to **at most 10** (appending `+... (N more properties)` when truncated) so 60-property sector classes (`Tyre`, `Battery`) remain compact and readable.
+* Sanitize Mermaid node IDs cleanly (namespace-disambiguated `[A-Za-z0-9_]+`) and emit `click` directives ONLY for nodes in `emittedTermIds`.
+
+### Contract 7: Shared Header, Crawler & i18n Key Policy
+* **Crawler compatibility (`testing/scripts/crawler.mjs`):** Every generated term page MUST include `<link rel="stylesheet" href="${relativePathToRoot}/branding/css/keystone-style.css">`, `<link rel="stylesheet" href="${relativePathToRoot}/branding/css/spec-docs.css">`, and valid relative footer links (`${relativePathToRoot}/index.html`, `${relativePathToRoot}/impressum.html`).
+* **Shared Header initialization:** Include `<div id="dpp-header-container"></div>` and run `loadHeader('dpp-header-container', relativePathToRoot)` **before** `LanguageManager.init('${relativePathToRoot}/index.i18n.json')` so `#language-widget-wrapper` exists and header strings translate on load. (In Step 1.0, check `src/branding/header.js` line 8 so nested `pathToRoot` values like `'../../..'` do not produce double slashes in the home link.)
+* **Verified `data-i18n-key` allowlist** (keys confirmed in root `index.i18n.json`): `dpp-keystone`, `harmonizing-data-for-the-digital`, `description-column`, `properties-header`, `property-column`, `classes-and-concepts`, `part-of-the-dpp-keystone`. Do **not** invent new `data-i18n-key` attributes in Step 1; use plain English for new structural labels until any dedicated UI-translation pass.
+* **Ontology content localization:** All `rdfs:label`, `rdfs:comment`, `dcterms:title`, `dcterms:description`, and `dcterms:source` label arrays MUST be wrapped with `renderI18nSpan(...)` (`.i18n-text[data-i18n]`) so `LanguageManager` dynamically updates them across all 24 EU languages.
 
 ---
 
@@ -51,72 +201,67 @@ Implementation is deliberately phased for safety:
 *Goal:* Build and integration-test each kind of canonical term page under `dist/spec/{{VERSION}}/terms/` one vertical slice at a time (default `dppk:` namespace and sub-namespaces `dppk-<ns>:` verified independently) **without** changing any existing site links yet. Conclude with a full manual visual review in the IDE built-in browser.
 
 #### Page Content Specification (Applies Across Steps 1.1–1.6)
-* **Shared Shell & Localization:**
-  * Uses shared site header (`loadHeader('dpp-header-container', relativePathToRoot)`) + `LanguageManager.init('<relativePathToRoot>/index.i18n.json')` + `src/branding/css/keystone-style.css` + `src/branding/css/spec-docs.css`.
-  * All 24-language JSON-LD fields (`rdfs:label`, `rdfs:comment`, `dcterms:source` labels, defining module `dcterms:title`) are rendered via `renderI18nSpan(...)` so switching languages dynamically updates them and persists across navigation.
+* **Shared Shell & Localization:** Follows Contract 3 & Contract 7 (`loadHeader`, `LanguageManager`, `keystone-style.css` + `spec-docs.css`, 24-language `renderI18nSpan`).
 * **Term Header Card (All Kinds):**
   * Kind badge (`Class`, `Enumeration Class`, `Datatype Property`, `Object Property`, `Annotation Property`, `Property`, `Unit`, `Enumeration Value`, plus prominent `Deprecated` banner if `owl:deprecated: true`).
   * Schema.org-style hierarchy breadcrumb (e.g. `dppk:Product > dppk-tyre:Tyre` for classes; namespace path `terms / tyre / tyreClass` for all terms).
   * Canonical CURIE (`dppk-tyre:tyreClass`), localized `rdfs:label`, canonical full IRI (`<code>https://dpp-keystone.org/spec/v3/terms/tyre#tyreClass</code>`), and **"Defined in"** module link + raw `.jsonld` link (listing all modules if defined in more than one).
   * Localized `rdfs:comment` description block.
 * **Type-Customized Sections:**
-  * **Classes (Steps 1.3–1.4):**
+  * **Classes (Steps 1.3–1.4 — `render-class-page.mjs`):**
     * Direct Properties table (linked property name + CURIE, expected type linked, unit with symbol, visibility linked, localized description).
     * Inherited Properties grouped by superclass (Schema.org-style *"Properties from dppk:Product"*).
     * Subtypes (`rdfs:subClassOf` reverse links).
     * "Referenced as value type by" (`rdfs:range` / `schema:rangeIncludes` reverse links).
-    * Mermaid class diagram (rendered only when the class has hierarchy or properties, with clickable links to canonical term pages).
-  * **Enumeration Classes (Step 1.5):** All Class sections above plus a prominent **Enumeration Values** table (`owl:oneOf` + typed instances) listing linked member ID, localized `rdfs:label`, and localized `rdfs:comment`.
-  * **Properties (Steps 1.1–1.2):** Key facts summary table: "Used on types" (`rdfs:domain` / `schema:domainIncludes`), "Expected value type" (`rdfs:range` / `schema:rangeIncludes`), Unit (`dppk:unit` linked with `unitSymbol`), Visibility (`dppk:visibility` linked with localized label), Sub-property of (`rdfs:subPropertyOf`), Sub-properties (reverse), Inverse / Equivalent properties (`owl:inverseOf`, `owl:equivalentProperty`), and Governing standard (`dppk:governedBy`).
-  * **Units & Enumeration Values / Individuals (Step 1.6):** Instance-of (`@type`) link, prominent `dppk:unitSymbol` badge (for `dppk:Unit` individuals), Parent Enumeration (`owl:oneOf` reverse) link, and collapsible `<details>` reverse lists for "Used as unit by properties" / "Used as visibility by properties" (so high-fan-in terms like `dppk:Public` or `dppk-unit:Percent` stay readable).
-* **Universal Sections (Rendered Whenever Present on Any Term):**
-  * **Mapped in JSON-LD Contexts:** Table listing every context file, JSON key / scoped path (e.g. `eprel.registrationNumber`), `@type` coercion, and `@container` mapping to this term.
-  * **Normative & Legislative Sources (`dcterms:source`)** with clickable EUR-Lex URLs and localized labels, plus **Governing Standards (`dppk:governedBy`)**.
-  * **External Vocabulary Alignments:** `skos:exactMatch`, `skos:closeMatch`, `skos:broadMatch`, `skos:narrowMatch`, `skos:relatedMatch`, `owl:equivalentClass`, `owl:equivalentProperty`, `owl:sameAs` (all linked to external HTTP(S) URLs).
-  * **Additional Annotations:** Generic catch-all table for any other predicate present on the JSON-LD node (e.g., `rdfs:seeAlso`, `dcterms:description`, or future annotations) so no data is ever silently dropped.
-  * **Collapsible Raw JSON-LD Definition (`<details>`):** Clean English-projected JSON-LD snippet of the node + direct link to the full multilingual `.jsonld` source file.
+    * Mermaid class diagram (per Contract 6).
+  * **Enumeration Classes (Step 1.5 — `render-class-page.mjs`):** All Class sections above plus a prominent **Enumeration Values** table (`owl:oneOf` + typed instances) listing linked member ID, localized `rdfs:label`, and localized `rdfs:comment`.
+  * **Properties (Steps 1.1–1.2 — `render-property-page.mjs`):** Key facts summary table (`.fact-table`): "Used on types" (`rdfs:domain` / `schema:domainIncludes`), "Expected value type" (`rdfs:range` / `schema:rangeIncludes`), Unit (`dppk:unit` linked with `unitSymbol`), Visibility (`dppk:visibility` linked with localized label), Sub-property of (`rdfs:subPropertyOf`), Sub-properties (reverse), Inverse / Equivalent properties (`owl:inverseOf`, `owl:equivalentProperty`), and Governing standard (`dppk:governedBy`).
+  * **Units & Enumeration Values / Individuals (Step 1.6 — `render-individual-page.mjs`):** Instance-of (`@type`) link, prominent `dppk:unitSymbol` badge (for `dppk:Unit` individuals), Parent Enumeration (`owl:oneOf` reverse) link, and collapsible reverse lists (Contract 4, threshold > 12) for "Used as unit by properties" / "Used as visibility by properties".
+* **Universal Sections (Rendered via `html-helpers.mjs` Whenever Present on Any Term):**
+  * **Mapped in JSON-LD Contexts (`data-section="context-mappings"`):** Table listing every context file, JSON key / scoped path (e.g. `eprel.registrationNumber`), `@type` coercion, and `@container` mapping to this term.
+  * **Normative & Legislative Sources (`data-section="sources"`):** `dcterms:source` with clickable EUR-Lex URLs and localized labels, plus **Governing Standards (`dppk:governedBy`)**.
+  * **External Vocabulary Alignments (`data-section="alignments"`):** `skos:exactMatch`, `skos:closeMatch`, `skos:broadMatch`, `skos:narrowMatch`, `skos:relatedMatch`, `owl:equivalentClass`, `owl:equivalentProperty`, `owl:sameAs` (per Contract 4).
+  * **Additional Annotations (`data-section="additional-annotations"`):** Generic catch-all table for `extraPredicates` so no ontology predicate is ever silently dropped.
+  * **Collapsible Raw JSON-LD Definition (`data-section="raw-jsonld"`):** English-projected JSON-LD snippet (Contract 4) + direct link to the full multilingual `.jsonld` source file.
 
-* [ ] **Step 1.0: Shared Term Registry, Cross-Reference Graph, & Base Page Shell**
-  * [ ] **1.0.1:** Implement `resolveTermPathInfo(termId, context)` in `scripts/generate-spec-docs.mjs` mapping `dppk:` CURIEs (including legacy `dppk:` base in `core/Identifier.jsonld`) → `<LocalName>.html` and `dppk-<ns>:` CURIEs → `<ns>/<LocalName>.html`, returning `{ curie, canonicalIri, namespace, localName, relativeOutputPath }`.
-  * [ ] **1.0.2:** Implement `classifyTermKind(types, node)` categorizing every `@graph` node into `Class` (plus `isEnumeration` flag when `owl:oneOf` is present), `ObjectProperty`, `DatatypeProperty`, `AnnotationProperty`, `Property`, `Unit`, or `EnumerationMember` / `NamedIndividual`. Ensure `owl:AnnotationProperty` and `rdf:Property` are never dropped.
-  * [ ] **1.0.3:** Extract **all** JSON-LD predicates on each term node (preserving full 24-language arrays, `dppk:unit`, `dppk:unitSymbol`, `dppk:visibility`, `dppk:governedBy`, `dcterms:source`, `skos:*`, `owl:deprecated`, `owl:inverseOf`, `rdfs:seeAlso`, and a catch-all `extraPredicates` map so no predicate is ever dropped), supporting terms defined across multiple modules cleanly.
-  * [ ] **1.0.4:** Fix `{{VERSION}}` expansion for context indexing and build a reverse **Context-to-Term Mapping Index** from compiled `dist/spec/contexts/{{VERSION}}/*.context.jsonld` recording `{ contextFile, jsonPath, jsonKey, typeCoercion, container }` per term IRI.
-  * [ ] **1.0.5:** Build the complete cross-reference graph across all ontology modules (`superClasses` chain, `subClasses`, `directProperties`, `inheritedProperties`, `usedAsRangeBy`, `enumMembers`, `subProperties`, `memberOfEnums`, `usedAsUnitBy`, `usedAsVisibilityBy`).
-  * [ ] **1.0.6:** Implement shared base page shell & utilities (`src/branding/css/spec-docs.css`, `escapeHtml`/`escapeAttr`, `resolveTermHref` linking internal terms to `terms/[<ns>/]<LocalName>.html` and external terms to their expanded HTTP(S) URL, shared `loadHeader` + `LanguageManager.init(...)`, universal sections for Context Mappings, `dcterms:source`, `dppk:governedBy`, `skos:*` alignments, `extraPredicates`, and collapsible raw English JSON-LD snippet).
-  * [ ] **1.0.7:** Add Jest unit tests in `testing/integration/spec-docs-generation.test.js` covering `resolveTermPathInfo`, `classifyTermKind`, complete predicate extraction, `{{VERSION}}`-fixed context mapping reverse index, and cross-reference graph construction.
+* [ ] **Step 1.0: Shared Term Registry, Cross-Reference Graph, CSS & Base Page Shell** *(implement first before delegating Steps 1.1–1.6)*
+  * [ ] **1.0.1:** Create `scripts/spec-docs/term-registry.mjs` implementing `resolveTermPathInfo(termId, context, version)` (handling `dppk:`, `dppk-<ns>:`, full IRIs, and legacy `dppk:` prefix in `core/Identifier.jsonld`), `classifyTermKind(types, node)`, full predicate extraction with duplicate-`@id` merging (Contract 2 & Contract 4), `{{VERSION}}`-fixed context reverse indexing from `dist/spec/contexts/{{VERSION}}/*.context.jsonld`, and cross-reference graph construction (`buildTermRegistry`).
+  * [ ] **1.0.2:** Create `src/branding/css/spec-docs.css` implementing all locked classes from Contract 3 (matching `keystone-style.css` design tokens, clean responsive tables, kind badges, deprecation banner, breadcrumbs, pill lists, collapsible sections, and JSON-LD snippet block). Check `src/branding/header.js` home link path handling for nested depths.
+  * [ ] **1.0.3:** Create `scripts/spec-docs/html-helpers.mjs` implementing `escapeHtml`, `escapeAttr`, `renderI18nSpan`, `formatPredicateValue`, `resolveTermHref` (with `emittedTermIds` gate per Contract 5 and external/non-HTTP rules per Contract 4), `renderBadge`, `renderFactTable`, `renderPropertyTable`, `renderCollapsibleList` (threshold > 12), `renderUniversalSections`, `renderCollapsibleJsonLd`, and `renderTermPageShell` (Contracts 3 & 7).
+  * [ ] **1.0.4:** Add Jest unit tests in `testing/integration/spec-docs-generation.test.js` covering `resolveTermPathInfo`, `classifyTermKind`, duplicate-`@id` merging, `extraPredicates` preservation, `{{VERSION}}`-fixed context mapping reverse index, cross-reference graph construction, `emittedTermIds` gating, non-HTTP URN rendering, and zero `[object Object]` formatting.
 
 * [ ] **Step 1.1: Properties in Default `dppk:` Namespace** (`dist/spec/{{VERSION}}/terms/<prop>.html`)
-  * [ ] **1.1.1:** Implement property-page renderer (`ObjectProperty`, `DatatypeProperty`, `AnnotationProperty`, `rdf:Property`) with Schema.org-style summary table ("Used on types" / domain, "Expected value type" / range, Unit with symbol, Visibility, Sub-property of, Sub-properties, Inverse/Equivalent properties, Governing standard) + universal sections, and emit pages for `dppk:` properties.
-  * [ ] **1.1.2:** Add Jest fixture & full-build integration tests in `testing/integration/spec-docs-generation.test.js` verifying `dppk:` properties (e.g., `gtin.html`, `manufacturer.html`, `digitalProductPassportId.html`, plus fixture `owl:AnnotationProperty`, `owl:deprecated`, and catch-all extra predicates) render all attributes, relative asset/term links, and 24-language `data-i18n` spans with zero `[object Object]`.
-  * [ ] **1.1.3:** Add Playwright checks (in `testing/integration/playwright/term-docs.spec.js`) loading representative default-namespace property pages, verifying CSS/header/links and dynamic `LanguageManager` switching (`en` → `de` → `fr`) for `rdfs:label` and `rdfs:comment`.
+  * [ ] **1.1.1:** Create `scripts/spec-docs/render-property-page.mjs` using Contracts 2–5 and wire it into `scripts/generate-spec-docs.mjs` (initially filtering to default-namespace properties).
+  * [ ] **1.1.2:** Add Jest fixture & full-build integration tests in `testing/integration/spec-docs-generation.test.js` verifying `dppk:` properties (e.g., `gtin.html`, `manufacturer.html`, `digitalProductPassportId.html`, plus fixture `owl:AnnotationProperty`, `owl:deprecated`, and `extraPredicates`) render all attributes, relative asset/term links, and 24-language `data-i18n` spans with zero `[object Object]`.
+  * [ ] **1.1.3:** Create `testing/integration/playwright/term-docs.spec.js` loading representative default-namespace property pages, verifying CSS/header/zero console errors and dynamic `LanguageManager` switching (`en` → `de` → `fr`) for `rdfs:label` and `rdfs:comment`.
 
 * [ ] **Step 1.2: Properties in Sub-Namespaces `dppk-<ns>:`** (`dist/spec/{{VERSION}}/terms/<ns>/<prop>.html`)
-  * [ ] **1.2.1:** Enable emission for sub-namespace properties (`tyre/`, `epd/`, `eprel/`, `dopc/`, `signature/`, etc.) and verify nested relative paths (`../../../../branding/...`, `../...` cross-namespace links to `dppk:` and `dppk-unit:`, and namespace breadcrumb `terms / <ns> / <prop>`).
+  * [ ] **1.2.1:** Enable emission for sub-namespace properties (`tyre/`, `epd/`, `eprel/`, `dopc/`, `signature/`, etc.) via `render-property-page.mjs` and verify nested relative paths (`../../../../branding/...`, `../...` cross-namespace links, and namespace breadcrumb `terms / <ns> / <prop>`).
   * [ ] **1.2.2:** Add Jest fixture & full-build integration tests verifying sub-namespace properties (e.g., `tyre/tyreClass.html`, `tyre/tyreSectionWidth.html`, `epd/...`, `signature/...`) render all attributes, cross-namespace links (domain, range, unit + symbol, visibility), and context mappings accurately.
-  * [ ] **1.2.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify sub-namespace property pages load cleanly, cross-namespace links return HTTP 200, and language switching updates labels & comments.
+  * [ ] **1.2.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify sub-namespace property pages load cleanly, emitted cross-namespace links return HTTP 200, and language switching updates labels & comments.
 
 * [ ] **Step 1.3: Classes in Default `dppk:` Namespace** (`dist/spec/{{VERSION}}/terms/<Class>.html`)
-  * [ ] **1.3.1:** Implement class-page renderer with Schema.org-style type hierarchy breadcrumb, Direct Properties table, Inherited Properties grouped by superclass, Subtypes (`rdfs:subClassOf` reverse), "Referenced as value type by" (`rdfs:range` reverse), Mermaid class diagram (only when hierarchy/properties exist, with canonical links), and universal sections; emit pages for non-enum `dppk:` classes.
+  * [ ] **1.3.1:** Create `scripts/spec-docs/render-class-page.mjs` using Contracts 2–6 (hierarchy breadcrumb, Direct Properties table, Inherited Properties grouped by superclass, Subtypes, `usedAsRangeBy`, readability-capped Mermaid diagram) and enable emission for non-enum `dppk:` classes in `scripts/generate-spec-docs.mjs`.
   * [ ] **1.3.2:** Add Jest fixture & full-build integration tests verifying default-namespace classes (e.g., `Product.html`, `DigitalProductPassport.html`, `Organization.html`, `Unit.html` coexisting with `unit/` dir) render hierarchy, direct + inherited properties, subtypes, range backlinks, SKOS alignments, sources, and context mappings.
   * [ ] **1.3.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify default-namespace class pages render Mermaid diagrams cleanly, internal Class → Property navigation works, and language selection persists across navigation.
 
 * [ ] **Step 1.4: Classes in Sub-Namespaces `dppk-<ns>:`** (`dist/spec/{{VERSION}}/terms/<ns>/<Class>.html`)
-  * [ ] **1.4.1:** Enable emission for non-enum sub-namespace classes (`tyre/Tyre.html`, `epd/...`, `dopc/...`, `signature/...`), verifying cross-namespace superclass breadcrumbs (`dppk:Product > dppk-tyre:Tyre`), inherited `dppk:Product` properties linked across `../`, and cross-namespace Mermaid links.
+  * [ ] **1.4.1:** Enable emission for non-enum sub-namespace classes (`tyre/Tyre.html`, `epd/...`, `dopc/...`, `signature/...`) via `render-class-page.mjs`, verifying cross-namespace superclass breadcrumbs (`dppk:Product > dppk-tyre:Tyre`), inherited `dppk:Product` properties linked across `../`, and cross-namespace Mermaid links.
   * [ ] **1.4.2:** Add Jest fixture & full-build integration tests verifying sub-namespace class pages (including cross-namespace inheritance and property tables).
   * [ ] **1.4.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify sub-namespace class pages, cross-namespace links, and language switching.
 
 * [ ] **Step 1.5: Enumeration Classes (`owl:oneOf`) — Default `dppk:` & Sub-Namespaces `dppk-<ns>:`**
-  * [ ] **1.5.1:** Implement enumeration-class customization on top of the class renderer: prominent **Enumeration Values** table (`owl:oneOf` + instances, with linked member ID, localized `rdfs:label`, and localized `rdfs:comment`), plus "Used by properties" (`rdfs:range` backlinks); emit pages for both default (`VisibilityValue.html`, `GranularityValue.html`) and sub-namespace (`tyre/TyreClassValue.html`, `tyre/TyreLabelGradeAE.html`, etc.) enumeration classes.
+  * [ ] **1.5.1:** Add the `enum-values` section (`owl:oneOf` + typed instances table with linked member ID, localized `rdfs:label`, and localized `rdfs:comment`) inside `scripts/spec-docs/render-class-page.mjs` and enable emission for both default (`VisibilityValue.html`, `GranularityValue.html`) and sub-namespace (`tyre/TyreClassValue.html`, `tyre/TyreLabelGradeAE.html`, etc.) enumeration classes.
   * [ ] **1.5.2:** Add Jest fixture & full-build integration tests for both default and sub-namespace enumeration classes.
   * [ ] **1.5.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify enumeration class pages and language switching across enum member labels/comments.
 
 * [ ] **Step 1.6: Enumeration Values / Individuals & Units — Default `dppk:` & Sub-Namespaces `dppk-<ns>:`**
-  * [ ] **1.6.1:** Implement individual/unit-page renderer: Instance-of `@type` link, prominent `dppk:unitSymbol` badge for `dppk:Unit` individuals, parent enumeration (`owl:oneOf` reverse) link, QUDT/external `skos:*` alignments, and collapsible `<details>` reverse lists for "Used as unit by properties" / "Used as visibility by properties" (keeping high-fan-in terms like `dppk:Public` and `dppk-unit:Percent` readable); emit pages for both default (`Public.html`, `AuthorityOnly.html`) and sub-namespace (`tyre/TyreClassC1.html`, `unit/Kilogram.html`, `unit/Millimeter.html`) individuals/units.
+  * [ ] **1.6.1:** Create `scripts/spec-docs/render-individual-page.mjs` using Contracts 2–5 (Instance-of `@type` link, prominent `dppk:unitSymbol` badge for `dppk:Unit` individuals, parent enumeration `memberOfEnums` link, QUDT/external `skos:*` alignments, and collapsible reverse lists via `renderCollapsibleList` for `usedAsUnitBy` / `usedAsVisibilityBy`) and enable emission for all remaining terms (`Public.html`, `AuthorityOnly.html`, `tyre/TyreClassC1.html`, `unit/Kilogram.html`, `unit/Millimeter.html`, etc.).
   * [ ] **1.6.2:** Add Jest fixture & full-build integration tests for both default and sub-namespace enumeration individuals and units.
   * [ ] **1.6.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify individual & unit pages, round-trip navigation (`Tyre` → `tyreClass` → `TyreClassValue` → `TyreClassC1`, and `tyreSectionWidth` → `Millimeter` → `Unit`), and language switching.
 
 * [ ] **Step 1.7: Full-Build Verification & Manual IDE Browser Inspection Checkpoint**
-  * [ ] **1.7.1:** Verify preserved `terms/index.html` & `terms/<ns>/index.html` redirects, zero `[object Object]` across all generated term pages, and zero regressions in existing tests (existing site links remain untouched).
+  * [ ] **1.7.1:** Add full-build invariant test in `testing/integration/spec-docs-generation.test.js` asserting: 100% of `@graph` terms have a generated page, preserved `terms/index.html` & `terms/<ns>/index.html` redirects remain intact, **zero** `.pending-term-link` spans remain, **zero** `[object Object]` strings appear, and existing site links/tests have zero regressions.
   * [ ] **1.7.2:** Ask user to run `npm run build` and the Jest + Playwright suites, and provide a table of direct local URLs for each kind/namespace to inspect in the IDE built-in browser.
   * [ ] **1.7.3:** For any visual or content issues spotted during inspection, write failing tests proving each issue first, then fix and re-verify.
 
