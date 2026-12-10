@@ -1,0 +1,315 @@
+/* DPP Keystone Specification & Term Documentation Stylesheet */
+/* Shared by all generated canonical term pages (Contract 3) */
+
+.term-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.term-card,
+.term-section {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.term-deprecated-banner {
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+    color: #842029;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.term-breadcrumbs {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.term-breadcrumb-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.term-breadcrumb-sep {
+    color: #adb5bd;
+}
+
+.term-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.term-title {
+    margin: 0;
+    font-size: 1.9em;
+    line-height: 1.25;
+    word-break: break-word;
+}
+
+.term-curie {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--keystone-blue);
+    font-size: 0.85em;
+}
+
+.term-label-subtitle {
+    display: block;
+    font-size: 0.62em;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-top: 4px;
+}
+
+.term-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.term-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.term-badge--class {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.term-badge--enum {
+    background-color: #ede9fe;
+    color: #5b21b6;
+}
+
+.term-badge--datatype {
+    background-color: #cffafe;
+    color: #155e75;
+}
+
+.term-badge--property {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.term-badge--unit {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.term-badge--individual {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.term-badge--deprecated {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.term-unit-symbol-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background-color: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.05em;
+    font-weight: 700;
+}
+
+.term-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 10px 14px;
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9em;
+    margin-bottom: 16px;
+}
+
+.term-iri code {
+    word-break: break-all;
+}
+
+.term-defined-in {
+    color: var(--text-dark);
+}
+
+.term-description {
+    font-size: 1.05em;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.term-section > h2,
+.term-section > h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.3em;
+}
+
+.term-section h3.term-subsection-heading {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.05em;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.fact-table,
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.95em;
+}
+
+.fact-table th,
+.fact-table td,
+.spec-table th,
+.spec-table td {
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+.fact-table th {
+    width: 240px;
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.spec-table thead th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.spec-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pill-link {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: #f1f5f9;
+    border: 1px solid var(--border-color);
+    font-size: 0.9em;
+    text-decoration: none;
+}
+
+.pill-link:hover {
+    background-color: var(--background-blue);
+    border-color: var(--keystone-blue);
+    text-decoration: none;
+}
+
+.pending-term-link {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background-color: #f1f5f9;
+    color: var(--text-light);
+    border: 1px dashed #cbd5e1;
+}
+
+.term-collapsible {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 14px;
+    background-color: #f8f9fa;
+}
+
+.term-collapsible > summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--keystone-blue);
+    user-select: none;
+}
+
+.term-collapsible[open] > summary {
+    margin-bottom: 12px;
+}
+
+.mermaid-wrapper {
+    overflow-x: auto;
+    padding: 12px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.jsonld-snippet {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    padding: 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.85em;
+    line-height: 1.5;
+    margin: 8px 0 0 0;
+}
+
+.jsonld-snippet code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+.term-note {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin: 0 0 8px 0;
+}
+
+@media (max-width: 768px) {
+    .fact-table th {
+        width: 140px;
+    }
+    .term-card,
+    .term-section {
+        padding: 16px;
+    }
+}
