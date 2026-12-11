@@ -1,4 +1,4 @@
-import { getSectorSpecId } from './keystone-version.js?v=1796895378804';
+import { getSectorSpecId } from './keystone-version.js?v=1797000406071';
 
 // Maps internal sector IDs to their UI display names
 export const SECTOR_DISPLAY_NAMES = {
