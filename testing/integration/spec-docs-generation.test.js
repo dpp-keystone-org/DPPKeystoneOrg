@@ -919,8 +919,13 @@ describe('generate-spec-docs.mjs', () => {
                         contextDirName: 'dpp-tyre.context',
                         jsonKey: 'width',
                         jsonPath: 'dimensions.width',
+                        scopedUnder: 'dppk-tyre:Tyre',
                         typeCoercion: 'xsd:integer',
-                        container: '@set'
+                        container: '@set',
+                        keywords: {
+                            '@type': 'xsd:integer',
+                            '@container': '@set'
+                        }
                     }
                 ]);
             });
@@ -1328,13 +1333,22 @@ describe('generate-spec-docs.mjs', () => {
             expect(pctHtml).toContain('data-term-kind="DatatypeProperty"');
             expect(pctHtml).toContain('<a href="unit/Percent.html">');
             expect(pctHtml).toContain('term-unit-symbol-badge">%</span>');
+            // Scoped context mappings show linked Scoped Under parent and never show the old Container (@container) column
+            const pctCtxMatch = pctHtml.match(/<section class="term-section" data-section="context-mappings">[\s\S]*?<\/section>/);
+            expect(pctCtxMatch).not.toBeNull();
+            expect(pctCtxMatch[0]).toContain('<th>Scoped Under</th>');
+            expect(pctCtxMatch[0]).toContain('<a href="postConsumerRecycledMaterialComposition.html">dppk:postConsumerRecycledMaterialComposition</a>');
+            expect(pctCtxMatch[0]).not.toContain('Container (<code>@container</code>)');
 
             const gtinHtml = await fs.readFile(join(termsDir, 'gtin.html'), 'utf-8');
             expect(gtinHtml).toContain('data-term-id="dppk:gtin"');
             expect(gtinHtml).toContain('https://schema.org/gtin');
+            expect(gtinHtml).not.toContain('<th>Expanded By</th>');
 
             const dppIdHtml = await fs.readFile(join(termsDir, 'digitalProductPassportId.html'), 'utf-8');
             expect(dppIdHtml).toContain('data-term-id="dppk:digitalProductPassportId"');
+            expect(dppIdHtml).toContain('<th>Expanded By</th>');
+            expect(dppIdHtml).toContain('<code>@type: @id</code>');
 
             // Verify all generated .html files in dist/spec/v3/terms/ have zero [object Object], zero .pending-term-link, and valid root i18n keys
             const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));

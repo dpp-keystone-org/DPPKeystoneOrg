@@ -50,7 +50,7 @@ function renderRefGroup(refs, renderCtx, summaryLabel) {
 export function renderPropertyPage(term, renderCtx) {
     const { registry } = renderCtx;
 
-    // Unit row: linked unit term + prominent unitSymbol badge if available
+    // Unit row: linked unit term + pure inline unitSymbol badge (preserves exact row height & baseline)
     let unitValueHtml = '';
     if (term.unit) {
         const unitTerm = registry?.byCurie?.get(term.unit);

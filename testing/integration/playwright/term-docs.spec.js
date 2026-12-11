@@ -78,11 +78,34 @@ test.describe('Step 1.1: Canonical Property Term Pages (Default dppk: Namespace)
         });
     }
 
-    test('renders unitSymbol badge on numeric property (dppk:componentPercentage)', async ({ page }) => {
+    test('renders baseline-aligned unitSymbol badge and Scoped Under context parent on dppk:componentPercentage', async ({ page }) => {
         await page.goto(`${TERMS_BASE}/componentPercentage.html`);
-        const unitBadge = page.locator('[data-section="facts"] .term-unit-symbol-badge');
+        const factsSection = page.locator('[data-section="facts"]');
+        const unitRow = factsSection.locator('tr', { has: page.locator('a[href="unit/Percent.html"]') });
+        const visRow = factsSection.locator('tr', { has: page.locator('th a[href="visibility.html"]') });
+        const unitTh = unitRow.locator('th');
+        const unitLink = unitRow.locator('a[href="unit/Percent.html"]');
+        const unitBadge = unitRow.locator('.term-unit-symbol-badge');
+
+        await expect(unitLink).toBeVisible();
         await expect(unitBadge).toBeVisible();
         await expect(unitBadge).toHaveText('%');
+
+        // Verify Unit row has the same height as sibling Visibility row and text aligns with <th>
+        const unitRowBox = await unitRow.boundingBox();
+        const visRowBox = await visRow.boundingBox();
+        const unitThBox = await unitTh.boundingBox();
+        const linkBox = await unitLink.boundingBox();
+        const badgeBox = await unitBadge.boundingBox();
+
+        expect(Math.abs(unitRowBox.height - visRowBox.height)).toBeLessThanOrEqual(2);
+        expect(Math.abs(badgeBox.y - linkBox.y)).toBeLessThanOrEqual(3);
+        expect(Math.abs((linkBox.y - unitRowBox.y) - (unitThBox.y - unitRowBox.y + 10))).toBeLessThanOrEqual(4);
+
+        const ctxSection = page.locator('[data-section="context-mappings"]');
+        await expect(ctxSection).toBeVisible();
+        await expect(ctxSection.locator('th', { hasText: 'Scoped Under' })).toBeVisible();
+        await expect(ctxSection.locator('a[href="postConsumerRecycledMaterialComposition.html"]')).toBeVisible();
     });
 
     test('renders Legislative Sources (dcterms:source) separately from Governing Standards (dppk:governedBy)', async ({ page }) => {

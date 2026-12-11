@@ -91,7 +91,7 @@ Every renderer consumes the exact shapes produced by `scripts/spec-docs/term-reg
 // { id: string | null, label: I18nText | null }
 
 // ContextMapping
-// { contextFile: string, contextDirName: string, jsonKey: string, jsonPath: string, typeCoercion: string | null, container: string | null }
+// { contextFile: string, contextDirName: string, jsonKey: string, jsonPath: string, scopedUnder: string | null, typeCoercion: string | null, container: string | null, keywords: Record<string, any> }
 
 // TermKind
 // 'Class' | 'EnumerationClass' | 'Datatype' | 'ObjectProperty' | 'DatatypeProperty' | 'AnnotationProperty' | 'Property' | 'Unit' | 'EnumerationMember' | 'NamedIndividual'
@@ -234,7 +234,7 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * **Properties (Steps 1.1–1.2 — `render-property-page.mjs`):** Key facts summary table (`.fact-table`): "Used on types" (`rdfs:domain` / `schema:domainIncludes`), "Expected value type" (`rdfs:range` / `schema:rangeIncludes`), Unit (`dppk:unit` linked with `unitSymbol`), Visibility (`dppk:visibility` linked with localized label), Sub-property of (`rdfs:subPropertyOf`), Sub-properties (reverse), and Inverse / Equivalent properties (`owl:inverseOf`, `owl:equivalentProperty`). *(Legislative sources `dcterms:source` and technical governing standards `dppk:governedBy` are displayed in their own separate universal sections across all term kinds.)*
   * **Units & Enumeration Values / Individuals (Step 1.6 — `render-individual-page.mjs`):** Instance-of (`@type`) link, prominent `dppk:unitSymbol` badge (for `dppk:Unit` individuals), Parent Enumeration (`owl:oneOf` reverse) link, and collapsible reverse lists (Contract 4, threshold > 12) for "Used as unit by properties" / "Used as visibility by properties".
 * **Universal Sections (Rendered via `html-helpers.mjs` Whenever Present on Any Term):**
-  * **Mapped in JSON-LD Contexts (`data-section="context-mappings"`):** Table listing every context file, JSON key / scoped path (e.g. `eprel.registrationNumber`), `@type` coercion, and `@container` mapping to this term (auto-collapsed when `> 12` rows).
+  * **Mapped in JSON-LD Contexts (`data-section="context-mappings"`):** Table listing every context file, JSON key / scoped path (e.g. `eprel.registrationNumber`), **Scoped Under** parent term link (shown when any row is nested), and **Expanded By** (listing any JSON-LD Expanded Term Definition keywords such as `@type`, `@container`, `@language`, `@protected`, shown only when at least one row declares them; auto-collapsed when `> 12` rows).
   * **Legislative Sources (`data-section="sources"`):** `dcterms:source` only — clickable public legislative links (typically EUR-Lex) with localized labels.
   * **Governing Standards (`data-section="governing-standards"`):** `dppk:governedBy` only — plain-text / `<code>` identifiers & clauses of paid technical standards (never linked to storefronts).
   * **External Vocabulary Alignments (`data-section="alignments"`):** `skos:exactMatch`, `skos:closeMatch`, `skos:broadMatch`, `skos:narrowMatch`, `skos:relatedMatch`, `owl:equivalentClass`, `owl:equivalentProperty`, `owl:sameAs`, and `rdfs:seeAlso` (per Contract 4).

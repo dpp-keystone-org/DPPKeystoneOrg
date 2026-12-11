@@ -129,14 +129,15 @@
 }
 
 .term-unit-symbol-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 6px;
+    display: inline;
+    padding: 0.1em 0.4em;
+    margin-left: 4px;
+    border-radius: 3px;
     background-color: #fffbeb;
     border: 1px solid #fcd34d;
     color: #92400e;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 1.05em;
+    font-size: 0.9em;
     font-weight: 700;
 }
 
