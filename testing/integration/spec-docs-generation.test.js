@@ -1,5 +1,6 @@
 import {
     generateSpecDocs,
+    generateCanonicalTermPages,
     generateMermaidDiagram,
     parseOntologyMetadata,
     parseContextMetadata,
@@ -11,7 +12,8 @@ import {
 import {
     resolveTermPathInfo,
     classifyTermKind,
-    buildTermRegistry
+    buildTermRegistry,
+    isPropertyKind
 } from '../../scripts/spec-docs/term-registry.mjs';
 import {
     COLLAPSE_THRESHOLD,
@@ -923,7 +925,7 @@ describe('generate-spec-docs.mjs', () => {
                 ]);
             });
 
-            it('enforces emittedTermIds gating, non-HTTP URN rendering, and zero [object Object]', () => {
+            it('links all registered internal terms directly, keeps undefined internal CURIEs as <code>, and formats non-HTTP URNs without [object Object]', () => {
                 const termsRootDir = join(regRoot, 'dist', 'spec', 'v3', 'terms');
                 const currentHtmlPath = join(termsRootDir, 'tyre', 'tyreWidth.html');
                 const emittedTermIds = new Set(['dppk-tyre:tyreWidth', 'dppk:brand']);
@@ -942,12 +944,12 @@ describe('generate-spec-docs.mjs', () => {
                 expect(brandRes.kind).toBe('internal');
                 expect(brandRes.href).toBe('../brand.html');
 
-                // Pending internal term (in registry, not yet emitted)
-                const pendingHtml = renderTermLink('dppk-tyre:Tyre', opts);
-                expect(pendingHtml).toContain('class="pending-term-link"');
-                expect(pendingHtml).not.toContain('<a ');
+                // Registered internal term NOT yet emitted in current slice STILL emits a real canonical <a> link (Contract 5)
+                const registeredUnemittedHtml = renderTermLink('dppk-tyre:Tyre', opts);
+                expect(registeredUnemittedHtml).toContain('<a href="Tyre.html">');
+                expect(registeredUnemittedHtml).not.toContain('pending-term-link');
 
-                // Undefined internal Keystone CURIE (NOT in registry): renders as <code>, never a dead link or pending span
+                // Undefined internal Keystone CURIE (NOT in registry): renders as <code>, never a dead link
                 const unresolvedRes = resolveTermHref('dppk:MockUndefinedPerson', opts);
                 expect(unresolvedRes.kind).toBe('unresolved');
                 const unresolvedHtml = renderTermLink('dppk:MockUndefinedPerson', opts);
@@ -1049,6 +1051,342 @@ describe('generate-spec-docs.mjs', () => {
                     version: 'v3'
                 })).rejects.toThrow(/Reserved term localName/);
             });
+        });
+    });
+
+    describe('Step 1.1: Default dppk: Property Canonical Pages', () => {
+        it('generates canonical pages for default dppk: properties only (including AnnotationProperty, deprecated, extraPredicates, and emittedTermIds gating)', async () => {
+            const propRoot = join(TEMP_DIR, 'step-1-1-default-props');
+            const distSpecDir = join(propRoot, 'dist', 'spec');
+            const coreDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const sectorsDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const contextsDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+            const termsRootDir = join(distSpecDir, KEYSTONE_VERSION, 'terms');
+
+            await fs.mkdir(coreDir, { recursive: true });
+            await fs.mkdir(sectorsDir, { recursive: true });
+            await fs.mkdir(contextsDir, { recursive: true });
+            await fs.mkdir(termsRootDir, { recursive: true });
+
+            // Existing namespace redirect index.html must remain untouched
+            const redirectStub = '<meta http-equiv="refresh" content="0; url=/spec/ontology/v3/dpp-ontology.jsonld">';
+            await fs.writeFile(join(termsRootDir, 'index.html'), redirectStub);
+
+            await fs.writeFile(join(coreDir, 'Props.jsonld'), JSON.stringify({
+                '@context': {
+                    rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dcterms: 'http://purl.org/dc/terms/',
+                    skos: 'http://www.w3.org/2004/02/skos/core#',
+                    schema: 'https://schema.org/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Props.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Props Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk:Product',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Product' }]
+                    },
+                    {
+                        '@id': 'dppk:Component',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Component' }]
+                    },
+                    {
+                        '@id': 'dppk:visibility',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Visibility' },
+                            { '@language': 'de', '@value': 'Sichtbarkeit' }
+                        ],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Access tier for a property.' }],
+                        'rdfs:range': { '@id': 'dppk:VisibilityValue' }
+                    },
+                    {
+                        '@id': 'dppk:Public',
+                        '@type': 'dppk:VisibilityValue',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Public' },
+                            { '@language': 'de', '@value': 'Öffentlich' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk-unit:Percent',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': '%',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Percent' }]
+                    },
+                    {
+                        '@id': 'dppk:baseMetric',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Base Metric' },
+                            { '@language': 'de', '@value': 'Basismetrik' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'A base metric property.' },
+                            { '@language': 'de', '@value': 'Eine Basismetrik-Eigenschaft.' }
+                        ],
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'xsd:double' }
+                    },
+                    {
+                        '@id': 'dppk:recycledRatio',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Recycled Ratio' },
+                            { '@language': 'de', '@value': 'Recyclinganteil' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Percentage of recycled material.' },
+                            { '@language': 'de', '@value': 'Prozentsatz an recyceltem Material.' }
+                        ],
+                        'schema:domainIncludes': [
+                            { '@id': 'dppk:Product' },
+                            { '@id': 'dppk:Component' }
+                        ],
+                        'rdfs:range': { '@id': 'xsd:double' },
+                        'rdfs:subPropertyOf': { '@id': 'dppk:baseMetric' },
+                        'dppk:unit': { '@id': 'dppk-unit:Percent' },
+                        'dppk:visibility': { '@id': 'dppk:Public' },
+                        'dppk:governedBy': 'ISO 14021',
+                        'dcterms:source': {
+                            '@id': 'https://eur-lex.europa.eu/eli/reg/2024/1781/oj',
+                            'rdfs:label': [
+                                { '@language': 'en', '@value': 'ESPR Regulation (EU) 2024/1781' },
+                                { '@language': 'de', '@value': 'ESPR-Verordnung (EU) 2024/1781' }
+                            ]
+                        },
+                        'skos:exactMatch': { '@id': 'schema:value' },
+                        'rdfs:seeAlso': { '@id': 'https://example.org/recycled-spec' },
+                        'dppk:experimentalNote': 'Draft ESPR indicator'
+                    },
+                    {
+                        '@id': 'dppk:hasParent',
+                        '@type': 'owl:ObjectProperty',
+                        'owl:deprecated': true,
+                        'owl:inverseOf': { '@id': 'dppk:baseMetric' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Has Parent' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Deprecated parent relation.' }],
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'dppk:Product' }
+                    },
+                    {
+                        '@id': 'dppk:governedBy',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Governed By' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Normative standard name.' }],
+                        'rdfs:range': { '@id': 'xsd:string' }
+                    }
+                ]
+            }));
+
+            await fs.writeFile(join(sectorsDir, 'SubNs.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/SubNs.jsonld`,
+                '@type': 'owl:Ontology',
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:tyreProp',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Prop' }],
+                        'rdfs:range': { '@id': 'xsd:string' }
+                    }
+                ]
+            }));
+
+            await fs.writeFile(join(contextsDir, 'dpp-core.context.jsonld'), JSON.stringify({
+                '@context': {
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    recycledRatio: {
+                        '@id': 'dppk:recycledRatio',
+                        '@type': 'xsd:double'
+                    }
+                }
+            }));
+
+            const { generatedFiles } = await generateCanonicalTermPages({
+                ontologyDir: join(distSpecDir, 'ontology', KEYSTONE_VERSION),
+                contextDir: contextsDir,
+                termsRootDir,
+                distDir: distSpecDir,
+                version: KEYSTONE_VERSION,
+                filter: (term) => isPropertyKind(term.kind) && term.namespace === ''
+            });
+
+            // Emitted: baseMetric, recycledRatio, hasParent, governedBy, visibility (5 default dppk: properties)
+            expect(generatedFiles).toHaveLength(5);
+            // Must NOT emit classes or sub-namespace properties yet in Step 1.1
+            await expect(fs.access(join(termsRootDir, 'Product.html'))).rejects.toThrow();
+            await expect(fs.access(join(termsRootDir, 'tyre', 'tyreProp.html'))).rejects.toThrow();
+            // Redirect index.html preserved untouched
+            expect(await fs.readFile(join(termsRootDir, 'index.html'), 'utf-8')).toBe(redirectStub);
+
+            // Inspect recycledRatio.html (full DatatypeProperty)
+            const ratioHtml = await fs.readFile(join(termsRootDir, 'recycledRatio.html'), 'utf-8');
+            expect(ratioHtml).toContain('data-term-id="dppk:recycledRatio"');
+            expect(ratioHtml).toContain('data-term-kind="DatatypeProperty"');
+            expect(ratioHtml).toContain('data-term-namespace="default"');
+            expect(ratioHtml).toContain('term-badge--property');
+            expect(ratioHtml).toContain('Datatype Property');
+            expect(ratioHtml).toContain('href="../../../branding/css/keystone-style.css"');
+            expect(ratioHtml).toContain('href="../../../branding/css/spec-docs.css"');
+            // Direct canonical links for all registered terms (no .pending-term-link), multi-item Used on types as vertical list, and linked Visibility annotation header
+            expect(ratioHtml).toContain('<a href="baseMetric.html">');
+            expect(ratioHtml).not.toContain('pending-term-link');
+            expect(ratioHtml).toContain('<ul class="term-ref-list">');
+            expect(ratioHtml).toContain('<li><a href="Product.html">');
+            expect(ratioHtml).toContain('<li><a href="Component.html">');
+            expect(ratioHtml).toContain('<a href="unit/Percent.html">');
+            expect(ratioHtml).toContain('<th scope="row"><a href="visibility.html">');
+            expect(ratioHtml).toContain('<a href="Public.html">');
+            expect(ratioHtml).toContain('term-unit-symbol-badge">%</span>');
+            // Legislative sources (dcterms:source) and governing technical standards (dppk:governedBy) must be separate sections
+            const sourcesSectionMatch = ratioHtml.match(/<section class="term-section" data-section="sources">[\s\S]*?<\/section>/);
+            const govSectionMatch = ratioHtml.match(/<section class="term-section" data-section="governing-standards">[\s\S]*?<\/section>/);
+            expect(sourcesSectionMatch).not.toBeNull();
+            expect(govSectionMatch).not.toBeNull();
+            expect(sourcesSectionMatch[0]).toContain('<h2>Legislative Sources</h2>');
+            expect(sourcesSectionMatch[0]).toContain('https://eur-lex.europa.eu/eli/reg/2024/1781/oj');
+            expect(sourcesSectionMatch[0]).toContain('ESPR-Verordnung (EU) 2024/1781');
+            expect(sourcesSectionMatch[0]).not.toContain('ISO 14021');
+            expect(govSectionMatch[0]).toContain('<h2>Governing Standards</h2>');
+            expect(govSectionMatch[0]).toContain('ISO 14021');
+            expect(govSectionMatch[0]).not.toContain('<a ');
+            expect(govSectionMatch[0]).not.toContain('eur-lex.europa.eu');
+            expect(ratioHtml).toContain('https://schema.org/value');
+            expect(ratioHtml).toContain('https://example.org/recycled-spec');
+            expect(ratioHtml).toContain('dppk:experimentalNote');
+            expect(ratioHtml).toContain('Draft ESPR indicator');
+            expect(ratioHtml).toContain('dpp-core.context.jsonld');
+            expect(ratioHtml).toContain('<code>recycledRatio</code>');
+            expect(ratioHtml).toContain('Recyclinganteil');
+            expect(ratioHtml).toContain('Prozentsatz an recyceltem Material.');
+            expect(ratioHtml).not.toContain('[object Object]');
+
+            // Inspect baseMetric.html (reverse subProperties pill link to recycledRatio.html)
+            const baseHtml = await fs.readFile(join(termsRootDir, 'baseMetric.html'), 'utf-8');
+            expect(baseHtml).toContain('Sub-properties');
+            expect(baseHtml).toContain('<a href="recycledRatio.html" class="pill-link">dppk:recycledRatio</a>');
+
+            // Inspect hasParent.html (deprecated + inverseOf)
+            const deprecatedHtml = await fs.readFile(join(termsRootDir, 'hasParent.html'), 'utf-8');
+            expect(deprecatedHtml).toContain('term-deprecated-banner');
+            expect(deprecatedHtml).toContain('term-badge--deprecated');
+            expect(deprecatedHtml).toContain('Inverse of');
+            expect(deprecatedHtml).toContain('<a href="baseMetric.html">');
+
+            // Inspect governedBy.html (AnnotationProperty)
+            const annotHtml = await fs.readFile(join(termsRootDir, 'governedBy.html'), 'utf-8');
+            expect(annotHtml).toContain('data-term-kind="AnnotationProperty"');
+            expect(annotHtml).toContain('Annotation Property');
+        });
+
+        it('emits real default dppk: property pages in dist/spec/v3/terms/ with valid i18n keys and zero [object Object]', async () => {
+            const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
+
+            // Verify meta-refresh redirect at terms/index.html is preserved
+            const redirectHtml = await fs.readFile(join(termsDir, 'index.html'), 'utf-8');
+            expect(redirectHtml).toContain('http-equiv="refresh"');
+
+            // Verify key real default-namespace properties exist and render expected rich content
+            const upiHtml = await fs.readFile(join(termsDir, 'uniqueProductIdentifier.html'), 'utf-8');
+            expect(upiHtml).toContain('data-term-id="dppk:uniqueProductIdentifier"');
+            expect(upiHtml).toContain('data-term-kind="ObjectProperty"');
+            expect(upiHtml).toContain('<ul class="term-ref-list">');
+            expect(upiHtml).toContain('<li><a href="Component.html">');
+            expect(upiHtml).toContain('<li><a href="DigitalProductPassport.html">');
+            expect(upiHtml).toContain('<li><a href="Product.html">');
+            expect(upiHtml).toContain('<th scope="row"><a href="visibility.html">');
+            expect(upiHtml).toContain('<a href="Public.html">');
+            const upiSourcesMatch = upiHtml.match(/<section class="term-section" data-section="sources">[\s\S]*?<\/section>/);
+            const upiGovMatch = upiHtml.match(/<section class="term-section" data-section="governing-standards">[\s\S]*?<\/section>/);
+            expect(upiSourcesMatch).not.toBeNull();
+            expect(upiGovMatch).not.toBeNull();
+            expect(upiSourcesMatch[0]).toContain('https://eur-lex.europa.eu/');
+            expect(upiSourcesMatch[0]).not.toContain('hEN18219');
+            expect(upiGovMatch[0]).toContain('hEN18219');
+            expect(upiGovMatch[0]).not.toContain('<a ');
+            expect(upiHtml).toContain('https://schema.org/productID');
+            expect(upiHtml).toContain('dpp-core.context.jsonld');
+            expect(upiHtml).toContain('data-i18n=');
+
+            const pctHtml = await fs.readFile(join(termsDir, 'componentPercentage.html'), 'utf-8');
+            expect(pctHtml).toContain('data-term-id="dppk:componentPercentage"');
+            expect(pctHtml).toContain('data-term-kind="DatatypeProperty"');
+            expect(pctHtml).toContain('<a href="unit/Percent.html">');
+            expect(pctHtml).toContain('term-unit-symbol-badge">%</span>');
+
+            const gtinHtml = await fs.readFile(join(termsDir, 'gtin.html'), 'utf-8');
+            expect(gtinHtml).toContain('data-term-id="dppk:gtin"');
+            expect(gtinHtml).toContain('https://schema.org/gtin');
+
+            const dppIdHtml = await fs.readFile(join(termsDir, 'digitalProductPassportId.html'), 'utf-8');
+            expect(dppIdHtml).toContain('data-term-id="dppk:digitalProductPassportId"');
+
+            // Verify all generated .html files in dist/spec/v3/terms/ have zero [object Object], zero .pending-term-link, and valid root i18n keys
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const entries = await fs.readdir(termsDir, { withFileTypes: true });
+            const generatedPropHtmls = entries.filter((e) => e.isFile() && e.name.endsWith('.html') && e.name !== 'index.html');
+            expect(generatedPropHtmls.length).toBeGreaterThan(50);
+
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+            for (const entry of generatedPropHtmls) {
+                const html = await fs.readFile(join(termsDir, entry.name), 'utf-8');
+                expect(html).not.toContain('[object Object]');
+                expect(html).not.toContain('pending-term-link');
+                let match;
+                while ((match = i18nKeyRegex.exec(html)) !== null) {
+                    expect(validRootKeys.has(match[1])).toBe(true);
+                }
+            }
+        });
+
+        it('contains no paid-standard storefront URLs (e.g. dinmedia.de) in dcterms:source and records DIN DKE SPEC 99100 in dppk:governedBy', async () => {
+            const realRegistry = await buildTermRegistry({
+                ontologyDir: join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION),
+                contextDir: join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION),
+                version: KEYSTONE_VERSION
+            });
+
+            const paidStandardHostRegex = /(?:dinmedia\.de|beuth\.de|webstore\.iec\.ch|iso\.org\/standard)/i;
+            const offendingTerms = [];
+            for (const term of realRegistry.allTerms) {
+                for (const src of term.sources) {
+                    if (src.id && paidStandardHostRegex.test(src.id)) {
+                        offendingTerms.push(`${term.curie} -> ${src.id}`);
+                    }
+                }
+            }
+            expect(offendingTerms).toEqual([]);
+
+            const batteryDinTerms = [
+                'dppk:carbonFootprintAbsolute',
+                'dppk:supplyChainIndices',
+                'dppk:certifiedUsableEnergy',
+                'dppk:remainingUsableEnergy',
+                'dppk:selfDischargeInitial',
+                'dppk:selfDischargeCurrent',
+                'dppk:eventsOvercharge'
+            ];
+            for (const curie of batteryDinTerms) {
+                const term = realRegistry.byCurie.get(curie);
+                expect(term).toBeDefined();
+                expect(term.governedBy).toContain('DIN DKE SPEC 99100');
+            }
         });
     });
 });

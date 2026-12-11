@@ -2323,7 +2323,7 @@
       "@id": "dppk:carbonFootprintAbsolute",
       "@type": "owl:DatatypeProperty",
       "dppk:unit": { "@id": "dppk-unit:KilogramCO2Equivalent" },
-      "dcterms:source": { "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321" },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         { "@language": "en", "@value": "Absolute battery carbon footprint" },
         { "@language": "bg", "@value": "Абсолютен въглероден отпечатък на батерията" },
@@ -2569,7 +2569,7 @@
     {
       "@id": "dppk:supplyChainIndices",
       "@type": "owl:ObjectProperty",
-      "dcterms:source": { "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321" },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         { "@language": "en", "@value": "Supply chain indices" },
         { "@language": "bg", "@value": "Индекси на веригата за доставки" },
@@ -4833,7 +4833,7 @@
       "@id": "dppk:certifiedUsableEnergy",
       "@type": "owl:DatatypeProperty",
       "dppk:unit": { "@id": "dppk-unit:KilowattHour" },
-      "dcterms:source": { "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321" },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         { "@language": "en", "@value": "Certified usable battery energy" },
         { "@language": "bg", "@value": "Сертифицирана използваема енергия на батерията" },
@@ -4897,7 +4897,7 @@
       "@id": "dppk:remainingUsableEnergy",
       "@type": "owl:DatatypeProperty",
       "dppk:unit": { "@id": "dppk-unit:KilowattHour" },
-      "dcterms:source": { "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321" },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         { "@language": "en", "@value": "Remaining usable battery energy" },
         { "@language": "bg", "@value": "Оставаща използваема енергия на батерията" },
@@ -6254,7 +6254,7 @@
       "@id": "dppk:selfDischargeInitial",
       "@type": "owl:DatatypeProperty",
       "dppk:unit": { "@id": "dppk-unit:PercentPerMonth" },
-      "dcterms:source": { "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321" },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         { "@language": "en", "@value": "Initial self-discharge rate" },
         { "@language": "bg", "@value": "Първоначална скорост на саморазреждане" },
@@ -6318,7 +6318,7 @@
       "@id": "dppk:selfDischargeCurrent",
       "@type": "owl:DatatypeProperty",
       "dppk:unit": { "@id": "dppk-unit:PercentPerMonth" },
-      "dcterms:source": { "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321" },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         { "@language": "en", "@value": "Current self-discharge rate" },
         { "@language": "bg", "@value": "Текуща скорост на саморазреждане" },
@@ -8225,7 +8225,7 @@
       "@id": "dppk:eventsOvercharge",
       "@type": "owl:DatatypeProperty",
       "dppk:unit": { "@id": "dppk-unit:Unitless" },
-      "dcterms:source": { "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321" },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         { "@language": "en", "@value": "Number of overcharge events" },
         { "@language": "bg", "@value": "Брой събития с презареждане" },

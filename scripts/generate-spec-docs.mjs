@@ -11,6 +11,9 @@ import { readdir, readFile, writeFile, mkdir } from 'fs/promises';
 import { join, basename, dirname, resolve, relative } from 'path';
 import { parse as jsoncParse } from 'jsonc-parser';
 import { KEYSTONE_VERSION } from '../src/lib/keystone-version.js';
+import { buildTermRegistry, isPropertyKind } from './spec-docs/term-registry.mjs';
+import { renderTermPageShell } from './spec-docs/html-helpers.mjs';
+import { renderPropertyPage } from './spec-docs/render-property-page.mjs';
 
 const DPPK_PREFIX_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
 const isDppkCurie = (value) => typeof value === 'string' && DPPK_PREFIX_REGEX.test(value);
@@ -1095,6 +1098,74 @@ export async function generateSpecDocs({
         await writeFile(outputPath, htmlContent);
         console.log(`Generated latest contexts index at: ${outputPath}`);
     }
+
+    // 6. Generate Canonical Schema.org-Style Term Pages (Step 1.1: default dppk: properties)
+    const termsRootDir = join(distDir, KEYSTONE_VERSION, 'terms');
+    await generateCanonicalTermPages({
+        ontologyDir,
+        contextDir,
+        termsRootDir,
+        distDir,
+        version: KEYSTONE_VERSION,
+        filter: (term) => isPropertyKind(term.kind) && term.namespace === ''
+    });
+}
+
+/**
+ * Generates canonical Schema.org-style HTML documentation pages under `termsRootDir`
+ * for all ontology terms matching `filter`, honoring the staged-rollout `emittedTermIds`
+ * gate (Contract 5).
+ *
+ * @param {object} options
+ * @param {string} options.ontologyDir
+ * @param {string} [options.contextDir]
+ * @param {string} options.termsRootDir
+ * @param {string} options.distDir
+ * @param {string} [options.version=KEYSTONE_VERSION]
+ * @param {(term: any) => boolean} [options.filter]
+ * @returns {Promise<{ registry: any, emittedTermIds: Set<string>, generatedFiles: string[] }>}
+ */
+export async function generateCanonicalTermPages({
+    ontologyDir,
+    contextDir = null,
+    termsRootDir,
+    distDir,
+    version = KEYSTONE_VERSION,
+    filter = () => true
+}) {
+    const registry = await buildTermRegistry({ ontologyDir, contextDir, version });
+    const termsToEmit = registry.allTerms.filter(filter);
+    const emittedTermIds = new Set(termsToEmit.map((t) => t.curie));
+    const generatedFiles = [];
+
+    for (const term of termsToEmit) {
+        let rendered = null;
+        if (isPropertyKind(term.kind)) {
+            const currentHtmlPath = join(termsRootDir, term.relativeOutputPath);
+            const renderCtx = {
+                context: term.context,
+                currentHtmlPath,
+                termsRootDir,
+                ontologyDir,
+                distDir,
+                registry,
+                emittedTermIds
+            };
+            rendered = renderPropertyPage(term, renderCtx);
+            const fullHtml = renderTermPageShell({
+                term,
+                bodyHtml: rendered.bodyHtml,
+                currentHtmlPath,
+                distDir,
+                includeMermaid: Boolean(rendered.includeMermaid)
+            });
+            await mkdir(dirname(currentHtmlPath), { recursive: true });
+            await writeFile(currentHtmlPath, fullHtml, 'utf-8');
+            generatedFiles.push(currentHtmlPath);
+        }
+    }
+
+    return { registry, emittedTermIds, generatedFiles };
 }
 
 function generateGlobalOntologyIndex(allMetadata, currentHtmlPath, ontologyDir) {
