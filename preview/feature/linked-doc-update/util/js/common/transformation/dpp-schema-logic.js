@@ -1,5 +1,5 @@
 import * as jsonldEngine from 'jsonld';
-import { getSectorSpecId } from '../../../../lib/keystone-version.js?v=1797000406071';
+import { getSectorSpecId } from '../../../../lib/keystone-version.js?v=1797003536350';
 
 // Robustly resolve the jsonld library instance across different environments
 let jsonld = jsonldEngine.default || jsonldEngine;
@@ -18,8 +18,8 @@ if (typeof jsonld.expand !== 'function') {
     }
 }
 
-import { profile as schemaOrgProfile } from './profiles/schema.org.js?v=1797000406071';
-import { profile as ecBatteryProfile } from './profiles/ec-battery.js?v=1797000406071';
+import { profile as schemaOrgProfile } from './profiles/schema.org.js?v=1797003536350';
+import { profile as ecBatteryProfile } from './profiles/ec-battery.js?v=1797003536350';
 
 const profiles = {
     'schema.org': schemaOrgProfile,

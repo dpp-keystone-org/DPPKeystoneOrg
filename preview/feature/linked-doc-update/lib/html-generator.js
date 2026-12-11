@@ -1,6 +1,6 @@
-import { renderProductPage, detectTableStructure } from '../util/js/common/rendering/dpp-html-renderer.js?v=1797000406071';
-import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js?v=1797000406071';
-import { SPEC_URL_TO_SECTOR_MAP } from './sector-mappings.js?v=1797000406071';
+import { renderProductPage, detectTableStructure } from '../util/js/common/rendering/dpp-html-renderer.js?v=1797003536350';
+import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js?v=1797003536350';
+import { SPEC_URL_TO_SECTOR_MAP } from './sector-mappings.js?v=1797003536350';
 
 // Re-export for testing compatibility
 export { detectTableStructure };
@@ -42,7 +42,7 @@ export async function generateHTML(dppJson, optionsOrCssUrl) {
   if (includeSchema) {
     try {
       // Dynamically import the adapter
-      const { transformDpp } = await import('../util/js/client/dpp-schema-adapter.js?v=1797000406071');
+      const { transformDpp } = await import('../util/js/client/dpp-schema-adapter.js?v=1797003536350');
 
       // Determine correct ontology path
       let ontologyPath = `../ontology/${KEYSTONE_VERSION}/dpp-ontology.jsonld`;
@@ -95,7 +95,7 @@ export async function generateHTML(dppJson, optionsOrCssUrl) {
   // 3. Render Page
   let ontologyMap = null;
   try {
-    const { loadOntology } = await import('./ontology-loader.js?v=1797000406071');
+    const { loadOntology } = await import('./ontology-loader.js?v=1797003536350');
     let sector = 'dpp';
     if (Array.isArray(dppJson.contentSpecificationIds) && dppJson.contentSpecificationIds.length > 0) {
       for (const specId of dppJson.contentSpecificationIds) {

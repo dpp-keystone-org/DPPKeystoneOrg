@@ -1,9 +1,9 @@
-import { loadHeader } from '../branding/header.js?v=1797000406071';
+import { loadHeader } from '../branding/header.js?v=1797003536350';
 loadHeader('dpp-header-container', '..');
-import Papa from '../lib/vendor/papaparse.js?v=1797000406071';
-import { loadSchema, flattenSchema } from '../lib/schema-loader.js?v=1797000406071';
-import { loadOntology } from '../lib/ontology-loader.js?v=1797000406071';
-import { generateDPPsFromCsv, generateAutoMapping, findUsedIndices, generateIndexedSuggestions, analyzeColumnData, isTypeCompatible, enrichSchemaWithOntology, validateMappingConstraints, getMissingRequiredFields, validateValue } from '../lib/csv-adapter-logic.js?v=1797000406071';
+import Papa from '../lib/vendor/papaparse.js?v=1797003536350';
+import { loadSchema, flattenSchema } from '../lib/schema-loader.js?v=1797003536350';
+import { loadOntology } from '../lib/ontology-loader.js?v=1797003536350';
+import { generateDPPsFromCsv, generateAutoMapping, findUsedIndices, generateIndexedSuggestions, analyzeColumnData, isTypeCompatible, enrichSchemaWithOntology, validateMappingConstraints, getMissingRequiredFields, validateValue } from '../lib/csv-adapter-logic.js?v=1797003536350';
 
 console.log('CSV Adapter Initialized');
 
