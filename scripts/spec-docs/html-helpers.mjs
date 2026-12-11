@@ -114,14 +114,11 @@ export function resolveTermHref(targetIdOrUri, options) {
     if (pathInfo) {
         if (registry?.byCurie?.has(pathInfo.curie)) {
             const term = registry.byCurie.get(pathInfo.curie);
-            if (!emittedTermIds || emittedTermIds.has(pathInfo.curie)) {
-                const targetPath = join(termsRootDir, pathInfo.relativeOutputPath);
-                const href = relative(dirname(currentHtmlPath), targetPath).replace(/\\/g, '/');
-                return { kind: 'internal', href, curie: pathInfo.curie, term };
-            }
-            return { kind: 'pending', href: null, curie: pathInfo.curie, term };
+            const targetPath = join(termsRootDir, pathInfo.relativeOutputPath);
+            const href = relative(dirname(currentHtmlPath), targetPath).replace(/\\/g, '/');
+            return { kind: 'internal', href, curie: pathInfo.curie, term };
         }
-        // Undefined internal Keystone CURIE (e.g. fixture reference not in @graph): never emit dead link or .pending-term-link
+        // Undefined internal Keystone CURIE (e.g. fixture reference not in @graph): never emit dead link
         return { kind: 'unresolved', href: null, curie: pathInfo.curie, term: null };
     }
 
@@ -258,6 +255,23 @@ export function projectJsonLdToEnglish(value) {
         out[k] = projectJsonLdToEnglish(v);
     }
     return out;
+}
+
+/**
+ * Renders a row/header label that links directly to a defining ontology annotation
+ * property (e.g. `dppk:visibility`) when present in the registry, falling back to
+ * escaped plain text otherwise.
+ *
+ * @param {string} fallbackLabel
+ * @param {string} annotationCurie
+ * @param {object} options - Same options as `resolveTermHref`
+ * @returns {string}
+ */
+export function renderAnnotationLabel(fallbackLabel, annotationCurie, options) {
+    if (options?.registry?.byCurie?.has(annotationCurie)) {
+        return renderTermLink(annotationCurie, options, { labelOnly: true });
+    }
+    return escapeHtml(fallbackLabel);
 }
 
 /**
@@ -541,8 +555,8 @@ export function renderUniversalSections(term, options) {
         </section>`);
     }
 
-    // 2. Normative & Legislative Sources + Governing Standards
-    if (term.sources.length > 0 || term.governedBy.length > 0) {
+    // 2. Legislative Sources (dcterms:source — public legislation, typically EUR-Lex)
+    if (term.sources.length > 0) {
         const sourceItems = term.sources.map((src) => {
             if (src.id && src.label) {
                 if (src.id.startsWith('http://') || src.id.startsWith('https://')) {
@@ -559,16 +573,21 @@ export function renderUniversalSections(term, options) {
             return `<li>${renderI18nSpan(src.label)}</li>`;
         }).join('\n');
 
-        const governedByHtml = term.governedBy.length > 0
-            ? `<p><strong>Governing Standards:</strong> ${term.governedBy.map((g) => `<code>${escapeHtml(g)}</code>`).join(', ')}</p>`
-            : '';
-
-        const sourcesListHtml = sourceItems ? `<ul>${sourceItems}</ul>` : '';
-
         sections.push(`<section class="term-section" data-section="sources">
-            <h2>Normative Sources &amp; Governing Standards</h2>
-            ${governedByHtml}
-            ${sourcesListHtml}
+            <h2>Legislative Sources</h2>
+            <ul>${sourceItems}</ul>
+        </section>`);
+    }
+
+    // 2b. Governing Standards (dppk:governedBy — non-linked technical standard identifiers/clauses)
+    if (term.governedBy.length > 0) {
+        const standardItems = term.governedBy
+            .map((g) => `<li><code>${escapeHtml(g)}</code></li>`)
+            .join('\n');
+
+        sections.push(`<section class="term-section" data-section="governing-standards">
+            <h2>Governing Standards</h2>
+            <ul>${standardItems}</ul>
         </section>`);
     }
 
