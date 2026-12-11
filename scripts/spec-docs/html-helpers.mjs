@@ -518,18 +518,42 @@ export function renderUniversalSections(term, options) {
 
     // 1. Mapped in JSON-LD Contexts
     if (term.contextMappings.length > 0) {
+        const getExpandedEntries = (m) => {
+            if (m.keywords && Object.keys(m.keywords).length > 0) {
+                return Object.entries(m.keywords);
+            }
+            const entries = [];
+            if (m.typeCoercion) entries.push(['@type', m.typeCoercion]);
+            if (m.container) entries.push(['@container', m.container]);
+            return entries;
+        };
+
+        const hasScopedUnder = term.contextMappings.some((m) => Boolean(m.scopedUnder));
+        const hasExpandedBy = term.contextMappings.some((m) => getExpandedEntries(m).length > 0);
+
         const rows = term.contextMappings.map((m) => {
             const ctxIndexPath = join(distDir, 'contexts', registry.version, m.contextDirName, 'index.html');
             const ctxRawPath = join(distDir, 'contexts', registry.version, m.contextFile);
             const ctxHref = relative(dirname(currentHtmlPath), ctxIndexPath).replace(/\\/g, '/');
             const rawHref = relative(dirname(currentHtmlPath), ctxRawPath).replace(/\\/g, '/');
-            const coercion = m.typeCoercion ? `<code>${escapeHtml(m.typeCoercion)}</code>` : '—';
-            const container = m.container ? `<code>${escapeHtml(m.container)}</code>` : '—';
+
+            const scopedCell = hasScopedUnder
+                ? `<td>${m.scopedUnder ? renderTermLink(m.scopedUnder, options) : '—'}</td>`
+                : '';
+
+            let expandedCell = '';
+            if (hasExpandedBy) {
+                const directives = getExpandedEntries(m).map(
+                    ([kw, kwVal]) => `<code>${escapeHtml(kw)}: ${escapeHtml(String(kwVal))}</code>`
+                );
+                expandedCell = `<td>${directives.length > 0 ? directives.join(', ') : '—'}</td>`;
+            }
+
             return `<tr>
                 <td><a href="${escapeAttr(ctxHref)}">${escapeHtml(m.contextFile)}</a> (<a href="${escapeAttr(rawHref)}">raw</a>)</td>
                 <td><code>${escapeHtml(m.jsonPath)}</code></td>
-                <td>${coercion}</td>
-                <td>${container}</td>
+                ${scopedCell}
+                ${expandedCell}
             </tr>`;
         }).join('\n');
 
@@ -538,8 +562,8 @@ export function renderUniversalSections(term, options) {
                     <tr>
                         <th>Context File</th>
                         <th>JSON Key Path</th>
-                        <th>Type Coercion (<code>@type</code>)</th>
-                        <th>Container (<code>@container</code>)</th>
+                        ${hasScopedUnder ? '<th>Scoped Under</th>' : ''}
+                        ${hasExpandedBy ? '<th>Expanded By</th>' : ''}
                     </tr>
                 </thead>
                 <tbody>${rows}</tbody>

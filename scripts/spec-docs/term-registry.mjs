@@ -466,7 +466,7 @@ export async function indexContextsIntoRegistry(contextDir, registry, version = 
     for (const { relName, contextValue } of parsedFiles) {
         const contextDirName = relName.replace(/\.jsonld$/, '');
 
-        function walkContext(ctx, activePrefixes, pathPrefix = '') {
+        function walkContext(ctx, activePrefixes, pathPrefix = '', parentCurie = null) {
             if (!ctx) return;
             if (Array.isArray(ctx)) {
                 const merged = { ...activePrefixes };
@@ -477,7 +477,7 @@ export async function indexContextsIntoRegistry(contextDir, registry, version = 
                 }
                 for (const item of ctx) {
                     if (typeof item === 'object' && item !== null) {
-                        walkContext(item, merged, pathPrefix);
+                        walkContext(item, merged, pathPrefix, parentCurie);
                     }
                 }
                 return;
@@ -494,6 +494,7 @@ export async function indexContextsIntoRegistry(contextDir, registry, version = 
                 let typeCoercion = null;
                 let container = null;
                 let nestedContext = null;
+                const keywords = {};
 
                 if (typeof val === 'string') {
                     if (val.endsWith('#') || val.endsWith('/') || val.endsWith(':')) continue;
@@ -517,14 +518,23 @@ export async function indexContextsIntoRegistry(contextDir, registry, version = 
                     if (val['@context']) {
                         nestedContext = val['@context'];
                     }
+                    for (const [kw, kwVal] of Object.entries(val)) {
+                        if (!kw.startsWith('@') || kw === '@id' || kw === '@context') continue;
+                        keywords[kw] = Array.isArray(kwVal) ? kwVal.join(', ') : kwVal;
+                    }
                 }
 
                 const jsonPath = pathPrefix ? `${pathPrefix}.${key}` : key;
+                let resolvedCurie = null;
 
                 if (rawId) {
                     const expanded = expandTermRef(rawId, localPrefixes, version);
                     const pathInfo = resolveTermPathInfo(expanded, localPrefixes, version)
                         || resolveTermPathInfo(rawId, localPrefixes, version);
+
+                    if (pathInfo) {
+                        resolvedCurie = pathInfo.curie;
+                    }
 
                     const term = pathInfo
                         ? (registry.byCurie.get(pathInfo.curie) || registry.byIri.get(pathInfo.canonicalIri))
@@ -539,15 +549,17 @@ export async function indexContextsIntoRegistry(contextDir, registry, version = 
                                 contextDirName,
                                 jsonKey: key,
                                 jsonPath,
+                                scopedUnder: parentCurie,
                                 typeCoercion,
-                                container
+                                container,
+                                keywords
                             });
                         }
                     }
                 }
 
                 if (nestedContext) {
-                    walkContext(nestedContext, localPrefixes, jsonPath);
+                    walkContext(nestedContext, localPrefixes, jsonPath, resolvedCurie || parentCurie);
                 }
             }
         }
