@@ -140,15 +140,15 @@ Every renderer consumes the exact shapes produced by `scripts/spec-docs/term-reg
 //
 //   // Reverse / computed cross-references (populated in registry pass 2)
 //   ancestorChain: string[][],      // root-to-class superclass paths for Schema.org breadcrumbs
-//   subClasses: string[],           // direct subclasses, sorted by curie
-//   directProperties: string[],     // properties whose domains include this class, sorted by curie
+//   subClasses: string[],           // direct subclasses, sorted by localName (case-insensitive)
+//   directProperties: string[],     // properties whose domains include this class, sorted by localName
 //   inheritedProperties: Array<{ fromClass: string, properties: string[] }>,
-//   usedAsRangeBy: string[],        // properties whose ranges include this class, sorted by curie
-//   instances: string[],            // terms whose rdfTypes include this class, sorted by curie
-//   subProperties: string[],        // properties whose subPropertyOf includes this property, sorted by curie
-//   memberOfEnums: string[],        // enum classes listing this term in oneOf, sorted by curie
-//   usedAsUnitBy: string[],         // properties referencing this term via dppk:unit, sorted by curie
-//   usedAsVisibilityBy: string[],   // properties referencing this term via dppk:visibility, sorted by curie
+//   usedAsRangeBy: string[],        // properties whose ranges include this class, sorted by localName
+//   instances: string[],            // terms whose rdfTypes include this class, sorted by localName
+//   subProperties: string[],        // properties whose subPropertyOf includes this property, sorted by localName
+//   memberOfEnums: string[],        // enum classes listing this term in oneOf, sorted by localName
+//   usedAsUnitBy: string[],         // properties referencing this term via dppk:unit, sorted by localName
+//   usedAsVisibilityBy: string[],   // properties referencing this term via dppk:visibility, sorted by localName
 //   contextMappings: ContextMapping[]
 // }
 
@@ -172,18 +172,18 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * `.term-deprecated-banner` — rendered prominently at top of card when `term.deprecated === true`.
   * `.term-meta-bar` — `.term-iri` (`<code>canonicalIri</code>`) and `.term-defined-in` (links to defining module overview + raw `.jsonld`).
   * `.term-description` — localized `rdfs:comment` block.
-* **Section elements:** Every content block is `<section class="term-section" data-section="<name>">` using standardized names: `facts`, `enum-values`, `direct-properties`, `inherited-properties`, `subtypes`, `used-as-range`, `used-by-properties`, `diagram`, `context-mappings`, `sources`, `governing-standards`, `alignments`, `additional-annotations`, `raw-jsonld`.
+* **Section elements:** Every content block is `<section class="term-section" data-section="<name>">` using standardized names: `facts`, `enum-values`, `direct-properties`, `inherited-properties`, `instances`, `subtypes`, `used-as-range`, `used-by-properties`, `context-mappings`, `sources`, `governing-standards`, `alignments`, `additional-annotations`, `raw-jsonld`.
 * **Tables & Lists:**
-  * `.fact-table` — 2-column key/value summary table (Properties, Units, Individuals). When a row label corresponds to a defined ontology annotation property (e.g., `Visibility` → `dppk:visibility`, or `Unit` → `dppk:unit` / `Governing Standards` → `dppk:governedBy` if defined), the `<th>` links directly to that annotation property's term page.
+  * `.fact-table` — 2-column key/value summary table (Properties, Classes, Datatypes, Units, Individuals). When a row label corresponds to a defined ontology annotation property (e.g., `Visibility` → `dppk:visibility`, or `Unit` → `dppk:unit` / `Governing Standards` → `dppk:governedBy` if defined), the `<th>` links directly to that annotation property's term page.
   * `.term-ref-list` — clean, borderless vertical list (`<ul class="term-ref-list">`) inside `.fact-table` cells whenever a field has multiple values (e.g., `Used on types`), putting every term on its own line to prevent awkward comma wrapping.
-  * `.spec-table` — multi-column structured data table (Properties on Class, Enumeration Values, Context Mappings, External Alignments, Additional Annotations).
+  * `.spec-table` — multi-column structured data table (Properties on Class, Instances, Enumeration Values, Context Mappings, External Alignments, Additional Annotations).
   * `.pill-list` / `.pill-link` — compact inline tag links (Subtypes, Referenced-by, Used-by, Sub-properties).
   * `.term-collapsible` — `<details class="term-collapsible">` used for high-fan-in reverse lists and raw JSON-LD.
-  * `.mermaid-wrapper` — constrained container for `<pre class="mermaid">`.
   * `.jsonld-snippet` — `<pre class="jsonld-snippet"><code>...</code></pre>`.
 
 ### Contract 4: Explicit Edge-Case Rules
-* **High-fan-in threshold (`COLLAPSE_THRESHOLD = 12`):** Whenever any reverse-reference list (`usedAsUnitBy`, `usedAsVisibilityBy`, `usedAsRangeBy`, `subClasses`, `instances`) OR `contextMappings` exceeds **12 items**, wrap it automatically in `<details class="term-collapsible"><summary>Show all N ...</summary>...</details>`.
+* **Alphabetical sorting by `localName` (Schema.org convention):** All reverse-index lists (`directProperties`, `subClasses`, `usedAsRangeBy`, `instances`, `subProperties`, `memberOfEnums`, `usedAsUnitBy`, `usedAsVisibilityBy`) MUST sort alphabetically by each term's `localName` (case-insensitive, with full `curie` as tie-breaker) — NOT by raw `curie` string (which puts `dppk-eprel:*` ahead of `dppk:*` because ASCII `'-' < ':'`). This keeps property/instance ordering stable across all 24 EU languages.
+* **High-fan-in threshold (`COLLAPSE_THRESHOLD = 12`):** Whenever any reverse-reference list (`usedAsUnitBy`, `usedAsVisibilityBy`, `usedAsRangeBy`, `subClasses`) OR `contextMappings` exceeds **12 items**, wrap it automatically in `<details class="term-collapsible"><summary>Show all N ...</summary>...</details>`. *(Class `instances` tables such as `Unit.html` remain directly visible as a structured `.spec-table` so all defined instances are scannable at a glance.)*
 * **Explicit-domain-only `directProperties`:** `buildTermRegistry` attaches a property to a class's `directProperties` **only** via explicit `rdfs:domain` / `schema:domainIncludes` (never the legacy heuristic of attaching domainless properties to every class in the same module).
 * **Reserved `index` localName & blank-node guard:** `registerOntologyDocument` skips `owl:Ontology` nodes and blank nodes (`_:...`), and throws a noisy error if any Keystone term's `localName.toLowerCase() === 'index'` (protecting `terms/[<ns>/]index.html` redirects).
 * **Duplicate `@id` across modules** (e.g. `dppk:manufacturingDate` in `Battery.jsonld` & `IronSteel.jsonld`): merge into a single `TermRecord` by taking the union of `definedInModules`, `domains`, `ranges`, `governedBy`, `sources`, `skosMatches`, and `extraPredicates`; keep whichever `label`/`comment` has more language entries.
@@ -197,10 +197,12 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   2. **Not in `registry.byCurie`** (genuinely undefined internal reference such as `dppk:MockPerson` in test fixtures) → emits `<code>CURIE</code>` (never a dead link).
 * External HTTP(S) CURIEs/IRIs emit `<a href="..." target="_blank" rel="noopener noreferrer">`, and non-HTTP URNs (e.g., `cencpr:`) emit `<code>CURIE</code>`.
 
-### Contract 6: Mermaid Diagram Readability Cap
-* Render Mermaid ONLY on `Class`, `EnumerationClass`, and `Datatype` pages that have at least one structural relationship (`subClassOf` internal, `subClasses`, or internal object-property `ranges`). Only load the Mermaid ESM `<script>` in `renderTermPageShell` when `includeMermaid === true`.
-* Display structural relationships (`SuperClass <|-- Class`, `Class <|-- SubClass`, `Class --> RangeClass : propName`). Inside the class box itself, cap displayed direct properties to **at most 10** (appending `+... (N more properties)` when truncated) so 60-property sector classes (`Tyre`, `Battery`) remain compact and readable.
-* Always prefix sanitized Mermaid node IDs as `n_${ns || 'core'}_${sanitizedLocalName}` (avoiding collisions with digit-prefixed IDs like `dppk-dopc:21DegC` or reserved words like `dppk-unit:Class`), display readable labels via `class <nodeId>["<curie>"]`, and emit `click` directives ONLY for nodes in `emittedTermIds`.
+### Contract 6: Class Layout, Instances & No Mermaid Diagrams
+* **No Mermaid diagrams:** Canonical term pages omit Mermaid class diagrams (`includeMermaid: false`; no `data-section="diagram"` and no Mermaid CDN script), relying instead on Schema.org-style structured hierarchy breadcrumbs, grouped property tables, and reverse-reference sections.
+* **Section placement (`Class Details` vs `Datatype Details`):**
+  * On `Class` (and `EnumerationClass`) pages, place **`Class Details`** (`data-section="facts"` — implementation-oriented RDF/OWL metadata such as `RDF Type`, `Sub-class of`, `Visibility`, `Unit`) directly **above `JSON-LD Definition`** (`data-section="raw-jsonld"`) after all structured content and universal metadata sections, keeping `Properties`, `Inherited Properties`, `Instances`, and `More Specific Types` at the top.
+  * On `Datatype` pages (which have no `Properties` table and rely on `Sub-class of` + `Unit` as their primary specification), keep **`Datatype Details`** (`data-section="facts"`) immediately below the header card.
+* **Typed Instances (`data-section="instances"`):** On non-enumeration `Class` pages where `term.instances.length > 0` (e.g., `dppk:Unit` → `dppk-unit:Kilogram`, `dppk-unit:Percent`, `dppk-unit:KilowattHour`, etc.), render an **`Instances`** `.spec-table` listing each instance's linked label + CURIE (sorted alphabetically by `localName`), an optional **`Symbol`** column (shown only when at least one instance defines `dppk:unitSymbol`, rendered with `.term-unit-symbol-badge`), and localized **`Description`** (`rdfs:comment`).
 
 ### Contract 7: Shared Header, Crawler & i18n Key Policy
 * **Crawler compatibility (`testing/scripts/crawler.mjs`):** Every generated term page MUST include `<link rel="stylesheet" href="${relativePathToRoot}/branding/css/keystone-style.css">`, `<link rel="stylesheet" href="${relativePathToRoot}/branding/css/spec-docs.css">`, and valid relative footer links (`${relativePathToRoot}/index.html`, `${relativePathToRoot}/impressum.html`).
@@ -224,12 +226,13 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * Canonical CURIE (`dppk-tyre:tyreClass`), localized `rdfs:label`, canonical full IRI (`<code>https://dpp-keystone.org/spec/v3/terms/tyre#tyreClass</code>`), and **"Defined in"** module link + raw `.jsonld` link (listing all modules if defined in more than one).
   * Localized `rdfs:comment` description block.
 * **Type-Customized Sections:**
-  * **Classes (Steps 1.3–1.4 — `render-class-page.mjs`):**
-    * Direct Properties table (linked property name + CURIE, expected type linked, unit with symbol, visibility linked, localized description).
-    * Inherited Properties grouped by superclass (Schema.org-style *"Properties from dppk:Product"*).
+  * **Classes & Datatypes (Steps 1.3–1.4 — `render-class-page.mjs`):**
+    * `Datatype Details` (`facts`) immediately below header on `Datatype` pages; `Class Details` (`facts`) placed directly above `JSON-LD Definition` on `Class` pages (Contract 6).
+    * Direct Properties table (sorted alphabetically by `localName`; linked property name + CURIE, expected type linked, unit with symbol, visibility linked, localized description).
+    * Inherited Properties grouped by superclass (Schema.org-style *"Properties from dppk:Product"*, each group sorted alphabetically by `localName`).
+    * Instances table (`data-section="instances"`, rendered when a non-enum `Class` has `@type` instances such as `dppk:Unit` → `Percent`, `Kilogram`, `KilowattHour`, with optional `Symbol` column when any instance has `dppk:unitSymbol`).
     * Subtypes (`rdfs:subClassOf` reverse links).
     * "Referenced as value type by" (`rdfs:range` / `schema:rangeIncludes` reverse links).
-    * Mermaid class diagram (per Contract 6).
   * **Enumeration Classes (Step 1.5 — `render-class-page.mjs`):** All Class sections above plus a prominent **Enumeration Values** table (`owl:oneOf` + typed instances) listing linked member ID, localized `rdfs:label`, and localized `rdfs:comment`.
   * **Properties (Steps 1.1–1.2 — `render-property-page.mjs`):** Key facts summary table (`.fact-table`): "Used on types" (`rdfs:domain` / `schema:domainIncludes`), "Expected value type" (`rdfs:range` / `schema:rangeIncludes`), Unit (`dppk:unit` linked with `unitSymbol`), Visibility (`dppk:visibility` linked with localized label), Sub-property of (`rdfs:subPropertyOf`), Sub-properties (reverse), and Inverse / Equivalent properties (`owl:inverseOf`, `owl:equivalentProperty`). *(Legislative sources `dcterms:source` and technical governing standards `dppk:governedBy` are displayed in their own separate universal sections across all term kinds.)*
   * **Units & Enumeration Values / Individuals (Step 1.6 — `render-individual-page.mjs`):** Instance-of (`@type`) link, prominent `dppk:unitSymbol` badge (for `dppk:Unit` individuals), Parent Enumeration (`owl:oneOf` reverse) link, and collapsible reverse lists (Contract 4, threshold > 12) for "Used as unit by properties" / "Used as visibility by properties".
@@ -247,23 +250,23 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * [x] **1.0.3:** Created `scripts/spec-docs/html-helpers.mjs` implementing `escapeHtml`, `escapeAttr`, `renderI18nSpan`, `formatPredicateValue`, 3-way `resolveTermHref`, `renderBadge`, `renderFactTable`, `renderPropertyTable`, `renderCollapsibleList`, `renderUniversalSections` (incl. collapsible `context-mappings` and `rdfs:seeAlso`), `renderCollapsibleJsonLd`, and `renderTermPageShell`.
   * [x] **1.0.4:** Added Jest unit tests in `testing/integration/spec-docs-generation.test.js` covering all Step 1.0 contracts and edge cases.
 
-* [x] **Step 1.1: Properties in Default `dppk:` Namespace** (`dist/spec/{{VERSION}}/terms/<prop>.html`) *(implemented; awaiting build, tests & IDE browser review)*
+* [x] **[COMPLETED] Step 1.1: Properties in Default `dppk:` Namespace** (`dist/spec/{{VERSION}}/terms/<prop>.html`) *(verified in Jest, Playwright & IDE browser)*
   * [x] **1.1.1:** Created `scripts/spec-docs/render-property-page.mjs` using Contracts 2–5 and wired `generateCanonicalTermPages(...)` into `scripts/generate-spec-docs.mjs` (filtering to default-namespace properties).
   * [x] **1.1.2:** Added Jest fixture & full-build integration tests in `testing/integration/spec-docs-generation.test.js` verifying `dppk:` properties (`uniqueProductIdentifier.html`, `componentPercentage.html`, `gtin.html`, `digitalProductPassportId.html`, plus fixture `owl:AnnotationProperty`, `owl:deprecated`, `extraPredicates`, `emittedTermIds` gating, preserved redirect, valid root `data-i18n-key` attributes, and zero `[object Object]`).
   * [x] **1.1.3:** Created `testing/integration/playwright/term-docs.spec.js` loading representative default-namespace property pages, verifying CSS/header/unit badges/collapsible JSON-LD/zero console errors and dynamic `LanguageManager` switching (`en` → `de` → `fr`) + persistence across pages.
 
-* [ ] **Step 1.2: Properties in Sub-Namespaces `dppk-<ns>:`** (`dist/spec/{{VERSION}}/terms/<ns>/<prop>.html`)
-  * [ ] **1.2.1:** Enable emission for sub-namespace properties (`tyre/`, `epd/`, `eprel/`, `dopc/`, `signature/`, etc.) via `render-property-page.mjs` and verify nested relative paths (`../../../../branding/...`, `../...` cross-namespace links, and namespace breadcrumb `terms / <ns> / <prop>`).
-  * [ ] **1.2.2:** Add Jest fixture & full-build integration tests verifying sub-namespace properties (e.g., `tyre/tyreClass.html`, `tyre/tyreSectionWidth.html`, `epd/...`, `signature/...`) render all attributes, cross-namespace links (domain, range, unit + symbol, visibility), and context mappings accurately.
-  * [ ] **1.2.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify sub-namespace property pages load cleanly, emitted cross-namespace links return HTTP 200, and language switching updates labels & comments.
+* [ ] **Step 1.2: Properties in Sub-Namespaces `dppk-<ns>:`** (`dist/spec/{{VERSION}}/terms/<ns>/<prop>.html`) *(implemented — awaiting build, Jest/Playwright & IDE browser review)*
+  * [x] **1.2.1:** Enable emission for sub-namespace properties (`tyre/`, `epd/`, `eprel/`, `dopc/`, `signature/`, etc.) via `render-property-page.mjs` and verify nested relative paths (`../../../../branding/...`, `../...` cross-namespace links, and namespace breadcrumb `terms / <ns> / <prop>`).
+  * [x] **1.2.2:** Add Jest fixture & full-build integration tests verifying sub-namespace properties (e.g., `tyre/tyreClass.html`, `tyre/tyreSectionWidth.html`, `epd/gwp.html`, `signature/cryptosuite.html`) render all attributes, cross-namespace links (domain, range, unit + symbol, visibility), and context mappings accurately.
+  * [x] **1.2.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify sub-namespace property pages load cleanly, emitted cross-namespace links return HTTP 200, and language switching updates labels & comments.
 
-* [ ] **Step 1.3: Classes in Default `dppk:` Namespace** (`dist/spec/{{VERSION}}/terms/<Class>.html`)
-  * [ ] **1.3.1:** Create `scripts/spec-docs/render-class-page.mjs` using Contracts 2–6 (hierarchy breadcrumb, Direct Properties table, Inherited Properties grouped by superclass, Subtypes, `usedAsRangeBy`, readability-capped Mermaid diagram) and enable emission for non-enum `dppk:` classes in `scripts/generate-spec-docs.mjs`.
-  * [ ] **1.3.2:** Add Jest fixture & full-build integration tests verifying default-namespace classes (e.g., `Product.html`, `DigitalProductPassport.html`, `Organization.html`, `Unit.html` coexisting with `unit/` dir) render hierarchy, direct + inherited properties, subtypes, range backlinks, SKOS alignments, sources, and context mappings.
-  * [ ] **1.3.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify default-namespace class pages render Mermaid diagrams cleanly, internal Class → Property navigation works, and language selection persists across navigation.
+* [ ] **Step 1.3: Classes & Datatypes in Default `dppk:` Namespace** (`dist/spec/{{VERSION}}/terms/<Class>.html`) *(revising per browser review — removing Mermaid, sorting by `localName`, moving `Class Details` above JSON-LD, adding `Instances` table)*
+  * [ ] **1.3.1:** Create/update `scripts/spec-docs/render-class-page.mjs` using Contracts 2–6 (hierarchy breadcrumb, Direct Properties & Inherited Properties sorted alphabetically by `localName`, `Instances` table for `@type` instantiations like `Unit.html`, Subtypes, `usedAsRangeBy`, `Class Details` placed directly above `JSON-LD Definition` while `Datatype Details` stays at top, zero Mermaid) and enable emission for non-enum `dppk:` classes and datatypes in `scripts/generate-spec-docs.mjs`.
+  * [ ] **1.3.2:** Add Jest fixture & full-build integration tests verifying default-namespace classes & datatypes (`Product.html`, `DigitalProductPassport.html`, `Organization.html`, `Unit.html` with all Unit instances & coexisting `unit/` dir, `Component.html`, `KgWeightLiteral.html`) render hierarchy, `localName`-sorted direct + inherited properties, instances, subtypes, range backlinks, section ordering, zero Mermaid, SKOS alignments, sources, and context mappings.
+  * [ ] **1.3.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify default-namespace class & datatype pages render cleanly with zero Mermaid, `localName`-sorted properties, `Class Details` above JSON-LD, `Unit.html` instances with language switching, internal Class → Property navigation, and language persistence.
 
 * [ ] **Step 1.4: Classes in Sub-Namespaces `dppk-<ns>:`** (`dist/spec/{{VERSION}}/terms/<ns>/<Class>.html`)
-  * [ ] **1.4.1:** Enable emission for non-enum sub-namespace classes (`tyre/Tyre.html`, `epd/...`, `dopc/...`, `signature/...`) via `render-class-page.mjs`, verifying cross-namespace superclass breadcrumbs (`dppk:Product > dppk-tyre:Tyre`), inherited `dppk:Product` properties linked across `../`, and cross-namespace Mermaid links.
+  * [ ] **1.4.1:** Enable emission for non-enum sub-namespace classes (`tyre/Tyre.html`, `epd/...`, `dopc/...`, `signature/...`) via `render-class-page.mjs`, verifying cross-namespace superclass breadcrumbs (`dppk:Product > dppk-tyre:Tyre`), inherited `dppk:Product` properties linked across `../`, and `localName` sorting.
   * [ ] **1.4.2:** Add Jest fixture & full-build integration tests verifying sub-namespace class pages (including cross-namespace inheritance and property tables).
   * [ ] **1.4.3:** Extend `testing/integration/playwright/term-docs.spec.js` to verify sub-namespace class pages, cross-namespace links, and language switching.
 

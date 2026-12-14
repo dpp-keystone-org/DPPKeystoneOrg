@@ -899,14 +899,15 @@ describe('generate-spec-docs.mjs', () => {
 
                 const tyre = registry.byCurie.get('dppk-tyre:Tyre');
                 expect(tyre.ancestorChain).toEqual([['dppk:Product', 'dppk-tyre:Tyre']]);
-                expect(tyre.directProperties).toEqual(['dppk-tyre:tyreWidth', 'dppk:sharedDate']);
+                // Sorted alphabetically by localName (sharedDate before tyreWidth), not raw CURIE ('-' < ':')
+                expect(tyre.directProperties).toEqual(['dppk:sharedDate', 'dppk-tyre:tyreWidth']);
                 expect(tyre.inheritedProperties).toEqual([
                     { fromClass: 'dppk:Product', properties: ['dppk:brand', 'dppk:legacyCode'] }
                 ]);
 
                 expect(registry.byCurie.get('dppk:brand').subProperties).toEqual(['dppk-tyre:tyreWidth']);
                 expect(registry.byCurie.get('dppk-unit:Millimeter').usedAsUnitBy).toEqual(['dppk-tyre:tyreWidth']);
-                expect(registry.byCurie.get('dppk:Public').usedAsVisibilityBy).toEqual(['dppk-tyre:tyreWidth', 'dppk:brand']);
+                expect(registry.byCurie.get('dppk:Public').usedAsVisibilityBy).toEqual(['dppk:brand', 'dppk-tyre:tyreWidth']);
                 expect(registry.byCurie.get('dppk:Public').memberOfEnums).toEqual(['dppk:VisibilityValue']);
                 expect(registry.byCurie.get('dppk:Unit').instances).toEqual(['dppk-unit:Millimeter']);
             });
@@ -1401,6 +1402,677 @@ describe('generate-spec-docs.mjs', () => {
                 expect(term).toBeDefined();
                 expect(term.governedBy).toContain('DIN DKE SPEC 99100');
             }
+        });
+    });
+
+    describe('Step 1.2: Sub-Namespace dppk-<ns>: Property Canonical Pages', () => {
+        it('generates canonical pages for sub-namespace properties with nested relative paths, cross-namespace links, and preserved redirects', async () => {
+            const subPropRoot = join(TEMP_DIR, 'step-1-2-subns-props');
+            const distSpecDir = join(subPropRoot, 'dist', 'spec');
+            const coreDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const sectorsDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const contextsDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+            const termsRootDir = join(distSpecDir, KEYSTONE_VERSION, 'terms');
+            const tyreTermsDir = join(termsRootDir, 'tyre');
+
+            await fs.mkdir(coreDir, { recursive: true });
+            await fs.mkdir(sectorsDir, { recursive: true });
+            await fs.mkdir(contextsDir, { recursive: true });
+            await fs.mkdir(tyreTermsDir, { recursive: true });
+
+            // Existing namespace redirects must remain untouched
+            const rootRedirectStub = '<meta http-equiv="refresh" content="0; url=/spec/ontology/v3/dpp-ontology.jsonld">';
+            const tyreRedirectStub = '<meta http-equiv="refresh" content="0; url=/spec/ontology/v3/sectors/Tyre.jsonld">';
+            await fs.writeFile(join(termsRootDir, 'index.html'), rootRedirectStub);
+            await fs.writeFile(join(tyreTermsDir, 'index.html'), tyreRedirectStub);
+
+            await fs.writeFile(join(coreDir, 'Core.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Core.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Core Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk:Product',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Product' }]
+                    },
+                    {
+                        '@id': 'dppk:baseProp',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Base Property' }],
+                        'rdfs:range': { '@id': 'xsd:integer' }
+                    },
+                    {
+                        '@id': 'dppk:visibility',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Visibility' }]
+                    },
+                    {
+                        '@id': 'dppk:unit',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit of Measurement' }]
+                    },
+                    {
+                        '@id': 'dppk:Public',
+                        '@type': 'dppk:VisibilityValue',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Public' }]
+                    },
+                    {
+                        '@id': 'dppk-unit:Millimeter',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': 'mm',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'mm' }]
+                    }
+                ]
+            }));
+
+            await fs.writeFile(join(sectorsDir, 'Tyre.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dcterms: 'http://purl.org/dc/terms/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Tyre Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:Tyre',
+                        '@type': 'rdfs:Class',
+                        'rdfs:subClassOf': { '@id': 'dppk:Product' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:tyreProp',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Tyre Width' },
+                            { '@language': 'de', '@value': 'Reifenbreite' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Section width in millimetres.' },
+                            { '@language': 'de', '@value': 'Querschnittsbreite in Millimetern.' }
+                        ],
+                        'rdfs:domain': { '@id': 'dppk-tyre:Tyre' },
+                        'rdfs:range': { '@id': 'xsd:integer' },
+                        'rdfs:subPropertyOf': { '@id': 'dppk:baseProp' },
+                        'dppk:unit': { '@id': 'dppk-unit:Millimeter' },
+                        'dppk:visibility': { '@id': 'dppk:Public' },
+                        'dppk:governedBy': 'UNECE Regulation No 30',
+                        'dcterms:source': {
+                            '@id': 'https://eur-lex.europa.eu/eli/reg/2020/740/2020-06-05/eng',
+                            'rdfs:label': [{ '@language': 'en', '@value': 'Regulation (EU) 2020/740' }]
+                        }
+                    }
+                ]
+            }));
+
+            await fs.writeFile(join(contextsDir, 'dpp-tyre.context.jsonld'), JSON.stringify({
+                '@context': {
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`,
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    tyreProp: {
+                        '@id': 'dppk-tyre:tyreProp',
+                        '@type': 'xsd:integer'
+                    }
+                }
+            }));
+
+            const { generatedFiles } = await generateCanonicalTermPages({
+                ontologyDir: join(distSpecDir, 'ontology', KEYSTONE_VERSION),
+                contextDir: contextsDir,
+                termsRootDir,
+                distDir: distSpecDir,
+                version: KEYSTONE_VERSION,
+                filter: (term) => isPropertyKind(term.kind)
+            });
+
+            // baseProp, visibility, unit, tyreProp
+            expect(generatedFiles).toHaveLength(4);
+            // Preserved redirects untouched
+            expect(await fs.readFile(join(termsRootDir, 'index.html'), 'utf-8')).toBe(rootRedirectStub);
+            expect(await fs.readFile(join(tyreTermsDir, 'index.html'), 'utf-8')).toBe(tyreRedirectStub);
+
+            const tyrePropHtml = await fs.readFile(join(tyreTermsDir, 'tyreProp.html'), 'utf-8');
+            expect(tyrePropHtml).toContain('data-term-id="dppk-tyre:tyreProp"');
+            expect(tyrePropHtml).toContain('data-term-kind="DatatypeProperty"');
+            expect(tyrePropHtml).toContain('data-term-namespace="tyre"');
+            // Nested 4-level relative asset paths from dist/spec/v3/terms/tyre/tyreProp.html
+            expect(tyrePropHtml).toContain('href="../../../../branding/css/keystone-style.css"');
+            expect(tyrePropHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(tyrePropHtml).toContain("loadHeader('dpp-header-container', '../../../..')");
+            expect(tyrePropHtml).toContain("LanguageManager.init('../../../../index.i18n.json')");
+            // Namespace breadcrumb: terms / tyre / tyreProp
+            expect(tyrePropHtml).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>tyreProp</span>');
+            // Cross-namespace and same-namespace links
+            expect(tyrePropHtml).toContain('href="Tyre.html"');
+            expect(tyrePropHtml).toContain('href="../baseProp.html"');
+            expect(tyrePropHtml).toContain('href="../visibility.html"');
+            expect(tyrePropHtml).toContain('href="../Public.html"');
+            expect(tyrePropHtml).toContain('href="../unit.html"');
+            expect(tyrePropHtml).toContain('href="../unit/Millimeter.html"');
+            expect(tyrePropHtml).toContain('term-unit-symbol-badge">mm</span>');
+            expect(tyrePropHtml).toContain('dpp-tyre.context.jsonld');
+            expect(tyrePropHtml).toContain('Reifenbreite');
+            expect(tyrePropHtml).toContain('Querschnittsbreite in Millimetern.');
+            expect(tyrePropHtml).not.toContain('[object Object]');
+            expect(tyrePropHtml).not.toContain('pending-term-link');
+        });
+
+        it('emits real sub-namespace property pages in dist/spec/v3/terms/<ns>/ and preserves namespace redirects', async () => {
+            const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
+
+            // Namespace meta-refresh redirects preserved
+            for (const ns of ['tyre', 'epd', 'signature']) {
+                const redirectHtml = await fs.readFile(join(termsDir, ns, 'index.html'), 'utf-8');
+                expect(redirectHtml).toContain('http-equiv="refresh"');
+            }
+
+            // dppk-tyre:tyreClass
+            const tyreClassHtml = await fs.readFile(join(termsDir, 'tyre', 'tyreClass.html'), 'utf-8');
+            expect(tyreClassHtml).toContain('data-term-id="dppk-tyre:tyreClass"');
+            expect(tyreClassHtml).toContain('data-term-kind="ObjectProperty"');
+            expect(tyreClassHtml).toContain('data-term-namespace="tyre"');
+            expect(tyreClassHtml).toContain('href="../../../../branding/css/keystone-style.css"');
+            expect(tyreClassHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(tyreClassHtml).toContain('href="Tyre.html"');
+            expect(tyreClassHtml).toContain('href="TyreClassValue.html"');
+            expect(tyreClassHtml).toContain('href="../visibility.html"');
+            expect(tyreClassHtml).toContain('href="../Public.html"');
+            expect(tyreClassHtml).toContain('dpp-tyre.context.jsonld');
+            expect(tyreClassHtml).toContain('https://eur-lex.europa.eu/');
+            expect(tyreClassHtml).toContain('UNECE Regulation No 117');
+
+            // dppk-tyre:tyreSectionWidth
+            const widthHtml = await fs.readFile(join(termsDir, 'tyre', 'tyreSectionWidth.html'), 'utf-8');
+            expect(widthHtml).toContain('data-term-id="dppk-tyre:tyreSectionWidth"');
+            expect(widthHtml).toContain('data-term-kind="DatatypeProperty"');
+            expect(widthHtml).toContain('href="../unit/Millimeter.html"');
+            expect(widthHtml).toContain('term-unit-symbol-badge">mm</span>');
+            expect(widthHtml).toContain('href="../Public.html"');
+            expect(widthHtml).toContain('href="../visibility.html"');
+            expect(widthHtml).toContain('https://eur-lex.europa.eu/');
+            expect(widthHtml).toContain('dpp-tyre.context.jsonld');
+
+            // dppk-epd:gwp (core/EPDIndicators.jsonld)
+            const gwpHtml = await fs.readFile(join(termsDir, 'epd', 'gwp.html'), 'utf-8');
+            expect(gwpHtml).toContain('data-term-id="dppk-epd:gwp"');
+            expect(gwpHtml).toContain('data-term-kind="ObjectProperty"');
+            expect(gwpHtml).toContain('data-term-namespace="epd"');
+            expect(gwpHtml).toContain('href="../EPDBlock.html"');
+            expect(gwpHtml).toContain('href="indicator.html"');
+            expect(gwpHtml).toContain('href="../unit/KilogramCO2Equivalent.html"');
+            expect(gwpHtml).toContain('EN 15804:2012+A2:2019');
+
+            // dppk-signature:cryptosuite (core/Signature.jsonld)
+            const suiteHtml = await fs.readFile(join(termsDir, 'signature', 'cryptosuite.html'), 'utf-8');
+            expect(suiteHtml).toContain('data-term-id="dppk-signature:cryptosuite"');
+            expect(suiteHtml).toContain('data-term-kind="DatatypeProperty"');
+            expect(suiteHtml).toContain('data-term-namespace="signature"');
+            expect(suiteHtml).toContain('href="CryptographicProof.html"');
+            expect(suiteHtml).toContain('https://w3id.org/security#cryptosuite');
+            expect(suiteHtml).toContain('W3C Verifiable Credential Data Integrity 1.0');
+
+            // Verify every sub-namespace HTML file has zero [object Object], zero pending-term-link, and valid root i18n keys
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+            let totalSubNsPages = 0;
+
+            const topEntries = await fs.readdir(termsDir, { withFileTypes: true });
+            for (const dirent of topEntries) {
+                if (!dirent.isDirectory()) continue;
+                const subFiles = await fs.readdir(join(termsDir, dirent.name), { withFileTypes: true });
+                for (const file of subFiles) {
+                    if (!file.isFile() || !file.name.endsWith('.html') || file.name === 'index.html') continue;
+                    totalSubNsPages++;
+                    const html = await fs.readFile(join(termsDir, dirent.name, file.name), 'utf-8');
+                    expect(html).not.toContain('[object Object]');
+                    expect(html).not.toContain('pending-term-link');
+                    let match;
+                    while ((match = i18nKeyRegex.exec(html)) !== null) {
+                        expect(validRootKeys.has(match[1])).toBe(true);
+                    }
+                }
+            }
+            expect(totalSubNsPages).toBeGreaterThan(50);
+        });
+    });
+
+    describe('Step 1.3: Default dppk: Class & Datatype Canonical Pages', () => {
+        it('renders Class and Datatype pages with localName-sorted properties, Instances tables, Class Details above JSON-LD, zero Mermaid, and excludes Enum/sub-ns classes', async () => {
+            const classRoot = join(TEMP_DIR, 'step-1-3-default-classes');
+            const distSpecDir = join(classRoot, 'dist', 'spec');
+            const coreDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const sectorsDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const contextsDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+            const termsRootDir = join(distSpecDir, KEYSTONE_VERSION, 'terms');
+
+            await fs.mkdir(coreDir, { recursive: true });
+            await fs.mkdir(sectorsDir, { recursive: true });
+            await fs.mkdir(contextsDir, { recursive: true });
+            await fs.mkdir(termsRootDir, { recursive: true });
+
+            await fs.writeFile(join(coreDir, 'Classes.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    skos: 'http://www.w3.org/2004/02/skos/core#',
+                    schema: 'https://schema.org/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-eprel': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/eprel#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Classes.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Classes Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk:Product',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Product' },
+                            { '@language': 'de', '@value': 'Produkt' }
+                        ],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Base product class.' }],
+                        'skos:exactMatch': { '@id': 'schema:Product' }
+                    },
+                    {
+                        '@id': 'dppk:SubProduct',
+                        '@type': 'rdfs:Class',
+                        'rdfs:subClassOf': { '@id': 'dppk:Product' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Sub Product' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Specialized product.' }]
+                    },
+                    {
+                        '@id': 'dppk:Component',
+                        '@type': 'rdfs:Class',
+                        'dppk:visibility': { '@id': 'dppk:Public' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Component' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'A product component.' }]
+                    },
+                    {
+                        '@id': 'dppk:Unit',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'A unit of measurement.' }]
+                    },
+                    {
+                        '@id': 'dppk:Standalone',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Standalone' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Class with non-unit typed instances.' }]
+                    },
+                    {
+                        '@id': 'dppk:SampleInstanceB',
+                        '@type': 'dppk:Standalone',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Sample B' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Second sample instance.' }]
+                    },
+                    {
+                        '@id': 'dppk:SampleInstanceA',
+                        '@type': 'dppk:Standalone',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Sample A' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'First sample instance.' }]
+                    },
+                    {
+                        '@id': 'dppk:KgWeightLiteral',
+                        '@type': 'rdfs:Datatype',
+                        'rdfs:subClassOf': { '@id': 'xsd:double' },
+                        'dppk:unit': { '@id': 'dppk-unit:Kilogram' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Kilogram Weight Literal' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Weight in kilograms.' }]
+                    },
+                    {
+                        '@id': 'dppk:VisibilityValue',
+                        '@type': 'rdfs:Class',
+                        'owl:oneOf': [{ '@id': 'dppk:Public' }],
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Visibility Value' }]
+                    },
+                    {
+                        '@id': 'dppk:Public',
+                        '@type': 'dppk:VisibilityValue',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Public' }]
+                    },
+                    {
+                        '@id': 'dppk:visibility',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Visibility' }]
+                    },
+                    {
+                        '@id': 'dppk:unit',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit of Measurement' }]
+                    },
+                    {
+                        '@id': 'dppk-unit:Percent',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': '%',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Percent' },
+                            { '@language': 'de', '@value': 'Prozent' }
+                        ],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Parts per hundred.' }]
+                    },
+                    {
+                        '@id': 'dppk-unit:Kilogram',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': 'kg',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Kilogram' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'SI base unit of mass.' }]
+                    },
+                    {
+                        '@id': 'dppk:zetaProp',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Zeta Property' }],
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'xsd:string' }
+                    },
+                    {
+                        '@id': 'dppk-eprel:eprelStartDate',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'EPREL Start Date' }],
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'xsd:date' }
+                    },
+                    {
+                        '@id': 'dppk:alphaProp',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Alpha Component' }],
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'dppk:Component' }
+                    },
+                    {
+                        '@id': 'dppk:subProp',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Sub Property' }],
+                        'rdfs:domain': { '@id': 'dppk:SubProduct' },
+                        'rdfs:range': { '@id': 'xsd:string' }
+                    }
+                ]
+            }));
+
+            await fs.writeFile(join(sectorsDir, 'Tyre.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`,
+                '@type': 'owl:Ontology',
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:Tyre',
+                        '@type': 'rdfs:Class',
+                        'rdfs:subClassOf': { '@id': 'dppk:Product' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre' }]
+                    }
+                ]
+            }));
+
+            const { generatedFiles } = await generateCanonicalTermPages({
+                ontologyDir: join(distSpecDir, 'ontology', KEYSTONE_VERSION),
+                contextDir: contextsDir,
+                termsRootDir,
+                distDir: distSpecDir,
+                version: KEYSTONE_VERSION,
+                filter: (term) => (term.kind === 'Class' || term.kind === 'Datatype') && term.namespace === ''
+            });
+
+            // Product, SubProduct, Component, Unit, Standalone, KgWeightLiteral
+            expect(generatedFiles).toHaveLength(6);
+            // Must NOT emit EnumerationClass or sub-namespace classes yet in Step 1.3
+            await expect(fs.access(join(termsRootDir, 'VisibilityValue.html'))).rejects.toThrow();
+            await expect(fs.access(join(termsRootDir, 'tyre', 'Tyre.html'))).rejects.toThrow();
+
+            // Product.html: direct properties sorted by localName (alphaProp -> eprelStartDate -> zetaProp),
+            // subtypes, ZERO Mermaid, and Class Details (facts) directly above raw-jsonld
+            const productHtml = await fs.readFile(join(termsRootDir, 'Product.html'), 'utf-8');
+            expect(productHtml).toContain('data-term-id="dppk:Product"');
+            expect(productHtml).toContain('data-term-kind="Class"');
+            expect(productHtml).toContain('data-section="direct-properties"');
+            expect(productHtml).toContain('<span data-i18n-key="properties-header">Properties</span>');
+            expect(productHtml).toContain('data-section="subtypes"');
+            expect(productHtml).toContain('<h2>More Specific Types</h2>');
+            expect(productHtml).toContain('<a href="SubProduct.html" class="pill-link">dppk:SubProduct</a>');
+            expect(productHtml).toContain('<a href="tyre/Tyre.html" class="pill-link">dppk-tyre:Tyre</a>');
+            expect(productHtml).not.toContain('data-section="diagram"');
+            expect(productHtml).not.toContain('mermaid.esm.min.mjs');
+
+            const directPropsMatch = productHtml.match(/<section class="term-section" data-section="direct-properties">[\s\S]*?<\/section>/);
+            expect(directPropsMatch).not.toBeNull();
+            const alphaIdx = directPropsMatch[0].indexOf('href="alphaProp.html"');
+            const eprelIdx = directPropsMatch[0].indexOf('href="eprel/eprelStartDate.html"');
+            const zetaIdx = directPropsMatch[0].indexOf('href="zetaProp.html"');
+            expect(alphaIdx).toBeGreaterThan(-1);
+            expect(eprelIdx).toBeGreaterThan(alphaIdx);
+            expect(zetaIdx).toBeGreaterThan(eprelIdx);
+
+            // Section order on Class page: direct-properties -> ... -> alignments -> facts (Class Details) -> raw-jsonld
+            const productSections = [...productHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(productSections[0]).toBe('header');
+            expect(productSections[1]).toBe('direct-properties');
+            expect(productSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // SubProduct.html: hierarchy breadcrumb, direct + inherited properties (also sorted by localName), zero Mermaid
+            const subHtml = await fs.readFile(join(termsRootDir, 'SubProduct.html'), 'utf-8');
+            expect(subHtml).toContain('<a href="Product.html">dppk:Product</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk:SubProduct</strong>');
+            expect(subHtml).toContain('data-section="direct-properties"');
+            expect(subHtml).toContain('href="subProp.html"');
+            expect(subHtml).toContain('data-section="inherited-properties"');
+            expect(subHtml).toContain('<h3 class="term-subsection-heading">Properties from <a href="Product.html">dppk:Product</a></h3>');
+            const inheritedMatch = subHtml.match(/<section class="term-section" data-section="inherited-properties">[\s\S]*?<\/section>/);
+            expect(inheritedMatch).not.toBeNull();
+            expect(inheritedMatch[0].indexOf('href="alphaProp.html"')).toBeLessThan(
+                inheritedMatch[0].indexOf('href="eprel/eprelStartDate.html"')
+            );
+            expect(subHtml).not.toContain('data-section="diagram"');
+            expect(subHtml).not.toContain('mermaid.esm.min.mjs');
+            const subSections = [...subHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(subSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // Unit.html: renders data-section="instances" with Symbol column, sorted by localName (Kilogram before Percent)
+            const unitHtml = await fs.readFile(join(termsRootDir, 'Unit.html'), 'utf-8');
+            const unitInstancesMatch = unitHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
+            expect(unitInstancesMatch).not.toBeNull();
+            expect(unitInstancesMatch[0]).toContain('<h2>Instances</h2>');
+            expect(unitInstancesMatch[0]).toContain('<th>Symbol</th>');
+            expect(unitInstancesMatch[0]).toContain('href="unit/Kilogram.html"');
+            expect(unitInstancesMatch[0]).toContain('term-unit-symbol-badge">kg</span>');
+            expect(unitInstancesMatch[0]).toContain('href="unit/Percent.html"');
+            expect(unitInstancesMatch[0]).toContain('term-unit-symbol-badge">%</span>');
+            expect(unitInstancesMatch[0]).toContain('Prozent');
+            expect(unitInstancesMatch[0]).toContain('SI base unit of mass.');
+            expect(unitInstancesMatch[0].indexOf('href="unit/Kilogram.html"')).toBeLessThan(
+                unitInstancesMatch[0].indexOf('href="unit/Percent.html"')
+            );
+            const unitSections = [...unitHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(unitSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // Standalone.html: non-unit typed instances render WITHOUT Symbol column, sorted alphabetically by localName
+            const standaloneHtml = await fs.readFile(join(termsRootDir, 'Standalone.html'), 'utf-8');
+            const standaloneInstancesMatch = standaloneHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
+            expect(standaloneInstancesMatch).not.toBeNull();
+            expect(standaloneInstancesMatch[0]).not.toContain('<th>Symbol</th>');
+            expect(standaloneInstancesMatch[0].indexOf('href="SampleInstanceA.html"')).toBeLessThan(
+                standaloneInstancesMatch[0].indexOf('href="SampleInstanceB.html"')
+            );
+            expect(standaloneHtml).not.toContain('data-section="diagram"');
+            expect(standaloneHtml).not.toContain('mermaid.esm.min.mjs');
+
+            // Component.html: Visibility row in Class Details (above JSON-LD) + Referenced as Value Type By + zero Mermaid
+            const compHtml = await fs.readFile(join(termsRootDir, 'Component.html'), 'utf-8');
+            expect(compHtml).toContain('<th scope="row"><a href="visibility.html">');
+            expect(compHtml).toContain('<a href="Public.html">');
+            expect(compHtml).toContain('data-section="used-as-range"');
+            expect(compHtml).toContain('<h2>Referenced as Value Type By</h2>');
+            expect(compHtml).toContain('<a href="alphaProp.html" class="pill-link">dppk:alphaProp</a>');
+            expect(compHtml).not.toContain('data-section="diagram"');
+            expect(compHtml).not.toContain('mermaid.esm.min.mjs');
+            const compSections = [...compHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(compSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // KgWeightLiteral.html: Datatype badge, Datatype Details stays right below header (index 1), xsd:double, linked Unit with kg badge, no Mermaid
+            const dtHtml = await fs.readFile(join(termsRootDir, 'KgWeightLiteral.html'), 'utf-8');
+            expect(dtHtml).toContain('data-term-id="dppk:KgWeightLiteral"');
+            expect(dtHtml).toContain('data-term-kind="Datatype"');
+            expect(dtHtml).toContain('term-badge--datatype');
+            expect(dtHtml).toContain('<h2>Datatype Details</h2>');
+            expect(dtHtml).toContain('http://www.w3.org/2001/XMLSchema#double');
+            expect(dtHtml).toContain('<th scope="row"><a href="unit.html">');
+            expect(dtHtml).toContain('<a href="unit/Kilogram.html">');
+            expect(dtHtml).toContain('term-unit-symbol-badge">kg</span>');
+            expect(dtHtml).not.toContain('data-section="diagram"');
+            expect(dtHtml).not.toContain('mermaid.esm.min.mjs');
+            const dtSections = [...dtHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(dtSections[0]).toBe('header');
+            expect(dtSections[1]).toBe('facts');
+        });
+
+        it('emits real default dppk: Class & Datatype pages in dist/spec/v3/terms/ with localName sorting, Unit instances, Class Details above JSON-LD, zero Mermaid, valid i18n keys, and zero [object Object]', async () => {
+            const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
+
+            // dppk:Product
+            const productHtml = await fs.readFile(join(termsDir, 'Product.html'), 'utf-8');
+            expect(productHtml).toContain('data-term-id="dppk:Product"');
+            expect(productHtml).toContain('data-term-kind="Class"');
+            expect(productHtml).toContain('data-section="direct-properties"');
+            expect(productHtml).toContain('href="gtin.html"');
+            expect(productHtml).toContain('data-section="subtypes"');
+            expect(productHtml).toContain('href="tyre/Tyre.html"');
+            expect(productHtml).not.toContain('data-section="diagram"');
+            expect(productHtml).not.toContain('mermaid.esm.min.mjs');
+            expect(productHtml).toContain('https://schema.org/Product');
+
+            // Verify Product.html direct properties are sorted alphabetically by localName (case-insensitive)
+            const prodDirectMatch = productHtml.match(/<section class="term-section" data-section="direct-properties">[\s\S]*?<\/section>/);
+            expect(prodDirectMatch).not.toBeNull();
+            const prodPropCuries = [...prodDirectMatch[0].matchAll(/<code>\((dppk(?:-[a-z0-9]+)?:([^)]+))\)<\/code>/g)].map((m) => m[2]);
+            expect(prodPropCuries.length).toBeGreaterThan(20);
+            const sortedLocalNames = [...prodPropCuries].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+            expect(prodPropCuries).toEqual(sortedLocalNames);
+            // Specifically: additionalCertification comes before eprelOnMarketEndDate
+            expect(prodPropCuries.indexOf('additionalCertification')).toBeLessThan(
+                prodPropCuries.indexOf('eprelOnMarketEndDate')
+            );
+
+            // Product.html section order: header -> direct-properties -> ... -> facts -> raw-jsonld
+            const realProdSections = [...productHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(realProdSections[0]).toBe('header');
+            expect(realProdSections[1]).toBe('direct-properties');
+            expect(realProdSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // dppk:DigitalProductPassport
+            const dppHtml = await fs.readFile(join(termsDir, 'DigitalProductPassport.html'), 'utf-8');
+            expect(dppHtml).toContain('data-term-id="dppk:DigitalProductPassport"');
+            expect(dppHtml).toContain('data-term-kind="Class"');
+            expect(dppHtml).toContain('data-section="direct-properties"');
+            expect(dppHtml).toContain('href="digitalProductPassportId.html"');
+            expect(dppHtml).toContain('href="uniqueProductIdentifier.html"');
+            expect(dppHtml).not.toContain('data-section="diagram"');
+            expect(dppHtml).not.toContain('mermaid.esm.min.mjs');
+            expect(dppHtml).toContain('https://eur-lex.europa.eu/');
+            expect(dppHtml).toContain('dpp-core.context.jsonld');
+
+            // dppk:Organization
+            const orgHtml = await fs.readFile(join(termsDir, 'Organization.html'), 'utf-8');
+            expect(orgHtml).toContain('data-term-id="dppk:Organization"');
+            expect(orgHtml).toContain('data-term-kind="Class"');
+            expect(orgHtml).toContain('data-section="direct-properties"');
+            expect(orgHtml).toContain('href="organizationName.html"');
+            expect(orgHtml).toContain('data-section="used-as-range"');
+            expect(orgHtml).toContain('href="manufacturer.html"');
+            expect(orgHtml).not.toContain('data-section="diagram"');
+            expect(orgHtml).not.toContain('mermaid.esm.min.mjs');
+
+            // dppk:Unit coexists cleanly with terms/unit/ directory and lists all @type dppk:Unit instances
+            const unitHtml = await fs.readFile(join(termsDir, 'Unit.html'), 'utf-8');
+            expect(unitHtml).toContain('data-term-id="dppk:Unit"');
+            expect(unitHtml).toContain('data-term-kind="Class"');
+            expect(unitHtml).toContain('href="unitSymbol.html"');
+            expect(unitHtml).toContain('href="unit.html"');
+            expect(unitHtml).not.toContain('mermaid.esm.min.mjs');
+            const realUnitInstances = unitHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
+            expect(realUnitInstances).not.toBeNull();
+            expect(realUnitInstances[0]).toContain('<h2>Instances</h2>');
+            expect(realUnitInstances[0]).toContain('<th>Symbol</th>');
+            expect(realUnitInstances[0]).toContain('href="unit/Percent.html"');
+            expect(realUnitInstances[0]).toContain('term-unit-symbol-badge">%</span>');
+            expect(realUnitInstances[0]).toContain('href="unit/Kilogram.html"');
+            expect(realUnitInstances[0]).toContain('term-unit-symbol-badge">kg</span>');
+            expect(realUnitInstances[0]).toContain('href="unit/KilowattHour.html"');
+            expect(realUnitInstances[0]).toContain('term-unit-symbol-badge">kWh</span>');
+            const unitSectionsReal = [...unitHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(unitSectionsReal.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+            const unitDirRedirect = await fs.readFile(join(termsDir, 'unit', 'index.html'), 'utf-8');
+            expect(unitDirRedirect).toContain('http-equiv="refresh"');
+
+            // dppk:Component (with Visibility row in Class Details above JSON-LD)
+            const compHtml = await fs.readFile(join(termsDir, 'Component.html'), 'utf-8');
+            expect(compHtml).toContain('data-term-id="dppk:Component"');
+            expect(compHtml).toContain('<th scope="row"><a href="visibility.html">');
+            expect(compHtml).toContain('<a href="Public.html">');
+            expect(compHtml).toContain('href="componentPercentage.html"');
+            expect(compHtml).toContain('data-section="used-as-range"');
+            const compSectionsReal = [...compHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(compSectionsReal.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // dppk:KgWeightLiteral (Datatype with kg badge and Datatype Details right after header)
+            const kgHtml = await fs.readFile(join(termsDir, 'KgWeightLiteral.html'), 'utf-8');
+            expect(kgHtml).toContain('data-term-id="dppk:KgWeightLiteral"');
+            expect(kgHtml).toContain('data-term-kind="Datatype"');
+            expect(kgHtml).toContain('term-badge--datatype');
+            expect(kgHtml).toContain('<h2>Datatype Details</h2>');
+            expect(kgHtml).toContain('http://www.w3.org/2001/XMLSchema#double');
+            expect(kgHtml).toContain('href="unit/Kilogram.html"');
+            expect(kgHtml).toContain('term-unit-symbol-badge">kg</span>');
+            expect(kgHtml).not.toContain('mermaid.esm.min.mjs');
+            const kgSectionsReal = [...kgHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(kgSectionsReal[0]).toBe('header');
+            expect(kgSectionsReal[1]).toBe('facts');
+
+            // Recursive scan across ALL generated .html files under dist/spec/v3/terms/
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+
+            async function verifyAllHtmlUnder(dir) {
+                let count = 0;
+                const entries = await fs.readdir(dir, { withFileTypes: true });
+                for (const entry of entries) {
+                    const fullPath = join(dir, entry.name);
+                    if (entry.isDirectory()) {
+                        count += await verifyAllHtmlUnder(fullPath);
+                    } else if (entry.isFile() && entry.name.endsWith('.html') && entry.name !== 'index.html') {
+                        count++;
+                        const html = await fs.readFile(fullPath, 'utf-8');
+                        expect(html).not.toContain('[object Object]');
+                        expect(html).not.toContain('pending-term-link');
+                        expect(html).not.toContain('data-section="diagram"');
+                        expect(html).not.toContain('mermaid.esm.min.mjs');
+                        let match;
+                        while ((match = i18nKeyRegex.exec(html)) !== null) {
+                            expect(validRootKeys.has(match[1])).toBe(true);
+                        }
+                    }
+                }
+                return count;
+            }
+
+            const totalTermPages = await verifyAllHtmlUnder(termsDir);
+            expect(totalTermPages).toBeGreaterThan(200);
         });
     });
 });

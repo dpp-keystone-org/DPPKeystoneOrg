@@ -190,3 +190,251 @@ test.describe('Step 1.1: Canonical Property Term Pages (Default dppk: Namespace)
         expect(frLabel.length).toBeGreaterThan(0);
     });
 });
+
+test.describe('Step 1.2: Sub-Namespace Property Pages', () => {
+    const subNsSamples = [
+        {
+            path: `${TERMS_BASE}/tyre/tyreSectionWidth.html`,
+            curie: 'dppk-tyre:tyreSectionWidth',
+            kind: 'DatatypeProperty',
+            namespace: 'tyre',
+            expectedSections: ['header', 'facts', 'context-mappings', 'sources', 'governing-standards', 'alignments', 'raw-jsonld']
+        },
+        {
+            path: `${TERMS_BASE}/tyre/tyreClass.html`,
+            curie: 'dppk-tyre:tyreClass',
+            kind: 'ObjectProperty',
+            namespace: 'tyre',
+            expectedSections: ['header', 'facts', 'context-mappings', 'sources', 'governing-standards', 'alignments', 'raw-jsonld']
+        }
+    ];
+
+    for (const sample of subNsSamples) {
+        test(`renders ${sample.curie} cleanly with nested CSS, shared header, and zero errors`, async ({ page }) => {
+            const pageErrors = [];
+            const failedLocalRequests = [];
+            page.on('pageerror', (err) => pageErrors.push(err.message));
+            page.on('response', (res) => {
+                if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                    failedLocalRequests.push(`${res.status()} ${res.url()}`);
+                }
+            });
+
+            const response = await page.goto(sample.path);
+            expect(response.status()).toBe(200);
+
+            await expect(page.locator('#dpp-header-container header')).toBeVisible();
+            await expect(page.locator('#language-selector')).toBeVisible();
+
+            const main = page.locator('main.term-page');
+            await expect(main).toHaveAttribute('data-term-id', sample.curie);
+            await expect(main).toHaveAttribute('data-term-kind', sample.kind);
+            await expect(main).toHaveAttribute('data-term-namespace', sample.namespace);
+
+            for (const section of sample.expectedSections) {
+                await expect(page.locator(`[data-section="${section}"]`)).toBeVisible();
+            }
+
+            const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+            expect(cardBg).toBe('rgb(255, 255, 255)');
+
+            const bodyText = await page.locator('body').innerText();
+            expect(bodyText).not.toContain('[object Object]');
+
+            expect(failedLocalRequests).toEqual([]);
+            expect(pageErrors).toEqual([]);
+        });
+    }
+
+    test('follows cross-namespace link ../visibility.html with HTTP 200 and shows mm unit badge on tyreSectionWidth', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/tyre/tyreSectionWidth.html`);
+
+        const factsSection = page.locator('[data-section="facts"]');
+        const unitBadge = factsSection.locator('.term-unit-symbol-badge');
+        await expect(unitBadge).toBeVisible();
+        await expect(unitBadge).toHaveText('mm');
+
+        const visLink = factsSection.locator('th a[href="../visibility.html"]');
+        await expect(visLink).toBeVisible();
+
+        const [navResponse] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`/spec/${KEYSTONE_VERSION}/terms/visibility.html`)),
+            visLink.click()
+        ]);
+        expect(navResponse.status()).toBe(200);
+        await expect(page).toHaveURL(new RegExp(`/spec/${KEYSTONE_VERSION}/terms/visibility\\.html$`));
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk:visibility');
+    });
+
+    test('dynamically switches language (en -> de -> fr) on sub-namespace property pages', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/tyre/tyreSectionWidth.html`);
+
+        const selector = page.locator('#language-selector');
+        const labelEl = page.locator('.term-label-subtitle .i18n-text');
+        const commentEl = page.locator('.term-description .i18n-text');
+
+        await expect(selector).toBeVisible();
+        const enLabel = await labelEl.innerText();
+        const enComment = await commentEl.innerText();
+
+        await selector.selectOption('de');
+        await expect(labelEl).not.toHaveText(enLabel);
+        await expect(commentEl).not.toHaveText(enComment);
+        const deLabel = await labelEl.innerText();
+
+        await selector.selectOption('fr');
+        await expect(labelEl).not.toHaveText(deLabel);
+        await expect(labelEl).not.toHaveText(enLabel);
+
+        // Reset to English
+        await selector.selectOption('en');
+        await expect(labelEl).toHaveText(enLabel);
+    });
+});
+
+test.describe('Step 1.3: Default dppk: Class & Datatype Pages', () => {
+    const classSamples = [
+        {
+            path: `${TERMS_BASE}/Product.html`,
+            curie: 'dppk:Product',
+            kind: 'Class',
+            expectedSections: ['header', 'direct-properties', 'subtypes', 'context-mappings', 'alignments', 'facts', 'raw-jsonld']
+        },
+        {
+            path: `${TERMS_BASE}/DigitalProductPassport.html`,
+            curie: 'dppk:DigitalProductPassport',
+            kind: 'Class',
+            expectedSections: ['header', 'direct-properties', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
+        },
+        {
+            path: `${TERMS_BASE}/Unit.html`,
+            curie: 'dppk:Unit',
+            kind: 'Class',
+            expectedSections: ['header', 'direct-properties', 'instances', 'used-as-range', 'alignments', 'facts', 'raw-jsonld']
+        },
+        {
+            path: `${TERMS_BASE}/KgWeightLiteral.html`,
+            curie: 'dppk:KgWeightLiteral',
+            kind: 'Datatype',
+            expectedSections: ['header', 'facts', 'used-as-range', 'alignments', 'raw-jsonld']
+        }
+    ];
+
+    for (const sample of classSamples) {
+        test(`renders ${sample.curie} cleanly with CSS, shared header, expected sections, and zero Mermaid`, async ({ page }) => {
+            const pageErrors = [];
+            const failedLocalRequests = [];
+            page.on('pageerror', (err) => pageErrors.push(err.message));
+            page.on('response', (res) => {
+                if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                    failedLocalRequests.push(`${res.status()} ${res.url()}`);
+                }
+            });
+
+            const response = await page.goto(sample.path);
+            expect(response.status()).toBe(200);
+
+            await expect(page.locator('#dpp-header-container header')).toBeVisible();
+            await expect(page.locator('#language-selector')).toBeVisible();
+
+            const main = page.locator('main.term-page');
+            await expect(main).toHaveAttribute('data-term-id', sample.curie);
+            await expect(main).toHaveAttribute('data-term-kind', sample.kind);
+            await expect(main).toHaveAttribute('data-term-namespace', 'default');
+
+            for (const section of sample.expectedSections) {
+                await expect(page.locator(`[data-section="${section}"]`)).toBeVisible();
+            }
+
+            // No Mermaid diagrams on any term page
+            await expect(page.locator('[data-section="diagram"]')).toHaveCount(0);
+
+            const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+            expect(cardBg).toBe('rgb(255, 255, 255)');
+
+            const bodyText = await page.locator('body').innerText();
+            expect(bodyText).not.toContain('[object Object]');
+
+            expect(failedLocalRequests).toEqual([]);
+            expect(pageErrors).toEqual([]);
+        });
+    }
+
+    test('sorts Product.html properties alphabetically by localName and places Class Details directly above JSON-LD', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/Product.html`);
+
+        const sectionOrder = await page.locator('main.term-page > section[data-section]').evaluateAll(
+            (els) => els.map((el) => el.getAttribute('data-section'))
+        );
+        expect(sectionOrder[0]).toBe('header');
+        expect(sectionOrder[1]).toBe('direct-properties');
+        expect(sectionOrder.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+        expect(sectionOrder).not.toContain('diagram');
+
+        const propLocalNames = await page.locator('[data-section="direct-properties"] tbody tr td:first-child code').evaluateAll(
+            (els) => els.map((el) => {
+                const match = el.textContent.match(/\([^:]+:([^)]+)\)/);
+                return match ? match[1] : '';
+            })
+        );
+        expect(propLocalNames.length).toBeGreaterThan(20);
+        const sorted = [...propLocalNames].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+        expect(propLocalNames).toEqual(sorted);
+        expect(propLocalNames.indexOf('additionalCertification')).toBeLessThan(
+            propLocalNames.indexOf('eprelOnMarketEndDate')
+        );
+    });
+
+    test('renders Unit.html Instances table with symbols and translates instance labels on language switch', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/Unit.html`);
+
+        const instancesSection = page.locator('[data-section="instances"]');
+        await expect(instancesSection).toBeVisible();
+        await expect(instancesSection.locator('h2')).toHaveText('Instances');
+        await expect(instancesSection.locator('th', { hasText: 'Symbol' })).toBeVisible();
+
+        const percentRow = instancesSection.locator('tr', { has: page.locator('a[href="unit/Percent.html"]') });
+        const kgRow = instancesSection.locator('tr', { has: page.locator('a[href="unit/Kilogram.html"]') });
+        const kwhRow = instancesSection.locator('tr', { has: page.locator('a[href="unit/KilowattHour.html"]') });
+
+        await expect(percentRow.locator('.term-unit-symbol-badge')).toHaveText('%');
+        await expect(kgRow.locator('.term-unit-symbol-badge')).toHaveText('kg');
+        await expect(kwhRow.locator('.term-unit-symbol-badge')).toHaveText('kWh');
+
+        // Verify language switching translates instance label and description inside the Instances table
+        const percentLabelEl = percentRow.locator('a[href="unit/Percent.html"] .i18n-text');
+        const percentDescEl = percentRow.locator('td:last-child .i18n-text');
+        const enPercentLabel = await percentLabelEl.innerText();
+        const enPercentDesc = await percentDescEl.innerText();
+        await page.locator('#language-selector').selectOption('de');
+        await expect(percentLabelEl).not.toHaveText(enPercentLabel);
+        await expect(percentDescEl).not.toHaveText(enPercentDesc);
+        await page.locator('#language-selector').selectOption('en');
+        await expect(percentLabelEl).toHaveText(enPercentLabel);
+    });
+
+    test('navigates from Product.html to property page gtin.html with language selection persisting', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/Product.html`);
+
+        const selector = page.locator('#language-selector');
+        const labelEl = page.locator('.term-label-subtitle .i18n-text');
+        const enProductLabel = await labelEl.innerText();
+
+        // Switch to German on Product.html
+        await selector.selectOption('de');
+        await expect(labelEl).not.toHaveText(enProductLabel);
+
+        // Click direct property link dppk:gtin
+        const gtinLink = page.locator('[data-section="direct-properties"] a[href="gtin.html"]');
+        await expect(gtinLink).toBeVisible();
+        await gtinLink.click();
+
+        await expect(page).toHaveURL(new RegExp(`/spec/${KEYSTONE_VERSION}/terms/gtin\\.html$`));
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk:gtin');
+        await expect(page.locator('#language-selector')).toHaveValue('de');
+
+        const deGtinComment = await page.locator('.term-description .i18n-text').innerText();
+        await page.locator('#language-selector').selectOption('en');
+        await expect(page.locator('.term-description .i18n-text')).not.toHaveText(deGtinComment);
+    });
+});

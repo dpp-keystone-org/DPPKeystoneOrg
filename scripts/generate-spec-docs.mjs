@@ -14,6 +14,7 @@ import { KEYSTONE_VERSION } from '../src/lib/keystone-version.js';
 import { buildTermRegistry, isPropertyKind } from './spec-docs/term-registry.mjs';
 import { renderTermPageShell } from './spec-docs/html-helpers.mjs';
 import { renderPropertyPage } from './spec-docs/render-property-page.mjs';
+import { renderClassPage } from './spec-docs/render-class-page.mjs';
 
 const DPPK_PREFIX_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
 const isDppkCurie = (value) => typeof value === 'string' && DPPK_PREFIX_REGEX.test(value);
@@ -1099,7 +1100,9 @@ export async function generateSpecDocs({
         console.log(`Generated latest contexts index at: ${outputPath}`);
     }
 
-    // 6. Generate Canonical Schema.org-Style Term Pages (Step 1.1: default dppk: properties)
+    // 6. Generate Canonical Schema.org-Style Term Pages
+    //    - Steps 1.1 & 1.2: All properties (default dppk: and sub-namespaces dppk-<ns>:)
+    //    - Step 1.3: Non-enum default-namespace classes and datatypes (dppk:)
     const termsRootDir = join(distDir, KEYSTONE_VERSION, 'terms');
     await generateCanonicalTermPages({
         ontologyDir,
@@ -1107,7 +1110,9 @@ export async function generateSpecDocs({
         termsRootDir,
         distDir,
         version: KEYSTONE_VERSION,
-        filter: (term) => isPropertyKind(term.kind) && term.namespace === ''
+        filter: (term) =>
+            isPropertyKind(term.kind) ||
+            ((term.kind === 'Class' || term.kind === 'Datatype') && term.namespace === '')
     });
 }
 
@@ -1139,19 +1144,25 @@ export async function generateCanonicalTermPages({
     const generatedFiles = [];
 
     for (const term of termsToEmit) {
+        const currentHtmlPath = join(termsRootDir, term.relativeOutputPath);
+        const renderCtx = {
+            context: term.context,
+            currentHtmlPath,
+            termsRootDir,
+            ontologyDir,
+            distDir,
+            registry,
+            emittedTermIds
+        };
+
         let rendered = null;
         if (isPropertyKind(term.kind)) {
-            const currentHtmlPath = join(termsRootDir, term.relativeOutputPath);
-            const renderCtx = {
-                context: term.context,
-                currentHtmlPath,
-                termsRootDir,
-                ontologyDir,
-                distDir,
-                registry,
-                emittedTermIds
-            };
             rendered = renderPropertyPage(term, renderCtx);
+        } else if (term.kind === 'Class' || term.kind === 'Datatype') {
+            rendered = renderClassPage(term, renderCtx);
+        }
+
+        if (rendered) {
             const fullHtml = renderTermPageShell({
                 term,
                 bodyHtml: rendered.bodyHtml,
