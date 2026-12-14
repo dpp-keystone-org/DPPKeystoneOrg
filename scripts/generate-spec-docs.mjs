@@ -11,7 +11,7 @@ import { readdir, readFile, writeFile, mkdir } from 'fs/promises';
 import { join, basename, dirname, resolve, relative } from 'path';
 import { parse as jsoncParse } from 'jsonc-parser';
 import { KEYSTONE_VERSION } from '../src/lib/keystone-version.js';
-import { buildTermRegistry, isPropertyKind } from './spec-docs/term-registry.mjs';
+import { buildTermRegistry, isPropertyKind, isClassKind } from './spec-docs/term-registry.mjs';
 import { renderTermPageShell } from './spec-docs/html-helpers.mjs';
 import { renderPropertyPage } from './spec-docs/render-property-page.mjs';
 import { renderClassPage } from './spec-docs/render-class-page.mjs';
@@ -1102,7 +1102,7 @@ export async function generateSpecDocs({
 
     // 6. Generate Canonical Schema.org-Style Term Pages
     //    - Steps 1.1 & 1.2: All properties (default dppk: and sub-namespaces dppk-<ns>:)
-    //    - Step 1.3: Non-enum default-namespace classes and datatypes (dppk:)
+    //    - Steps 1.3–1.5: All classes, datatypes, and enumeration classes (default & sub-namespaces)
     const termsRootDir = join(distDir, KEYSTONE_VERSION, 'terms');
     await generateCanonicalTermPages({
         ontologyDir,
@@ -1110,9 +1110,7 @@ export async function generateSpecDocs({
         termsRootDir,
         distDir,
         version: KEYSTONE_VERSION,
-        filter: (term) =>
-            isPropertyKind(term.kind) ||
-            ((term.kind === 'Class' || term.kind === 'Datatype') && term.namespace === '')
+        filter: (term) => isPropertyKind(term.kind) || isClassKind(term.kind)
     });
 }
 
@@ -1136,7 +1134,7 @@ export async function generateCanonicalTermPages({
     termsRootDir,
     distDir,
     version = KEYSTONE_VERSION,
-    filter = () => true
+    filter = (term) => isPropertyKind(term.kind) || isClassKind(term.kind)
 }) {
     const registry = await buildTermRegistry({ ontologyDir, contextDir, version });
     const termsToEmit = registry.allTerms.filter(filter);
@@ -1158,7 +1156,7 @@ export async function generateCanonicalTermPages({
         let rendered = null;
         if (isPropertyKind(term.kind)) {
             rendered = renderPropertyPage(term, renderCtx);
-        } else if (term.kind === 'Class' || term.kind === 'Datatype') {
+        } else if (isClassKind(term.kind)) {
             rendered = renderClassPage(term, renderCtx);
         }
 

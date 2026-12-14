@@ -679,17 +679,31 @@ function buildCrossReferences(registry) {
         }
     }
 
-    // Second pass: ancestor chains + inherited properties for classes
-    for (const term of byCurie.values()) {
-        term.subClasses.sort();
-        term.directProperties.sort();
-        term.usedAsRangeBy.sort();
-        term.instances.sort();
-        term.subProperties.sort();
-        term.memberOfEnums.sort();
-        term.usedAsUnitBy.sort();
-        term.usedAsVisibilityBy.sort();
+    const extractSortLocalName = (curie) => {
+        const record = byCurie.get(curie);
+        if (record?.localName) return record.localName;
+        const sepIdx = Math.max(curie.lastIndexOf(':'), curie.lastIndexOf('#'), curie.lastIndexOf('/'));
+        return sepIdx >= 0 ? curie.slice(sepIdx + 1) : curie;
+    };
+    const compareByLocalName = (a, b) => {
+        const cmp = extractSortLocalName(a).toLowerCase().localeCompare(extractSortLocalName(b).toLowerCase());
+        return cmp !== 0 ? cmp : a.localeCompare(b);
+    };
 
+    // Second pass: sort all reverse-index lists by localName (case-insensitive, Schema.org convention)
+    for (const term of byCurie.values()) {
+        term.subClasses.sort(compareByLocalName);
+        term.directProperties.sort(compareByLocalName);
+        term.usedAsRangeBy.sort(compareByLocalName);
+        term.instances.sort(compareByLocalName);
+        term.subProperties.sort(compareByLocalName);
+        term.memberOfEnums.sort(compareByLocalName);
+        term.usedAsUnitBy.sort(compareByLocalName);
+        term.usedAsVisibilityBy.sort(compareByLocalName);
+    }
+
+    // Third pass: ancestor chains + inherited properties for classes
+    for (const term of byCurie.values()) {
         if (isClassKind(term.kind)) {
             term.ancestorChain = computeAncestorChains(term.curie, byCurie);
 
@@ -708,7 +722,7 @@ function buildCrossReferences(registry) {
 
                 const uniqueProps = anc.directProperties
                     .filter((propId) => !seenProps.has(propId))
-                    .sort();
+                    .sort(compareByLocalName);
                 if (uniqueProps.length > 0) {
                     uniqueProps.forEach((p) => seenProps.add(p));
                     term.inheritedProperties.push({

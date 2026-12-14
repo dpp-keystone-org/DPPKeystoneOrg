@@ -672,6 +672,11 @@ export function renderUniversalSections(term, options) {
         </section>`);
     }
 
+    // Optional section injected directly above JSON-LD Definition (e.g., Class Details on Class pages)
+    if (options.beforeJsonLdHtml) {
+        sections.push(options.beforeJsonLdHtml);
+    }
+
     // 5. Collapsible Raw JSON-LD Definition
     sections.push(renderCollapsibleJsonLd(term, options));
 
@@ -686,24 +691,18 @@ export function renderUniversalSections(term, options) {
  * @param {string} params.bodyHtml - Inner HTML for `<main>` (header card + kind sections + universal sections)
  * @param {string} params.currentHtmlPath - Absolute path where this HTML file will be written
  * @param {string} params.distDir - Path to `dist/spec`
- * @param {boolean} [params.includeMermaid=false]
  * @returns {string}
  */
 export function renderTermPageShell({
     term,
     bodyHtml,
     currentHtmlPath,
-    distDir,
-    includeMermaid = false
+    distDir
 }) {
     const siteRootDir = join(distDir, '..');
     const relativePathToRoot = relative(dirname(currentHtmlPath), siteRootDir).replace(/\\/g, '/');
     const kindMeta = KIND_DISPLAY_META[term.kind] || { label: term.kind };
     const pageTitle = `${term.curie} — ${term.label.text || term.localName} (${kindMeta.label}) | DPP Keystone`;
-
-    const mermaidImport = includeMermaid
-        ? `import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';\n        mermaid.initialize({ startOnLoad: true });`
-        : '';
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -727,7 +726,6 @@ export function renderTermPageShell({
     <script type="module">
         import { loadHeader } from '${escapeAttr(relativePathToRoot)}/branding/header.js';
         import { LanguageManager } from '${escapeAttr(relativePathToRoot)}/lib/language-manager.js';
-        ${mermaidImport}
         loadHeader('dpp-header-container', '${escapeAttr(relativePathToRoot)}');
         LanguageManager.init('${escapeAttr(relativePathToRoot)}/index.i18n.json');
     </script>

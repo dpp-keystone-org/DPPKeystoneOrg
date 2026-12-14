@@ -276,14 +276,6 @@
     margin-bottom: 12px;
 }
 
-.mermaid-wrapper {
-    overflow-x: auto;
-    padding: 12px;
-    background-color: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-}
-
 .jsonld-snippet {
     background-color: #0f172a;
     color: #e2e8f0;

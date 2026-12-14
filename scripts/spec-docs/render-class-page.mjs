@@ -13,14 +13,12 @@ import {
     renderAnnotationLabel,
     renderCollapsibleList,
     renderFactTable,
+    renderI18nSpan,
     renderPropertyTable,
     renderTermHeaderCard,
     renderTermLink,
-    renderUniversalSections,
-    resolveTermHref
+    renderUniversalSections
 } from './html-helpers.mjs';
-
-export const MERMAID_MAX_PROPERTIES = 10;
 
 /**
  * Formats an array of term references:
@@ -44,125 +42,138 @@ function renderRefGroup(refs, renderCtx, summaryLabel) {
 }
 
 /**
- * Produces a safe Mermaid node identifier prefixed with `n_<ns|core>_`
- * to avoid digit-prefixed IDs (e.g. `21DegC`) and Mermaid reserved keywords (e.g. `Class`).
+ * Renders the Enumeration Values table (`data-section="enum-values"`) for
+ * `EnumerationClass` terms (`owl:oneOf` + any additional `@type` instances).
  *
- * @param {{ namespace: string, localName: string }} termRecord
- * @returns {string}
- */
-export function toMermaidNodeId(termRecord) {
-    const ns = (termRecord.namespace || 'core').replace(/[^A-Za-z0-9_]/g, '_');
-    const sanitizedLocal = String(termRecord.localName || '').replace(/[^A-Za-z0-9_]/g, '_');
-    return `n_${ns}_${sanitizedLocal}`;
-}
-
-/**
- * Builds the readability-capped Mermaid class diagram section (Contract 6).
- * Returns `{ diagramSectionHtml: '', includeMermaid: false }` when the class
- * has no internal structural relationships.
+ * Preserves `term.oneOf` declaration order first (important for ordered scales
+ * such as tyre label grades A -> E or granularity levels Model -> Batch -> Item),
+ * then appends any additional typed instances from `term.instances` not already
+ * listed in `owl:oneOf`.
  *
  * @param {object} term
  * @param {object} renderCtx
- * @returns {{ diagramSectionHtml: string, includeMermaid: boolean }}
+ * @returns {string}
  */
-function buildClassDiagramSection(term, renderCtx) {
+function renderEnumValuesSection(term, renderCtx) {
+    if (term.kind !== 'EnumerationClass' && !term.isEnumeration) {
+        return '';
+    }
+
+    const combinedIds = [];
+    const seen = new Set();
+    for (const memberId of term.oneOf || []) {
+        if (!seen.has(memberId)) {
+            seen.add(memberId);
+            combinedIds.push(memberId);
+        }
+    }
+    for (const instId of term.instances || []) {
+        if (!seen.has(instId)) {
+            seen.add(instId);
+            combinedIds.push(instId);
+        }
+    }
+
+    if (combinedIds.length === 0) {
+        return '';
+    }
+
     const { registry } = renderCtx;
+    const memberEntries = combinedIds.map((memberId) => ({
+        id: memberId,
+        record: registry?.byCurie?.get(memberId) || null
+    }));
 
-    const internalParents = term.subClassOf
-        .filter((parentId) => parentId !== term.curie && registry?.byCurie?.has(parentId))
-        .map((parentId) => registry.byCurie.get(parentId));
+    const hasSymbols = memberEntries.some((entry) => Boolean(entry.record?.unitSymbol));
 
-    const internalSubClasses = term.subClasses
-        .filter((subId) => subId !== term.curie && registry?.byCurie?.has(subId))
-        .map((subId) => registry.byCurie.get(subId));
+    const rowsHtml = memberEntries
+        .map(({ id, record }) => {
+            const valueLink = renderTermLink(id, renderCtx, { showLabel: true });
+            const symbolCell = hasSymbols
+                ? `<td>${record?.unitSymbol ? `<span class="term-unit-symbol-badge">${escapeHtml(record.unitSymbol)}</span>` : '—'}</td>`
+                : '';
+            const descHtml = record?.comment?.text ? renderI18nSpan(record.comment) : '—';
 
-    const internalObjectPropEdges = [];
-    const seenEdges = new Set();
-    for (const propCurie of term.directProperties) {
-        const prop = registry?.byCurie?.get(propCurie);
-        if (!prop || (prop.kind !== 'ObjectProperty' && prop.kind !== 'Property')) continue;
-        for (const rangeId of prop.ranges) {
-            const rangeTerm = registry?.byCurie?.get(rangeId);
-            if (!rangeTerm || rangeTerm.kind === 'Datatype') continue;
-            const edgeKey = `${rangeTerm.curie}::${prop.localName}`;
-            if (!seenEdges.has(edgeKey)) {
-                seenEdges.add(edgeKey);
-                internalObjectPropEdges.push({
-                    propLocalName: prop.localName,
-                    rangeTerm
-                });
-            }
-        }
-    }
+            return `<tr>
+                <td>${valueLink}</td>
+                ${symbolCell}
+                <td>${descHtml}</td>
+            </tr>`;
+        })
+        .join('\n');
 
-    const hasStructuralRelations =
-        internalParents.length > 0 ||
-        internalSubClasses.length > 0 ||
-        internalObjectPropEdges.length > 0;
-
-    if (!hasStructuralRelations) {
-        return { diagramSectionHtml: '', includeMermaid: false };
-    }
-
-    const nodesByCurie = new Map();
-    nodesByCurie.set(term.curie, term);
-    for (const p of internalParents) nodesByCurie.set(p.curie, p);
-    for (const s of internalSubClasses) nodesByCurie.set(s.curie, s);
-    for (const e of internalObjectPropEdges) nodesByCurie.set(e.rangeTerm.curie, e.rangeTerm);
-
-    const mainNodeId = toMermaidNodeId(term);
-    const lines = ['classDiagram'];
-
-    // Node declarations with readable CURIE labels
-    for (const nodeTerm of nodesByCurie.values()) {
-        const nodeId = toMermaidNodeId(nodeTerm);
-        const label = nodeTerm.curie.replace(/"/g, "'");
-        lines.push(`    class ${nodeId}["${label}"]`);
-    }
-
-    // Main class direct properties (capped at MERMAID_MAX_PROPERTIES for readability)
-    const displayedProps = term.directProperties.slice(0, MERMAID_MAX_PROPERTIES);
-    for (const propCurie of displayedProps) {
-        const prop = registry?.byCurie?.get(propCurie);
-        const propLabel = prop ? prop.localName : propCurie.split(':').pop();
-        lines.push(`    ${mainNodeId} : +${propLabel}`);
-    }
-    if (term.directProperties.length > MERMAID_MAX_PROPERTIES) {
-        const remaining = term.directProperties.length - MERMAID_MAX_PROPERTIES;
-        lines.push(`    ${mainNodeId} : +... (${remaining} more properties)`);
-    }
-
-    // Superclass and subclass inheritance edges
-    for (const parentTerm of internalParents) {
-        lines.push(`    ${toMermaidNodeId(parentTerm)} <|-- ${mainNodeId}`);
-    }
-    for (const subTerm of internalSubClasses) {
-        lines.push(`    ${mainNodeId} <|-- ${toMermaidNodeId(subTerm)}`);
-    }
-
-    // Internal object-property range edges
-    for (const { propLocalName, rangeTerm } of internalObjectPropEdges) {
-        lines.push(`    ${mainNodeId} --> ${toMermaidNodeId(rangeTerm)} : ${propLocalName}`);
-    }
-
-    // Click directives for all linked internal nodes (excluding current class itself)
-    for (const nodeTerm of nodesByCurie.values()) {
-        if (nodeTerm.curie === term.curie) continue;
-        const resolved = resolveTermHref(nodeTerm.curie, renderCtx);
-        if (resolved.kind === 'internal' && resolved.href) {
-            const nodeId = toMermaidNodeId(nodeTerm);
-            const tooltip = nodeTerm.curie.replace(/"/g, "'");
-            lines.push(`    click ${nodeId} href "${resolved.href}" "${tooltip}"`);
-        }
-    }
-
-    const diagramText = lines.join('\n');
-    const diagramSectionHtml = `<section class="term-section" data-section="diagram">
-        <h2>Class Diagram</h2>
-        <div class="mermaid-wrapper"><pre class="mermaid">${diagramText}</pre></div>
+    return `<section class="term-section" data-section="enum-values">
+        <h2>Enumeration Values</h2>
+        <table class="spec-table">
+            <thead>
+                <tr>
+                    <th>Value</th>
+                    ${hasSymbols ? '<th>Symbol</th>' : ''}
+                    <th><span data-i18n-key="description-column">Description</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowsHtml}
+            </tbody>
+        </table>
     </section>`;
+}
 
-    return { diagramSectionHtml, includeMermaid: true };
+/**
+ * Renders the typed Instances table (`data-section="instances"`) for non-enumeration
+ * classes that have `@type` instantiations (e.g., `dppk:Unit` -> `Percent`, `Kilogram`, `KilowattHour`).
+ *
+ * Includes an optional `Symbol` column when at least one instance defines `dppk:unitSymbol`.
+ *
+ * @param {object} term
+ * @param {object} renderCtx
+ * @returns {string}
+ */
+function renderInstancesSection(term, renderCtx) {
+    if (term.isEnumeration || term.kind === 'EnumerationClass' || !term.instances || term.instances.length === 0) {
+        return '';
+    }
+
+    const { registry } = renderCtx;
+    const instanceEntries = term.instances
+        .map((instId) => ({
+            id: instId,
+            record: registry?.byCurie?.get(instId) || null
+        }));
+
+    const hasSymbols = instanceEntries.some((entry) => Boolean(entry.record?.unitSymbol));
+
+    const rowsHtml = instanceEntries
+        .map(({ id, record }) => {
+            const instLink = renderTermLink(id, renderCtx, { showLabel: true });
+            const symbolCell = hasSymbols
+                ? `<td>${record?.unitSymbol ? `<span class="term-unit-symbol-badge">${escapeHtml(record.unitSymbol)}</span>` : '—'}</td>`
+                : '';
+            const descHtml = record?.comment?.text ? renderI18nSpan(record.comment) : '—';
+
+            return `<tr>
+                <td>${instLink}</td>
+                ${symbolCell}
+                <td>${descHtml}</td>
+            </tr>`;
+        })
+        .join('\n');
+
+    return `<section class="term-section" data-section="instances">
+        <h2>Instances</h2>
+        <table class="spec-table">
+            <thead>
+                <tr>
+                    <th>Instance</th>
+                    ${hasSymbols ? '<th>Symbol</th>' : ''}
+                    <th><span data-i18n-key="description-column">Description</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowsHtml}
+            </tbody>
+        </table>
+    </section>`;
 }
 
 /**
@@ -216,7 +227,8 @@ export function renderClassPage(term, renderCtx) {
         }
     ]);
 
-    const factsHeading = term.kind === 'Datatype' ? 'Datatype Details' : 'Class Details';
+    const isDatatype = term.kind === 'Datatype';
+    const factsHeading = isDatatype ? 'Datatype Details' : 'Class Details';
     const factsSectionHtml = factTableHtml
         ? `<section class="term-section" data-section="facts">
             <h2>${factsHeading}</h2>
@@ -224,7 +236,8 @@ export function renderClassPage(term, renderCtx) {
         </section>`
         : '';
 
-    // Step 1.5 hook: Enumeration Values (`data-section="enum-values"`) will render here for EnumerationClass
+    // Enumeration Values (`data-section="enum-values"`) for EnumerationClass terms (Step 1.5)
+    const enumValuesSectionHtml = renderEnumValuesSection(term, renderCtx);
 
     // Direct Properties
     const directPropsTableHtml = term.directProperties.length > 0
@@ -258,6 +271,9 @@ export function renderClassPage(term, renderCtx) {
         }
     }
 
+    // Typed Instances (e.g. dppk:Unit -> Percent, Kilogram, KilowattHour, ...)
+    const instancesSectionHtml = renderInstancesSection(term, renderCtx);
+
     // Subtypes (reverse of rdfs:subClassOf)
     const subtypesSectionHtml = term.subClasses.length > 0
         ? `<section class="term-section" data-section="subtypes">
@@ -280,22 +296,26 @@ export function renderClassPage(term, renderCtx) {
         </section>`
         : '';
 
-    // Mermaid Class Diagram (Contract 6)
-    const { diagramSectionHtml, includeMermaid } = buildClassDiagramSection(term, renderCtx);
+    // Contract 6: Datatype Details stays right below header; Class Details moves directly above JSON-LD Definition
+    const universalHtml = renderUniversalSections(
+        term,
+        isDatatype ? renderCtx : { ...renderCtx, beforeJsonLdHtml: factsSectionHtml }
+    );
 
     const bodyHtml = [
         renderTermHeaderCard(term, renderCtx),
-        factsSectionHtml,
+        isDatatype ? factsSectionHtml : '',
+        enumValuesSectionHtml,
         directPropsSectionHtml,
         inheritedPropsSectionHtml,
+        instancesSectionHtml,
         subtypesSectionHtml,
         usedAsRangeSectionHtml,
-        diagramSectionHtml,
-        renderUniversalSections(term, renderCtx)
+        universalHtml
     ].filter(Boolean).join('\n');
 
     return {
         bodyHtml,
-        includeMermaid
+        includeMermaid: false
     };
 }
