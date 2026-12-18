@@ -662,20 +662,38 @@ function buildCrossReferences(registry) {
             }
         }
 
-        // Unit backlinks
-        if (term.unit) {
-            const unitTerm = byCurie.get(term.unit);
-            if (unitTerm) {
-                mergeUniqueStrings(unitTerm.usedAsUnitBy, [term.curie]);
+        // Generic structural predicate backlinks: any registered Keystone predicate on this term
+        // whose value references another registered Keystone term (covers dppk:unit, dppk:visibility,
+        // and any future ontology-level annotation/object property without hardcoding).
+        const recordPredicateBacklink = (predCurie, targetId) => {
+            const targetTerm = byCurie.get(targetId);
+            if (!targetTerm || targetTerm.curie === term.curie) return;
+            if (!targetTerm.referencedByPredicate[predCurie]) {
+                targetTerm.referencedByPredicate[predCurie] = [];
+            }
+            mergeUniqueStrings(targetTerm.referencedByPredicate[predCurie], [term.curie]);
+        };
+
+        const mergedContext = { ...registry.prefixMap, ...term.context };
+        for (const [predKey, predVal] of Object.entries(term.rawNode || {})) {
+            if (predKey.startsWith('@')) continue;
+            const predInfo = resolveTermPathInfo(predKey, mergedContext, registry.version);
+            if (!predInfo) continue;
+            const predTerm = byCurie.get(predInfo.curie);
+            if (!predTerm || !isPropertyKind(predTerm.kind)) continue;
+
+            const targetRefs = extractRefList(predVal, mergedContext, registry.version);
+            for (const targetId of targetRefs) {
+                recordPredicateBacklink(predTerm.curie, targetId);
             }
         }
 
-        // Visibility backlinks
+        // Preserve explicit unit/visibility hooks in case merged duplicate nodes set them
+        if (term.unit) {
+            recordPredicateBacklink('dppk:unit', term.unit);
+        }
         if (term.visibility) {
-            const visTerm = byCurie.get(term.visibility);
-            if (visTerm) {
-                mergeUniqueStrings(visTerm.usedAsVisibilityBy, [term.curie]);
-            }
+            recordPredicateBacklink('dppk:visibility', term.visibility);
         }
     }
 
@@ -698,12 +716,27 @@ function buildCrossReferences(registry) {
         term.instances.sort(compareByLocalName);
         term.subProperties.sort(compareByLocalName);
         term.memberOfEnums.sort(compareByLocalName);
-        term.usedAsUnitBy.sort(compareByLocalName);
-        term.usedAsVisibilityBy.sort(compareByLocalName);
+        for (const predCurie of Object.keys(term.referencedByPredicate)) {
+            term.referencedByPredicate[predCurie].sort(compareByLocalName);
+        }
+        term.usedAsUnitBy = term.referencedByPredicate['dppk:unit'] || [];
+        term.usedAsVisibilityBy = term.referencedByPredicate['dppk:visibility'] || [];
     }
 
-    // Third pass: ancestor chains + inherited properties for classes
+    // Third pass: ancestor chains + inherited properties for classes,
+    // and structurally derived validValueForProperties for individuals/units
     for (const term of byCurie.values()) {
+        if (!isClassKind(term.kind) && !isPropertyKind(term.kind)) {
+            const owningClassIds = new Set([...term.memberOfEnums, ...term.rdfTypes]);
+            for (const clsId of owningClassIds) {
+                const cls = byCurie.get(clsId);
+                if (cls && isClassKind(cls.kind) && cls.usedAsRangeBy.length > 0) {
+                    mergeUniqueStrings(term.validValueForProperties, cls.usedAsRangeBy);
+                }
+            }
+            term.validValueForProperties.sort(compareByLocalName);
+        }
+
         if (isClassKind(term.kind)) {
             term.ancestorChain = computeAncestorChains(term.curie, byCurie);
 
@@ -854,6 +887,8 @@ export function registerOntologyDocument(content, fileMeta, registry, version = 
             instances: [],
             subProperties: [],
             memberOfEnums: [],
+            validValueForProperties: [],
+            referencedByPredicate: {},
             usedAsUnitBy: [],
             usedAsVisibilityBy: [],
             contextMappings: [],

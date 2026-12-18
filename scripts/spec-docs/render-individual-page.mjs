@@ -9,6 +9,7 @@
  */
 import {
     COLLAPSE_THRESHOLD,
+    escapeAttr,
     escapeHtml,
     renderAnnotationLabel,
     renderCollapsibleList,
@@ -59,14 +60,25 @@ function getDetailsHeading(kind) {
  * @returns {{ bodyHtml: string, includeMermaid: boolean }}
  */
 export function renderIndividualPage(term, renderCtx) {
+    const { registry } = renderCtx;
+
+    // Deduplicate Enumeration vs Instance of: if @type only repeats the owning EnumerationClass(es),
+    // show it once under "Enumeration"; only show "Instance of" for non-enum classes or extra @types.
+    const enumSet = new Set(term.memberOfEnums || []);
+    const extraTypes = (term.rdfTypes || []).filter((t) => !enumSet.has(t));
+
     const unitSymbolHtml = term.unitSymbol
         ? `<span class="term-unit-symbol-badge">${escapeHtml(term.unitSymbol)}</span>`
         : '';
 
     const factTableHtml = renderFactTable([
         {
+            label: 'Enumeration',
+            valueHtml: renderRefGroup(term.memberOfEnums, renderCtx, 'enumerations')
+        },
+        {
             label: 'Instance of',
-            valueHtml: renderRefGroup(term.rdfTypes, renderCtx, 'types')
+            valueHtml: renderRefGroup(extraTypes, renderCtx, 'types')
         },
         {
             label: 'Unit Symbol',
@@ -74,8 +86,8 @@ export function renderIndividualPage(term, renderCtx) {
             valueHtml: unitSymbolHtml
         },
         {
-            label: 'Part of Enumeration',
-            valueHtml: renderRefGroup(term.memberOfEnums, renderCtx, 'enumerations')
+            label: 'Used as value of',
+            valueHtml: renderRefGroup(term.validValueForProperties, renderCtx, 'properties')
         }
     ]);
 
@@ -87,31 +99,33 @@ export function renderIndividualPage(term, renderCtx) {
         </section>`
         : '';
 
-    const usedAsUnitSectionHtml = term.usedAsUnitBy.length > 0
-        ? `<section class="term-section" data-section="used-by-properties">
-            <h2>Used as Unit By</h2>
-            ${renderCollapsibleList(
-                term.usedAsUnitBy.map((id) => renderTermLink(id, renderCtx, { className: 'pill-link' })),
-                { summaryLabel: 'properties' }
-            )}
-        </section>`
-        : '';
+    // Generic structural predicate backlinks (dppk:unit, dppk:visibility, or any future registered predicate)
+    const predicateEntries = Object.entries(term.referencedByPredicate || {})
+        .filter(([, referrers]) => Array.isArray(referrers) && referrers.length > 0)
+        .sort(([a], [b]) => {
+            const localA = registry?.byCurie?.get(a)?.localName || a;
+            const localB = registry?.byCurie?.get(b)?.localName || b;
+            const cmp = localA.toLowerCase().localeCompare(localB.toLowerCase());
+            return cmp !== 0 ? cmp : a.localeCompare(b);
+        });
 
-    const usedAsVisibilitySectionHtml = term.usedAsVisibilityBy.length > 0
-        ? `<section class="term-section" data-section="used-by-properties">
-            <h2>Used as Visibility By</h2>
-            ${renderCollapsibleList(
-                term.usedAsVisibilityBy.map((id) => renderTermLink(id, renderCtx, { className: 'pill-link' })),
-                { summaryLabel: 'terms' }
-            )}
-        </section>`
-        : '';
+    const reversePredicateSectionsHtml = predicateEntries
+        .map(([predCurie, referrerIds]) => {
+            const predLabelHtml = renderTermLink(predCurie, renderCtx, { labelOnly: true });
+            return `<section class="term-section" data-section="used-by-properties" data-predicate="${escapeAttr(predCurie)}">
+                <h2>Used as ${predLabelHtml} in definitions of:</h2>
+                ${renderCollapsibleList(
+                    referrerIds.map((id) => renderTermLink(id, renderCtx, { className: 'pill-link' })),
+                    { summaryLabel: 'terms' }
+                )}
+            </section>`;
+        })
+        .join('\n');
 
     const bodyHtml = [
         renderTermHeaderCard(term, renderCtx),
         factsSectionHtml,
-        usedAsUnitSectionHtml,
-        usedAsVisibilitySectionHtml,
+        reversePredicateSectionsHtml,
         renderUniversalSections(term, renderCtx)
     ].filter(Boolean).join('\n');
 

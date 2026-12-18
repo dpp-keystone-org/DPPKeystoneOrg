@@ -816,7 +816,7 @@ test.describe('Step 1.6: Individual & Unit Pages + End-to-End Round-Trip Navigat
         expect(memberRes.status()).toBe(200);
         await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:TyreClassC1');
         await expect(page.locator('[data-section="facts"] th', { hasText: 'Instance of' })).toHaveCount(0);
-        await expect(page.locator('[data-section="facts"] tr', { hasText: 'Valid Value For' }).locator('a[href="tyreClass.html"]')).toBeVisible();
+        await expect(page.locator('[data-section="facts"] tr', { hasText: 'Used as value of' }).locator('a[href="tyreClass.html"]')).toBeVisible();
 
         // Hop 5: Back to Parent Enumeration -> tyre/TyreClassValue.html
         const [backRes] = await Promise.all([

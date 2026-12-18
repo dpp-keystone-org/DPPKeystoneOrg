@@ -2881,13 +2881,14 @@ describe('generate-spec-docs.mjs', () => {
             expect(mmHtml).toContain('href="../Unit.html"');
             expect(mmHtml).toContain('<th scope="row"><a href="../unitSymbol.html">');
             expect(mmHtml).toContain('<span class="term-unit-symbol-badge">mm</span>');
-            expect(mmHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(mmHtml).toContain('<th scope="row">Used as value of</th>');
             expect(mmHtml).toContain('href="../unit.html"');
             // 14 referencing properties (> COLLAPSE_THRESHOLD = 12) wrapped in collapsible details via generic referencedByPredicate
             const usedByMatch = mmHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:unit">[\s\S]*?<\/section>/);
             expect(usedByMatch).not.toBeNull();
             expect(usedByMatch[0]).toContain('<h2>Used as <a href="../unit.html">');
             expect(usedByMatch[0]).toContain('Unit of Measurement');
+            expect(usedByMatch[0]).toContain('in definitions of:</h2>');
             expect(usedByMatch[0]).toContain('<details class="term-collapsible"><summary>Show all 14 terms</summary>');
             expect(usedByMatch[0]).toContain('<a href="../dim01.html" class="pill-link">dppk:dim01</a>');
             expect(usedByMatch[0]).toContain('<a href="../dim14.html" class="pill-link">dppk:dim14</a>');
@@ -2914,7 +2915,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(pubHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(pubHtml).not.toContain('<th scope="row">Part of Enumeration</th>');
             expect(pubHtml).toContain('href="VisibilityValue.html"');
-            expect(pubHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(pubHtml).toContain('<th scope="row">Used as value of</th>');
             expect(pubHtml).toContain('href="visibility.html"');
             // Only 2 references (<= COLLAPSE_THRESHOLD) -> not collapsed; generic predicate section
             const pubUsedMatch = pubHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:visibility">[\s\S]*?<\/section>/);
@@ -2933,12 +2934,13 @@ describe('generate-spec-docs.mjs', () => {
             expect(sensHtml).toContain('href="SensitivityValue.html"');
             expect(sensHtml).toContain('<th scope="row">Instance of</th>');
             expect(sensHtml).toContain('http://www.w3.org/2002/07/owl#NamedIndividual');
-            expect(sensHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(sensHtml).toContain('<th scope="row">Used as value of</th>');
             expect(sensHtml).toContain('href="dataSensitivity.html"');
             const sensUsedMatch = sensHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:dataSensitivity">[\s\S]*?<\/section>/);
             expect(sensUsedMatch).not.toBeNull();
             expect(sensUsedMatch[0]).toContain('<h2>Used as <a href="dataSensitivity.html">');
             expect(sensUsedMatch[0]).toContain('Data Sensitivity');
+            expect(sensUsedMatch[0]).toContain('in definitions of:</h2>');
             expect(sensUsedMatch[0]).toContain('<a href="dim01.html" class="pill-link">dppk:dim01</a>');
             expect(sensUsedMatch[0]).toContain('<a href="dim02.html" class="pill-link">dppk:dim02</a>');
 
@@ -2954,7 +2956,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(c1Html).toContain('<th scope="row">Enumeration</th>');
             expect(c1Html).not.toContain('<th scope="row">Instance of</th>');
             expect(c1Html).toContain('href="TyreClassValue.html"');
-            expect(c1Html).toContain('<th scope="row">Valid Value For</th>');
+            expect(c1Html).toContain('<th scope="row">Used as value of</th>');
             expect(c1Html).toContain('href="tyreClass.html"');
             expect(c1Html).toContain('Reifen der Klasse C1 für Personenkraftwagen.');
             expect(c1Html).not.toContain('[object Object]');
@@ -2986,11 +2988,12 @@ describe('generate-spec-docs.mjs', () => {
             expect(publicHtml).toContain('<th scope="row">Enumeration</th>');
             expect(publicHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(publicHtml).toContain('href="VisibilityValue.html"');
-            expect(publicHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(publicHtml).toContain('<th scope="row">Used as value of</th>');
             expect(publicHtml).toContain('href="visibility.html"');
             const publicUsedMatch = publicHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:visibility">[\s\S]*?<\/section>/);
             expect(publicUsedMatch).not.toBeNull();
             expect(publicUsedMatch[0]).toContain('<h2>Used as <a href="visibility.html">');
+            expect(publicUsedMatch[0]).toContain('in definitions of:</h2>');
             expect(publicUsedMatch[0]).toContain('<details class="term-collapsible"><summary>Show all ');
             expect(publicUsedMatch[0]).toContain('href="uniqueProductIdentifier.html"');
 
@@ -3002,7 +3005,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(authHtml).toContain('<th scope="row">Enumeration</th>');
             expect(authHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(authHtml).toContain('href="VisibilityValue.html"');
-            expect(authHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(authHtml).toContain('<th scope="row">Used as value of</th>');
             expect(authHtml).toContain('href="visibility.html"');
 
             // 3. Default-namespace EnumerationMember: Model.html (GranularityValue -> granularity + schema:ProductModel alignment)
@@ -3012,7 +3015,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(modelHtml).toContain('<th scope="row">Enumeration</th>');
             expect(modelHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(modelHtml).toContain('href="GranularityValue.html"');
-            expect(modelHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(modelHtml).toContain('<th scope="row">Used as value of</th>');
             expect(modelHtml).toContain('href="granularity.html"');
             expect(modelHtml).toContain('https://schema.org/ProductModel');
 
@@ -3026,7 +3029,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(c1Html).toContain('<th scope="row">Enumeration</th>');
             expect(c1Html).not.toContain('<th scope="row">Instance of</th>');
             expect(c1Html).toContain('href="TyreClassValue.html"');
-            expect(c1Html).toContain('<th scope="row">Valid Value For</th>');
+            expect(c1Html).toContain('<th scope="row">Used as value of</th>');
             expect(c1Html).toContain('href="tyreClass.html"');
 
             // 4b. Multi-property Valid Value For: tyre/TyreLabelGradeA.html (fuel efficiency + wet grip)
@@ -3034,7 +3037,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(gradeAHtml).toContain('<th scope="row">Enumeration</th>');
             expect(gradeAHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(gradeAHtml).toContain('href="TyreLabelGradeValue.html"');
-            expect(gradeAHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(gradeAHtml).toContain('<th scope="row">Used as value of</th>');
             expect(gradeAHtml).toContain('href="tyreFuelEfficiencyClass.html"');
             expect(gradeAHtml).toContain('href="tyreWetGripClass.html"');
 
@@ -3046,7 +3049,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(assertHtml).toContain('<th scope="row">Enumeration</th>');
             expect(assertHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(assertHtml).toContain('href="ProofPurposeValue.html"');
-            expect(assertHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(assertHtml).toContain('<th scope="row">Used as value of</th>');
             expect(assertHtml).toContain('href="proofPurpose.html"');
             expect(assertHtml).toContain('https://w3id.org/security#assertionMethod');
 
@@ -3086,10 +3089,11 @@ describe('generate-spec-docs.mjs', () => {
                 expect(html).toContain('href="../Unit.html"');
                 expect(html).toContain('<th scope="row"><a href="../unitSymbol.html">');
                 expect(html).toContain(`<span class="term-unit-symbol-badge">${u.symbol}</span>`);
-                expect(html).toContain('<th scope="row">Valid Value For</th>');
+                expect(html).toContain('<th scope="row">Used as value of</th>');
                 expect(html).toContain('href="../unit.html"');
                 expect(html).toContain('data-section="used-by-properties" data-predicate="dppk:unit"');
                 expect(html).toContain('<h2>Used as <a href="../unit.html">');
+                expect(html).toContain('in definitions of:</h2>');
                 expect(html).toContain(`href="${u.expectedUsageHref}"`);
                 expect(html).toContain(u.qudt);
                 expect(html).not.toContain('data-section="diagram"');
