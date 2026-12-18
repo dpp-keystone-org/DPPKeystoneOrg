@@ -108,3 +108,21 @@ test('discovers and searches Tyre and EPREL ontology terms with canonical term, 
   const termRes = await page.request.get(`/spec/${KEYSTONE_VERSION}/terms/eprel/eprelRegistrationNumber.html`);
   expect(termRes.status()).toBe(200);
 });
+
+test('renders term-id links in Keystone blue and ranks exact name matches first when searching short terms like Tyre', async ({ page }) => {
+  await page.goto('/explorer/index.html');
+
+  const countLabel = page.locator('#results-count');
+  await expect(countLabel).not.toContainText('Loading', { timeout: 10000 });
+
+  const searchBox = page.locator('#search-box');
+  await searchBox.fill('Tyre');
+
+  const firstIdLink = page.locator('#results-grid .term-card').first().locator('a.term-id');
+  await expect(firstIdLink).toBeVisible();
+  await expect(firstIdLink).toHaveText('dppk-tyre:Tyre');
+
+  // Verify term-id link uses --keystone-blue (#0d6efd -> rgb(13, 110, 253))
+  const linkColor = await firstIdLink.evaluate((el) => getComputedStyle(el).color);
+  expect(linkColor).toBe('rgb(13, 110, 253)');
+});

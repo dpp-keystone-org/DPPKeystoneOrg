@@ -14,7 +14,7 @@
 }
 
 #search-box:focus {
-    border-color: var(--primary-color);
+    border-color: var(--keystone-blue);
     outline: none;
 }
 
@@ -51,15 +51,17 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 8px;
     margin-bottom: 5px;
 }
 
 .term-id {
     font-family: monospace;
     font-weight: bold;
-    color: var(--primary-color);
+    color: var(--keystone-blue);
     font-size: 1.1em;
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
 .term-id:hover {
@@ -82,7 +84,7 @@
 
 .term-comment {
     font-size: 0.95em;
-    color: var(--text-color);
+    color: var(--text-dark);
     margin-bottom: 10px;
     line-height: 1.4;
     flex-grow: 1;

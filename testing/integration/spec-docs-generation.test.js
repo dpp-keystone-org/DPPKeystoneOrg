@@ -348,10 +348,13 @@ describe('generate-spec-docs.mjs', () => {
             const ontologyDocPath = join(TEMP_DIST_DIR, 'ontology', KEYSTONE_VERSION, 'core', 'index.html');
             await expect(fs.access(ontologyDocPath)).resolves.not.toThrow();
 
-            // Check that the directory index now links to the module index
+            // Check that the directory index uses the upgraded Step 3.1 hub layout and links to module overview + raw JSON-LD
             const ontologyHtml = await fs.readFile(ontologyDocPath, 'utf-8');
-            expect(ontologyHtml).toContain(`<h2 style="margin: 0; color: var(--text-light);">ontology/${KEYSTONE_VERSION}/core</h2>`);
-            expect(ontologyHtml).toContain('<li><a href="./mock-core/index.html"><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Mock Core Ontology&quot;}]">Mock Core Ontology</span></a></li>');
+            expect(ontologyHtml).toContain('data-page-kind="ontology-directory-index"');
+            expect(ontologyHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(ontologyHtml).toContain('href="./mock-core/index.html"');
+            expect(ontologyHtml).toContain('href="./mock-core.jsonld"');
+            expect(ontologyHtml).toContain('<span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Mock Core Ontology&quot;}]">Mock Core Ontology</span>');
 
             // Check if the context doc was created (this part of the generator hasn't changed)
             const contextDocPath = join(TEMP_DIST_DIR, 'contexts', KEYSTONE_VERSION, 'index.html');
@@ -4186,6 +4189,213 @@ describe('generate-spec-docs.mjs', () => {
                     brokenLinks.push(href);
                 }
             }
+            expect(brokenLinks).toEqual([]);
+        });
+    });
+
+    describe('Step 3.1: Dedicated Styled Hub Index Pages', () => {
+        it('renders styled Ontology Directory, Context Descriptions, Validation Rules, and Reference Examples hubs from synthetic fixtures', async () => {
+            const hubRoot = join(TEMP_DIR, 'step31-hub-pages');
+            const srcDir = join(hubRoot, 'src');
+            const distSpecDir = join(hubRoot, 'dist', 'spec');
+
+            const srcCoreOnt = join(srcDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const distCoreOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const srcCtxDir = join(srcDir, 'contexts', KEYSTONE_VERSION);
+            const distCtxDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+            const distLatestCtxDir = join(distSpecDir, 'contexts');
+            const distSchemaRoot = join(distSpecDir, 'validation', KEYSTONE_VERSION, 'json-schema');
+            const distSchemaSector = join(distSchemaRoot, 'sector');
+            const distSchemaShared = join(distSchemaRoot, 'shared');
+            const distShaclCore = join(distSpecDir, 'validation', KEYSTONE_VERSION, 'shacl', 'core');
+            const distShaclSectors = join(distSpecDir, 'validation', KEYSTONE_VERSION, 'shacl', 'sectors');
+            const distExamples = join(distSpecDir, 'examples');
+            const distExamplesEpcis = join(distExamples, 'epcis');
+
+            await Promise.all([
+                fs.mkdir(srcCoreOnt, { recursive: true }),
+                fs.mkdir(distCoreOnt, { recursive: true }),
+                fs.mkdir(srcCtxDir, { recursive: true }),
+                fs.mkdir(distCtxDir, { recursive: true }),
+                fs.mkdir(distSchemaSector, { recursive: true }),
+                fs.mkdir(distSchemaShared, { recursive: true }),
+                fs.mkdir(distShaclCore, { recursive: true }),
+                fs.mkdir(distShaclSectors, { recursive: true }),
+                fs.mkdir(distExamplesEpcis, { recursive: true })
+            ]);
+
+            const ontJson = JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    dcterms: 'http://purl.org/dc/terms/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Product.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [
+                    { '@language': 'en', '@value': 'DPP Core Product' },
+                    { '@language': 'de', '@value': 'DPP-Kernprodukt' }
+                ],
+                'dcterms:description': [{ '@language': 'en', '@value': 'Core product model.' }],
+                '@graph': [{
+                    '@id': 'dppk:Product',
+                    '@type': 'rdfs:Class',
+                    'rdfs:label': [{ '@language': 'en', '@value': 'Product' }]
+                }]
+            });
+            const ctxJson = JSON.stringify({
+                '@context': {
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    Product: 'dppk:Product'
+                }
+            });
+
+            await fs.writeFile(join(srcCoreOnt, 'Product.jsonld'), ontJson);
+            await fs.writeFile(join(distCoreOnt, 'Product.jsonld'), ontJson);
+            await fs.writeFile(join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'dpp-ontology.jsonld'), '{}');
+            await fs.writeFile(join(srcCtxDir, 'dpp-core.context.jsonld'), ctxJson);
+            await fs.writeFile(join(distCtxDir, 'dpp-core.context.jsonld'), ctxJson);
+            await fs.writeFile(join(distLatestCtxDir, 'dpp-core.context.jsonld'), ctxJson);
+            await fs.writeFile(join(distSchemaRoot, 'dpp.schema.json'), '{}');
+            await fs.writeFile(join(distSchemaSector, 'tyre.schema.json'), '{}');
+            await fs.writeFile(join(distSchemaShared, 'organization.schema.json'), '{}');
+            await fs.writeFile(join(distShaclCore, 'Product-shapes.shacl.jsonld'), '{}');
+            await fs.writeFile(join(distShaclSectors, 'Tyre-shapes.shacl.jsonld'), '{}');
+            await fs.writeFile(join(distExamples, 'tyre-dpp-v1.json'), '{}');
+            await fs.writeFile(join(distExamplesEpcis, 'epcis-publishing-event.json'), '{}');
+
+            await generateSpecDocs({ srcDir, distDir: distSpecDir });
+
+            // 1. Core ontology directory index
+            const coreIdxHtml = await fs.readFile(join(distCoreOnt, 'index.html'), 'utf-8');
+            expect(coreIdxHtml).toContain('data-page-kind="ontology-directory-index"');
+            expect(coreIdxHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(coreIdxHtml).toContain("loadHeader('dpp-header-container', '../../../..')");
+            expect(coreIdxHtml).not.toContain('<style>');
+            expect(coreIdxHtml).toContain('href="../index.html"');
+            expect(coreIdxHtml).toContain('href="./Product/index.html"');
+            expect(coreIdxHtml).toContain('href="./Product.jsonld"');
+            expect(coreIdxHtml).toContain('DPP-Kernprodukt');
+
+            // 2. Context Descriptions index (v3) — renamed from "Context Explorer" & unified Description + v3 + Latest
+            const ctxIdxHtml = await fs.readFile(join(distCtxDir, 'index.html'), 'utf-8');
+            expect(ctxIdxHtml).toContain('data-page-kind="context-directory-index"');
+            expect(ctxIdxHtml).toContain('Context Descriptions');
+            expect(ctxIdxHtml).not.toContain('Context Explorer');
+            expect(ctxIdxHtml).toContain('href="../../../branding/css/spec-docs.css"');
+            expect(ctxIdxHtml).toContain('href="./dpp-core.context/index.html"');
+            expect(ctxIdxHtml).toContain('href="./dpp-core.context.jsonld"');
+            expect(ctxIdxHtml).toContain('href="../dpp-core.context.jsonld"');
+
+            // 3. Latest Contexts index
+            const latestCtxHtml = await fs.readFile(join(distLatestCtxDir, 'index.html'), 'utf-8');
+            expect(latestCtxHtml).toContain('data-page-kind="latest-contexts-index"');
+            expect(latestCtxHtml).not.toContain('Context Explorer');
+            expect(latestCtxHtml).toContain('href="../../branding/css/spec-docs.css"');
+            expect(latestCtxHtml).toContain('href="./dpp-core.context.jsonld"');
+            expect(latestCtxHtml).toContain(`href="./${KEYSTONE_VERSION}/dpp-core.context/index.html"`);
+
+            // 4. Validation Rules hub
+            const valHubHtml = await fs.readFile(join(distSpecDir, 'validation', KEYSTONE_VERSION, 'index.html'), 'utf-8');
+            expect(valHubHtml).toContain('data-page-kind="validation-hub"');
+            expect(valHubHtml).toContain('href="../../../branding/css/spec-docs.css"');
+            expect(valHubHtml).toContain("loadHeader('dpp-header-container', '../../..')");
+            expect(valHubHtml).not.toContain('<style>');
+            expect(valHubHtml).toContain('href="./json-schema/dpp.schema.json"');
+            expect(valHubHtml).toContain('href="./json-schema/sector/tyre.schema.json"');
+            expect(valHubHtml).toContain('href="./json-schema/shared/organization.schema.json"');
+            expect(valHubHtml).toContain('href="./shacl/core/Product-shapes.shacl.jsonld"');
+            expect(valHubHtml).toContain('href="./shacl/sectors/Tyre-shapes.shacl.jsonld"');
+
+            // 5. Reference Examples hub
+            const exHubHtml = await fs.readFile(join(distExamples, 'index.html'), 'utf-8');
+            expect(exHubHtml).toContain('data-page-kind="examples-hub"');
+            expect(exHubHtml).toContain('href="../../branding/css/spec-docs.css"');
+            expect(exHubHtml).toContain("loadHeader('dpp-header-container', '../..')");
+            expect(exHubHtml).not.toContain('<style>');
+            expect(exHubHtml).toContain('href="./tyre-dpp-v1.json"');
+            expect(exHubHtml).toContain('href="./epcis/epcis-publishing-event.json"');
+
+            // 6. Global Vocabulary Index links master dpp-ontology.jsonld entry point
+            const globalIdxHtml = await fs.readFile(join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'index.html'), 'utf-8');
+            expect(globalIdxHtml).toContain('href="./dpp-ontology.jsonld"');
+        });
+
+        it('emits all Step 3.1 hub pages in dist/spec/ with 100% file coverage and zero broken links', async () => {
+            const specDir = join(PROJECT_ROOT, 'dist', 'spec');
+            const hubPaths = [
+                join(specDir, 'ontology', KEYSTONE_VERSION, 'core', 'index.html'),
+                join(specDir, 'ontology', KEYSTONE_VERSION, 'sectors', 'index.html'),
+                join(specDir, 'contexts', KEYSTONE_VERSION, 'index.html'),
+                join(specDir, 'contexts', 'index.html'),
+                join(specDir, 'validation', KEYSTONE_VERSION, 'index.html'),
+                join(specDir, 'examples', 'index.html')
+            ];
+
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const hrefRegex = /href="([^"]+)"/g;
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+            const brokenLinks = [];
+            const invalidI18nKeys = [];
+
+            for (const hubPath of hubPaths) {
+                await expect(fs.access(hubPath)).resolves.not.toThrow();
+                const html = await fs.readFile(hubPath, 'utf-8');
+                expect(html).toContain('spec-docs.css');
+                expect(html).toContain('loadHeader(');
+                expect(html).not.toContain('<style>');
+                expect(html).not.toContain('[object Object]');
+
+                let i18nMatch;
+                while ((i18nMatch = i18nKeyRegex.exec(html)) !== null) {
+                    if (!validRootKeys.has(i18nMatch[1])) {
+                        invalidI18nKeys.push(`${hubPath}: ${i18nMatch[1]}`);
+                    }
+                }
+
+                let hrefMatch;
+                while ((hrefMatch = hrefRegex.exec(html)) !== null) {
+                    const href = hrefMatch[1];
+                    if (
+                        href.startsWith('http://')
+                        || href.startsWith('https://')
+                        || href.startsWith('#')
+                        || href.startsWith('mailto:')
+                        || href.startsWith('javascript:')
+                    ) {
+                        continue;
+                    }
+                    const cleanHref = href.split('#')[0].split('?')[0];
+                    if (!cleanHref) continue;
+                    const resolvedTarget = resolve(dirname(hubPath), cleanHref);
+                    try {
+                        await fs.access(resolvedTarget);
+                    } catch {
+                        brokenLinks.push(`${hubPath} -> ${href}`);
+                    }
+                }
+            }
+
+            // Spot-check key artifacts are linked from the hubs
+            const valHtml = await fs.readFile(join(specDir, 'validation', KEYSTONE_VERSION, 'index.html'), 'utf-8');
+            expect(valHtml).toContain('href="./json-schema/dpp.schema.json"');
+            expect(valHtml).toContain('href="./json-schema/sector/tyre.schema.json"');
+            expect(valHtml).toContain('href="./json-schema/sector/battery.schema.json"');
+            expect(valHtml).toContain('href="./shacl/sectors/Tyre-shapes.shacl.jsonld"');
+
+            const exHtml = await fs.readFile(join(specDir, 'examples', 'index.html'), 'utf-8');
+            expect(exHtml).toContain('href="./tyre-dpp-v1.json"');
+            expect(exHtml).toContain('href="./sock-dpp-v2.json"');
+            expect(exHtml).toContain('href="./epcis/epcis-publishing-event.json"');
+
+            const ctxHtml = await fs.readFile(join(specDir, 'contexts', KEYSTONE_VERSION, 'index.html'), 'utf-8');
+            expect(ctxHtml).toContain('href="./dpp-tyre.context/index.html"');
+            expect(ctxHtml).toContain('href="./dpp-tyre.context.jsonld"');
+            expect(ctxHtml).toContain('href="../dpp-tyre.context.jsonld"');
+
+            expect(invalidI18nKeys).toEqual([]);
             expect(brokenLinks).toEqual([]);
         });
     });

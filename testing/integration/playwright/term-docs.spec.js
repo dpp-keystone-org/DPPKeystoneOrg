@@ -1142,3 +1142,46 @@ test.describe('Step 2.3: Global Vocabulary Index', () => {
         expect(pageErrors).toEqual([]);
     });
 });
+
+test.describe('Step 3.1: Styled Hub Index Pages', () => {
+    test('loads Ontology Core/Sector, Context Descriptions, Validation Rules, and Reference Examples hubs with shared header, CSS, and zero 404 assets', async ({ page }) => {
+        const pageErrors = [];
+        const failedLocalRequests = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        page.on('response', (res) => {
+            if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                failedLocalRequests.push(`${res.status()} ${res.url()}`);
+            }
+        });
+
+        const hubUrls = [
+            { url: `/spec/ontology/${KEYSTONE_VERSION}/core/index.html`, kind: 'ontology-directory-index' },
+            { url: `/spec/ontology/${KEYSTONE_VERSION}/sectors/index.html`, kind: 'ontology-directory-index' },
+            { url: `/spec/contexts/${KEYSTONE_VERSION}/index.html`, kind: 'context-directory-index' },
+            { url: `/spec/validation/${KEYSTONE_VERSION}/index.html`, kind: 'validation-hub' },
+            { url: '/spec/examples/index.html', kind: 'examples-hub' }
+        ];
+
+        for (const { url, kind } of hubUrls) {
+            const res = await page.goto(url);
+            expect(res.status()).toBe(200);
+            await expect(page.locator('#dpp-header-container header')).toBeVisible();
+            await expect(page.locator('#language-selector')).toBeVisible();
+            await expect(page.locator('main.term-page')).toHaveAttribute('data-page-kind', kind);
+            const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+            expect(cardBg).toBe('rgb(255, 255, 255)');
+        }
+
+        // Verify language switching updates localized module titles on Core Modules directory
+        await page.goto(`/spec/ontology/${KEYSTONE_VERSION}/core/index.html`);
+        const unitTitle = page.locator('a[href="./Unit/index.html"] .i18n-text').first();
+        const enText = await unitTitle.innerText();
+        await page.locator('#language-selector').selectOption('de');
+        await expect(unitTitle).not.toHaveText(enText);
+        await page.locator('#language-selector').selectOption('en');
+        await expect(unitTitle).toHaveText(enText);
+
+        expect(failedLocalRequests).toEqual([]);
+        expect(pageErrors).toEqual([]);
+    });
+});

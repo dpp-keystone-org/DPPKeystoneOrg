@@ -40,7 +40,8 @@ export function renderGlobalVocabularyIndexPage({
     termsRootDir,
     ontologyDir,
     distDir,
-    registry
+    registry,
+    hasMasterOntology = false
 }) {
     const version = registry?.version || 'v3';
     const siteRootDir = join(distDir, '..');
@@ -121,6 +122,7 @@ export function renderGlobalVocabularyIndexPage({
         <div class="term-meta-bar">
             <div class="term-defined-in"><strong>Total Terms:</strong> ${allTerms.length}</div>
             <div class="term-defined-in"><strong>Modules:</strong> ${coreModules.length} Core, ${sectorModules.length} Sector</div>
+            ${hasMasterOntology ? '<div class="term-defined-in"><strong>Master Ontology:</strong> <a href="./dpp-ontology.jsonld">dpp-ontology.jsonld</a></div>' : ''}
             <div class="term-defined-in"><strong>Interactive Search:</strong> <a href="${escapeAttr(relativePathToRoot)}/explorer/index.html">Ontology Explorer</a></div>
         </div>
         ${jumpNavHtml}

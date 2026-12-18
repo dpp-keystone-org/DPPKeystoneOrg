@@ -7,7 +7,7 @@
  * - It handles multi-language extraction (`getI18nData`) and UI translation wrapping (`renderI18nSpan`).
  * - Because it transforms complex JSON-LD into static HTML (including Mermaid.js diagrams), it is highly sensitive to changes in the ontology structure, vocabulary usage, or directory layout.
  */
-import { readdir, readFile, writeFile, mkdir } from 'fs/promises';
+import { readdir, readFile, writeFile, mkdir, access } from 'fs/promises';
 import { join, basename, dirname, resolve, relative } from 'path';
 import { parse as jsoncParse } from 'jsonc-parser';
 import { KEYSTONE_VERSION } from '../src/lib/keystone-version.js';
@@ -19,6 +19,13 @@ import { renderIndividualPage } from './spec-docs/render-individual-page.mjs';
 import { renderContextDescriptionPage } from './spec-docs/render-context-page.mjs';
 import { renderModuleOverviewPage } from './spec-docs/render-module-page.mjs';
 import { renderGlobalVocabularyIndexPage } from './spec-docs/render-global-index-page.mjs';
+import {
+    renderOntologyDirectoryIndexPage,
+    renderContextDirectoryIndexPage,
+    renderLatestContextsIndexPage,
+    renderValidationHubPage,
+    renderExamplesHubPage
+} from './spec-docs/render-hub-pages.mjs';
 
 const DPPK_PREFIX_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
 const isDppkCurie = (value) => typeof value === 'string' && DPPK_PREFIX_REGEX.test(value);
@@ -70,6 +77,28 @@ export function renderI18nSpan(i18nData) {
     // Escape quotes for data attribute
     const jsonStr = JSON.stringify(i18nData.raw).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     return `<span class="i18n-text" data-i18n="${jsonStr}">${i18nData.text}</span>`;
+}
+
+async function listFilesInDir(dir, predicate) {
+    try {
+        const dirents = await readdir(dir, { withFileTypes: true });
+        return dirents
+            .filter((d) => d.isFile() && !d.name.startsWith('.') && predicate(d.name))
+            .map((d) => d.name)
+            .sort((a, b) => a.localeCompare(b));
+    } catch (err) {
+        if (err.code === 'ENOENT') return [];
+        throw err;
+    }
+}
+
+async function fileExists(filePath) {
+    try {
+        await access(filePath);
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 async function getJsonLdFiles(dir) {
@@ -1032,11 +1061,18 @@ export async function generateSpecDocs({
 
     for (const [dirSuffix, fileMetadataList] of Object.entries(metadataByDir)) {
         const fullPath = join(ontologyDir, dirSuffix);
-        const directoryName = `ontology/${KEYSTONE_VERSION}/${dirSuffix}`;
-        
-        // Create main index for the directory (e.g., /core/index.html)
+
+        // Create upgraded Schema.org-style directory index (e.g., /core/index.html, /sectors/index.html) (Step 3.1)
         const directoryIndexPath = join(fullPath, 'index.html');
-        const directoryIndexHtml = generateOntologyHtml(directoryName, fileMetadataList, distDir, directoryIndexPath);
+        const dirModuleRecords = Array.from(termRegistry.modules.values())
+            .filter((m) => m.module === dirSuffix);
+        const directoryIndexHtml = renderOntologyDirectoryIndexPage({
+            moduleType: dirSuffix,
+            modules: dirModuleRecords,
+            currentHtmlPath: directoryIndexPath,
+            distDir,
+            version: KEYSTONE_VERSION
+        });
         await writeFile(directoryIndexPath, directoryIndexHtml);
         
         // Loop through each file (module) and generate its own pages
@@ -1060,7 +1096,7 @@ export async function generateSpecDocs({
                 : generateModuleIndexHtml(metadata, moduleIndexHtmlPath, distDir, allMetadata, ontologyDir);
             await writeFile(moduleIndexHtmlPath, moduleIndexHtml);
 
-            // Generate legacy individual pages for each class (kept intact until Step 3 index.html migration)
+            // Generate legacy individual pages for each class (kept intact until Step 3.3 retirement)
             for (const c of metadata.classes) {
                 const classFileName = `${getFragment(c.id)}.html`;
                 const currentHtmlPath = join(moduleDir, classFileName);
@@ -1070,21 +1106,27 @@ export async function generateSpecDocs({
         }
     }
 
-    // 3. Generate upgraded Schema.org-style Global Vocabulary Index (Step 2.3)
+    // 3. Generate upgraded Schema.org-style Global Vocabulary Index (Step 2.3 + Step 3.1 master ontology link)
     const globalIndexPath = join(ontologyDir, 'index.html');
+    const hasMasterOntology = await fileExists(join(ontologyDir, 'dpp-ontology.jsonld'));
     const globalIndexContent = renderGlobalVocabularyIndexPage({
         currentHtmlPath: globalIndexPath,
         termsRootDir,
         ontologyDir,
         distDir,
-        registry: termRegistry
+        registry: termRegistry,
+        hasMasterOntology
     });
     await writeFile(globalIndexPath, globalIndexContent);
 
-    // 5. Process Contexts for HTML documentation (Step 2.1: upgraded Context Description pages)
+    // 5. Process Contexts for HTML documentation (Step 2.1 + Step 3.1 Context Descriptions Hub)
+    const topLevelContextDir = join(distDir, 'contexts');
+    const latestContextFileNames = await listFilesInDir(topLevelContextDir, (n) => n.endsWith('.jsonld'));
+    const latestContextFilesSet = new Set(latestContextFileNames);
+    const versionedContextFilesSet = new Set();
+
     for (const dirSuffix of contextDirsToProcess) {
         const fullPath = join(contextDir, dirSuffix);
-        const directoryName = `contexts/${KEYSTONE_VERSION}${dirSuffix === '.' ? '' : '/' + dirSuffix}`;
 
         const files = await getJsonLdFiles(fullPath);
         if (files.length === 0) {
@@ -1092,6 +1134,9 @@ export async function generateSpecDocs({
         }
 
         const siblingContextFiles = new Set(files.map((file) => basename(file)));
+        for (const f of siblingContextFiles) {
+            versionedContextFilesSet.add(f);
+        }
 
         const fileMetadata = await Promise.all(files.map(async (file) => {
             const rawContent = await readFile(file, 'utf-8');
@@ -1105,7 +1150,13 @@ export async function generateSpecDocs({
         }));
         
         const outputPath = join(fullPath, 'index.html');
-        const htmlContent = generateContextHtml(directoryName, fileMetadata, distDir, outputPath);
+        const htmlContent = renderContextDirectoryIndexPage({
+            files: fileMetadata,
+            latestFilesSet: latestContextFilesSet,
+            currentHtmlPath: outputPath,
+            distDir,
+            version: KEYSTONE_VERSION
+        });
         await writeFile(outputPath, htmlContent);
 
         // Now, generate upgraded Schema.org-style Context Description pages linking to canonical term pages
@@ -1127,15 +1178,64 @@ export async function generateSpecDocs({
         }
     }
 
-    // 6. Generate Top-Level Context Index for "latest"
-    const topLevelContextDir = join(distDir, 'contexts');
-    const topLevelContextFiles = await getJsonLdFiles(topLevelContextDir);
-    if (topLevelContextFiles.length > 0) {
-        const fileMetadata = topLevelContextFiles.map(file => ({ name: basename(file) }));
+    // 6. Generate Top-Level Context Index for "latest" (non-recursive, styled Step 3.1 hub)
+    if (latestContextFileNames.length > 0) {
+        const fileMetadata = latestContextFileNames.map((name) => ({ name }));
         const outputPath = join(topLevelContextDir, 'index.html');
-        const htmlContent = generateTopLevelContextIndexHtml('Latest Contexts', fileMetadata, distDir, outputPath);
+        const htmlContent = renderLatestContextsIndexPage({
+            files: fileMetadata,
+            versionedFilesSet: versionedContextFilesSet,
+            currentHtmlPath: outputPath,
+            distDir,
+            version: KEYSTONE_VERSION
+        });
         await writeFile(outputPath, htmlContent);
         console.log(`Generated latest contexts index at: ${outputPath}`);
+    }
+
+    // 6b. Generate Validation Rules Hub (dist/spec/validation/{{VERSION}}/index.html) (Step 3.1)
+    const validationVersionDir = join(distDir, 'validation', KEYSTONE_VERSION);
+    const jsonSchemaDir = join(validationVersionDir, 'json-schema');
+    const shaclDir = join(validationVersionDir, 'shacl');
+    const [dppSchemas, sectorSchemas, sharedSchemas, coreShacl, sectorShacl] = await Promise.all([
+        listFilesInDir(jsonSchemaDir, (n) => n.endsWith('.json')),
+        listFilesInDir(join(jsonSchemaDir, 'sector'), (n) => n.endsWith('.json')),
+        listFilesInDir(join(jsonSchemaDir, 'shared'), (n) => n.endsWith('.json')),
+        listFilesInDir(join(shaclDir, 'core'), (n) => n.endsWith('.jsonld')),
+        listFilesInDir(join(shaclDir, 'sectors'), (n) => n.endsWith('.jsonld'))
+    ]);
+    if (dppSchemas.length + sectorSchemas.length + sharedSchemas.length + coreShacl.length + sectorShacl.length > 0) {
+        const valHubPath = join(validationVersionDir, 'index.html');
+        const valHubHtml = renderValidationHubPage({
+            dppSchemas,
+            sectorSchemas,
+            sharedSchemas,
+            coreShacl,
+            sectorShacl,
+            currentHtmlPath: valHubPath,
+            distDir,
+            version: KEYSTONE_VERSION
+        });
+        await writeFile(valHubPath, valHubHtml);
+    }
+
+    // 6c. Generate Reference Examples Hub (dist/spec/examples/index.html) (Step 3.1)
+    const examplesDir = join(distDir, 'examples');
+    const [exampleFiles, epcisFiles, htmlPreviewFiles] = await Promise.all([
+        listFilesInDir(examplesDir, (n) => n.endsWith('.json') || n.endsWith('.jsonld')),
+        listFilesInDir(join(examplesDir, 'epcis'), (n) => n.endsWith('.json') || n.endsWith('.jsonld')),
+        listFilesInDir(join(examplesDir, 'html'), (n) => n.endsWith('.html'))
+    ]);
+    if (exampleFiles.length + epcisFiles.length > 0) {
+        const examplesHubPath = join(examplesDir, 'index.html');
+        const examplesHubHtml = renderExamplesHubPage({
+            exampleFiles,
+            htmlPreviewSet: new Set(htmlPreviewFiles),
+            epcisFiles,
+            currentHtmlPath: examplesHubPath,
+            distDir
+        });
+        await writeFile(examplesHubPath, examplesHubHtml);
     }
 
     // 7. Generate Canonical Schema.org-Style Term Pages (100% coverage across all kinds & namespaces)

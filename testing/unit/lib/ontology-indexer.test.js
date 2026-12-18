@@ -14,7 +14,7 @@ jest.unstable_mockModule('../dist/lib/ontology-loader.js', () => ({
 }));
 
 // Dynamic import to ensure the mock is applied before the module is loaded
-const { buildIndex } = await import('../../../dist/lib/ontology-indexer.js');
+const { buildIndex, searchIndex } = await import('../../../dist/lib/ontology-indexer.js');
 
 describe('Ontology Indexer', () => {
     beforeEach(() => {
@@ -158,5 +158,54 @@ describe('Ontology Indexer', () => {
         expect(widthItem.rangeDocUrl).toBeNull();
         expect(widthItem.unit).toBe('mm');
         expect(widthItem.unitDocUrl).toBe(`../spec/${KEYSTONE_VERSION}/terms/unit/Millimeter.html`);
+    });
+
+    it('should rank exact name matches above prefix, substring, label, and description matches in searchIndex', () => {
+        const items = [
+            {
+                id: 'eprelLabel',
+                curie: 'dppk-eprel:eprelLabel',
+                label: 'EPREL Electronic Label',
+                comment: 'Reference to the EU energy or tyre label hosted in EPREL.',
+                labelMap: { en: 'EPREL Electronic Label', de: 'Elektronisches EPREL-Label' },
+                commentMap: { en: 'Reference to the EU energy or tyre label hosted in EPREL.' }
+            },
+            {
+                id: 'iceGripTyre',
+                curie: 'dppk-tyre:iceGripTyre',
+                label: 'Ice Grip Tyre',
+                comment: 'Indicates whether a C1 tyre qualifies as an ice grip tyre.',
+                labelMap: { en: 'Ice Grip Tyre', de: 'Eisreifen' },
+                commentMap: { en: 'Indicates whether a C1 tyre qualifies as an ice grip tyre.' }
+            },
+            {
+                id: 'tyreClass',
+                curie: 'dppk-tyre:tyreClass',
+                label: 'Tyre Class',
+                comment: 'Regulatory tyre class (C1, C2, or C3).',
+                labelMap: { en: 'Tyre Class', de: 'Reifenklasse' },
+                commentMap: { en: 'Regulatory tyre class (C1, C2, or C3).' }
+            },
+            {
+                id: 'Tyre',
+                curie: 'dppk-tyre:Tyre',
+                label: 'Tyre',
+                comment: 'A road tyre class.',
+                labelMap: { en: 'Tyre', de: 'Reifen' },
+                commentMap: { en: 'A road tyre class.', de: 'Ein Reifen der Klasse C1, C2 oder C3.' }
+            }
+        ];
+
+        const results = searchIndex(items, 'Tyre');
+        expect(results.map((r) => r.curie)).toEqual([
+            'dppk-tyre:Tyre',
+            'dppk-tyre:tyreClass',
+            'dppk-tyre:iceGripTyre',
+            'dppk-eprel:eprelLabel'
+        ]);
+
+        // Localized search in German ranks exact localized label match first
+        const deResults = searchIndex(items, 'Reifen', 'de');
+        expect(deResults[0].curie).toBe('dppk-tyre:Tyre');
     });
 });

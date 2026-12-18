@@ -295,7 +295,7 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
 
 ---
 
-### [IN PROGRESS] Step 2: Migrate All Site Links to Canonical Term Pages & Upgrade Module / Context / Explorer Docs
+### [COMPLETED] Step 2: Migrate All Site Links to Canonical Term Pages & Upgrade Module / Context / Explorer Docs
 
 *Goal:* Connect every documentation entry point (Context Descriptions, Module/Sector Overviews, Global Vocabulary Index, and Ontology Explorer) to the canonical term pages under `dist/spec/{{VERSION}}/terms/`, keeping `crawler.test.js` 100% green at every atomic step. *(Old duplicate per-module `<Class>.html` pages are retired alongside root `index.html` cleanup in Step 3 so `index.html` never has dangling links.)*
 
@@ -312,24 +312,31 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * [x] **2.3.1:** Created `scripts/spec-docs/render-global-index-page.mjs` powered by `TermRegistry` + `spec-docs.css` + `loadHeader`, fixing broken 2-level asset paths to 3-level (`../../../...`), adding section jump navigation & Core/Sector module links, and linking 100% of every Class, Datatype, Enumeration, Enumeration Member, Property, Annotation Property, Unit, and Individual across all namespaces directly to `../../{{VERSION}}/terms/[<ns>/]<LocalName>.html` with 24-language support.
   * [x] **2.3.2:** Added Jest fixture + real-`dist` 100% coverage & link-integrity tests and Playwright verification tests.
 
-* [ ] **Step 2.4: Migrate Ontology Explorer (`src/lib/ontology-indexer.js`, `src/lib/ontology-loader.js`, `src/explorer/explorer.js`)**
-  * [ ] **2.4.1:** Preserve full namespace prefixes (`dppk-tyre:`, `dppk-unit:`, etc.) and update all Explorer term, domain, range, superclass, and unit links to point to canonical `../spec/{{VERSION}}/terms/[<ns>/]<LocalName>.html` pages.
-  * [ ] **2.4.2:** Add/update Explorer unit & Playwright tests.
+* [x] **[COMPLETED] Step 2.4: Migrate Ontology Explorer (`src/lib/ontology-indexer.js`, `src/lib/ontology-loader.js`, `src/explorer/explorer.js`)** *(verified in Jest, Playwright & IDE browser)*
+  * [x] **2.4.1:** Preserved full `curie`, `namespace`, `rawDomain`, `rawRange`, `rawUnit`, and `rawSubClassOf` in `src/lib/ontology-loader.js` (while keeping `localName` map keys and unit symbol resolution intact for Wizard compatibility) and updated `src/lib/ontology-indexer.js` + `src/explorer/explorer.js` so every Explorer term, domain, range, superclass, and unit link points to canonical `../spec/{{VERSION}}/terms/[<ns>/]<LocalName>.html` pages, fixed `--keystone-blue` link styling in `src/explorer/explorer.css`, and added tiered relevance-ranked `searchIndex` prioritizing exact/prefix name & localized label matches over description matches.
+  * [x] **2.4.2:** Updated unit tests (`testing/unit/lib/ontology-loader.test.js`, `testing/unit/lib/ontology-indexer.test.js`) and Playwright test (`testing/integration/playwright/explorer.spec.js`).
 
-* [ ] **Step 2.5: Full-Site Crawler & Regression Verification**
-  * [ ] **2.5.1:** Run full Jest suite, `crawler.test.js` (now crawling all 300+ canonical term pages via Context Descriptions, Module Overviews, and Global Vocabulary Index with 0 broken links), and Playwright suite.
+* [x] **[COMPLETED] Step 2.5: Full-Site Crawler & Regression Verification** *(verified green via full `npm run build && npm test`)*
+  * [x] **2.5.1:** Ran full Jest suite (55 suites), `crawler.test.js` (0 broken links across all canonical term pages, Context Descriptions, Module Overviews, and Global Vocabulary Index), and full Playwright suite.
 
 ---
 
-### [PENDING] Step 3: Streamline `index.html`, Retire Duplicate `<Class>.html` Pages & Final Structure Cleanup
+### [IN PROGRESS] Step 3: Streamline `index.html`, Dedicated Hub Pages, Retire Duplicate `<Class>.html` Pages & Docs Cleanup
 
-*(Pause before starting Step 3 to break into detailed atomic sub-steps with the user.)*
+* [ ] **Step 3.1: Upgrade & Create Styled Hub Index Pages (`scripts/spec-docs/render-hub-pages.mjs`)** *(implemented — awaiting build, Jest/Playwright & IDE browser review)*
+  * [x] **3.1.1:** Created `scripts/spec-docs/render-hub-pages.mjs` powered by `spec-docs.css` + `loadHeader` + `LanguageManager` rendering: Ontology Module Directories (`spec/ontology/{{VERSION}}/core/index.html`, `spec/ontology/{{VERSION}}/sectors/index.html`), Context Descriptions Index (`spec/contexts/{{VERSION}}/index.html`, renaming "Context Explorer" → "Context Descriptions" and unifying Description + v3 JSON-LD + Latest Alias), Latest Context Files Index (`spec/contexts/index.html`, also fixing a legacy duplicate-file recursion bug), Validation Rules Hub (`spec/validation/{{VERSION}}/index.html` for all JSON Schemas & SHACL Shapes), and Reference Examples Hub (`spec/examples/index.html` for all DPP examples & EPCIS integration), plus added the `dpp-ontology.jsonld` master entry-point link to the Global Vocabulary Index header card.
+  * [x] **3.1.2:** Wired all hub page generators into `scripts/generate-spec-docs.mjs` and added Jest + Playwright tests.
 
-* Clean up `index.html` and `scripts/update-index-html.mjs`:
-  * Remove the 4-way duplicated Context lists, consolidating cleanly so each context provides direct access to its raw `.jsonld` file and its **"Context Description"** page (renaming "Documentation" → "Context Descriptions").
-  * Remove the old nested class-only `<details>` trees and replace with clean Core & Sector module overview links + Global Vocabulary Index + Ontology Explorer links.
-* Remove generation of old duplicate per-module `<Class>.html` pages under `spec/ontology/{{VERSION}}/<core|sectors>/<Module>/` (now safe because `index.html` no longer links to them) and verify `crawler.test.js` passes with 0 broken links.
-* Update `scripts/README.md` (and any relevant READMEs) to document the new canonical term documentation layout.
+* [ ] **Step 3.2: Streamline Root `index.html` & `scripts/update-index-html.mjs` (Zero Raw File Dumps)**
+  * [ ] **3.2.1:** Replace the 100+ raw file/class lists on `index.html` with crisp hub links to Global Vocabulary Index, Core & Sector Module Overviews, Context Descriptions (`v3` & `latest`), Validation Rules (`v3`), and Reference Examples.
+  * [ ] **3.2.2:** Simplify `scripts/update-index-html.mjs` and update `testing/integration/index-html-generation.test.js` (red → green).
+
+* [ ] **Step 3.3: Retire Duplicate Per-Module `<Class>.html` Pages & Clean Up Legacy Generators**
+  * [ ] **3.3.1:** Stop generating duplicate per-module `<Class>.html` files under `dist/spec/ontology/{{VERSION}}/<core|sectors>/<Module>/` and remove dead legacy generators (`generateIndividualClassPageHtml`, `generateModuleIndexHtml`, `generateIndividualContextPageHtml`, `generateGlobalOntologyIndex`, `generateMermaidDiagram`) from `scripts/generate-spec-docs.mjs`.
+  * [ ] **3.3.2:** Update obsolete assertions in `testing/integration/spec-docs-generation.test.js` & `testing/integration/class-links.test.js` and verify full `npm run build && npm test` (including `crawler.test.js` with 0 broken links).
+
+* [ ] **Step 3.4: Update Documentation (`scripts/README.md`)**
+  * [ ] **3.4.1:** Document `scripts/spec-docs/` modules, hub page generators, and the canonical `dist/spec/{{VERSION}}/terms/` architecture in `scripts/README.md`.
 
 ---
 
