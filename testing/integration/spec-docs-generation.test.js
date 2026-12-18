@@ -13,7 +13,8 @@ import {
     resolveTermPathInfo,
     classifyTermKind,
     buildTermRegistry,
-    isPropertyKind
+    isPropertyKind,
+    isClassKind
 } from '../../scripts/spec-docs/term-registry.mjs';
 import {
     COLLAPSE_THRESHOLD,
@@ -2073,6 +2074,607 @@ describe('generate-spec-docs.mjs', () => {
 
             const totalTermPages = await verifyAllHtmlUnder(termsDir);
             expect(totalTermPages).toBeGreaterThan(200);
+        });
+    });
+
+    describe('Step 1.4: Sub-Namespace dppk-<ns>: Class & Datatype Canonical Pages', () => {
+        it('renders sub-namespace Class & Datatype pages with 4-level paths, cross-namespace breadcrumbs, inherited properties sorted by localName, Class Details before JSON-LD, zero Mermaid, and preserved redirects', async () => {
+            const subClassRoot = join(TEMP_DIR, 'step-1-4-subns-classes');
+            const distSpecDir = join(subClassRoot, 'dist', 'spec');
+            const coreDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const sectorsDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const contextsDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+            const termsRootDir = join(distSpecDir, KEYSTONE_VERSION, 'terms');
+            const tyreTermsDir = join(termsRootDir, 'tyre');
+
+            await fs.mkdir(coreDir, { recursive: true });
+            await fs.mkdir(sectorsDir, { recursive: true });
+            await fs.mkdir(contextsDir, { recursive: true });
+            await fs.mkdir(tyreTermsDir, { recursive: true });
+
+            const rootRedirectStub = '<meta http-equiv="refresh" content="0; url=/spec/ontology/v3/dpp-ontology.jsonld">';
+            const tyreRedirectStub = '<meta http-equiv="refresh" content="0; url=/spec/ontology/v3/sectors/Tyre.jsonld">';
+            await fs.writeFile(join(termsRootDir, 'index.html'), rootRedirectStub);
+            await fs.writeFile(join(tyreTermsDir, 'index.html'), tyreRedirectStub);
+
+            await fs.writeFile(join(coreDir, 'Core.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-eprel': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/eprel#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Core.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Core Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk:Product',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Product' },
+                            { '@language': 'de', '@value': 'Produkt' }
+                        ],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Base product class.' }]
+                    },
+                    {
+                        '@id': 'dppk:zetaCore',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Zeta Core' }],
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'xsd:string' }
+                    },
+                    {
+                        '@id': 'dppk-eprel:eprelStartDate',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'EPREL Start Date' }],
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'xsd:date' }
+                    },
+                    {
+                        '@id': 'dppk:alphaCore',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Alpha Core' }],
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'xsd:string' }
+                    },
+                    {
+                        '@id': 'dppk:unit',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit of Measurement' }]
+                    },
+                    {
+                        '@id': 'dppk-unit:Millimeter',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': 'mm',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Millimetre' }]
+                    }
+                ]
+            }));
+
+            await fs.writeFile(join(sectorsDir, 'Tyre.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Tyre Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:Tyre',
+                        '@type': 'rdfs:Class',
+                        'rdfs:subClassOf': { '@id': 'dppk:Product' },
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Tyre' },
+                            { '@language': 'de', '@value': 'Reifen' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'A pneumatic tyre.' },
+                            { '@language': 'de', '@value': 'Ein Luftreifen.' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk-tyre:tyreWidth',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Width' }],
+                        'rdfs:domain': { '@id': 'dppk-tyre:Tyre' },
+                        'rdfs:range': { '@id': 'xsd:integer' },
+                        'dppk:unit': { '@id': 'dppk-unit:Millimeter' }
+                    },
+                    {
+                        '@id': 'dppk-tyre:tyreClass',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Class' }],
+                        'rdfs:domain': { '@id': 'dppk-tyre:Tyre' },
+                        'rdfs:range': { '@id': 'xsd:string' }
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreWidthLiteral',
+                        '@type': 'rdfs:Datatype',
+                        'rdfs:subClassOf': { '@id': 'xsd:integer' },
+                        'dppk:unit': { '@id': 'dppk-unit:Millimeter' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Width Literal' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Tyre width in millimetres.' }]
+                    }
+                ]
+            }));
+
+            const { generatedFiles } = await generateCanonicalTermPages({
+                ontologyDir: join(distSpecDir, 'ontology', KEYSTONE_VERSION),
+                contextDir: contextsDir,
+                termsRootDir,
+                distDir: distSpecDir,
+                version: KEYSTONE_VERSION,
+                filter: (term) => (term.kind === 'Class' || term.kind === 'Datatype') && term.namespace !== ''
+            });
+
+            // dppk-tyre:Tyre and dppk-tyre:TyreWidthLiteral
+            expect(generatedFiles).toHaveLength(2);
+            expect(await fs.readFile(join(termsRootDir, 'index.html'), 'utf-8')).toBe(rootRedirectStub);
+            expect(await fs.readFile(join(tyreTermsDir, 'index.html'), 'utf-8')).toBe(tyreRedirectStub);
+
+            // Inspect tyre/Tyre.html
+            const tyreHtml = await fs.readFile(join(tyreTermsDir, 'Tyre.html'), 'utf-8');
+            expect(tyreHtml).toContain('data-term-id="dppk-tyre:Tyre"');
+            expect(tyreHtml).toContain('data-term-kind="Class"');
+            expect(tyreHtml).toContain('data-term-namespace="tyre"');
+            // 4-level relative asset paths
+            expect(tyreHtml).toContain('href="../../../../branding/css/keystone-style.css"');
+            expect(tyreHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(tyreHtml).toContain("loadHeader('dpp-header-container', '../../../..')");
+            expect(tyreHtml).toContain("LanguageManager.init('../../../../index.i18n.json')");
+            // Namespace breadcrumb AND cross-namespace hierarchy breadcrumb
+            expect(tyreHtml).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>Tyre</span>');
+            expect(tyreHtml).toContain('<a href="../Product.html">dppk:Product</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk-tyre:Tyre</strong>');
+            // Direct properties sorted alphabetically by localName (tyreClass before tyreWidth)
+            const directMatch = tyreHtml.match(/<section class="term-section" data-section="direct-properties">[\s\S]*?<\/section>/);
+            expect(directMatch).not.toBeNull();
+            expect(directMatch[0].indexOf('href="tyreClass.html"')).toBeGreaterThan(-1);
+            expect(directMatch[0].indexOf('href="tyreClass.html"')).toBeLessThan(
+                directMatch[0].indexOf('href="tyreWidth.html"')
+            );
+            // Inherited properties from ../Product.html sorted alphabetically by localName (alphaCore -> eprelStartDate -> zetaCore)
+            const inheritedMatch = tyreHtml.match(/<section class="term-section" data-section="inherited-properties">[\s\S]*?<\/section>/);
+            expect(inheritedMatch).not.toBeNull();
+            expect(inheritedMatch[0]).toContain('<h3 class="term-subsection-heading">Properties from <a href="../Product.html">dppk:Product</a></h3>');
+            const alphaIdx = inheritedMatch[0].indexOf('href="../alphaCore.html"');
+            const eprelIdx = inheritedMatch[0].indexOf('href="../eprel/eprelStartDate.html"');
+            const zetaIdx = inheritedMatch[0].indexOf('href="../zetaCore.html"');
+            expect(alphaIdx).toBeGreaterThan(-1);
+            expect(eprelIdx).toBeGreaterThan(alphaIdx);
+            expect(zetaIdx).toBeGreaterThan(eprelIdx);
+            // Class Details (facts) directly before raw-jsonld, zero Mermaid
+            const tyreSections = [...tyreHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(tyreSections[0]).toBe('header');
+            expect(tyreSections[1]).toBe('direct-properties');
+            expect(tyreSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+            expect(tyreHtml).not.toContain('data-section="diagram"');
+            expect(tyreHtml).not.toContain('mermaid.esm.min.mjs');
+            expect(tyreHtml).not.toContain('[object Object]');
+            expect(tyreHtml).not.toContain('pending-term-link');
+            expect(tyreHtml).toContain('Reifen');
+            expect(tyreHtml).toContain('Ein Luftreifen.');
+
+            // Inspect tyre/TyreWidthLiteral.html (sub-namespace Datatype)
+            const dtHtml = await fs.readFile(join(tyreTermsDir, 'TyreWidthLiteral.html'), 'utf-8');
+            expect(dtHtml).toContain('data-term-id="dppk-tyre:TyreWidthLiteral"');
+            expect(dtHtml).toContain('data-term-kind="Datatype"');
+            expect(dtHtml).toContain('term-badge--datatype');
+            expect(dtHtml).toContain('<h2>Datatype Details</h2>');
+            expect(dtHtml).toContain('href="../unit/Millimeter.html"');
+            expect(dtHtml).toContain('term-unit-symbol-badge">mm</span>');
+            const dtSections = [...dtHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(dtSections[0]).toBe('header');
+            expect(dtSections[1]).toBe('facts');
+        });
+
+        it('emits real sub-namespace Class pages in dist/spec/v3/terms/<ns>/ with cross-namespace hierarchy, inherited properties, localName sorting, zero Mermaid, and preserved redirects', async () => {
+            const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
+
+            for (const ns of ['tyre', 'eprel', 'signature', 'epd']) {
+                const redirectHtml = await fs.readFile(join(termsDir, ns, 'index.html'), 'utf-8');
+                expect(redirectHtml).toContain('http-equiv="refresh"');
+            }
+
+            // dppk-tyre:Tyre (subclasses dppk:Product)
+            const tyreHtml = await fs.readFile(join(termsDir, 'tyre', 'Tyre.html'), 'utf-8');
+            expect(tyreHtml).toContain('data-term-id="dppk-tyre:Tyre"');
+            expect(tyreHtml).toContain('data-term-kind="Class"');
+            expect(tyreHtml).toContain('data-term-namespace="tyre"');
+            expect(tyreHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(tyreHtml).toContain('<a href="../Product.html">dppk:Product</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk-tyre:Tyre</strong>');
+            expect(tyreHtml).toContain('href="tyreClass.html"');
+            expect(tyreHtml).toContain('href="tyreSectionWidth.html"');
+            expect(tyreHtml).toContain('<h3 class="term-subsection-heading">Properties from <a href="../Product.html">dppk:Product</a></h3>');
+            expect(tyreHtml).toContain('href="../gtin.html"');
+            expect(tyreHtml).toContain('href="../productName.html"');
+            expect(tyreHtml).toContain('href="../uniqueProductIdentifier.html"');
+            expect(tyreHtml).not.toContain('data-section="diagram"');
+            expect(tyreHtml).not.toContain('mermaid.esm.min.mjs');
+            expect(tyreHtml).not.toContain('[object Object]');
+            expect(tyreHtml).not.toContain('pending-term-link');
+
+            // Verify Tyre.html direct properties are sorted alphabetically by localName
+            const tyreDirectMatch = tyreHtml.match(/<section class="term-section" data-section="direct-properties">[\s\S]*?<\/section>/);
+            expect(tyreDirectMatch).not.toBeNull();
+            const tyreDirectLocalNames = [...tyreDirectMatch[0].matchAll(/<code>\((dppk(?:-[a-z0-9]+)?:([^)]+))\)<\/code>/g)].map((m) => m[2]);
+            expect(tyreDirectLocalNames.length).toBeGreaterThan(10);
+            expect(tyreDirectLocalNames).toEqual(
+                [...tyreDirectLocalNames].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
+            );
+            const tyreSections = [...tyreHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(tyreSections[0]).toBe('header');
+            expect(tyreSections[1]).toBe('direct-properties');
+            expect(tyreSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // dppk-eprel:EprelRegistration (multi-level cross-namespace hierarchy: RelatedResource > Certification > EprelRegistration)
+            const eprelHtml = await fs.readFile(join(termsDir, 'eprel', 'EprelRegistration.html'), 'utf-8');
+            expect(eprelHtml).toContain('data-term-id="dppk-eprel:EprelRegistration"');
+            expect(eprelHtml).toContain('data-term-kind="Class"');
+            expect(eprelHtml).toContain('data-term-namespace="eprel"');
+            expect(eprelHtml).toContain('<a href="../RelatedResource.html">dppk:RelatedResource</a><span class="term-breadcrumb-sep">&gt;</span><a href="../Certification.html">dppk:Certification</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk-eprel:EprelRegistration</strong>');
+            expect(eprelHtml).toContain('href="eprelRegistrationNumber.html"');
+            expect(eprelHtml).toContain('href="eprelProductUrl.html"');
+            expect(eprelHtml).toContain('Properties from <a href="../Certification.html">dppk:Certification</a>');
+            expect(eprelHtml).toContain('Properties from <a href="../RelatedResource.html">dppk:RelatedResource</a>');
+            expect(eprelHtml).toContain('data-section="used-as-range"');
+            expect(eprelHtml).toContain('href="../eprelRegistration.html"');
+            expect(eprelHtml).not.toContain('mermaid.esm.min.mjs');
+            const eprelSections = [...eprelHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(eprelSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // dppk-signature:CryptographicProof
+            const proofHtml = await fs.readFile(join(termsDir, 'signature', 'CryptographicProof.html'), 'utf-8');
+            expect(proofHtml).toContain('data-term-id="dppk-signature:CryptographicProof"');
+            expect(proofHtml).toContain('data-term-kind="Class"');
+            expect(proofHtml).toContain('data-term-namespace="signature"');
+            expect(proofHtml).toContain('href="cryptosuite.html"');
+            expect(proofHtml).toContain('href="proofPurpose.html"');
+            expect(proofHtml).toContain('href="signatureValue.html"');
+            expect(proofHtml).toContain('data-section="used-as-range"');
+            expect(proofHtml).toContain('href="cryptographicProof.html"');
+            expect(proofHtml).toContain('W3C Verifiable Credential Data Integrity 1.0');
+            expect(proofHtml).toContain('https://w3id.org/security#DataIntegrityProof');
+            expect(proofHtml).toContain('dpp-signature.context.jsonld');
+            expect(proofHtml).not.toContain('mermaid.esm.min.mjs');
+            const proofSections = [...proofHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(proofSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // dppk-epd:ImpactValues
+            const impactHtml = await fs.readFile(join(termsDir, 'epd', 'ImpactValues.html'), 'utf-8');
+            expect(impactHtml).toContain('data-term-id="dppk-epd:ImpactValues"');
+            expect(impactHtml).toContain('data-term-kind="Class"');
+            expect(impactHtml).toContain('data-term-namespace="epd"');
+            expect(impactHtml).not.toContain('mermaid.esm.min.mjs');
+            const impactSections = [...impactHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(impactSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+        });
+    });
+
+    describe('Step 1.5: Enumeration Class Canonical Pages (Default & Sub-Namespaces)', () => {
+        it('renders EnumerationClass pages in default and sub-namespaces with enum-values preserving owl:oneOf order, appending extra typed instances, localized member rows, and excluding individuals', async () => {
+            const enumRoot = join(TEMP_DIR, 'step-1-5-enum-classes');
+            const distSpecDir = join(enumRoot, 'dist', 'spec');
+            const coreDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const sectorsDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const contextsDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+            const termsRootDir = join(distSpecDir, KEYSTONE_VERSION, 'terms');
+
+            await fs.mkdir(coreDir, { recursive: true });
+            await fs.mkdir(sectorsDir, { recursive: true });
+            await fs.mkdir(contextsDir, { recursive: true });
+            await fs.mkdir(termsRootDir, { recursive: true });
+
+            await fs.writeFile(join(coreDir, 'Visibility.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Visibility.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Visibility Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk:VisibilityValue',
+                        '@type': 'rdfs:Class',
+                        'rdfs:subClassOf': { '@id': 'rdfs:Resource' },
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Visibility Value' },
+                            { '@language': 'de', '@value': 'Sichtbarkeitswert' }
+                        ],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Allowed visibility levels.' }],
+                        'owl:oneOf': [
+                            { '@id': 'dppk:Public' },
+                            { '@id': 'dppk:AuthorityOnly' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk:Public',
+                        '@type': 'dppk:VisibilityValue',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Public' },
+                            { '@language': 'de', '@value': 'Öffentlich' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Publicly accessible.' },
+                            { '@language': 'de', '@value': 'Öffentlich zugänglich.' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk:AuthorityOnly',
+                        '@type': 'dppk:VisibilityValue',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Authority Only' },
+                            { '@language': 'de', '@value': 'Nur Behörden' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Restricted to authorities.' },
+                            { '@language': 'de', '@value': 'Auf Behörden beschränkt.' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk:ExtraTier',
+                        '@type': 'dppk:VisibilityValue',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Extra Tier' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Additional typed instance not listed in owl:oneOf.' }]
+                    },
+                    {
+                        '@id': 'dppk:visibility',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Visibility' }],
+                        'rdfs:range': { '@id': 'dppk:VisibilityValue' }
+                    }
+                ]
+            }));
+
+            await fs.writeFile(join(sectorsDir, 'TyreEnum.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/TyreEnum.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Tyre Enum Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:TyreGrade',
+                        '@type': 'rdfs:Class',
+                        'rdfs:subClassOf': { '@id': 'rdfs:Resource' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Grade' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Ordered tyre label grades.' }],
+                        'owl:oneOf': [
+                            { '@id': 'dppk-tyre:GradeZ' },
+                            { '@id': 'dppk-tyre:GradeA' },
+                            { '@id': 'dppk-tyre:GradeM' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk-tyre:GradeZ',
+                        '@type': 'dppk-tyre:TyreGrade',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Grade Z' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'First in owl:oneOf order.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:GradeA',
+                        '@type': 'dppk-tyre:TyreGrade',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Grade A' },
+                            { '@language': 'de', '@value': 'Klasse A' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Second in owl:oneOf order.' },
+                            { '@language': 'de', '@value': 'Zweiter Wert in owl:oneOf.' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk-tyre:GradeM',
+                        '@type': 'dppk-tyre:TyreGrade',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Grade M' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Third in owl:oneOf order.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:GradeBonus',
+                        '@type': 'dppk-tyre:TyreGrade',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Grade Bonus' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Typed instance appended after owl:oneOf.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:grade',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Grade' }],
+                        'rdfs:range': { '@id': 'dppk-tyre:TyreGrade' }
+                    }
+                ]
+            }));
+
+            // Exercise Step 1.5 default filter (all properties + all class kinds, excluding individuals)
+            const { generatedFiles } = await generateCanonicalTermPages({
+                ontologyDir: join(distSpecDir, 'ontology', KEYSTONE_VERSION),
+                contextDir: contextsDir,
+                termsRootDir,
+                distDir: distSpecDir,
+                version: KEYSTONE_VERSION
+            });
+
+            // Emitted: VisibilityValue, visibility, tyre/TyreGrade, tyre/grade (4 terms)
+            expect(generatedFiles).toHaveLength(4);
+            // Individuals must NOT be emitted by the Step 1.5 default filter (reserved for Step 1.6)
+            await expect(fs.access(join(termsRootDir, 'Public.html'))).rejects.toThrow();
+            await expect(fs.access(join(termsRootDir, 'AuthorityOnly.html'))).rejects.toThrow();
+            await expect(fs.access(join(termsRootDir, 'ExtraTier.html'))).rejects.toThrow();
+            await expect(fs.access(join(termsRootDir, 'tyre', 'GradeA.html'))).rejects.toThrow();
+
+            // Default-namespace VisibilityValue.html
+            const visHtml = await fs.readFile(join(termsRootDir, 'VisibilityValue.html'), 'utf-8');
+            expect(visHtml).toContain('data-term-id="dppk:VisibilityValue"');
+            expect(visHtml).toContain('data-term-kind="EnumerationClass"');
+            expect(visHtml).toContain('data-term-namespace="default"');
+            expect(visHtml).toContain('term-badge--enum');
+            expect(visHtml).toContain('Enumeration Class');
+            expect(visHtml).not.toContain('data-section="instances"');
+            expect(visHtml).not.toContain('data-section="diagram"');
+            expect(visHtml).not.toContain('mermaid.esm.min.mjs');
+
+            const visEnumMatch = visHtml.match(/<section class="term-section" data-section="enum-values">[\s\S]*?<\/section>/);
+            expect(visEnumMatch).not.toBeNull();
+            expect(visEnumMatch[0]).toContain('<h2>Enumeration Values</h2>');
+            expect(visEnumMatch[0]).toContain('<th>Value</th>');
+            expect(visEnumMatch[0]).toContain('data-i18n-key="description-column"');
+            // Preserves owl:oneOf order (Public -> AuthorityOnly) and appends ExtraTier without duplicates
+            const pubIdx = visEnumMatch[0].indexOf('href="Public.html"');
+            const authIdx = visEnumMatch[0].indexOf('href="AuthorityOnly.html"');
+            const extraIdx = visEnumMatch[0].indexOf('href="ExtraTier.html"');
+            expect(pubIdx).toBeGreaterThan(-1);
+            expect(authIdx).toBeGreaterThan(pubIdx);
+            expect(extraIdx).toBeGreaterThan(authIdx);
+            expect([...visEnumMatch[0].matchAll(/href="Public\.html"/g)]).toHaveLength(1);
+            expect(visEnumMatch[0]).toContain('Öffentlich');
+            expect(visEnumMatch[0]).toContain('Öffentlich zugänglich.');
+            expect(visEnumMatch[0]).toContain('Nur Behörden');
+
+            expect(visHtml).toContain('data-section="used-as-range"');
+            expect(visHtml).toContain('href="visibility.html"');
+            const visSections = [...visHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(visSections[0]).toBe('header');
+            expect(visSections[1]).toBe('enum-values');
+            expect(visSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            // Sub-namespace tyre/TyreGrade.html
+            const gradeHtml = await fs.readFile(join(termsRootDir, 'tyre', 'TyreGrade.html'), 'utf-8');
+            expect(gradeHtml).toContain('data-term-id="dppk-tyre:TyreGrade"');
+            expect(gradeHtml).toContain('data-term-kind="EnumerationClass"');
+            expect(gradeHtml).toContain('data-term-namespace="tyre"');
+            expect(gradeHtml).toContain('term-badge--enum');
+            expect(gradeHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+
+            const gradeEnumMatch = gradeHtml.match(/<section class="term-section" data-section="enum-values">[\s\S]*?<\/section>/);
+            expect(gradeEnumMatch).not.toBeNull();
+            const zIdx = gradeEnumMatch[0].indexOf('href="GradeZ.html"');
+            const aIdx = gradeEnumMatch[0].indexOf('href="GradeA.html"');
+            const mIdx = gradeEnumMatch[0].indexOf('href="GradeM.html"');
+            const bonusIdx = gradeEnumMatch[0].indexOf('href="GradeBonus.html"');
+            expect(zIdx).toBeGreaterThan(-1);
+            expect(aIdx).toBeGreaterThan(zIdx);
+            expect(mIdx).toBeGreaterThan(aIdx);
+            expect(bonusIdx).toBeGreaterThan(mIdx);
+            expect(gradeEnumMatch[0]).toContain('Klasse A');
+            expect(gradeEnumMatch[0]).toContain('Zweiter Wert in owl:oneOf.');
+
+            expect(gradeHtml).toContain('data-section="used-as-range"');
+            expect(gradeHtml).toContain('href="grade.html"');
+            expect(gradeHtml).not.toContain('data-section="instances"');
+            expect(gradeHtml).not.toContain('mermaid.esm.min.mjs');
+            expect(gradeHtml).not.toContain('[object Object]');
+            const gradeSections = [...gradeHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(gradeSections[0]).toBe('header');
+            expect(gradeSections[1]).toBe('enum-values');
+            expect(gradeSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+        });
+
+        it('emits real default & sub-namespace EnumerationClass pages in dist/spec/v3/terms/ with ordered enum-values, used-as-range, Class Details before JSON-LD, zero Mermaid, and valid root i18n keys', async () => {
+            const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+
+            const enumChecks = [
+                {
+                    relPath: 'VisibilityValue.html',
+                    curie: 'dppk:VisibilityValue',
+                    namespace: 'default',
+                    orderedMemberHrefs: ['Public.html', 'LegitimateInterest.html', 'LegitimateInterestOrAuthority.html', 'AuthorityOnly.html'],
+                    usedAsRangeHrefs: ['visibility.html']
+                },
+                {
+                    relPath: 'GranularityValue.html',
+                    curie: 'dppk:GranularityValue',
+                    namespace: 'default',
+                    orderedMemberHrefs: ['Model.html', 'Batch.html', 'Item.html'],
+                    usedAsRangeHrefs: ['granularity.html']
+                },
+                {
+                    relPath: 'tyre/TyreClassValue.html',
+                    curie: 'dppk-tyre:TyreClassValue',
+                    namespace: 'tyre',
+                    orderedMemberHrefs: ['TyreClassC1.html', 'TyreClassC2.html', 'TyreClassC3.html'],
+                    usedAsRangeHrefs: ['tyreClass.html']
+                },
+                {
+                    relPath: 'tyre/TyreLabelGradeValue.html',
+                    curie: 'dppk-tyre:TyreLabelGradeValue',
+                    namespace: 'tyre',
+                    orderedMemberHrefs: [
+                        'TyreLabelGradeA.html',
+                        'TyreLabelGradeB.html',
+                        'TyreLabelGradeC.html',
+                        'TyreLabelGradeD.html',
+                        'TyreLabelGradeE.html'
+                    ],
+                    usedAsRangeHrefs: ['tyreFuelEfficiencyClass.html', 'tyreWetGripClass.html']
+                },
+                {
+                    relPath: 'signature/ProofPurposeValue.html',
+                    curie: 'dppk-signature:ProofPurposeValue',
+                    namespace: 'signature',
+                    orderedMemberHrefs: [
+                        'assertionMethod.html',
+                        'authentication.html',
+                        'keyAgreement.html',
+                        'capabilityInvocation.html',
+                        'capabilityDelegation.html'
+                    ],
+                    usedAsRangeHrefs: ['proofPurpose.html']
+                }
+            ];
+
+            for (const check of enumChecks) {
+                const html = await fs.readFile(join(termsDir, check.relPath), 'utf-8');
+                expect(html).toContain(`data-term-id="${check.curie}"`);
+                expect(html).toContain('data-term-kind="EnumerationClass"');
+                expect(html).toContain(`data-term-namespace="${check.namespace}"`);
+                expect(html).toContain('term-badge--enum');
+                expect(html).toContain('Enumeration Class');
+                expect(html).not.toContain('data-section="instances"');
+                expect(html).not.toContain('data-section="diagram"');
+                expect(html).not.toContain('mermaid.esm.min.mjs');
+                expect(html).not.toContain('[object Object]');
+                expect(html).not.toContain('pending-term-link');
+
+                const sections = [...html.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+                expect(sections[0]).toBe('header');
+                expect(sections[1]).toBe('enum-values');
+                expect(sections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+                const enumMatch = html.match(/<section class="term-section" data-section="enum-values">[\s\S]*?<\/section>/);
+                expect(enumMatch).not.toBeNull();
+                let prevIdx = -1;
+                for (const href of check.orderedMemberHrefs) {
+                    const idx = enumMatch[0].indexOf(`href="${href}"`);
+                    expect(idx).toBeGreaterThan(prevIdx);
+                    prevIdx = idx;
+                }
+
+                const rangeMatch = html.match(/<section class="term-section" data-section="used-as-range">[\s\S]*?<\/section>/);
+                expect(rangeMatch).not.toBeNull();
+                for (const propHref of check.usedAsRangeHrefs) {
+                    expect(rangeMatch[0]).toContain(`href="${propHref}"`);
+                }
+
+                let match;
+                while ((match = i18nKeyRegex.exec(html)) !== null) {
+                    expect(validRootKeys.has(match[1])).toBe(true);
+                }
+            }
         });
     });
 });

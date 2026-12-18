@@ -438,3 +438,244 @@ test.describe('Step 1.3: Default dppk: Class & Datatype Pages', () => {
         await expect(page.locator('.term-description .i18n-text')).not.toHaveText(deGtinComment);
     });
 });
+
+test.describe('Step 1.4: Sub-Namespace Class Pages', () => {
+    const subClassSamples = [
+        {
+            path: `${TERMS_BASE}/tyre/Tyre.html`,
+            curie: 'dppk-tyre:Tyre',
+            kind: 'Class',
+            namespace: 'tyre',
+            expectedSections: ['header', 'direct-properties', 'inherited-properties', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
+        },
+        {
+            path: `${TERMS_BASE}/eprel/EprelRegistration.html`,
+            curie: 'dppk-eprel:EprelRegistration',
+            kind: 'Class',
+            namespace: 'eprel',
+            expectedSections: ['header', 'direct-properties', 'inherited-properties', 'used-as-range', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
+        },
+        {
+            path: `${TERMS_BASE}/signature/CryptographicProof.html`,
+            curie: 'dppk-signature:CryptographicProof',
+            kind: 'Class',
+            namespace: 'signature',
+            expectedSections: ['header', 'direct-properties', 'used-as-range', 'context-mappings', 'governing-standards', 'alignments', 'facts', 'raw-jsonld']
+        }
+    ];
+
+    for (const sample of subClassSamples) {
+        test(`renders ${sample.curie} cleanly with nested CSS, shared header, expected sections, and zero Mermaid`, async ({ page }) => {
+            const pageErrors = [];
+            const failedLocalRequests = [];
+            page.on('pageerror', (err) => pageErrors.push(err.message));
+            page.on('response', (res) => {
+                if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                    failedLocalRequests.push(`${res.status()} ${res.url()}`);
+                }
+            });
+
+            const response = await page.goto(sample.path);
+            expect(response.status()).toBe(200);
+
+            await expect(page.locator('#dpp-header-container header')).toBeVisible();
+            await expect(page.locator('#language-selector')).toBeVisible();
+
+            const main = page.locator('main.term-page');
+            await expect(main).toHaveAttribute('data-term-id', sample.curie);
+            await expect(main).toHaveAttribute('data-term-kind', sample.kind);
+            await expect(main).toHaveAttribute('data-term-namespace', sample.namespace);
+
+            for (const section of sample.expectedSections) {
+                await expect(page.locator(`[data-section="${section}"]`)).toBeVisible();
+            }
+
+            await expect(page.locator('[data-section="diagram"]')).toHaveCount(0);
+
+            const sectionOrder = await page.locator('main.term-page > section[data-section]').evaluateAll(
+                (els) => els.map((el) => el.getAttribute('data-section'))
+            );
+            expect(sectionOrder[0]).toBe('header');
+            expect(sectionOrder.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+            expect(cardBg).toBe('rgb(255, 255, 255)');
+
+            const bodyText = await page.locator('body').innerText();
+            expect(bodyText).not.toContain('[object Object]');
+
+            expect(failedLocalRequests).toEqual([]);
+            expect(pageErrors).toEqual([]);
+        });
+    }
+
+    test('renders cross-namespace hierarchy breadcrumb on tyre/Tyre.html and navigates to ../Product.html with HTTP 200', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/tyre/Tyre.html`);
+
+        const breadcrumbs = page.locator('.term-breadcrumbs');
+        await expect(breadcrumbs).toContainText('dppk:Product');
+        await expect(breadcrumbs).toContainText('dppk-tyre:Tyre');
+
+        const inheritedSection = page.locator('[data-section="inherited-properties"]');
+        await expect(inheritedSection).toBeVisible();
+        await expect(inheritedSection.locator('h3', { hasText: 'Properties from dppk:Product' })).toBeVisible();
+
+        const productLink = breadcrumbs.locator('a[href="../Product.html"]');
+        await expect(productLink).toBeVisible();
+
+        const [navResponse] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`/spec/${KEYSTONE_VERSION}/terms/Product.html`)),
+            productLink.click()
+        ]);
+        expect(navResponse.status()).toBe(200);
+        await expect(page).toHaveURL(new RegExp(`/spec/${KEYSTONE_VERSION}/terms/Product\\.html$`));
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk:Product');
+    });
+
+    test('dynamically switches language (en -> de -> en) on sub-namespace class page tyre/Tyre.html', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/tyre/Tyre.html`);
+
+        const selector = page.locator('#language-selector');
+        const labelEl = page.locator('.term-label-subtitle .i18n-text');
+        const commentEl = page.locator('.term-description .i18n-text');
+
+        await expect(selector).toBeVisible();
+        const enLabel = await labelEl.innerText();
+        const enComment = await commentEl.innerText();
+
+        await selector.selectOption('de');
+        await expect(labelEl).not.toHaveText(enLabel);
+        await expect(commentEl).not.toHaveText(enComment);
+
+        await selector.selectOption('en');
+        await expect(labelEl).toHaveText(enLabel);
+        await expect(commentEl).toHaveText(enComment);
+    });
+});
+
+test.describe('Step 1.5: Enumeration Class Pages (Default & Sub-Namespaces)', () => {
+    const enumSamples = [
+        {
+            path: `${TERMS_BASE}/VisibilityValue.html`,
+            curie: 'dppk:VisibilityValue',
+            namespace: 'default',
+            expectedSections: ['header', 'enum-values', 'used-as-range', 'facts', 'raw-jsonld'],
+            expectedMemberHrefs: ['Public.html', 'LegitimateInterest.html', 'LegitimateInterestOrAuthority.html', 'AuthorityOnly.html']
+        },
+        {
+            path: `${TERMS_BASE}/GranularityValue.html`,
+            curie: 'dppk:GranularityValue',
+            namespace: 'default',
+            expectedSections: ['header', 'enum-values', 'used-as-range', 'alignments', 'facts', 'raw-jsonld'],
+            expectedMemberHrefs: ['Model.html', 'Batch.html', 'Item.html']
+        },
+        {
+            path: `${TERMS_BASE}/tyre/TyreClassValue.html`,
+            curie: 'dppk-tyre:TyreClassValue',
+            namespace: 'tyre',
+            expectedSections: ['header', 'enum-values', 'used-as-range', 'sources', 'governing-standards', 'alignments', 'facts', 'raw-jsonld'],
+            expectedMemberHrefs: ['TyreClassC1.html', 'TyreClassC2.html', 'TyreClassC3.html']
+        },
+        {
+            path: `${TERMS_BASE}/tyre/TyreLabelGradeValue.html`,
+            curie: 'dppk-tyre:TyreLabelGradeValue',
+            namespace: 'tyre',
+            expectedSections: ['header', 'enum-values', 'used-as-range', 'sources', 'governing-standards', 'alignments', 'facts', 'raw-jsonld'],
+            expectedMemberHrefs: ['TyreLabelGradeA.html', 'TyreLabelGradeB.html', 'TyreLabelGradeC.html', 'TyreLabelGradeD.html', 'TyreLabelGradeE.html']
+        }
+    ];
+
+    for (const sample of enumSamples) {
+        test(`renders ${sample.curie} with Enumeration Class badge, ordered enum-values table, Class Details before JSON-LD, and zero Mermaid`, async ({ page }) => {
+            const pageErrors = [];
+            const failedLocalRequests = [];
+            page.on('pageerror', (err) => pageErrors.push(err.message));
+            page.on('response', (res) => {
+                if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                    failedLocalRequests.push(`${res.status()} ${res.url()}`);
+                }
+            });
+
+            const response = await page.goto(sample.path);
+            expect(response.status()).toBe(200);
+
+            await expect(page.locator('#dpp-header-container header')).toBeVisible();
+            await expect(page.locator('#language-selector')).toBeVisible();
+
+            const main = page.locator('main.term-page');
+            await expect(main).toHaveAttribute('data-term-id', sample.curie);
+            await expect(main).toHaveAttribute('data-term-kind', 'EnumerationClass');
+            await expect(main).toHaveAttribute('data-term-namespace', sample.namespace);
+
+            const enumBadge = page.locator('.term-badge--enum');
+            await expect(enumBadge).toBeVisible();
+            await expect(enumBadge).toHaveText('Enumeration Class');
+
+            for (const section of sample.expectedSections) {
+                await expect(page.locator(`[data-section="${section}"]`)).toBeVisible();
+            }
+
+            await expect(page.locator('[data-section="diagram"]')).toHaveCount(0);
+            await expect(page.locator('[data-section="instances"]')).toHaveCount(0);
+
+            const sectionOrder = await page.locator('main.term-page > section[data-section]').evaluateAll(
+                (els) => els.map((el) => el.getAttribute('data-section'))
+            );
+            expect(sectionOrder[0]).toBe('header');
+            expect(sectionOrder[1]).toBe('enum-values');
+            expect(sectionOrder.slice(-2)).toEqual(['facts', 'raw-jsonld']);
+
+            const rowHrefs = await page.locator('[data-section="enum-values"] tbody tr td:first-child a').evaluateAll(
+                (els) => els.map((el) => el.getAttribute('href'))
+            );
+            expect(rowHrefs).toEqual(sample.expectedMemberHrefs);
+
+            const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+            expect(cardBg).toBe('rgb(255, 255, 255)');
+
+            const bodyText = await page.locator('body').innerText();
+            expect(bodyText).not.toContain('[object Object]');
+
+            expect(failedLocalRequests).toEqual([]);
+            expect(pageErrors).toEqual([]);
+        });
+    }
+
+    test('dynamically translates enum member labels and descriptions on VisibilityValue.html and tyre/TyreLabelGradeValue.html', async ({ page }) => {
+        // Default namespace: VisibilityValue.html (both member label and description translate)
+        await page.goto(`${TERMS_BASE}/VisibilityValue.html`);
+        const selector = page.locator('#language-selector');
+        const publicRow = page.locator('[data-section="enum-values"] tbody tr', { has: page.locator('a[href="Public.html"]') });
+        const publicLabelEl = publicRow.locator('a[href="Public.html"] .i18n-text');
+        const publicDescEl = publicRow.locator('td:last-child .i18n-text');
+
+        const enPublicLabel = await publicLabelEl.innerText();
+        const enPublicDesc = await publicDescEl.innerText();
+
+        await selector.selectOption('de');
+        await expect(publicLabelEl).not.toHaveText(enPublicLabel);
+        await expect(publicDescEl).not.toHaveText(enPublicDesc);
+
+        await selector.selectOption('en');
+        await expect(publicLabelEl).toHaveText(enPublicLabel);
+        await expect(publicDescEl).toHaveText(enPublicDesc);
+
+        // Sub-namespace: tyre/TyreLabelGradeValue.html (page label + member description translate)
+        await page.goto(`${TERMS_BASE}/tyre/TyreLabelGradeValue.html`);
+        const subSelector = page.locator('#language-selector');
+        const pageLabelEl = page.locator('.term-label-subtitle .i18n-text');
+        const gradeARow = page.locator('[data-section="enum-values"] tbody tr', { has: page.locator('a[href="TyreLabelGradeA.html"]') });
+        const gradeADescEl = gradeARow.locator('td:last-child .i18n-text');
+
+        const enGradePageLabel = await pageLabelEl.innerText();
+        const enGradeADesc = await gradeADescEl.innerText();
+
+        await subSelector.selectOption('de');
+        await expect(pageLabelEl).not.toHaveText(enGradePageLabel);
+        await expect(gradeADescEl).not.toHaveText(enGradeADesc);
+
+        await subSelector.selectOption('en');
+        await expect(pageLabelEl).toHaveText(enGradePageLabel);
+        await expect(gradeADescEl).toHaveText(enGradeADesc);
+    });
+});
