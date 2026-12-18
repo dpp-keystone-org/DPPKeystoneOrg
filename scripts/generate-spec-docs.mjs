@@ -15,6 +15,7 @@ import { buildTermRegistry, isPropertyKind, isClassKind } from './spec-docs/term
 import { renderTermPageShell } from './spec-docs/html-helpers.mjs';
 import { renderPropertyPage } from './spec-docs/render-property-page.mjs';
 import { renderClassPage } from './spec-docs/render-class-page.mjs';
+import { renderIndividualPage } from './spec-docs/render-individual-page.mjs';
 
 const DPPK_PREFIX_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
 const isDppkCurie = (value) => typeof value === 'string' && DPPK_PREFIX_REGEX.test(value);
@@ -1100,9 +1101,10 @@ export async function generateSpecDocs({
         console.log(`Generated latest contexts index at: ${outputPath}`);
     }
 
-    // 6. Generate Canonical Schema.org-Style Term Pages
+    // 6. Generate Canonical Schema.org-Style Term Pages (100% coverage across all kinds & namespaces)
     //    - Steps 1.1 & 1.2: All properties (default dppk: and sub-namespaces dppk-<ns>:)
     //    - Steps 1.3–1.5: All classes, datatypes, and enumeration classes (default & sub-namespaces)
+    //    - Step 1.6: All units, enumeration members, and named individuals (default & sub-namespaces)
     const termsRootDir = join(distDir, KEYSTONE_VERSION, 'terms');
     await generateCanonicalTermPages({
         ontologyDir,
@@ -1110,7 +1112,7 @@ export async function generateSpecDocs({
         termsRootDir,
         distDir,
         version: KEYSTONE_VERSION,
-        filter: (term) => isPropertyKind(term.kind) || isClassKind(term.kind)
+        filter: () => true
     });
 }
 
@@ -1134,7 +1136,7 @@ export async function generateCanonicalTermPages({
     termsRootDir,
     distDir,
     version = KEYSTONE_VERSION,
-    filter = (term) => isPropertyKind(term.kind) || isClassKind(term.kind)
+    filter = () => true
 }) {
     const registry = await buildTermRegistry({ ontologyDir, contextDir, version });
     const termsToEmit = registry.allTerms.filter(filter);
@@ -1158,6 +1160,8 @@ export async function generateCanonicalTermPages({
             rendered = renderPropertyPage(term, renderCtx);
         } else if (isClassKind(term.kind)) {
             rendered = renderClassPage(term, renderCtx);
+        } else {
+            rendered = renderIndividualPage(term, renderCtx);
         }
 
         if (rendered) {

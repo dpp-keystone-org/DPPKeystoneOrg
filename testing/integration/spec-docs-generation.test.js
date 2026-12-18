@@ -30,7 +30,7 @@ import {
     renderUniversalSections,
     renderTermPageShell
 } from '../../scripts/spec-docs/html-helpers.mjs';
-import { join } from 'path';
+import { dirname, join, resolve } from 'path';
 import { promises as fs } from 'fs';
 import { setupTestEnvironment, PROJECT_ROOT } from '../scripts/test-helpers.mjs';
 import { KEYSTONE_VERSION } from '../../src/lib/keystone-version.js';
@@ -2497,18 +2497,19 @@ describe('generate-spec-docs.mjs', () => {
                 ]
             }));
 
-            // Exercise Step 1.5 default filter (all properties + all class kinds, excluding individuals)
+            // Exercise Step 1.5 scope filter (all properties + all class kinds, excluding individuals)
             const { generatedFiles } = await generateCanonicalTermPages({
                 ontologyDir: join(distSpecDir, 'ontology', KEYSTONE_VERSION),
                 contextDir: contextsDir,
                 termsRootDir,
                 distDir: distSpecDir,
-                version: KEYSTONE_VERSION
+                version: KEYSTONE_VERSION,
+                filter: (term) => isPropertyKind(term.kind) || isClassKind(term.kind)
             });
 
             // Emitted: VisibilityValue, visibility, tyre/TyreGrade, tyre/grade (4 terms)
             expect(generatedFiles).toHaveLength(4);
-            // Individuals must NOT be emitted by the Step 1.5 default filter (reserved for Step 1.6)
+            // Individuals must NOT be emitted by the Step 1.5 scope filter (emitted in Step 1.6)
             await expect(fs.access(join(termsRootDir, 'Public.html'))).rejects.toThrow();
             await expect(fs.access(join(termsRootDir, 'AuthorityOnly.html'))).rejects.toThrow();
             await expect(fs.access(join(termsRootDir, 'ExtraTier.html'))).rejects.toThrow();
@@ -2675,6 +2676,483 @@ describe('generate-spec-docs.mjs', () => {
                     expect(validRootKeys.has(match[1])).toBe(true);
                 }
             }
+        });
+    });
+
+    describe('Step 1.6: Enumeration Values, Units & Individual Canonical Pages', () => {
+        it('renders Unit, default & sub-namespace EnumerationMember, and NamedIndividual pages via the default 100% filter with collapsible reverse lists and preserved redirects', async () => {
+            const indRoot = join(TEMP_DIR, 'step-1-6-individuals');
+            const distSpecDir = join(indRoot, 'dist', 'spec');
+            const coreDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const sectorsDir = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const contextsDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+            const termsRootDir = join(distSpecDir, KEYSTONE_VERSION, 'terms');
+            const unitTermsDir = join(termsRootDir, 'unit');
+            const tyreTermsDir = join(termsRootDir, 'tyre');
+
+            await fs.mkdir(coreDir, { recursive: true });
+            await fs.mkdir(sectorsDir, { recursive: true });
+            await fs.mkdir(contextsDir, { recursive: true });
+            await fs.mkdir(unitTermsDir, { recursive: true });
+            await fs.mkdir(tyreTermsDir, { recursive: true });
+
+            const rootRedirectStub = '<meta http-equiv="refresh" content="0; url=/spec/ontology/v3/dpp-ontology.jsonld">';
+            const unitRedirectStub = '<meta http-equiv="refresh" content="0; url=/spec/ontology/v3/core/Unit.jsonld">';
+            const tyreRedirectStub = '<meta http-equiv="refresh" content="0; url=/spec/ontology/v3/sectors/Tyre.jsonld">';
+            await fs.writeFile(join(termsRootDir, 'index.html'), rootRedirectStub);
+            await fs.writeFile(join(unitTermsDir, 'index.html'), unitRedirectStub);
+            await fs.writeFile(join(tyreTermsDir, 'index.html'), tyreRedirectStub);
+
+            // 14 properties referencing dppk-unit:Millimeter (> COLLAPSE_THRESHOLD = 12)
+            const millimeterProps = Array.from({ length: 14 }, (_, idx) => {
+                const num = String(idx + 1).padStart(2, '0');
+                return {
+                    '@id': `dppk:dim${num}`,
+                    '@type': 'owl:DatatypeProperty',
+                    'rdfs:label': [{ '@language': 'en', '@value': `Dimension ${num}` }],
+                    'rdfs:range': { '@id': 'xsd:double' },
+                    'dppk:unit': { '@id': 'dppk-unit:Millimeter' },
+                    ...(idx < 2 ? { 'dppk:visibility': { '@id': 'dppk:Public' } } : {})
+                };
+            });
+
+            await fs.writeFile(join(coreDir, 'Core.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    skos: 'http://www.w3.org/2004/02/skos/core#',
+                    schema: 'https://schema.org/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Core.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Core Individuals Fixture' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk:Unit',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit' }]
+                    },
+                    {
+                        '@id': 'dppk:unitSymbol',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:domain': { '@id': 'dppk:Unit' },
+                        'rdfs:range': { '@id': 'xsd:string' },
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Unit Symbol' },
+                            { '@language': 'de', '@value': 'Einheitensymbol' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk:unit',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:range': { '@id': 'dppk:Unit' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit of Measurement' }]
+                    },
+                    {
+                        '@id': 'dppk-unit:Millimeter',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': 'mm',
+                        'skos:exactMatch': { '@id': 'http://qudt.org/vocab/unit/MilliM' },
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Millimetre' },
+                            { '@language': 'de', '@value': 'Millimeter' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'One thousandth of a meter.' },
+                            { '@language': 'de', '@value': 'Ein Tausendstel Meter.' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk:VisibilityValue',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Visibility Value' }],
+                        'owl:oneOf': [{ '@id': 'dppk:Public' }]
+                    },
+                    {
+                        '@id': 'dppk:Public',
+                        '@type': 'dppk:VisibilityValue',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Public' },
+                            { '@language': 'de', '@value': 'Öffentlich' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Publicly accessible without restriction.' },
+                            { '@language': 'de', '@value': 'Ohne Einschränkung öffentlich zugänglich.' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk:visibility',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:range': { '@id': 'dppk:VisibilityValue' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Visibility' }]
+                    },
+                    {
+                        '@id': 'dppk:SampleIndividual',
+                        '@type': ['owl:NamedIndividual', 'schema:Thing'],
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Sample Individual' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'A standalone named individual.' }]
+                    },
+                    ...millimeterProps
+                ]
+            }));
+
+            await fs.writeFile(join(sectorsDir, 'Tyre.jsonld'), JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Tyre Individuals Fixture' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:TyreClassValue',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Class Value' }],
+                        'owl:oneOf': [{ '@id': 'dppk-tyre:TyreClassC1' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreClassC1',
+                        '@type': 'dppk-tyre:TyreClassValue',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'C1' }],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Class C1 passenger car tyre.' },
+                            { '@language': 'de', '@value': 'Reifen der Klasse C1 für Personenkraftwagen.' }
+                        ]
+                    }
+                ]
+            }));
+
+            // Exercise the default filter (() => true) — 100% of registered terms emitted!
+            const { registry, generatedFiles } = await generateCanonicalTermPages({
+                ontologyDir: join(distSpecDir, 'ontology', KEYSTONE_VERSION),
+                contextDir: contextsDir,
+                termsRootDir,
+                distDir: distSpecDir,
+                version: KEYSTONE_VERSION
+            });
+
+            expect(generatedFiles).toHaveLength(registry.allTerms.length);
+            // Preserved namespace redirects untouched
+            expect(await fs.readFile(join(termsRootDir, 'index.html'), 'utf-8')).toBe(rootRedirectStub);
+            expect(await fs.readFile(join(unitTermsDir, 'index.html'), 'utf-8')).toBe(unitRedirectStub);
+            expect(await fs.readFile(join(tyreTermsDir, 'index.html'), 'utf-8')).toBe(tyreRedirectStub);
+
+            // 1. Unit page: unit/Millimeter.html
+            const mmHtml = await fs.readFile(join(unitTermsDir, 'Millimeter.html'), 'utf-8');
+            expect(mmHtml).toContain('data-term-id="dppk-unit:Millimeter"');
+            expect(mmHtml).toContain('data-term-kind="Unit"');
+            expect(mmHtml).toContain('data-term-namespace="unit"');
+            expect(mmHtml).toContain('term-badge--unit');
+            expect(mmHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(mmHtml).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>unit</span><span class="term-breadcrumb-sep">/</span><span>Millimeter</span>');
+            expect(mmHtml).toContain('<h2>Unit Details</h2>');
+            expect(mmHtml).toContain('<th scope="row">Instance of</th>');
+            expect(mmHtml).toContain('href="../Unit.html"');
+            expect(mmHtml).toContain('<th scope="row"><a href="../unitSymbol.html">');
+            expect(mmHtml).toContain('<span class="term-unit-symbol-badge">mm</span>');
+            // 14 referencing properties (> COLLAPSE_THRESHOLD = 12) wrapped in collapsible details
+            const usedByMatch = mmHtml.match(/<section class="term-section" data-section="used-by-properties">[\s\S]*?<\/section>/);
+            expect(usedByMatch).not.toBeNull();
+            expect(usedByMatch[0]).toContain('<h2>Used as Unit By</h2>');
+            expect(usedByMatch[0]).toContain('<details class="term-collapsible"><summary>Show all 14 properties</summary>');
+            expect(usedByMatch[0]).toContain('<a href="../dim01.html" class="pill-link">dppk:dim01</a>');
+            expect(usedByMatch[0]).toContain('<a href="../dim14.html" class="pill-link">dppk:dim14</a>');
+            // QUDT alignment
+            expect(mmHtml).toContain('data-section="alignments"');
+            expect(mmHtml).toContain('http://qudt.org/vocab/unit/MilliM');
+            expect(mmHtml).not.toContain('data-section="diagram"');
+            expect(mmHtml).not.toContain('mermaid.esm.min.mjs');
+            expect(mmHtml).not.toContain('[object Object]');
+            const mmSections = [...mmHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+            expect(mmSections[0]).toBe('header');
+            expect(mmSections[1]).toBe('facts');
+            expect(mmSections[2]).toBe('used-by-properties');
+
+            // 2. Default-namespace EnumerationMember: Public.html
+            const pubHtml = await fs.readFile(join(termsRootDir, 'Public.html'), 'utf-8');
+            expect(pubHtml).toContain('data-term-id="dppk:Public"');
+            expect(pubHtml).toContain('data-term-kind="EnumerationMember"');
+            expect(pubHtml).toContain('data-term-namespace="default"');
+            expect(pubHtml).toContain('term-badge--individual');
+            expect(pubHtml).toContain('Enumeration Value');
+            expect(pubHtml).toContain('<h2>Enumeration Value Details</h2>');
+            expect(pubHtml).toContain('<th scope="row">Instance of</th>');
+            expect(pubHtml).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(pubHtml).toContain('href="VisibilityValue.html"');
+            expect(pubHtml).toContain('<h2>Used as Visibility By</h2>');
+            expect(pubHtml).toContain('<a href="dim01.html" class="pill-link">dppk:dim01</a>');
+            expect(pubHtml).toContain('<a href="dim02.html" class="pill-link">dppk:dim02</a>');
+            // Only 2 references (<= COLLAPSE_THRESHOLD) -> not collapsed
+            const pubUsedMatch = pubHtml.match(/<section class="term-section" data-section="used-by-properties">[\s\S]*?<\/section>/);
+            expect(pubUsedMatch).not.toBeNull();
+            expect(pubUsedMatch[0]).not.toContain('<details class="term-collapsible">');
+            expect(pubHtml).toContain('Öffentlich');
+            expect(pubHtml).not.toContain('[object Object]');
+
+            // 3. Sub-namespace EnumerationMember: tyre/TyreClassC1.html
+            const c1Html = await fs.readFile(join(tyreTermsDir, 'TyreClassC1.html'), 'utf-8');
+            expect(c1Html).toContain('data-term-id="dppk-tyre:TyreClassC1"');
+            expect(c1Html).toContain('data-term-kind="EnumerationMember"');
+            expect(c1Html).toContain('data-term-namespace="tyre"');
+            expect(c1Html).toContain('href="../../../../branding/css/keystone-style.css"');
+            expect(c1Html).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(c1Html).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>TyreClassC1</span>');
+            expect(c1Html).toContain('<h2>Enumeration Value Details</h2>');
+            expect(c1Html).toContain('<th scope="row">Instance of</th>');
+            expect(c1Html).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(c1Html).toContain('href="TyreClassValue.html"');
+            expect(c1Html).toContain('Reifen der Klasse C1 für Personenkraftwagen.');
+            expect(c1Html).not.toContain('[object Object]');
+
+            // 4. NamedIndividual: SampleIndividual.html
+            const sampleIndHtml = await fs.readFile(join(termsRootDir, 'SampleIndividual.html'), 'utf-8');
+            expect(sampleIndHtml).toContain('data-term-id="dppk:SampleIndividual"');
+            expect(sampleIndHtml).toContain('data-term-kind="NamedIndividual"');
+            expect(sampleIndHtml).toContain('term-badge--individual');
+            expect(sampleIndHtml).toContain('Named Individual');
+            expect(sampleIndHtml).toContain('<h2>Individual Details</h2>');
+            expect(sampleIndHtml).toContain('<ul class="term-ref-list">');
+            expect(sampleIndHtml).toContain('http://www.w3.org/2002/07/owl#NamedIndividual');
+            expect(sampleIndHtml).toContain('https://schema.org/Thing');
+            expect(sampleIndHtml).not.toContain('data-section="diagram"');
+            expect(sampleIndHtml).not.toContain('[object Object]');
+        });
+
+        it('emits real EnumerationMember and Unit pages in dist/spec/v3/terms/ with details, reverse usage, QUDT alignments, and 4-level sub-namespace paths', async () => {
+            const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
+
+            // 1. Default-namespace EnumerationMember: Public.html (high-fan-in Used as Visibility By)
+            const publicHtml = await fs.readFile(join(termsDir, 'Public.html'), 'utf-8');
+            expect(publicHtml).toContain('data-term-id="dppk:Public"');
+            expect(publicHtml).toContain('data-term-kind="EnumerationMember"');
+            expect(publicHtml).toContain('data-term-namespace="default"');
+            expect(publicHtml).toContain('term-badge--individual');
+            expect(publicHtml).toContain('<h2>Enumeration Value Details</h2>');
+            expect(publicHtml).toContain('<th scope="row">Instance of</th>');
+            expect(publicHtml).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(publicHtml).toContain('href="VisibilityValue.html"');
+            const publicUsedMatch = publicHtml.match(/<section class="term-section" data-section="used-by-properties">[\s\S]*?<\/section>/);
+            expect(publicUsedMatch).not.toBeNull();
+            expect(publicUsedMatch[0]).toContain('<h2>Used as Visibility By</h2>');
+            expect(publicUsedMatch[0]).toContain('<details class="term-collapsible"><summary>Show all ');
+            expect(publicUsedMatch[0]).toContain('href="uniqueProductIdentifier.html"');
+
+            // 2. Default-namespace EnumerationMember: AuthorityOnly.html
+            const authHtml = await fs.readFile(join(termsDir, 'AuthorityOnly.html'), 'utf-8');
+            expect(authHtml).toContain('data-term-id="dppk:AuthorityOnly"');
+            expect(authHtml).toContain('data-term-kind="EnumerationMember"');
+            expect(authHtml).toContain('<h2>Enumeration Value Details</h2>');
+            expect(authHtml).toContain('href="VisibilityValue.html"');
+
+            // 3. Default-namespace EnumerationMember: Model.html (GranularityValue + schema:ProductModel alignment)
+            const modelHtml = await fs.readFile(join(termsDir, 'Model.html'), 'utf-8');
+            expect(modelHtml).toContain('data-term-id="dppk:Model"');
+            expect(modelHtml).toContain('data-term-kind="EnumerationMember"');
+            expect(modelHtml).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(modelHtml).toContain('href="GranularityValue.html"');
+            expect(modelHtml).toContain('https://schema.org/ProductModel');
+
+            // 4. Sub-namespace EnumerationMember: tyre/TyreClassC1.html
+            const c1Html = await fs.readFile(join(termsDir, 'tyre', 'TyreClassC1.html'), 'utf-8');
+            expect(c1Html).toContain('data-term-id="dppk-tyre:TyreClassC1"');
+            expect(c1Html).toContain('data-term-kind="EnumerationMember"');
+            expect(c1Html).toContain('data-term-namespace="tyre"');
+            expect(c1Html).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(c1Html).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>TyreClassC1</span>');
+            expect(c1Html).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(c1Html).toContain('href="TyreClassValue.html"');
+
+            // 5. Sub-namespace EnumerationMember: signature/assertionMethod.html
+            const assertHtml = await fs.readFile(join(termsDir, 'signature', 'assertionMethod.html'), 'utf-8');
+            expect(assertHtml).toContain('data-term-id="dppk-signature:assertionMethod"');
+            expect(assertHtml).toContain('data-term-kind="EnumerationMember"');
+            expect(assertHtml).toContain('data-term-namespace="signature"');
+            expect(assertHtml).toContain('href="ProofPurposeValue.html"');
+            expect(assertHtml).toContain('https://w3id.org/security#assertionMethod');
+
+            // 6. Real Unit pages: unit/Kilogram.html, unit/Millimeter.html, unit/Percent.html
+            const unitChecks = [
+                {
+                    file: 'Kilogram.html',
+                    curie: 'dppk-unit:Kilogram',
+                    symbol: 'kg',
+                    qudt: 'http://qudt.org/vocab/unit/KiloGM',
+                    expectedUsageHref: '../KgWeightLiteral.html'
+                },
+                {
+                    file: 'Millimeter.html',
+                    curie: 'dppk-unit:Millimeter',
+                    symbol: 'mm',
+                    qudt: 'http://qudt.org/vocab/unit/MilliM',
+                    expectedUsageHref: '../tyre/tyreSectionWidth.html'
+                },
+                {
+                    file: 'Percent.html',
+                    curie: 'dppk-unit:Percent',
+                    symbol: '%',
+                    qudt: 'http://qudt.org/vocab/unit/PERCENT',
+                    expectedUsageHref: '../componentPercentage.html'
+                }
+            ];
+
+            for (const u of unitChecks) {
+                const html = await fs.readFile(join(termsDir, 'unit', u.file), 'utf-8');
+                expect(html).toContain(`data-term-id="${u.curie}"`);
+                expect(html).toContain('data-term-kind="Unit"');
+                expect(html).toContain('data-term-namespace="unit"');
+                expect(html).toContain('term-badge--unit');
+                expect(html).toContain('<h2>Unit Details</h2>');
+                expect(html).toContain('<th scope="row">Instance of</th>');
+                expect(html).toContain('href="../Unit.html"');
+                expect(html).toContain('<th scope="row"><a href="../unitSymbol.html">');
+                expect(html).toContain(`<span class="term-unit-symbol-badge">${u.symbol}</span>`);
+                expect(html).toContain('data-section="used-by-properties"');
+                expect(html).toContain('<h2>Used as Unit By</h2>');
+                expect(html).toContain(`href="${u.expectedUsageHref}"`);
+                expect(html).toContain(u.qudt);
+                expect(html).not.toContain('data-section="diagram"');
+                expect(html).not.toContain('mermaid.esm.min.mjs');
+                expect(html).not.toContain('[object Object]');
+                expect(html).not.toContain('pending-term-link');
+            }
+        });
+    });
+
+    describe('Step 1.7: Full-Build 100% Coverage & Link-Integrity Invariants', () => {
+        it('emits 100% of registered ontology terms with zero broken internal links, preserved redirects, valid root i18n keys, and zero cleanliness regressions', async () => {
+            const ontologyDir = join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION);
+            const contextDir = join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION);
+            const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
+
+            const registry = await buildTermRegistry({
+                ontologyDir,
+                contextDir,
+                version: KEYSTONE_VERSION
+            });
+
+            expect(registry.allTerms.length).toBeGreaterThan(250);
+
+            // 1. 100% coverage: every single registered term exists on disk
+            const missingTerms = [];
+            for (const term of registry.allTerms) {
+                const targetFile = join(termsDir, term.relativeOutputPath);
+                try {
+                    await fs.access(targetFile);
+                } catch {
+                    missingTerms.push(`${term.curie} -> ${term.relativeOutputPath}`);
+                }
+            }
+            expect(missingTerms).toEqual([]);
+
+            // 2. Preserved namespace meta-refresh redirects
+            const rootRedirect = await fs.readFile(join(termsDir, 'index.html'), 'utf-8');
+            expect(rootRedirect).toContain('http-equiv="refresh"');
+
+            const expectedRedirectNamespaces = ['dopc', 'epd', 'eprel', 'signature', 'tyre', 'unit'];
+            for (const ns of expectedRedirectNamespaces) {
+                const nsRedirect = await fs.readFile(join(termsDir, ns, 'index.html'), 'utf-8');
+                expect(nsRedirect).toContain('http-equiv="refresh"');
+            }
+
+            // Collect all generated term HTML files recursively (excluding index.html redirects)
+            const allGeneratedHtmlFiles = [];
+            async function collectTermHtmlFiles(dir) {
+                const entries = await fs.readdir(dir, { withFileTypes: true });
+                for (const entry of entries) {
+                    const fullPath = join(dir, entry.name);
+                    if (entry.isDirectory()) {
+                        // If a subdirectory has an index.html, ensure it remains a redirect
+                        try {
+                            const subRedirect = await fs.readFile(join(fullPath, 'index.html'), 'utf-8');
+                            expect(subRedirect).toContain('http-equiv="refresh"');
+                        } catch {
+                            // Subdirectory without redirect stub (if any future namespace is added)
+                        }
+                        await collectTermHtmlFiles(fullPath);
+                    } else if (entry.isFile() && entry.name.endsWith('.html') && entry.name !== 'index.html') {
+                        allGeneratedHtmlFiles.push(fullPath);
+                    }
+                }
+            }
+            await collectTermHtmlFiles(termsDir);
+            expect(allGeneratedHtmlFiles).toHaveLength(registry.allTerms.length);
+
+            // 3 & 4. 100% internal link integrity + cleanliness & i18n invariants across EVERY term page
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const hrefRegex = /href="([^"]+)"/g;
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+
+            const brokenLinks = [];
+            const invalidI18nKeys = [];
+            const cleanlinessViolations = [];
+            const checkedTargets = new Map();
+
+            for (const fullPath of allGeneratedHtmlFiles) {
+                const html = await fs.readFile(fullPath, 'utf-8');
+                const relFile = fullPath.slice(termsDir.length + 1);
+
+                if (html.includes('[object Object]')) {
+                    cleanlinessViolations.push(`${relFile}: contains [object Object]`);
+                }
+                if (html.includes('pending-term-link')) {
+                    cleanlinessViolations.push(`${relFile}: contains pending-term-link`);
+                }
+                if (html.includes('data-section="diagram"')) {
+                    cleanlinessViolations.push(`${relFile}: contains data-section="diagram"`);
+                }
+                if (html.includes('mermaid.esm.min.mjs')) {
+                    cleanlinessViolations.push(`${relFile}: contains mermaid.esm.min.mjs`);
+                }
+
+                let i18nMatch;
+                while ((i18nMatch = i18nKeyRegex.exec(html)) !== null) {
+                    if (!validRootKeys.has(i18nMatch[1])) {
+                        invalidI18nKeys.push(`${relFile}: ${i18nMatch[1]}`);
+                    }
+                }
+
+                let hrefMatch;
+                while ((hrefMatch = hrefRegex.exec(html)) !== null) {
+                    const href = hrefMatch[1];
+                    if (
+                        href.startsWith('http://')
+                        || href.startsWith('https://')
+                        || href.startsWith('#')
+                        || href.startsWith('mailto:')
+                        || href.startsWith('javascript:')
+                    ) {
+                        continue;
+                    }
+                    const cleanHref = href.split('#')[0].split('?')[0];
+                    if (!cleanHref) continue;
+
+                    const resolvedTarget = resolve(dirname(fullPath), cleanHref);
+                    let exists = checkedTargets.get(resolvedTarget);
+                    if (exists === undefined) {
+                        try {
+                            await fs.access(resolvedTarget);
+                            exists = true;
+                        } catch {
+                            exists = false;
+                        }
+                        checkedTargets.set(resolvedTarget, exists);
+                    }
+                    if (!exists) {
+                        brokenLinks.push(`${relFile} -> ${href}`);
+                    }
+                }
+            }
+
+            expect(cleanlinessViolations).toEqual([]);
+            expect(invalidI18nKeys).toEqual([]);
+            expect(brokenLinks).toEqual([]);
         });
     });
 });

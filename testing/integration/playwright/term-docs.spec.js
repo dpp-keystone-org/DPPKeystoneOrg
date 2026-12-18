@@ -679,3 +679,208 @@ test.describe('Step 1.5: Enumeration Class Pages (Default & Sub-Namespaces)', ()
         await expect(gradeADescEl).toHaveText(enGradeADesc);
     });
 });
+
+test.describe('Step 1.6: Individual & Unit Pages + End-to-End Round-Trip Navigation', () => {
+    const individualSamples = [
+        {
+            path: `${TERMS_BASE}/unit/Millimeter.html`,
+            curie: 'dppk-unit:Millimeter',
+            kind: 'Unit',
+            namespace: 'unit',
+            badgeSelector: '.term-badge--unit',
+            expectedSections: ['header', 'facts', 'used-by-properties', 'alignments', 'raw-jsonld']
+        },
+        {
+            path: `${TERMS_BASE}/Public.html`,
+            curie: 'dppk:Public',
+            kind: 'EnumerationMember',
+            namespace: 'default',
+            badgeSelector: '.term-badge--individual',
+            expectedSections: ['header', 'facts', 'used-by-properties', 'raw-jsonld']
+        },
+        {
+            path: `${TERMS_BASE}/tyre/TyreClassC1.html`,
+            curie: 'dppk-tyre:TyreClassC1',
+            kind: 'EnumerationMember',
+            namespace: 'tyre',
+            badgeSelector: '.term-badge--individual',
+            expectedSections: ['header', 'facts', 'raw-jsonld']
+        }
+    ];
+
+    for (const sample of individualSamples) {
+        test(`renders ${sample.curie} cleanly with CSS, shared header, zero errors, and dynamic language switching (en -> de -> en)`, async ({ page }) => {
+            const pageErrors = [];
+            const failedLocalRequests = [];
+            page.on('pageerror', (err) => pageErrors.push(err.message));
+            page.on('response', (res) => {
+                if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                    failedLocalRequests.push(`${res.status()} ${res.url()}`);
+                }
+            });
+
+            const response = await page.goto(sample.path);
+            expect(response.status()).toBe(200);
+
+            await expect(page.locator('#dpp-header-container header')).toBeVisible();
+            await expect(page.locator('#language-selector')).toBeVisible();
+
+            const main = page.locator('main.term-page');
+            await expect(main).toHaveAttribute('data-term-id', sample.curie);
+            await expect(main).toHaveAttribute('data-term-kind', sample.kind);
+            await expect(main).toHaveAttribute('data-term-namespace', sample.namespace);
+            await expect(page.locator(sample.badgeSelector)).toBeVisible();
+
+            for (const section of sample.expectedSections) {
+                await expect(page.locator(`[data-section="${section}"]`)).toBeVisible();
+            }
+
+            await expect(page.locator('[data-section="diagram"]')).toHaveCount(0);
+
+            const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+            expect(cardBg).toBe('rgb(255, 255, 255)');
+
+            const bodyText = await page.locator('body').innerText();
+            expect(bodyText).not.toContain('[object Object]');
+
+            // Dynamic LanguageManager switching (en -> de -> en) on localized description
+            const selector = page.locator('#language-selector');
+            const descEl = page.locator('.term-description .i18n-text');
+            const enDesc = await descEl.innerText();
+            expect(enDesc.length).toBeGreaterThan(0);
+
+            await selector.selectOption('de');
+            await expect(descEl).not.toHaveText(enDesc);
+
+            await selector.selectOption('en');
+            await expect(descEl).toHaveText(enDesc);
+
+            expect(failedLocalRequests).toEqual([]);
+            expect(pageErrors).toEqual([]);
+        });
+    }
+
+    test('expands collapsible Used as Visibility By list on high-fan-in Public.html to reveal linked .pill-link items', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/Public.html`);
+
+        const usedBySection = page.locator('[data-section="used-by-properties"]');
+        const details = usedBySection.locator('details.term-collapsible');
+        const pillLinks = details.locator('a.pill-link');
+        const upiPill = details.locator('a.pill-link[href="uniqueProductIdentifier.html"]');
+
+        await expect(details).toBeVisible();
+        await expect(upiPill).toBeHidden();
+
+        await details.locator('summary').click();
+        await expect(details).toHaveAttribute('open', '');
+        await expect(upiPill).toBeVisible();
+        expect(await pillLinks.count()).toBeGreaterThan(12);
+    });
+
+    test('round-trip navigation 1: Tyre (Class) -> tyreClass (Property) -> TyreClassValue (Enum Class) -> TyreClassC1 (Enum Member) -> TyreClassValue', async ({ page }) => {
+        const pageErrors = [];
+        const failedLocalRequests = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        page.on('response', (res) => {
+            if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                failedLocalRequests.push(`${res.status()} ${res.url()}`);
+            }
+        });
+
+        // Hop 1: Class -> tyre/Tyre.html
+        const startRes = await page.goto(`${TERMS_BASE}/tyre/Tyre.html`);
+        expect(startRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:Tyre');
+
+        // Hop 2: Direct Property -> tyre/tyreClass.html
+        const [propRes] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/tyre/tyreClass.html`)),
+            page.locator('[data-section="direct-properties"] a[href="tyreClass.html"]').click()
+        ]);
+        expect(propRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:tyreClass');
+
+        // Hop 3: Expected value type -> tyre/TyreClassValue.html
+        const [enumClassRes] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/tyre/TyreClassValue.html`)),
+            page.locator('[data-section="facts"] a[href="TyreClassValue.html"]').click()
+        ]);
+        expect(enumClassRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:TyreClassValue');
+
+        // Hop 4: Enum Value -> tyre/TyreClassC1.html
+        const [memberRes] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/tyre/TyreClassC1.html`)),
+            page.locator('[data-section="enum-values"] a[href="TyreClassC1.html"]').click()
+        ]);
+        expect(memberRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:TyreClassC1');
+
+        // Hop 5: Back to Parent Enumeration -> tyre/TyreClassValue.html
+        const [backRes] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/tyre/TyreClassValue.html`)),
+            page.locator('[data-section="facts"] tr', { hasText: 'Part of Enumeration' }).locator('a[href="TyreClassValue.html"]').click()
+        ]);
+        expect(backRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:TyreClassValue');
+
+        expect(failedLocalRequests).toEqual([]);
+        expect(pageErrors).toEqual([]);
+    });
+
+    test('round-trip navigation 2: tyreSectionWidth (Property) -> Millimeter (Unit) -> Unit (Class) -> Percent (Unit) with language persistence', async ({ page }) => {
+        const pageErrors = [];
+        const failedLocalRequests = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        page.on('response', (res) => {
+            if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                failedLocalRequests.push(`${res.status()} ${res.url()}`);
+            }
+        });
+
+        // Start on tyre/tyreSectionWidth.html and switch language to German
+        const startRes = await page.goto(`${TERMS_BASE}/tyre/tyreSectionWidth.html`);
+        expect(startRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:tyreSectionWidth');
+        await page.locator('#language-selector').selectOption('de');
+
+        // Hop 1: Property -> ../unit/Millimeter.html
+        const [mmRes] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/unit/Millimeter.html`)),
+            page.locator('[data-section="facts"] a[href="../unit/Millimeter.html"]').click()
+        ]);
+        expect(mmRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-unit:Millimeter');
+        await expect(page.locator('[data-section="facts"] .term-unit-symbol-badge')).toBeVisible();
+        await expect(page.locator('[data-section="facts"] .term-unit-symbol-badge')).toHaveText('mm');
+        await expect(page.locator('#language-selector')).toHaveValue('de');
+
+        // Hop 2: Unit Individual -> ../Unit.html
+        const [unitClassRes] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/Unit.html`)),
+            page.locator('[data-section="facts"] a[href="../Unit.html"]').click()
+        ]);
+        expect(unitClassRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk:Unit');
+        await expect(page.locator('#language-selector')).toHaveValue('de');
+
+        // Hop 3: Unit Class Instances table -> unit/Percent.html
+        const [percentRes] = await Promise.all([
+            page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/unit/Percent.html`)),
+            page.locator('[data-section="instances"] a[href="unit/Percent.html"]').click()
+        ]);
+        expect(percentRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-unit:Percent');
+        await expect(page.locator('[data-section="facts"] .term-unit-symbol-badge')).toBeVisible();
+        await expect(page.locator('[data-section="facts"] .term-unit-symbol-badge')).toHaveText('%');
+        await expect(page.locator('#language-selector')).toHaveValue('de');
+
+        // Reset back to English and verify description updates
+        const deDesc = await page.locator('.term-description .i18n-text').innerText();
+        await page.locator('#language-selector').selectOption('en');
+        await expect(page.locator('.term-description .i18n-text')).not.toHaveText(deDesc);
+
+        expect(failedLocalRequests).toEqual([]);
+        expect(pageErrors).toEqual([]);
+    });
+});
