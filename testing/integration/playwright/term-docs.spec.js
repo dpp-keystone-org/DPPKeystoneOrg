@@ -808,18 +808,20 @@ test.describe('Step 1.6: Individual & Unit Pages + End-to-End Round-Trip Navigat
         expect(enumClassRes.status()).toBe(200);
         await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:TyreClassValue');
 
-        // Hop 4: Enum Value -> tyre/TyreClassC1.html
+        // Hop 4: Enum Value -> tyre/TyreClassC1.html (deduplicated Enumeration + Valid Value For: tyreClass)
         const [memberRes] = await Promise.all([
             page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/tyre/TyreClassC1.html`)),
             page.locator('[data-section="enum-values"] a[href="TyreClassC1.html"]').click()
         ]);
         expect(memberRes.status()).toBe(200);
         await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:TyreClassC1');
+        await expect(page.locator('[data-section="facts"] th', { hasText: 'Instance of' })).toHaveCount(0);
+        await expect(page.locator('[data-section="facts"] tr', { hasText: 'Valid Value For' }).locator('a[href="tyreClass.html"]')).toBeVisible();
 
         // Hop 5: Back to Parent Enumeration -> tyre/TyreClassValue.html
         const [backRes] = await Promise.all([
             page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/tyre/TyreClassValue.html`)),
-            page.locator('[data-section="facts"] tr', { hasText: 'Part of Enumeration' }).locator('a[href="TyreClassValue.html"]').click()
+            page.locator('[data-section="facts"] tr', { hasText: 'Enumeration' }).locator('a[href="TyreClassValue.html"]').click()
         ]);
         expect(backRes.status()).toBe(200);
         await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:TyreClassValue');

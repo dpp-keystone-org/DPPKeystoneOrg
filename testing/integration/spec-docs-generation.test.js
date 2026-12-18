@@ -2712,7 +2712,8 @@ describe('generate-spec-docs.mjs', () => {
                     'rdfs:label': [{ '@language': 'en', '@value': `Dimension ${num}` }],
                     'rdfs:range': { '@id': 'xsd:double' },
                     'dppk:unit': { '@id': 'dppk-unit:Millimeter' },
-                    ...(idx < 2 ? { 'dppk:visibility': { '@id': 'dppk:Public' } } : {})
+                    ...(idx < 2 ? { 'dppk:visibility': { '@id': 'dppk:Public' } } : {}),
+                    ...(idx < 2 ? { 'dppk:dataSensitivity': { '@id': 'dppk:HighSensitivity' } } : {})
                 };
             });
 
@@ -2790,6 +2791,24 @@ describe('generate-spec-docs.mjs', () => {
                         'rdfs:label': [{ '@language': 'en', '@value': 'Visibility' }]
                     },
                     {
+                        '@id': 'dppk:SensitivityValue',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Sensitivity Value' }],
+                        'owl:oneOf': [{ '@id': 'dppk:HighSensitivity' }]
+                    },
+                    {
+                        '@id': 'dppk:HighSensitivity',
+                        '@type': ['dppk:SensitivityValue', 'owl:NamedIndividual'],
+                        'rdfs:label': [{ '@language': 'en', '@value': 'High Sensitivity' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Sensitive attribute classification.' }]
+                    },
+                    {
+                        '@id': 'dppk:dataSensitivity',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:range': { '@id': 'dppk:SensitivityValue' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Data Sensitivity' }]
+                    },
+                    {
                         '@id': 'dppk:SampleIndividual',
                         '@type': ['owl:NamedIndividual', 'schema:Thing'],
                         'rdfs:label': [{ '@language': 'en', '@value': 'Sample Individual' }],
@@ -2815,6 +2834,12 @@ describe('generate-spec-docs.mjs', () => {
                         '@type': 'rdfs:Class',
                         'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Class Value' }],
                         'owl:oneOf': [{ '@id': 'dppk-tyre:TyreClassC1' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:tyreClass',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Class' }],
+                        'rdfs:range': { '@id': 'dppk-tyre:TyreClassValue' }
                     },
                     {
                         '@id': 'dppk-tyre:TyreClassC1',
@@ -2843,7 +2868,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(await fs.readFile(join(unitTermsDir, 'index.html'), 'utf-8')).toBe(unitRedirectStub);
             expect(await fs.readFile(join(tyreTermsDir, 'index.html'), 'utf-8')).toBe(tyreRedirectStub);
 
-            // 1. Unit page: unit/Millimeter.html
+            // 1. Unit page: unit/Millimeter.html (structural referencedByPredicate + Valid Value For)
             const mmHtml = await fs.readFile(join(unitTermsDir, 'Millimeter.html'), 'utf-8');
             expect(mmHtml).toContain('data-term-id="dppk-unit:Millimeter"');
             expect(mmHtml).toContain('data-term-kind="Unit"');
@@ -2856,11 +2881,14 @@ describe('generate-spec-docs.mjs', () => {
             expect(mmHtml).toContain('href="../Unit.html"');
             expect(mmHtml).toContain('<th scope="row"><a href="../unitSymbol.html">');
             expect(mmHtml).toContain('<span class="term-unit-symbol-badge">mm</span>');
-            // 14 referencing properties (> COLLAPSE_THRESHOLD = 12) wrapped in collapsible details
-            const usedByMatch = mmHtml.match(/<section class="term-section" data-section="used-by-properties">[\s\S]*?<\/section>/);
+            expect(mmHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(mmHtml).toContain('href="../unit.html"');
+            // 14 referencing properties (> COLLAPSE_THRESHOLD = 12) wrapped in collapsible details via generic referencedByPredicate
+            const usedByMatch = mmHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:unit">[\s\S]*?<\/section>/);
             expect(usedByMatch).not.toBeNull();
-            expect(usedByMatch[0]).toContain('<h2>Used as Unit By</h2>');
-            expect(usedByMatch[0]).toContain('<details class="term-collapsible"><summary>Show all 14 properties</summary>');
+            expect(usedByMatch[0]).toContain('<h2>Used as <a href="../unit.html">');
+            expect(usedByMatch[0]).toContain('Unit of Measurement');
+            expect(usedByMatch[0]).toContain('<details class="term-collapsible"><summary>Show all 14 terms</summary>');
             expect(usedByMatch[0]).toContain('<a href="../dim01.html" class="pill-link">dppk:dim01</a>');
             expect(usedByMatch[0]).toContain('<a href="../dim14.html" class="pill-link">dppk:dim14</a>');
             // QUDT alignment
@@ -2874,7 +2902,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(mmSections[1]).toBe('facts');
             expect(mmSections[2]).toBe('used-by-properties');
 
-            // 2. Default-namespace EnumerationMember: Public.html
+            // 2. Default-namespace EnumerationMember: Public.html (deduplicated Enumeration + Valid Value For + structural Visibility backlink)
             const pubHtml = await fs.readFile(join(termsRootDir, 'Public.html'), 'utf-8');
             expect(pubHtml).toContain('data-term-id="dppk:Public"');
             expect(pubHtml).toContain('data-term-kind="EnumerationMember"');
@@ -2882,20 +2910,39 @@ describe('generate-spec-docs.mjs', () => {
             expect(pubHtml).toContain('term-badge--individual');
             expect(pubHtml).toContain('Enumeration Value');
             expect(pubHtml).toContain('<h2>Enumeration Value Details</h2>');
-            expect(pubHtml).toContain('<th scope="row">Instance of</th>');
-            expect(pubHtml).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(pubHtml).toContain('<th scope="row">Enumeration</th>');
+            expect(pubHtml).not.toContain('<th scope="row">Instance of</th>');
+            expect(pubHtml).not.toContain('<th scope="row">Part of Enumeration</th>');
             expect(pubHtml).toContain('href="VisibilityValue.html"');
-            expect(pubHtml).toContain('<h2>Used as Visibility By</h2>');
-            expect(pubHtml).toContain('<a href="dim01.html" class="pill-link">dppk:dim01</a>');
-            expect(pubHtml).toContain('<a href="dim02.html" class="pill-link">dppk:dim02</a>');
-            // Only 2 references (<= COLLAPSE_THRESHOLD) -> not collapsed
-            const pubUsedMatch = pubHtml.match(/<section class="term-section" data-section="used-by-properties">[\s\S]*?<\/section>/);
+            expect(pubHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(pubHtml).toContain('href="visibility.html"');
+            // Only 2 references (<= COLLAPSE_THRESHOLD) -> not collapsed; generic predicate section
+            const pubUsedMatch = pubHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:visibility">[\s\S]*?<\/section>/);
             expect(pubUsedMatch).not.toBeNull();
+            expect(pubUsedMatch[0]).toContain('<h2>Used as <a href="visibility.html">');
+            expect(pubUsedMatch[0]).toContain('<a href="dim01.html" class="pill-link">dppk:dim01</a>');
+            expect(pubUsedMatch[0]).toContain('<a href="dim02.html" class="pill-link">dppk:dim02</a>');
             expect(pubUsedMatch[0]).not.toContain('<details class="term-collapsible">');
             expect(pubHtml).toContain('Öffentlich');
             expect(pubHtml).not.toContain('[object Object]');
 
-            // 3. Sub-namespace EnumerationMember: tyre/TyreClassC1.html
+            // 2b. Arbitrary future annotation property (dppk:dataSensitivity) automatically gets a structural reverse section
+            // AND extra @type beyond EnumerationClass (owl:NamedIndividual) renders in Instance of without duplicating SensitivityValue
+            const sensHtml = await fs.readFile(join(termsRootDir, 'HighSensitivity.html'), 'utf-8');
+            expect(sensHtml).toContain('<th scope="row">Enumeration</th>');
+            expect(sensHtml).toContain('href="SensitivityValue.html"');
+            expect(sensHtml).toContain('<th scope="row">Instance of</th>');
+            expect(sensHtml).toContain('http://www.w3.org/2002/07/owl#NamedIndividual');
+            expect(sensHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(sensHtml).toContain('href="dataSensitivity.html"');
+            const sensUsedMatch = sensHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:dataSensitivity">[\s\S]*?<\/section>/);
+            expect(sensUsedMatch).not.toBeNull();
+            expect(sensUsedMatch[0]).toContain('<h2>Used as <a href="dataSensitivity.html">');
+            expect(sensUsedMatch[0]).toContain('Data Sensitivity');
+            expect(sensUsedMatch[0]).toContain('<a href="dim01.html" class="pill-link">dppk:dim01</a>');
+            expect(sensUsedMatch[0]).toContain('<a href="dim02.html" class="pill-link">dppk:dim02</a>');
+
+            // 3. Sub-namespace EnumerationMember: tyre/TyreClassC1.html (deduplicated Enumeration + Valid Value For: tyreClass)
             const c1Html = await fs.readFile(join(tyreTermsDir, 'TyreClassC1.html'), 'utf-8');
             expect(c1Html).toContain('data-term-id="dppk-tyre:TyreClassC1"');
             expect(c1Html).toContain('data-term-kind="EnumerationMember"');
@@ -2904,9 +2951,11 @@ describe('generate-spec-docs.mjs', () => {
             expect(c1Html).toContain('href="../../../../branding/css/spec-docs.css"');
             expect(c1Html).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>TyreClassC1</span>');
             expect(c1Html).toContain('<h2>Enumeration Value Details</h2>');
-            expect(c1Html).toContain('<th scope="row">Instance of</th>');
-            expect(c1Html).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(c1Html).toContain('<th scope="row">Enumeration</th>');
+            expect(c1Html).not.toContain('<th scope="row">Instance of</th>');
             expect(c1Html).toContain('href="TyreClassValue.html"');
+            expect(c1Html).toContain('<th scope="row">Valid Value For</th>');
+            expect(c1Html).toContain('href="tyreClass.html"');
             expect(c1Html).toContain('Reifen der Klasse C1 für Personenkraftwagen.');
             expect(c1Html).not.toContain('[object Object]');
 
@@ -2924,22 +2973,24 @@ describe('generate-spec-docs.mjs', () => {
             expect(sampleIndHtml).not.toContain('[object Object]');
         });
 
-        it('emits real EnumerationMember and Unit pages in dist/spec/v3/terms/ with details, reverse usage, QUDT alignments, and 4-level sub-namespace paths', async () => {
+        it('emits real EnumerationMember and Unit pages in dist/spec/v3/terms/ with deduplicated Enumeration, Valid Value For, structural predicate backlinks, QUDT alignments, and 4-level sub-namespace paths', async () => {
             const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
 
-            // 1. Default-namespace EnumerationMember: Public.html (high-fan-in Used as Visibility By)
+            // 1. Default-namespace EnumerationMember: Public.html (high-fan-in structural Visibility backlink)
             const publicHtml = await fs.readFile(join(termsDir, 'Public.html'), 'utf-8');
             expect(publicHtml).toContain('data-term-id="dppk:Public"');
             expect(publicHtml).toContain('data-term-kind="EnumerationMember"');
             expect(publicHtml).toContain('data-term-namespace="default"');
             expect(publicHtml).toContain('term-badge--individual');
             expect(publicHtml).toContain('<h2>Enumeration Value Details</h2>');
-            expect(publicHtml).toContain('<th scope="row">Instance of</th>');
-            expect(publicHtml).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(publicHtml).toContain('<th scope="row">Enumeration</th>');
+            expect(publicHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(publicHtml).toContain('href="VisibilityValue.html"');
-            const publicUsedMatch = publicHtml.match(/<section class="term-section" data-section="used-by-properties">[\s\S]*?<\/section>/);
+            expect(publicHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(publicHtml).toContain('href="visibility.html"');
+            const publicUsedMatch = publicHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:visibility">[\s\S]*?<\/section>/);
             expect(publicUsedMatch).not.toBeNull();
-            expect(publicUsedMatch[0]).toContain('<h2>Used as Visibility By</h2>');
+            expect(publicUsedMatch[0]).toContain('<h2>Used as <a href="visibility.html">');
             expect(publicUsedMatch[0]).toContain('<details class="term-collapsible"><summary>Show all ');
             expect(publicUsedMatch[0]).toContain('href="uniqueProductIdentifier.html"');
 
@@ -2948,32 +2999,55 @@ describe('generate-spec-docs.mjs', () => {
             expect(authHtml).toContain('data-term-id="dppk:AuthorityOnly"');
             expect(authHtml).toContain('data-term-kind="EnumerationMember"');
             expect(authHtml).toContain('<h2>Enumeration Value Details</h2>');
+            expect(authHtml).toContain('<th scope="row">Enumeration</th>');
+            expect(authHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(authHtml).toContain('href="VisibilityValue.html"');
+            expect(authHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(authHtml).toContain('href="visibility.html"');
 
-            // 3. Default-namespace EnumerationMember: Model.html (GranularityValue + schema:ProductModel alignment)
+            // 3. Default-namespace EnumerationMember: Model.html (GranularityValue -> granularity + schema:ProductModel alignment)
             const modelHtml = await fs.readFile(join(termsDir, 'Model.html'), 'utf-8');
             expect(modelHtml).toContain('data-term-id="dppk:Model"');
             expect(modelHtml).toContain('data-term-kind="EnumerationMember"');
-            expect(modelHtml).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(modelHtml).toContain('<th scope="row">Enumeration</th>');
+            expect(modelHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(modelHtml).toContain('href="GranularityValue.html"');
+            expect(modelHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(modelHtml).toContain('href="granularity.html"');
             expect(modelHtml).toContain('https://schema.org/ProductModel');
 
-            // 4. Sub-namespace EnumerationMember: tyre/TyreClassC1.html
+            // 4. Sub-namespace EnumerationMember: tyre/TyreClassC1.html (TyreClassValue -> tyreClass)
             const c1Html = await fs.readFile(join(termsDir, 'tyre', 'TyreClassC1.html'), 'utf-8');
             expect(c1Html).toContain('data-term-id="dppk-tyre:TyreClassC1"');
             expect(c1Html).toContain('data-term-kind="EnumerationMember"');
             expect(c1Html).toContain('data-term-namespace="tyre"');
             expect(c1Html).toContain('href="../../../../branding/css/spec-docs.css"');
             expect(c1Html).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>TyreClassC1</span>');
-            expect(c1Html).toContain('<th scope="row">Part of Enumeration</th>');
+            expect(c1Html).toContain('<th scope="row">Enumeration</th>');
+            expect(c1Html).not.toContain('<th scope="row">Instance of</th>');
             expect(c1Html).toContain('href="TyreClassValue.html"');
+            expect(c1Html).toContain('<th scope="row">Valid Value For</th>');
+            expect(c1Html).toContain('href="tyreClass.html"');
 
-            // 5. Sub-namespace EnumerationMember: signature/assertionMethod.html
+            // 4b. Multi-property Valid Value For: tyre/TyreLabelGradeA.html (fuel efficiency + wet grip)
+            const gradeAHtml = await fs.readFile(join(termsDir, 'tyre', 'TyreLabelGradeA.html'), 'utf-8');
+            expect(gradeAHtml).toContain('<th scope="row">Enumeration</th>');
+            expect(gradeAHtml).not.toContain('<th scope="row">Instance of</th>');
+            expect(gradeAHtml).toContain('href="TyreLabelGradeValue.html"');
+            expect(gradeAHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(gradeAHtml).toContain('href="tyreFuelEfficiencyClass.html"');
+            expect(gradeAHtml).toContain('href="tyreWetGripClass.html"');
+
+            // 5. Sub-namespace EnumerationMember: signature/assertionMethod.html (ProofPurposeValue -> proofPurpose)
             const assertHtml = await fs.readFile(join(termsDir, 'signature', 'assertionMethod.html'), 'utf-8');
             expect(assertHtml).toContain('data-term-id="dppk-signature:assertionMethod"');
             expect(assertHtml).toContain('data-term-kind="EnumerationMember"');
             expect(assertHtml).toContain('data-term-namespace="signature"');
+            expect(assertHtml).toContain('<th scope="row">Enumeration</th>');
+            expect(assertHtml).not.toContain('<th scope="row">Instance of</th>');
             expect(assertHtml).toContain('href="ProofPurposeValue.html"');
+            expect(assertHtml).toContain('<th scope="row">Valid Value For</th>');
+            expect(assertHtml).toContain('href="proofPurpose.html"');
             expect(assertHtml).toContain('https://w3id.org/security#assertionMethod');
 
             // 6. Real Unit pages: unit/Kilogram.html, unit/Millimeter.html, unit/Percent.html
@@ -3012,8 +3086,10 @@ describe('generate-spec-docs.mjs', () => {
                 expect(html).toContain('href="../Unit.html"');
                 expect(html).toContain('<th scope="row"><a href="../unitSymbol.html">');
                 expect(html).toContain(`<span class="term-unit-symbol-badge">${u.symbol}</span>`);
-                expect(html).toContain('data-section="used-by-properties"');
-                expect(html).toContain('<h2>Used as Unit By</h2>');
+                expect(html).toContain('<th scope="row">Valid Value For</th>');
+                expect(html).toContain('href="../unit.html"');
+                expect(html).toContain('data-section="used-by-properties" data-predicate="dppk:unit"');
+                expect(html).toContain('<h2>Used as <a href="../unit.html">');
                 expect(html).toContain(`href="${u.expectedUsageHref}"`);
                 expect(html).toContain(u.qudt);
                 expect(html).not.toContain('data-section="diagram"');
