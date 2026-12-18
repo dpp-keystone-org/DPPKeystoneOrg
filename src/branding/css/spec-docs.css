@@ -249,6 +249,19 @@
     width: auto;
 }
 
+.spec-table[data-table-id="class-properties"] col.col-description {
+    width: 40%;
+}
+
+/* Keep CURIEs in Property, Expected Type, Instance, and Enum Value cells unwrapped (never break at '-') */
+.spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(1) code,
+.spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(2) a,
+.spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(2) code,
+.spec-table[data-table-id="class-instances"] tbody td:nth-child(1) code,
+.spec-table[data-table-id="enum-values"] tbody td:nth-child(1) code {
+    white-space: nowrap;
+}
+
 .spec-table th[data-col-key="symbol"],
 .spec-table td.col-symbol-cell {
     white-space: nowrap;

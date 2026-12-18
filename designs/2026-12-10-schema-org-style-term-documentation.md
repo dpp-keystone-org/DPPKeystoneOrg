@@ -217,7 +217,7 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
 
 ## Implementation Plan
 
-### [PENDING] Step 1: Generate New Canonical Term Pages (Unlinked) — Vertical Slices by Kind & Namespace
+### [COMPLETED] Step 1: Generate New Canonical Term Pages (Unlinked) — Vertical Slices by Kind & Namespace
 
 *Goal:* Build and integration-test each kind of canonical term page under `dist/spec/{{VERSION}}/terms/` one vertical slice at a time (default `dppk:` namespace and sub-namespaces `dppk-<ns>:` verified independently) **without** changing any existing site links yet. Conclude with a full manual visual review in the IDE built-in browser.
 
@@ -288,9 +288,9 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * [x] **1.7.2:** Rebuilt and verified Jest + Playwright suites and inspected every kind/namespace in the IDE built-in browser.
   * [x] **1.7.3:** Captured and resolved every review item test-first (deduplicated `Enumeration`, `Used as value of`, generic structural `Used as <Predicate> in definitions of:`).
 
-* [ ] **Step 1.8: Table Layout Polish** *(implemented — pure static Schema.org-style 3-column tables, awaiting build & verification)*
-  * [x] **1.8.1:** Streamlined class property tables (`renderPropertyTable` / `renderUnifiedPropertyTable`) to Schema.org's crisp 3-column layout (**`Property` | `Expected Type` | `Description`** — dropping `Unit` and `Visibility`) and unified Direct Properties + Inherited Properties into a single multi-`<tbody>` table (`data-section="properties"`, with full-width `Properties from <Ancestor>` group headers).
-  * [x] **1.8.2:** Improved `.spec-table` baseline CSS in `src/branding/css/spec-docs.css`: `white-space: nowrap` on `.term-unit-symbol-badge` and `.col-symbol-cell`, `<colgroup>` column proportions, `overflow-wrap: break-word` (replacing aggressive `word-break: break-word`), and `.table-scroll-wrapper` (`overflow-x: auto`).
+* [x] **[COMPLETED] Step 1.8: Table Layout Polish** *(verified in Jest, Playwright & IDE browser)*
+  * [x] **1.8.1:** Streamlined class property tables (`renderPropertyTable` / `renderUnifiedPropertyTable`) to Schema.org's crisp 3-column layout (**`Property` | `Expected Type` | `Description`** — dropping `Unit` and `Visibility`), stacked `<Label><br><code>(CURIE)</code>`, and unified Direct Properties + Inherited Properties into a single multi-`<tbody>` table (`data-section="properties"`, with full-width `Properties from <Ancestor>` group headers).
+  * [x] **1.8.2:** Improved `.spec-table` baseline CSS in `src/branding/css/spec-docs.css`: `white-space: nowrap` on `.term-unit-symbol-badge`, `.col-symbol-cell`, and table CURIEs (never breaking hyphenated namespaces at `-`), balanced `34% / 26% / 40%` column weights, `overflow-wrap: break-word`, and `.table-scroll-wrapper` (`overflow-x: auto`).
   * [x] **1.8.3:** Dropped JS column-toggle/drag-resize chrome (`spec-table-controls.js`) per visual review — the 3-column unified tables are clean and readable as pure static HTML/CSS like Schema.org.
 
 ---

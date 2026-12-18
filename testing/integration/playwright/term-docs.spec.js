@@ -933,4 +933,34 @@ test.describe('Step 1.8: Table Layout Polish', () => {
             expect(Math.abs(dBox.width - iBox.width)).toBeLessThanOrEqual(1);
         }
     });
+
+    test('never breaks hyphenated CURIEs across lines in Property or Expected Type columns on tyre/Tyre.html', async ({ page }) => {
+        // Test at IDE side-pane viewport width (900px) where auto-table layout breaks at '-' hyphens without nowrap
+        await page.setViewportSize({ width: 900, height: 800 });
+        await page.goto(`${TERMS_BASE}/tyre/Tyre.html`);
+
+        const table = page.locator('[data-section="properties"] table.spec-table[data-table-id="class-properties"]');
+        const tableBox = await table.boundingBox();
+        const propHeaderBox = await table.locator('thead th[data-col-key="property"]').boundingBox();
+        // Property column should not be crushed narrow by Description prose
+        expect(propHeaderBox.width / tableBox.width).toBeGreaterThanOrEqual(0.28);
+
+        // Every CURIE <code> in column 1 must stay on a single unwrapped line (never breaking at '-')
+        const propCuries = table.locator('tbody tr:not(.spec-table-group-row) td:nth-child(1) code');
+        const curieCount = await propCuries.count();
+        expect(curieCount).toBeGreaterThan(10);
+        for (let i = 0; i < curieCount; i++) {
+            const box = await propCuries.nth(i).boundingBox();
+            expect(box.height).toBeLessThanOrEqual(28);
+        }
+
+        // Every Expected Type link in column 2 (e.g. dppk-tyre:TyreLabelGradeValue) must stay on a single unwrapped line
+        const typeLinks = table.locator('tbody tr:not(.spec-table-group-row) td:nth-child(2) a');
+        const typeCount = await typeLinks.count();
+        expect(typeCount).toBeGreaterThan(10);
+        for (let i = 0; i < typeCount; i++) {
+            const box = await typeLinks.nth(i).boundingBox();
+            expect(box.height).toBeLessThanOrEqual(28);
+        }
+    });
 });
