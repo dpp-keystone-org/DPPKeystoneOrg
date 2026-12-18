@@ -269,7 +269,34 @@
     width: auto;
 }
 
-/* Keep CURIEs in Property, Expected Type, Instance, Enum Value, and Context Mapping cells unwrapped (never break at '-') */
+.spec-table[data-table-id="module-classes"] col.col-class,
+.spec-table[data-table-id="module-individuals"] col.col-instance {
+    width: 34%;
+}
+
+.spec-table[data-table-id="module-classes"] col.col-superclass,
+.spec-table[data-table-id="module-individuals"] col.col-type {
+    width: 26%;
+}
+
+.spec-table[data-table-id="module-classes"] col.col-description,
+.spec-table[data-table-id="module-individuals"] col.col-description {
+    width: 40%;
+}
+
+.spec-table[data-table-id="module-enumerations"] col.col-enumeration {
+    width: 30%;
+}
+
+.spec-table[data-table-id="module-enumerations"] col.col-values {
+    width: 30%;
+}
+
+.spec-table[data-table-id="module-enumerations"] col.col-description {
+    width: 40%;
+}
+
+/* Keep CURIEs in Property, Expected Type, Instance, Enum Value, Context Mapping, and Module Overview cells unwrapped (never break at '-') */
 .spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(1) code,
 .spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(2) a,
 .spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(2) code,
@@ -277,8 +304,25 @@
 .spec-table[data-table-id="enum-values"] tbody td:nth-child(1) code,
 .spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(1) code,
 .spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(2) a,
-.spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(2) code {
+.spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(2) code,
+.spec-table[data-table-id="module-classes"] tbody td:nth-child(1) code,
+.spec-table[data-table-id="module-classes"] tbody td:nth-child(2) a,
+.spec-table[data-table-id="module-classes"] tbody td:nth-child(2) code,
+.spec-table[data-table-id="module-enumerations"] tbody td:nth-child(1) code,
+.spec-table[data-table-id="module-units"] tbody td:nth-child(1) code,
+.spec-table[data-table-id="module-individuals"] tbody td:nth-child(1) code,
+.spec-table[data-table-id="module-individuals"] tbody td:nth-child(2) a,
+.spec-table[data-table-id="module-individuals"] tbody td:nth-child(2) code {
     white-space: nowrap;
+}
+
+.spec-table td .pill-list {
+    gap: 6px;
+}
+
+.spec-table td .pill-link {
+    padding: 2px 8px;
+    font-size: 0.85em;
 }
 
 .spec-table th[data-col-key="symbol"],

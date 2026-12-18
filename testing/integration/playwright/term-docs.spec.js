@@ -1020,3 +1020,77 @@ test.describe('Step 2.1: Context Description Pages', () => {
         expect(pageErrors).toEqual([]);
     });
 });
+
+test.describe('Step 2.2: Module & Sector Overview Pages', () => {
+    test('renders sectors/Tyre/index.html with shared header, CSS, language switching, and bidirectional navigation to canonical term pages', async ({ page }) => {
+        const pageErrors = [];
+        const failedLocalRequests = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        page.on('response', (res) => {
+            if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                failedLocalRequests.push(`${res.status()} ${res.url()}`);
+            }
+        });
+
+        const tyreModUrl = `/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre/index.html`;
+        const res = await page.goto(tyreModUrl);
+        expect(res.status()).toBe(200);
+
+        await expect(page.locator('#dpp-header-container header')).toBeVisible();
+        await expect(page.locator('#language-selector')).toBeVisible();
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-page-kind', 'module-overview');
+        await expect(page.locator('[data-section="classes"]')).toBeVisible();
+        await expect(page.locator('[data-section="enumerations"]')).toBeVisible();
+        await expect(page.locator('[data-section="properties"]')).toBeVisible();
+        await expect(page.locator('[data-section="imports"]')).toBeVisible();
+
+        const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+        expect(cardBg).toBe('rgb(255, 255, 255)');
+
+        // Language switching updates module title and property labels dynamically
+        const titleEl = page.locator('.term-title .i18n-text').first();
+        const enTitle = await titleEl.innerText();
+        await page.locator('#language-selector').selectOption('de');
+        await expect(titleEl).not.toHaveText(enTitle);
+        await page.locator('#language-selector').selectOption('en');
+        await expect(titleEl).toHaveText(enTitle);
+
+        // Navigate Module Overview -> Canonical Term Page (tyre/tyreClass.html)
+        const [termRes] = await Promise.all([
+            page.waitForResponse((r) => r.url().endsWith(`${TERMS_BASE}/tyre/tyreClass.html`)),
+            page.locator(`[data-section="properties"] a[href="../../../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"]`).first().click()
+        ]);
+        expect(termRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:tyreClass');
+
+        // Navigate back from Canonical Term Page -> Module Overview via Defined in:
+        const [backModRes] = await Promise.all([
+            page.waitForResponse((r) => r.url().endsWith(tyreModUrl)),
+            page.locator('.term-defined-in a[href*="sectors/Tyre/index.html"]').first().click()
+        ]);
+        expect(backModRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-page-kind', 'module-overview');
+
+        expect(failedLocalRequests).toEqual([]);
+        expect(pageErrors).toEqual([]);
+    });
+
+    test('renders core/Unit/index.html with dedicated Units table and single-line symbol badges', async ({ page }) => {
+        const res = await page.goto(`/spec/ontology/${KEYSTONE_VERSION}/core/Unit/index.html`);
+        expect(res.status()).toBe(200);
+
+        await expect(page.locator('[data-section="classes"]')).toBeVisible();
+        await expect(page.locator('[data-section="annotation-properties"]')).toBeVisible();
+        const unitsSection = page.locator('[data-section="units"]');
+        await expect(unitsSection).toBeVisible();
+
+        const badges = unitsSection.locator('.term-unit-symbol-badge');
+        const count = await badges.count();
+        expect(count).toBeGreaterThan(20);
+        for (let i = 0; i < count; i++) {
+            const box = await badges.nth(i).boundingBox();
+            expect(box).not.toBeNull();
+            expect(box.height).toBeLessThanOrEqual(28);
+        }
+    });
+});

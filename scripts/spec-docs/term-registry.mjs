@@ -803,6 +803,35 @@ export function registerOntologyDocument(content, fileMeta, registry, version = 
         relativeOntologyPath: fileMeta.relativeOntologyPath
     };
 
+    if (!registry.modules) {
+        registry.modules = new Map();
+    }
+    const rawOntologyId = typeof ontologyInfo?.['@id'] === 'string'
+        ? ontologyInfo['@id'].replace(/\{\{VERSION\}\}/g, version)
+        : `https://dpp-keystone.org/spec/ontology/${version}/${fileMeta.relativeOntologyPath}`;
+    const rawImports = ontologyInfo?.['owl:imports'];
+    const importItems = rawImports == null ? [] : (Array.isArray(rawImports) ? rawImports : [rawImports]);
+    const imports = [];
+    for (const imp of importItems) {
+        const impId = typeof imp === 'string' ? imp : (imp && typeof imp === 'object' ? imp['@id'] : null);
+        if (typeof impId === 'string' && impId.trim()) {
+            const expandedImp = impId.trim().replace(/\{\{VERSION\}\}/g, version);
+            if (!imports.includes(expandedImp)) {
+                imports.push(expandedImp);
+            }
+        }
+    }
+    const moduleRecord = {
+        ...moduleRef,
+        canonicalIri: rawOntologyId,
+        description: extractI18nText(ontologyInfo?.['dcterms:description'] || ontologyInfo?.['rdfs:comment'], ''),
+        imports,
+        sources: extractSources(ontologyInfo?.['dcterms:source']),
+        governedBy: extractStringList(ontologyInfo?.['dppk:governedBy']),
+        termCuries: []
+    };
+    registry.modules.set(fileMeta.relativeOntologyPath, moduleRecord);
+
     for (const node of graph) {
         if (!node || typeof node !== 'object' || !node['@id']) continue;
         if (typeof node['@id'] !== 'string' || node['@id'].startsWith('_:')) continue;
@@ -812,6 +841,9 @@ export function registerOntologyDocument(content, fileMeta, registry, version = 
         if (!pathInfo) continue; // Skip non-Keystone external nodes (e.g. dppkfoo:ExternalThing)
         if (pathInfo.localName.toLowerCase() === 'index') {
             throw new Error(`Reserved term localName "${pathInfo.localName}" (${pathInfo.curie}) would overwrite namespace redirect index.html`);
+        }
+        if (!moduleRecord.termCuries.includes(pathInfo.curie)) {
+            moduleRecord.termCuries.push(pathInfo.curie);
         }
 
         const rawTypes = node['@type'] ?? node['rdf:type'];
@@ -956,6 +988,7 @@ export async function buildTermRegistry({
         version,
         byCurie: new Map(),
         byIri: new Map(),
+        modules: new Map(),
         allTerms: [],
         prefixMap: { ...STANDARD_PREFIX_MAP }
     };

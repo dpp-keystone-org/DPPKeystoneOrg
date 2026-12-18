@@ -17,6 +17,7 @@ import { renderPropertyPage } from './spec-docs/render-property-page.mjs';
 import { renderClassPage } from './spec-docs/render-class-page.mjs';
 import { renderIndividualPage } from './spec-docs/render-individual-page.mjs';
 import { renderContextDescriptionPage } from './spec-docs/render-context-page.mjs';
+import { renderModuleOverviewPage } from './spec-docs/render-module-page.mjs';
 
 const DPPK_PREFIX_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
 const isDppkCurie = (value) => typeof value === 'string' && DPPK_PREFIX_REGEX.test(value);
@@ -1011,6 +1012,15 @@ export async function generateSpecDocs({
         }
     }
 
+    // Build unified TermRegistry once for Module Overviews (Step 2.2), Context Descriptions (Step 2.1),
+    // and Canonical Term Pages (Step 1)
+    const termsRootDir = join(distDir, KEYSTONE_VERSION, 'terms');
+    const termRegistry = await buildTermRegistry({
+        ontologyDir,
+        contextDir,
+        version: KEYSTONE_VERSION
+    });
+
     // Phase 3: Generate HTML documentation
     // Group metadata by module/directory for index generation
     const metadataByDir = {};
@@ -1033,12 +1043,23 @@ export async function generateSpecDocs({
             const moduleDir = join(fullPath, metadata.dirName);
             await mkdir(moduleDir, { recursive: true }); // Ensure dir exists
 
-            // Generate index for the module
+            // Generate upgraded Schema.org-style Module / Sector Overview page (Step 2.2)
             const moduleIndexHtmlPath = join(moduleDir, 'index.html');
-            const moduleIndexHtml = generateModuleIndexHtml(metadata, moduleIndexHtmlPath, distDir, allMetadata, ontologyDir);
+            const moduleKey = `${dirSuffix}/${metadata.name}`;
+            const moduleRecord = termRegistry.modules.get(moduleKey);
+            const moduleIndexHtml = moduleRecord
+                ? renderModuleOverviewPage({
+                    moduleRecord,
+                    currentHtmlPath: moduleIndexHtmlPath,
+                    termsRootDir,
+                    ontologyDir,
+                    distDir,
+                    registry: termRegistry
+                })
+                : generateModuleIndexHtml(metadata, moduleIndexHtmlPath, distDir, allMetadata, ontologyDir);
             await writeFile(moduleIndexHtmlPath, moduleIndexHtml);
 
-            // Generate individual pages for each class
+            // Generate legacy individual pages for each class (kept intact until Step 3 index.html migration)
             for (const c of metadata.classes) {
                 const classFileName = `${getFragment(c.id)}.html`;
                 const currentHtmlPath = join(moduleDir, classFileName);
@@ -1052,15 +1073,6 @@ export async function generateSpecDocs({
     const globalIndexPath = join(ontologyDir, 'index.html');
     const globalIndexContent = generateGlobalOntologyIndex(allMetadata, globalIndexPath, ontologyDir);
     await writeFile(globalIndexPath, globalIndexContent);
-
-
-    // 4. Build unified TermRegistry once for both Context Descriptions (Step 2.1) and Canonical Term Pages (Step 1)
-    const termsRootDir = join(distDir, KEYSTONE_VERSION, 'terms');
-    const termRegistry = await buildTermRegistry({
-        ontologyDir,
-        contextDir,
-        version: KEYSTONE_VERSION
-    });
 
     // 5. Process Contexts for HTML documentation (Step 2.1: upgraded Context Description pages)
     for (const dirSuffix of contextDirsToProcess) {

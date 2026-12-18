@@ -337,7 +337,8 @@ export function renderCollapsibleList(itemsHtml, opts = {}) {
  */
 function renderPropertyRowsHtml(propertyCuries, options) {
     if (!propertyCuries || propertyCuries.length === 0) return '';
-    const { registry } = options;
+    const { registry, addRowIds = false } = options;
+    const seenRowIds = new Set();
 
     return propertyCuries
         .map((propCurie) => {
@@ -349,8 +350,13 @@ function renderPropertyRowsHtml(propertyCuries, options) {
                 ? prop.ranges.map((r) => renderTermLink(r, options)).join(', ')
                 : '—';
             const commentHtml = prop.comment?.text ? renderI18nSpan(prop.comment) : '—';
+            let rowIdAttr = '';
+            if (addRowIds && prop.localName && !seenRowIds.has(prop.localName)) {
+                seenRowIds.add(prop.localName);
+                rowIdAttr = ` id="${escapeAttr(prop.localName)}"`;
+            }
 
-            return `<tr>
+            return `<tr${rowIdAttr}>
                 <td>${propLink}</td>
                 <td>${rangeHtml}</td>
                 <td>${commentHtml}</td>

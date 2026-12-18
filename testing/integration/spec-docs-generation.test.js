@@ -374,16 +374,19 @@ describe('generate-spec-docs.mjs', () => {
 
             const moduleDirPath = join(TEMP_DIST_DIR, 'ontology', KEYSTONE_VERSION, 'core', 'mock-core');
             
-            // Check that the module's own index was created
+            // Check that the module's own index was created using the upgraded Step 2.2 overview renderer
             const moduleIndex = join(moduleDirPath, 'index.html');
             await expect(fs.access(moduleIndex)).resolves.not.toThrow();
             const moduleIndexHtml = await fs.readFile(moduleIndex, 'utf-8');
-            expect(moduleIndexHtml).toContain('<h3><span data-i18n-key="classes-and-concepts">Classes &amp; Concepts</span></h3>');
-            expect(moduleIndexHtml).toContain('<li><a href="MockProduct.html"><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Mock Product&quot;}]">Mock Product</span></a></li>');
-            
-            // Check that the title and description are correctly displayed
-            expect(moduleIndexHtml).toContain('<h2 style="margin: 0; color: var(--text-light);"><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Mock Core Ontology&quot;}]">Mock Core Ontology</span></h2>');
-            expect(moduleIndexHtml).toContain('<p><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;A mock ontology for testing purposes.&quot;}]">A mock ontology for testing purposes.</span></p>');
+            expect(moduleIndexHtml).toContain('data-page-kind="module-overview"');
+            expect(moduleIndexHtml).toContain('href="../../../../../branding/css/spec-docs.css"');
+            expect(moduleIndexHtml).not.toContain('<style>');
+            expect(moduleIndexHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/MockProduct.html"`);
+            expect(moduleIndexHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/mockProperty.html"`);
+
+            // Check that the localized title and description are correctly displayed
+            expect(moduleIndexHtml).toContain('<span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Mock Core Ontology&quot;}]">Mock Core Ontology</span>');
+            expect(moduleIndexHtml).toContain('<p class="term-description"><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;A mock ontology for testing purposes.&quot;}]">A mock ontology for testing purposes.</span></p>');
 
 
             // Check for the individual class file, using the name derived from its ID
@@ -3580,6 +3583,342 @@ describe('generate-spec-docs.mjs', () => {
                 }
             }
 
+            expect(invalidI18nKeys).toEqual([]);
+            expect(brokenLinks).toEqual([]);
+        });
+    });
+
+    describe('Step 2.2: Module & Sector Overview Pages', () => {
+        it('renders cohesive linked Module & Sector overview pages (classes, datatypes, enumerations with values, 3-column properties, annotation properties, units, imports, sources)', async () => {
+            const modRoot = join(TEMP_DIR, 'step22-module-overviews');
+            const srcDir = join(modRoot, 'src');
+            const distSpecDir = join(modRoot, 'dist', 'spec');
+
+            const srcCoreOnt = join(srcDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const distCoreOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const srcSectorsOnt = join(srcDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const distSectorsOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const srcCtxDir = join(srcDir, 'contexts', KEYSTONE_VERSION);
+            const distCtxDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+
+            await fs.mkdir(srcCoreOnt, { recursive: true });
+            await fs.mkdir(distCoreOnt, { recursive: true });
+            await fs.mkdir(srcSectorsOnt, { recursive: true });
+            await fs.mkdir(distSectorsOnt, { recursive: true });
+            await fs.mkdir(srcCtxDir, { recursive: true });
+            await fs.mkdir(distCtxDir, { recursive: true });
+
+            const unitOntContent = JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dcterms: 'http://purl.org/dc/terms/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Unit.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [
+                    { '@language': 'en', '@value': 'Core Units Ontology' },
+                    { '@language': 'de', '@value': 'Kern-Einheitenontologie' }
+                ],
+                'dcterms:description': [
+                    { '@language': 'en', '@value': 'Standard units of measurement.' },
+                    { '@language': 'de', '@value': 'Standard-Maßeinheiten.' }
+                ],
+                '@graph': [
+                    {
+                        '@id': 'dppk:Unit',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Base class for measurement units.' }]
+                    },
+                    {
+                        '@id': 'dppk:unit',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:range': { '@id': 'dppk:Unit' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit of Measurement' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Annotates a property with its measurement unit.' }]
+                    },
+                    {
+                        '@id': 'dppk-unit:Kilogram',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': 'kg',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Kilogram' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'SI base unit of mass.' }]
+                    },
+                    {
+                        '@id': 'dppk-unit:AmpereHour',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': 'Ah',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Ampere-hour' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Unit of electric charge.' }]
+                    }
+                ]
+            });
+
+            const sectorOntContent = JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dcterms: 'http://purl.org/dc/terms/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [
+                    { '@language': 'en', '@value': 'Tyre Sector Ontology' },
+                    { '@language': 'de', '@value': 'Reifen-Sektorontologie' }
+                ],
+                'dcterms:description': [
+                    { '@language': 'en', '@value': 'Sector model for road tyres.' },
+                    { '@language': 'de', '@value': 'Sektormodell für Straßenreifen.' }
+                ],
+                'dcterms:source': 'Based on EU Tyre Labelling Regulation (EU) 2020/740.',
+                'owl:imports': [
+                    { '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Unit.jsonld` }
+                ],
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:Tyre',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'A pneumatic road tyre.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreCodeLiteral',
+                        '@type': 'rdfs:Datatype',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Code Literal' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Formatted tyre designation literal.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreClassValue',
+                        '@type': 'rdfs:Class',
+                        'owl:oneOf': [
+                            { '@id': 'dppk-tyre:TyreClassC1' },
+                            { '@id': 'dppk-tyre:TyreClassC2' }
+                        ],
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Class Value' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Allowed regulatory tyre classes.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreClassC1',
+                        '@type': 'dppk-tyre:TyreClassValue',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'C1' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Passenger car tyre.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreClassC2',
+                        '@type': 'dppk-tyre:TyreClassValue',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'C2' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Light commercial vehicle tyre.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:tyreWidth',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:domain': { '@id': 'dppk-tyre:Tyre' },
+                        'rdfs:range': { '@id': 'xsd:decimal' },
+                        'dppk:unit': { '@id': 'dppk-unit:Kilogram' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Width' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Nominal section width.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:tyreClass',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:domain': { '@id': 'dppk-tyre:Tyre' },
+                        'rdfs:range': { '@id': 'dppk-tyre:TyreClassValue' },
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Tyre Class' },
+                            { '@language': 'de', '@value': 'Reifenklasse' }
+                        ],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Assigned regulatory class.' }]
+                    }
+                ]
+            });
+
+            await fs.writeFile(join(srcCoreOnt, 'Unit.jsonld'), unitOntContent);
+            await fs.writeFile(join(distCoreOnt, 'Unit.jsonld'), unitOntContent);
+            await fs.writeFile(join(srcSectorsOnt, 'Tyre.jsonld'), sectorOntContent);
+            await fs.writeFile(join(distSectorsOnt, 'Tyre.jsonld'), sectorOntContent);
+
+            await generateSpecDocs({ srcDir, distDir: distSpecDir });
+
+            // 1. Verify Core Unit module overview page
+            const unitHtml = await fs.readFile(join(distCoreOnt, 'Unit', 'index.html'), 'utf-8');
+            expect(unitHtml).toContain('data-page-kind="module-overview"');
+            expect(unitHtml).toContain('href="../../../../../branding/css/keystone-style.css"');
+            expect(unitHtml).toContain('href="../../../../../branding/css/spec-docs.css"');
+            expect(unitHtml).toContain("loadHeader('dpp-header-container', '../../../../..')");
+            expect(unitHtml).toContain("LanguageManager.init('../../../../../index.i18n.json')");
+            expect(unitHtml).not.toContain('<style>');
+            expect(unitHtml).toContain('Core Module');
+            expect(unitHtml).toContain('Kern-Einheitenontologie');
+            expect(unitHtml).toContain('href="../Unit.jsonld"');
+
+            // Classes section has Unit ONLY (not Kilogram/AmpereHour!)
+            const unitClassesSection = unitHtml.match(/<section class="term-section" data-section="classes">[\s\S]*?<\/section>/);
+            expect(unitClassesSection).not.toBeNull();
+            expect(unitClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/Unit.html"`);
+            expect(unitClassesSection[0]).not.toContain('Kilogram');
+
+            // Annotation Properties section has dppk:unit linked to canonical page
+            const unitAnnotSection = unitHtml.match(/<section class="term-section" data-section="annotation-properties">[\s\S]*?<\/section>/);
+            expect(unitAnnotSection).not.toBeNull();
+            expect(unitAnnotSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit.html"`);
+
+            // Units section lists AmpereHour before Kilogram (alphabetical by localName) with symbol badges
+            const unitUnitsSection = unitHtml.match(/<section class="term-section" data-section="units">[\s\S]*?<\/section>/);
+            expect(unitUnitsSection).not.toBeNull();
+            expect(unitUnitsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit/AmpereHour.html"`);
+            expect(unitUnitsSection[0]).toContain('<span class="term-unit-symbol-badge">Ah</span>');
+            expect(unitUnitsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit/Kilogram.html"`);
+            expect(unitUnitsSection[0]).toContain('<span class="term-unit-symbol-badge">kg</span>');
+            expect(unitUnitsSection[0].indexOf('AmpereHour')).toBeLessThan(unitUnitsSection[0].indexOf('Kilogram'));
+
+            // 2. Verify Sector Tyre module overview page
+            const tyreHtml = await fs.readFile(join(distSectorsOnt, 'Tyre', 'index.html'), 'utf-8');
+            expect(tyreHtml).toContain('data-page-kind="module-overview"');
+            expect(tyreHtml).toContain('Sector Module');
+            expect(tyreHtml).toContain('Reifen-Sektorontologie');
+            expect(tyreHtml).toContain('href="../Tyre.jsonld"');
+
+            // Imported Modules links to ../../core/Unit/index.html + raw JSON-LD
+            const importsSection = tyreHtml.match(/<section class="term-section" data-section="imports">[\s\S]*?<\/section>/);
+            expect(importsSection).not.toBeNull();
+            expect(importsSection[0]).toContain('href="../../core/Unit/index.html"');
+            expect(importsSection[0]).toContain('href="../../core/Unit.jsonld"');
+            expect(importsSection[0]).toContain('Core Units Ontology');
+
+            // Sources section preserves module-level dcterms:source
+            const sourcesSection = tyreHtml.match(/<section class="term-section" data-section="sources">[\s\S]*?<\/section>/);
+            expect(sourcesSection).not.toBeNull();
+            expect(sourcesSection[0]).toContain('EU Tyre Labelling Regulation (EU) 2020/740');
+
+            // Classes & Datatypes section includes Tyre and TyreCodeLiteral, NOT TyreClassC1/C2
+            const tyreClassesSection = tyreHtml.match(/<section class="term-section" data-section="classes">[\s\S]*?<\/section>/);
+            expect(tyreClassesSection).not.toBeNull();
+            expect(tyreClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html"`);
+            expect(tyreClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreCodeLiteral.html"`);
+            expect(tyreClassesSection[0]).not.toContain('TyreClassC1');
+
+            // Enumerations section groups TyreClassValue with inline linked C1, C2 in owl:oneOf order
+            const tyreEnumsSection = tyreHtml.match(/<section class="term-section" data-section="enumerations">[\s\S]*?<\/section>/);
+            expect(tyreEnumsSection).not.toBeNull();
+            expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassValue.html"`);
+            expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC1.html"`);
+            expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC2.html"`);
+            expect(tyreEnumsSection[0].indexOf('TyreClassC1')).toBeLessThan(tyreEnumsSection[0].indexOf('TyreClassC2'));
+
+            // Properties section uses 3-column Schema.org table linking every property to canonical term page, sorted alphabetically
+            const tyrePropsSection = tyreHtml.match(/<section class="term-section" data-section="properties">[\s\S]*?<\/section>/);
+            expect(tyrePropsSection).not.toBeNull();
+            expect(tyrePropsSection[0]).toContain('data-table-id="class-properties"');
+            expect(tyrePropsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"`);
+            expect(tyrePropsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/tyreWidth.html"`);
+            expect(tyrePropsSection[0]).toContain('Reifenklasse');
+            expect(tyrePropsSection[0]).toContain('id="tyreClass"');
+            expect(tyrePropsSection[0].indexOf('tyreClass.html')).toBeLessThan(tyrePropsSection[0].indexOf('tyreWidth.html'));
+            // Must NOT include old extra annotation columns (Unit / Visibility)
+            expect(tyrePropsSection[0]).not.toContain('<th>unit</th>');
+            expect(tyreHtml).not.toContain('[object Object]');
+        });
+
+        it('emits upgraded Module & Sector overview pages across dist/spec/ontology/v3/ with 100% link integrity and zero inline styles', async () => {
+            const ontologyDir = join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION);
+
+            // 1. Tyre sector overview: classes, enumerations (with inline C1/C2/C3), 3-column linked properties, core imports
+            const tyreHtml = await fs.readFile(join(ontologyDir, 'sectors', 'Tyre', 'index.html'), 'utf-8');
+            expect(tyreHtml).toContain('data-page-kind="module-overview"');
+            expect(tyreHtml).toContain('href="../../../../../branding/css/spec-docs.css"');
+            expect(tyreHtml).toContain('href="../../core/Product/index.html"');
+            expect(tyreHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html"`);
+            expect(tyreHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassValue.html"`);
+            expect(tyreHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC1.html"`);
+            expect(tyreHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"`);
+
+            // 2. IronSteel sector overview: preserves JRC dcterms:source attribution
+            const ironHtml = await fs.readFile(join(ontologyDir, 'sectors', 'IronSteel', 'index.html'), 'utf-8');
+            expect(ironHtml).toContain('data-section="sources"');
+            expect(ironHtml).toContain('Joint Research Centre (JRC)');
+            expect(ironHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/IronSteelProduct.html"`);
+
+            // 3. Unit core overview: separates Units with symbols from Unit class & annotation properties
+            const unitHtml = await fs.readFile(join(ontologyDir, 'core', 'Unit', 'index.html'), 'utf-8');
+            expect(unitHtml).toContain('data-section="classes"');
+            expect(unitHtml).toContain('data-section="annotation-properties"');
+            expect(unitHtml).toContain('data-section="units"');
+            expect(unitHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit/Kilogram.html"`);
+            expect(unitHtml).toContain('<span class="term-unit-symbol-badge">kg</span>');
+            const unitClasses = unitHtml.match(/<section class="term-section" data-section="classes">[\s\S]*?<\/section>/);
+            expect(unitClasses[0]).not.toContain('Kilogram');
+
+            // 4. Visibility core overview: separates VisibilityValue enumeration from dppk:visibility annotation property
+            const visHtml = await fs.readFile(join(ontologyDir, 'core', 'Visibility', 'index.html'), 'utf-8');
+            expect(visHtml).toContain('data-section="enumerations"');
+            expect(visHtml).toContain('data-section="annotation-properties"');
+            expect(visHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/VisibilityValue.html"`);
+            expect(visHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/Public.html"`);
+            expect(visHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/visibility.html"`);
+
+            // 5. Full sweep across ALL core/ and sectors/ module overview pages
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const hrefRegex = /href="([^"]+)"/g;
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+            const brokenLinks = [];
+            const invalidI18nKeys = [];
+            let moduleCount = 0;
+
+            for (const moduleType of ['core', 'sectors']) {
+                const subDir = join(ontologyDir, moduleType);
+                const entries = await fs.readdir(subDir, { withFileTypes: true });
+                for (const entry of entries) {
+                    if (!entry.isDirectory()) continue;
+                    const fullPath = join(subDir, entry.name, 'index.html');
+                    const html = await fs.readFile(fullPath, 'utf-8');
+                    moduleCount++;
+
+                    expect(html).toContain('data-page-kind="module-overview"');
+                    expect(html).not.toContain('<style>');
+                    expect(html).not.toContain('[object Object]');
+                    expect(html).not.toContain('pending-term-link');
+
+                    let i18nMatch;
+                    while ((i18nMatch = i18nKeyRegex.exec(html)) !== null) {
+                        if (!validRootKeys.has(i18nMatch[1])) {
+                            invalidI18nKeys.push(`${moduleType}/${entry.name}: ${i18nMatch[1]}`);
+                        }
+                    }
+
+                    let hrefMatch;
+                    while ((hrefMatch = hrefRegex.exec(html)) !== null) {
+                        const href = hrefMatch[1];
+                        if (
+                            href.startsWith('http://')
+                            || href.startsWith('https://')
+                            || href.startsWith('#')
+                            || href.startsWith('mailto:')
+                            || href.startsWith('javascript:')
+                        ) {
+                            continue;
+                        }
+                        const cleanHref = href.split('#')[0].split('?')[0];
+                        if (!cleanHref) continue;
+                        const resolvedTarget = resolve(dirname(fullPath), cleanHref);
+                        try {
+                            await fs.access(resolvedTarget);
+                        } catch {
+                            brokenLinks.push(`${moduleType}/${entry.name}/index.html -> ${href}`);
+                        }
+                    }
+                }
+            }
+
+            expect(moduleCount).toBeGreaterThan(15);
             expect(invalidI18nKeys).toEqual([]);
             expect(brokenLinks).toEqual([]);
         });
