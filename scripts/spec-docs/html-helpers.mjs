@@ -328,17 +328,17 @@ export function renderCollapsibleList(itemsHtml, opts = {}) {
 }
 
 /**
- * Renders a Schema.org-style property table (used for direct and inherited properties on Class pages).
+ * Renders 3-column Schema.org-style property rows (`Property | Expected Type | Description`).
  *
  * @param {string[]} propertyCuries
  * @param {object} options - Same options as `resolveTermHref`
  * @returns {string}
  */
-export function renderPropertyTable(propertyCuries, options) {
+function renderPropertyRowsHtml(propertyCuries, options) {
     if (!propertyCuries || propertyCuries.length === 0) return '';
     const { registry } = options;
 
-    const rowsHtml = propertyCuries
+    return propertyCuries
         .map((propCurie) => {
             const prop = registry.byCurie.get(propCurie);
             if (!prop) return '';
@@ -347,49 +347,81 @@ export function renderPropertyTable(propertyCuries, options) {
             const rangeHtml = prop.ranges.length > 0
                 ? prop.ranges.map((r) => renderTermLink(r, options)).join(', ')
                 : '—';
-
-            let unitHtml = '—';
-            if (prop.unit) {
-                const unitTerm = registry.byCurie.get(prop.unit);
-                const unitLink = renderTermLink(prop.unit, options);
-                unitHtml = unitTerm?.unitSymbol
-                    ? `${unitLink} <code>(${escapeHtml(unitTerm.unitSymbol)})</code>`
-                    : unitLink;
-            }
-
-            const visHtml = prop.visibility
-                ? renderTermLink(prop.visibility, options, { labelOnly: true })
-                : '—';
-
-            const commentHtml = renderI18nSpan(prop.comment);
+            const commentHtml = prop.comment?.text ? renderI18nSpan(prop.comment) : '—';
 
             return `<tr>
                 <td>${propLink}</td>
                 <td>${rangeHtml}</td>
-                <td>${unitHtml}</td>
-                <td>${visHtml}</td>
                 <td>${commentHtml}</td>
             </tr>`;
         })
         .filter(Boolean)
         .join('\n');
+}
 
-    if (!rowsHtml) return '';
+/**
+ * Renders a 3-column Schema.org-style property table (`Property | Expected Type | Description`).
+ *
+ * @param {string[]} propertyCuries
+ * @param {object} options - Same options as `resolveTermHref`
+ * @returns {string}
+ */
+export function renderPropertyTable(propertyCuries, options) {
+    return renderUnifiedPropertyTable({
+        directProperties: propertyCuries || [],
+        inheritedProperties: []
+    }, options);
+}
 
-    return `<table class="spec-table">
+/**
+ * Renders a unified Schema.org-style multi-`<tbody>` property table combining direct
+ * and inherited properties in ONE `<table class="spec-table">` so all columns align
+ * identically across ancestor groups (Step 1.8).
+ *
+ * @param {{ directProperties?: string[], inheritedProperties?: Array<{ fromClass: string, properties: string[] }> }} groups
+ * @param {object} options - Same options as `resolveTermHref`
+ * @returns {string}
+ */
+export function renderUnifiedPropertyTable({
+    directProperties = [],
+    inheritedProperties = []
+}, options) {
+    const tbodies = [];
+
+    const directRowsHtml = renderPropertyRowsHtml(directProperties, options);
+    if (directRowsHtml) {
+        tbodies.push(`<tbody data-property-group="direct">
+            ${directRowsHtml}
+        </tbody>`);
+    }
+
+    for (const group of inheritedProperties || []) {
+        const groupRowsHtml = renderPropertyRowsHtml(group.properties, options);
+        if (!groupRowsHtml) continue;
+        const ancestorLink = renderTermLink(group.fromClass, options);
+        tbodies.push(`<tbody data-property-group="inherited" data-from-class="${escapeAttr(group.fromClass)}">
+            <tr class="spec-table-group-row"><th colspan="3" scope="colgroup">Properties from ${ancestorLink}</th></tr>
+            ${groupRowsHtml}
+        </tbody>`);
+    }
+
+    if (tbodies.length === 0) return '';
+
+    return `<div class="table-scroll-wrapper"><table class="spec-table" data-table-id="class-properties">
+        <colgroup>
+            <col class="col-property">
+            <col class="col-type">
+            <col class="col-description">
+        </colgroup>
         <thead>
             <tr>
-                <th><span data-i18n-key="property-column">Property</span></th>
-                <th>Expected Type</th>
-                <th>Unit</th>
-                <th>Visibility</th>
-                <th><span data-i18n-key="description-column">Description</span></th>
+                <th data-col-key="property"><span data-i18n-key="property-column">Property</span></th>
+                <th data-col-key="expected-type">Expected Type</th>
+                <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
             </tr>
         </thead>
-        <tbody>
-            ${rowsHtml}
-        </tbody>
-    </table>`;
+        ${tbodies.join('\n')}
+    </table></div>`;
 }
 
 /**
@@ -557,17 +589,17 @@ export function renderUniversalSections(term, options) {
             </tr>`;
         }).join('\n');
 
-        const tableHtml = `<table class="spec-table">
+        const tableHtml = `<div class="table-scroll-wrapper"><table class="spec-table" data-table-id="context-mappings">
                 <thead>
                     <tr>
-                        <th>Context File</th>
-                        <th>JSON Key Path</th>
-                        ${hasScopedUnder ? '<th>Scoped Under</th>' : ''}
-                        ${hasExpandedBy ? '<th>Expanded By</th>' : ''}
+                        <th data-col-key="context-file">Context File</th>
+                        <th data-col-key="json-path">JSON Key Path</th>
+                        ${hasScopedUnder ? '<th data-col-key="scoped-under">Scoped Under</th>' : ''}
+                        ${hasExpandedBy ? '<th data-col-key="expanded-by">Expanded By</th>' : ''}
                     </tr>
                 </thead>
                 <tbody>${rows}</tbody>
-            </table>`;
+            </table></div>`;
 
         const contentHtml = term.contextMappings.length > COLLAPSE_THRESHOLD
             ? `<details class="term-collapsible"><summary>Show all ${term.contextMappings.length} context mappings</summary>${tableHtml}</details>`
@@ -639,15 +671,15 @@ export function renderUniversalSections(term, options) {
     if (alignmentRows.length > 0) {
         sections.push(`<section class="term-section" data-section="alignments">
             <h2>Vocabulary Alignments &amp; Mappings</h2>
-            <table class="spec-table">
+            <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="alignments">
                 <thead>
                     <tr>
-                        <th>Relation</th>
-                        <th>Target Term</th>
+                        <th data-col-key="relation">Relation</th>
+                        <th data-col-key="target">Target Term</th>
                     </tr>
                 </thead>
                 <tbody>${alignmentRows.join('\n')}</tbody>
-            </table>
+            </table></div>
         </section>`);
     }
 
@@ -660,15 +692,15 @@ export function renderUniversalSections(term, options) {
 
         sections.push(`<section class="term-section" data-section="additional-annotations">
             <h2>Additional Annotations</h2>
-            <table class="spec-table">
+            <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="additional-annotations">
                 <thead>
                     <tr>
-                        <th>Predicate</th>
-                        <th>Value</th>
+                        <th data-col-key="predicate">Predicate</th>
+                        <th data-col-key="value">Value</th>
                     </tr>
                 </thead>
                 <tbody>${extraRows}</tbody>
-            </table>
+            </table></div>
         </section>`);
     }
 
@@ -726,8 +758,10 @@ export function renderTermPageShell({
     <script type="module">
         import { loadHeader } from '${escapeAttr(relativePathToRoot)}/branding/header.js';
         import { LanguageManager } from '${escapeAttr(relativePathToRoot)}/lib/language-manager.js';
+        import { initSpecTableControls } from '${escapeAttr(relativePathToRoot)}/lib/spec-table-controls.js';
         loadHeader('dpp-header-container', '${escapeAttr(relativePathToRoot)}');
         LanguageManager.init('${escapeAttr(relativePathToRoot)}/index.i18n.json');
+        initSpecTableControls();
     </script>
 </body>
 </html>

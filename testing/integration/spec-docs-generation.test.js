@@ -1338,18 +1338,18 @@ describe('generate-spec-docs.mjs', () => {
             // Scoped context mappings show linked Scoped Under parent and never show the old Container (@container) column
             const pctCtxMatch = pctHtml.match(/<section class="term-section" data-section="context-mappings">[\s\S]*?<\/section>/);
             expect(pctCtxMatch).not.toBeNull();
-            expect(pctCtxMatch[0]).toContain('<th>Scoped Under</th>');
+            expect(pctCtxMatch[0]).toContain('<th data-col-key="scoped-under">Scoped Under</th>');
             expect(pctCtxMatch[0]).toContain('<a href="postConsumerRecycledMaterialComposition.html">dppk:postConsumerRecycledMaterialComposition</a>');
             expect(pctCtxMatch[0]).not.toContain('Container (<code>@container</code>)');
 
             const gtinHtml = await fs.readFile(join(termsDir, 'gtin.html'), 'utf-8');
             expect(gtinHtml).toContain('data-term-id="dppk:gtin"');
             expect(gtinHtml).toContain('https://schema.org/gtin');
-            expect(gtinHtml).not.toContain('<th>Expanded By</th>');
+            expect(gtinHtml).not.toContain('>Expanded By</th>');
 
             const dppIdHtml = await fs.readFile(join(termsDir, 'digitalProductPassportId.html'), 'utf-8');
             expect(dppIdHtml).toContain('data-term-id="dppk:digitalProductPassportId"');
-            expect(dppIdHtml).toContain('<th>Expanded By</th>');
+            expect(dppIdHtml).toContain('<th data-col-key="expanded-by">Expanded By</th>');
             expect(dppIdHtml).toContain('<code>@type: @id</code>');
 
             // Verify all generated .html files in dist/spec/v3/terms/ have zero [object Object], zero .pending-term-link, and valid root i18n keys
@@ -1843,7 +1843,7 @@ describe('generate-spec-docs.mjs', () => {
             const productHtml = await fs.readFile(join(termsRootDir, 'Product.html'), 'utf-8');
             expect(productHtml).toContain('data-term-id="dppk:Product"');
             expect(productHtml).toContain('data-term-kind="Class"');
-            expect(productHtml).toContain('data-section="direct-properties"');
+            expect(productHtml).toContain('data-section="properties"');
             expect(productHtml).toContain('<span data-i18n-key="properties-header">Properties</span>');
             expect(productHtml).toContain('data-section="subtypes"');
             expect(productHtml).toContain('<h2>More Specific Types</h2>');
@@ -1852,7 +1852,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(productHtml).not.toContain('data-section="diagram"');
             expect(productHtml).not.toContain('mermaid.esm.min.mjs');
 
-            const directPropsMatch = productHtml.match(/<section class="term-section" data-section="direct-properties">[\s\S]*?<\/section>/);
+            const directPropsMatch = productHtml.match(/<tbody data-property-group="direct">[\s\S]*?<\/tbody>/);
             expect(directPropsMatch).not.toBeNull();
             const alphaIdx = directPropsMatch[0].indexOf('href="alphaProp.html"');
             const eprelIdx = directPropsMatch[0].indexOf('href="eprel/eprelStartDate.html"');
@@ -1861,21 +1861,21 @@ describe('generate-spec-docs.mjs', () => {
             expect(eprelIdx).toBeGreaterThan(alphaIdx);
             expect(zetaIdx).toBeGreaterThan(eprelIdx);
 
-            // Section order on Class page: direct-properties -> ... -> alignments -> facts (Class Details) -> raw-jsonld
+            // Section order on Class page: properties -> ... -> alignments -> facts (Class Details) -> raw-jsonld
             const productSections = [...productHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
             expect(productSections[0]).toBe('header');
-            expect(productSections[1]).toBe('direct-properties');
+            expect(productSections[1]).toBe('properties');
             expect(productSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
 
-            // SubProduct.html: hierarchy breadcrumb, direct + inherited properties (also sorted by localName), zero Mermaid
+            // SubProduct.html: hierarchy breadcrumb, unified direct + inherited properties table (sorted by localName), zero Mermaid
             const subHtml = await fs.readFile(join(termsRootDir, 'SubProduct.html'), 'utf-8');
             expect(subHtml).toContain('<a href="Product.html">dppk:Product</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk:SubProduct</strong>');
-            expect(subHtml).toContain('data-section="direct-properties"');
+            expect(subHtml).toContain('data-section="properties"');
+            expect(subHtml).toContain('<tbody data-property-group="direct">');
             expect(subHtml).toContain('href="subProp.html"');
-            expect(subHtml).toContain('data-section="inherited-properties"');
-            expect(subHtml).toContain('<h3 class="term-subsection-heading">Properties from <a href="Product.html">dppk:Product</a></h3>');
-            const inheritedMatch = subHtml.match(/<section class="term-section" data-section="inherited-properties">[\s\S]*?<\/section>/);
+            const inheritedMatch = subHtml.match(/<tbody data-property-group="inherited" data-from-class="dppk:Product">[\s\S]*?<\/tbody>/);
             expect(inheritedMatch).not.toBeNull();
+            expect(inheritedMatch[0]).toContain('<th colspan="3" scope="colgroup">Properties from <a href="Product.html">dppk:Product</a></th>');
             expect(inheritedMatch[0].indexOf('href="alphaProp.html"')).toBeLessThan(
                 inheritedMatch[0].indexOf('href="eprel/eprelStartDate.html"')
             );
@@ -1889,7 +1889,7 @@ describe('generate-spec-docs.mjs', () => {
             const unitInstancesMatch = unitHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
             expect(unitInstancesMatch).not.toBeNull();
             expect(unitInstancesMatch[0]).toContain('<h2>Instances</h2>');
-            expect(unitInstancesMatch[0]).toContain('<th>Symbol</th>');
+            expect(unitInstancesMatch[0]).toContain('<th data-col-key="symbol">Symbol</th>');
             expect(unitInstancesMatch[0]).toContain('href="unit/Kilogram.html"');
             expect(unitInstancesMatch[0]).toContain('term-unit-symbol-badge">kg</span>');
             expect(unitInstancesMatch[0]).toContain('href="unit/Percent.html"');
@@ -1906,7 +1906,7 @@ describe('generate-spec-docs.mjs', () => {
             const standaloneHtml = await fs.readFile(join(termsRootDir, 'Standalone.html'), 'utf-8');
             const standaloneInstancesMatch = standaloneHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
             expect(standaloneInstancesMatch).not.toBeNull();
-            expect(standaloneInstancesMatch[0]).not.toContain('<th>Symbol</th>');
+            expect(standaloneInstancesMatch[0]).not.toContain('>Symbol</th>');
             expect(standaloneInstancesMatch[0].indexOf('href="SampleInstanceA.html"')).toBeLessThan(
                 standaloneInstancesMatch[0].indexOf('href="SampleInstanceB.html"')
             );
@@ -1949,7 +1949,7 @@ describe('generate-spec-docs.mjs', () => {
             const productHtml = await fs.readFile(join(termsDir, 'Product.html'), 'utf-8');
             expect(productHtml).toContain('data-term-id="dppk:Product"');
             expect(productHtml).toContain('data-term-kind="Class"');
-            expect(productHtml).toContain('data-section="direct-properties"');
+            expect(productHtml).toContain('data-section="properties"');
             expect(productHtml).toContain('href="gtin.html"');
             expect(productHtml).toContain('data-section="subtypes"');
             expect(productHtml).toContain('href="tyre/Tyre.html"');
@@ -1958,7 +1958,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(productHtml).toContain('https://schema.org/Product');
 
             // Verify Product.html direct properties are sorted alphabetically by localName (case-insensitive)
-            const prodDirectMatch = productHtml.match(/<section class="term-section" data-section="direct-properties">[\s\S]*?<\/section>/);
+            const prodDirectMatch = productHtml.match(/<tbody data-property-group="direct">[\s\S]*?<\/tbody>/);
             expect(prodDirectMatch).not.toBeNull();
             const prodPropCuries = [...prodDirectMatch[0].matchAll(/<code>\((dppk(?:-[a-z0-9]+)?:([^)]+))\)<\/code>/g)].map((m) => m[2]);
             expect(prodPropCuries.length).toBeGreaterThan(20);
@@ -1969,17 +1969,17 @@ describe('generate-spec-docs.mjs', () => {
                 prodPropCuries.indexOf('eprelOnMarketEndDate')
             );
 
-            // Product.html section order: header -> direct-properties -> ... -> facts -> raw-jsonld
+            // Product.html section order: header -> properties -> ... -> facts -> raw-jsonld
             const realProdSections = [...productHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
             expect(realProdSections[0]).toBe('header');
-            expect(realProdSections[1]).toBe('direct-properties');
+            expect(realProdSections[1]).toBe('properties');
             expect(realProdSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
 
             // dppk:DigitalProductPassport
             const dppHtml = await fs.readFile(join(termsDir, 'DigitalProductPassport.html'), 'utf-8');
             expect(dppHtml).toContain('data-term-id="dppk:DigitalProductPassport"');
             expect(dppHtml).toContain('data-term-kind="Class"');
-            expect(dppHtml).toContain('data-section="direct-properties"');
+            expect(dppHtml).toContain('data-section="properties"');
             expect(dppHtml).toContain('href="digitalProductPassportId.html"');
             expect(dppHtml).toContain('href="uniqueProductIdentifier.html"');
             expect(dppHtml).not.toContain('data-section="diagram"');
@@ -1991,7 +1991,7 @@ describe('generate-spec-docs.mjs', () => {
             const orgHtml = await fs.readFile(join(termsDir, 'Organization.html'), 'utf-8');
             expect(orgHtml).toContain('data-term-id="dppk:Organization"');
             expect(orgHtml).toContain('data-term-kind="Class"');
-            expect(orgHtml).toContain('data-section="direct-properties"');
+            expect(orgHtml).toContain('data-section="properties"');
             expect(orgHtml).toContain('href="organizationName.html"');
             expect(orgHtml).toContain('data-section="used-as-range"');
             expect(orgHtml).toContain('href="manufacturer.html"');
@@ -2008,7 +2008,7 @@ describe('generate-spec-docs.mjs', () => {
             const realUnitInstances = unitHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
             expect(realUnitInstances).not.toBeNull();
             expect(realUnitInstances[0]).toContain('<h2>Instances</h2>');
-            expect(realUnitInstances[0]).toContain('<th>Symbol</th>');
+            expect(realUnitInstances[0]).toContain('<th data-col-key="symbol">Symbol</th>');
             expect(realUnitInstances[0]).toContain('href="unit/Percent.html"');
             expect(realUnitInstances[0]).toContain('term-unit-symbol-badge">%</span>');
             expect(realUnitInstances[0]).toContain('href="unit/Kilogram.html"');
@@ -2233,17 +2233,17 @@ describe('generate-spec-docs.mjs', () => {
             // Namespace breadcrumb AND cross-namespace hierarchy breadcrumb
             expect(tyreHtml).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>Tyre</span>');
             expect(tyreHtml).toContain('<a href="../Product.html">dppk:Product</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk-tyre:Tyre</strong>');
-            // Direct properties sorted alphabetically by localName (tyreClass before tyreWidth)
-            const directMatch = tyreHtml.match(/<section class="term-section" data-section="direct-properties">[\s\S]*?<\/section>/);
+            // Direct properties sorted alphabetically by localName (tyreClass before tyreWidth) inside unified properties table
+            const directMatch = tyreHtml.match(/<tbody data-property-group="direct">[\s\S]*?<\/tbody>/);
             expect(directMatch).not.toBeNull();
             expect(directMatch[0].indexOf('href="tyreClass.html"')).toBeGreaterThan(-1);
             expect(directMatch[0].indexOf('href="tyreClass.html"')).toBeLessThan(
                 directMatch[0].indexOf('href="tyreWidth.html"')
             );
-            // Inherited properties from ../Product.html sorted alphabetically by localName (alphaCore -> eprelStartDate -> zetaCore)
-            const inheritedMatch = tyreHtml.match(/<section class="term-section" data-section="inherited-properties">[\s\S]*?<\/section>/);
+            // Inherited properties from ../Product.html inside the SAME unified table, sorted alphabetically by localName (alphaCore -> eprelStartDate -> zetaCore)
+            const inheritedMatch = tyreHtml.match(/<tbody data-property-group="inherited" data-from-class="dppk:Product">[\s\S]*?<\/tbody>/);
             expect(inheritedMatch).not.toBeNull();
-            expect(inheritedMatch[0]).toContain('<h3 class="term-subsection-heading">Properties from <a href="../Product.html">dppk:Product</a></h3>');
+            expect(inheritedMatch[0]).toContain('<th colspan="3" scope="colgroup">Properties from <a href="../Product.html">dppk:Product</a></th>');
             const alphaIdx = inheritedMatch[0].indexOf('href="../alphaCore.html"');
             const eprelIdx = inheritedMatch[0].indexOf('href="../eprel/eprelStartDate.html"');
             const zetaIdx = inheritedMatch[0].indexOf('href="../zetaCore.html"');
@@ -2253,7 +2253,7 @@ describe('generate-spec-docs.mjs', () => {
             // Class Details (facts) directly before raw-jsonld, zero Mermaid
             const tyreSections = [...tyreHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
             expect(tyreSections[0]).toBe('header');
-            expect(tyreSections[1]).toBe('direct-properties');
+            expect(tyreSections[1]).toBe('properties');
             expect(tyreSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
             expect(tyreHtml).not.toContain('data-section="diagram"');
             expect(tyreHtml).not.toContain('mermaid.esm.min.mjs');
@@ -2292,7 +2292,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(tyreHtml).toContain('<a href="../Product.html">dppk:Product</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk-tyre:Tyre</strong>');
             expect(tyreHtml).toContain('href="tyreClass.html"');
             expect(tyreHtml).toContain('href="tyreSectionWidth.html"');
-            expect(tyreHtml).toContain('<h3 class="term-subsection-heading">Properties from <a href="../Product.html">dppk:Product</a></h3>');
+            expect(tyreHtml).toContain('<th colspan="3" scope="colgroup">Properties from <a href="../Product.html">dppk:Product</a></th>');
             expect(tyreHtml).toContain('href="../gtin.html"');
             expect(tyreHtml).toContain('href="../productName.html"');
             expect(tyreHtml).toContain('href="../uniqueProductIdentifier.html"');
@@ -2301,8 +2301,8 @@ describe('generate-spec-docs.mjs', () => {
             expect(tyreHtml).not.toContain('[object Object]');
             expect(tyreHtml).not.toContain('pending-term-link');
 
-            // Verify Tyre.html direct properties are sorted alphabetically by localName
-            const tyreDirectMatch = tyreHtml.match(/<section class="term-section" data-section="direct-properties">[\s\S]*?<\/section>/);
+            // Verify Tyre.html direct properties are sorted alphabetically by localName inside unified properties table
+            const tyreDirectMatch = tyreHtml.match(/<tbody data-property-group="direct">[\s\S]*?<\/tbody>/);
             expect(tyreDirectMatch).not.toBeNull();
             const tyreDirectLocalNames = [...tyreDirectMatch[0].matchAll(/<code>\((dppk(?:-[a-z0-9]+)?:([^)]+))\)<\/code>/g)].map((m) => m[2]);
             expect(tyreDirectLocalNames.length).toBeGreaterThan(10);
@@ -2311,7 +2311,7 @@ describe('generate-spec-docs.mjs', () => {
             );
             const tyreSections = [...tyreHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
             expect(tyreSections[0]).toBe('header');
-            expect(tyreSections[1]).toBe('direct-properties');
+            expect(tyreSections[1]).toBe('properties');
             expect(tyreSections.slice(-2)).toEqual(['facts', 'raw-jsonld']);
 
             // dppk-eprel:EprelRegistration (multi-level cross-namespace hierarchy: RelatedResource > Certification > EprelRegistration)
@@ -2529,7 +2529,7 @@ describe('generate-spec-docs.mjs', () => {
             const visEnumMatch = visHtml.match(/<section class="term-section" data-section="enum-values">[\s\S]*?<\/section>/);
             expect(visEnumMatch).not.toBeNull();
             expect(visEnumMatch[0]).toContain('<h2>Enumeration Values</h2>');
-            expect(visEnumMatch[0]).toContain('<th>Value</th>');
+            expect(visEnumMatch[0]).toContain('<th data-col-key="value">Value</th>');
             expect(visEnumMatch[0]).toContain('data-i18n-key="description-column"');
             // Preserves owl:oneOf order (Public -> AuthorityOnly) and appends ExtraTier without duplicates
             const pubIdx = visEnumMatch[0].indexOf('href="Public.html"');
@@ -3233,6 +3233,74 @@ describe('generate-spec-docs.mjs', () => {
             expect(cleanlinessViolations).toEqual([]);
             expect(invalidI18nKeys).toEqual([]);
             expect(brokenLinks).toEqual([]);
+        });
+    });
+
+    describe('Step 1.8: Table Layout Polish & Interactive Column Controls', () => {
+        it('renders 3-column Schema.org property tables unified across direct and inherited groups, nowrap unit symbols, scroll wrappers, and spec-table-controls.js hook', async () => {
+            const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
+
+            // 1. BatteryProduct.html: unified single <table> with strictly 3 columns (Property, Expected Type, Description — NO Unit or Visibility)
+            const batteryHtml = await fs.readFile(join(termsDir, 'BatteryProduct.html'), 'utf-8');
+            const batteryPropsMatch = batteryHtml.match(/<section class="term-section" data-section="properties">[\s\S]*?<\/section>/);
+            expect(batteryPropsMatch).not.toBeNull();
+            expect(batteryPropsMatch[0]).toContain('<div class="table-scroll-wrapper">');
+            expect(batteryPropsMatch[0]).toContain('<table class="spec-table" data-table-id="class-properties">');
+            expect(batteryPropsMatch[0]).toContain('<col class="col-property">');
+            expect(batteryPropsMatch[0]).toContain('<col class="col-type">');
+            expect(batteryPropsMatch[0]).toContain('<col class="col-description">');
+            // Strictly 1 table inside data-section="properties" containing both direct & inherited tbodies
+            expect([...batteryPropsMatch[0].matchAll(/<table\b/g)]).toHaveLength(1);
+            expect(batteryPropsMatch[0]).toContain('<tbody data-property-group="direct">');
+            expect(batteryPropsMatch[0]).toContain('<tbody data-property-group="inherited" data-from-class="dppk:Product">');
+            expect(batteryPropsMatch[0]).toContain('<tr class="spec-table-group-row"><th colspan="3" scope="colgroup">Properties from <a href="Product.html">dppk:Product</a></th></tr>');
+            // Strictly 3 column headers in <thead> — no Unit or Visibility columns
+            const batteryTheadMatch = batteryPropsMatch[0].match(/<thead>[\s\S]*?<\/thead>/);
+            expect(batteryTheadMatch).not.toBeNull();
+            expect([...batteryTheadMatch[0].matchAll(/<th\b/g)]).toHaveLength(3);
+            expect(batteryTheadMatch[0]).toContain('data-col-key="property"');
+            expect(batteryTheadMatch[0]).toContain('data-col-key="expected-type"');
+            expect(batteryTheadMatch[0]).toContain('data-col-key="description"');
+            expect(batteryTheadMatch[0]).not.toContain('>Unit</th>');
+            expect(batteryTheadMatch[0]).not.toContain('>Visibility</th>');
+            // No legacy separate direct-properties / inherited-properties sections
+            expect(batteryHtml).not.toContain('data-section="direct-properties"');
+            expect(batteryHtml).not.toContain('data-section="inherited-properties"');
+            // Loads shared interactive table controls script
+            expect(batteryHtml).toContain("import { initSpecTableControls } from '../../../lib/spec-table-controls.js';");
+            expect(batteryHtml).toContain('initSpecTableControls();');
+
+            // 2. Sub-namespace multi-ancestor class (eprel/EprelRegistration.html): 1 unified table, 2 inherited tbodies, 4-level script path
+            const eprelHtml = await fs.readFile(join(termsDir, 'eprel', 'EprelRegistration.html'), 'utf-8');
+            const eprelPropsMatch = eprelHtml.match(/<section class="term-section" data-section="properties">[\s\S]*?<\/section>/);
+            expect(eprelPropsMatch).not.toBeNull();
+            expect([...eprelPropsMatch[0].matchAll(/<table\b/g)]).toHaveLength(1);
+            expect(eprelPropsMatch[0]).toContain('<tbody data-property-group="direct">');
+            expect(eprelPropsMatch[0]).toContain('<tbody data-property-group="inherited" data-from-class="dppk:Certification">');
+            expect(eprelPropsMatch[0]).toContain('<tbody data-property-group="inherited" data-from-class="dppk:RelatedResource">');
+            expect(eprelHtml).toContain("import { initSpecTableControls } from '../../../../lib/spec-table-controls.js';");
+
+            // 3. Unit.html Instances table: wrapped in .table-scroll-wrapper with .col-symbol & .col-symbol-cell
+            const unitHtml = await fs.readFile(join(termsDir, 'Unit.html'), 'utf-8');
+            const unitInstancesMatch = unitHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
+            expect(unitInstancesMatch).not.toBeNull();
+            expect(unitInstancesMatch[0]).toContain('<div class="table-scroll-wrapper">');
+            expect(unitInstancesMatch[0]).toContain('<col class="col-symbol">');
+            expect(unitInstancesMatch[0]).toContain('<td class="col-symbol-cell">');
+
+            // 4. Shared CSS contains nowrap rules for unit symbols, scroll wrapper, and interactive table control styles
+            const css = await fs.readFile(join(PROJECT_ROOT, 'src', 'branding', 'css', 'spec-docs.css'), 'utf-8');
+            expect(css).toContain('.table-scroll-wrapper');
+            expect(css).toContain('.col-symbol-cell');
+            expect(css).toContain('.spec-table-group-row');
+            expect(css).toContain('.spec-table-toolbar');
+            expect(css).toContain('.spec-col-resizer');
+            expect(css).toContain('.spec-col-hidden');
+            expect(css).toMatch(/\.term-unit-symbol-badge[\s\S]*?white-space:\s*nowrap/);
+
+            // 5. Shared JS module src/lib/spec-table-controls.js exists and exports initSpecTableControls
+            const controlsSource = await fs.readFile(join(PROJECT_ROOT, 'src', 'lib', 'spec-table-controls.js'), 'utf-8');
+            expect(controlsSource).toContain('export function initSpecTableControls');
         });
     });
 });

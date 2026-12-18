@@ -298,19 +298,19 @@ test.describe('Step 1.3: Default dppk: Class & Datatype Pages', () => {
             path: `${TERMS_BASE}/Product.html`,
             curie: 'dppk:Product',
             kind: 'Class',
-            expectedSections: ['header', 'direct-properties', 'subtypes', 'context-mappings', 'alignments', 'facts', 'raw-jsonld']
+            expectedSections: ['header', 'properties', 'subtypes', 'context-mappings', 'alignments', 'facts', 'raw-jsonld']
         },
         {
             path: `${TERMS_BASE}/DigitalProductPassport.html`,
             curie: 'dppk:DigitalProductPassport',
             kind: 'Class',
-            expectedSections: ['header', 'direct-properties', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
+            expectedSections: ['header', 'properties', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
         },
         {
             path: `${TERMS_BASE}/Unit.html`,
             curie: 'dppk:Unit',
             kind: 'Class',
-            expectedSections: ['header', 'direct-properties', 'instances', 'used-as-range', 'alignments', 'facts', 'raw-jsonld']
+            expectedSections: ['header', 'properties', 'instances', 'used-as-range', 'alignments', 'facts', 'raw-jsonld']
         },
         {
             path: `${TERMS_BASE}/KgWeightLiteral.html`,
@@ -367,11 +367,11 @@ test.describe('Step 1.3: Default dppk: Class & Datatype Pages', () => {
             (els) => els.map((el) => el.getAttribute('data-section'))
         );
         expect(sectionOrder[0]).toBe('header');
-        expect(sectionOrder[1]).toBe('direct-properties');
+        expect(sectionOrder[1]).toBe('properties');
         expect(sectionOrder.slice(-2)).toEqual(['facts', 'raw-jsonld']);
         expect(sectionOrder).not.toContain('diagram');
 
-        const propLocalNames = await page.locator('[data-section="direct-properties"] tbody tr td:first-child code').evaluateAll(
+        const propLocalNames = await page.locator('[data-section="properties"] tbody[data-property-group="direct"] tr td:first-child code').evaluateAll(
             (els) => els.map((el) => {
                 const match = el.textContent.match(/\([^:]+:([^)]+)\)/);
                 return match ? match[1] : '';
@@ -425,7 +425,7 @@ test.describe('Step 1.3: Default dppk: Class & Datatype Pages', () => {
         await expect(labelEl).not.toHaveText(enProductLabel);
 
         // Click direct property link dppk:gtin
-        const gtinLink = page.locator('[data-section="direct-properties"] a[href="gtin.html"]');
+        const gtinLink = page.locator('[data-section="properties"] a[href="gtin.html"]');
         await expect(gtinLink).toBeVisible();
         await gtinLink.click();
 
@@ -446,21 +446,21 @@ test.describe('Step 1.4: Sub-Namespace Class Pages', () => {
             curie: 'dppk-tyre:Tyre',
             kind: 'Class',
             namespace: 'tyre',
-            expectedSections: ['header', 'direct-properties', 'inherited-properties', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
+            expectedSections: ['header', 'properties', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
         },
         {
             path: `${TERMS_BASE}/eprel/EprelRegistration.html`,
             curie: 'dppk-eprel:EprelRegistration',
             kind: 'Class',
             namespace: 'eprel',
-            expectedSections: ['header', 'direct-properties', 'inherited-properties', 'used-as-range', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
+            expectedSections: ['header', 'properties', 'used-as-range', 'context-mappings', 'sources', 'alignments', 'facts', 'raw-jsonld']
         },
         {
             path: `${TERMS_BASE}/signature/CryptographicProof.html`,
             curie: 'dppk-signature:CryptographicProof',
             kind: 'Class',
             namespace: 'signature',
-            expectedSections: ['header', 'direct-properties', 'used-as-range', 'context-mappings', 'governing-standards', 'alignments', 'facts', 'raw-jsonld']
+            expectedSections: ['header', 'properties', 'used-as-range', 'context-mappings', 'governing-standards', 'alignments', 'facts', 'raw-jsonld']
         }
     ];
 
@@ -516,9 +516,9 @@ test.describe('Step 1.4: Sub-Namespace Class Pages', () => {
         await expect(breadcrumbs).toContainText('dppk:Product');
         await expect(breadcrumbs).toContainText('dppk-tyre:Tyre');
 
-        const inheritedSection = page.locator('[data-section="inherited-properties"]');
-        await expect(inheritedSection).toBeVisible();
-        await expect(inheritedSection.locator('h3', { hasText: 'Properties from dppk:Product' })).toBeVisible();
+        const inheritedGroup = page.locator('[data-section="properties"] tbody[data-property-group="inherited"][data-from-class="dppk:Product"]');
+        await expect(inheritedGroup).toBeVisible();
+        await expect(inheritedGroup.locator('tr.spec-table-group-row th', { hasText: 'Properties from dppk:Product' })).toBeVisible();
 
         const productLink = breadcrumbs.locator('a[href="../Product.html"]');
         await expect(productLink).toBeVisible();
@@ -795,7 +795,7 @@ test.describe('Step 1.6: Individual & Unit Pages + End-to-End Round-Trip Navigat
         // Hop 2: Direct Property -> tyre/tyreClass.html
         const [propRes] = await Promise.all([
             page.waitForResponse((res) => res.url().endsWith(`${TERMS_BASE}/tyre/tyreClass.html`)),
-            page.locator('[data-section="direct-properties"] a[href="tyreClass.html"]').click()
+            page.locator('[data-section="properties"] tbody[data-property-group="direct"] a[href="tyreClass.html"]').click()
         ]);
         expect(propRes.status()).toBe(200);
         await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:tyreClass');
@@ -884,5 +884,88 @@ test.describe('Step 1.6: Individual & Unit Pages + End-to-End Round-Trip Navigat
 
         expect(failedLocalRequests).toEqual([]);
         expect(pageErrors).toEqual([]);
+    });
+});
+
+test.describe('Step 1.8: Table Layout Polish & Interactive Column Controls', () => {
+    test('keeps every Unit symbol badge on a single unwrapped line on Unit.html', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/Unit.html`);
+
+        const badges = page.locator('[data-section="instances"] .col-symbol-cell .term-unit-symbol-badge');
+        const count = await badges.count();
+        expect(count).toBeGreaterThan(10);
+
+        for (let i = 0; i < count; i++) {
+            const box = await badges.nth(i).boundingBox();
+            expect(box).not.toBeNull();
+            // Single-line inline badge must never wrap onto 2+ lines
+            expect(box.height).toBeLessThanOrEqual(28);
+        }
+    });
+
+    test('aligns direct and inherited properties in one 3-column table on BatteryProduct.html and supports column hiding + persistence + drag resize + reset', async ({ page }) => {
+        await page.goto(`${TERMS_BASE}/BatteryProduct.html`);
+        // Start clean
+        await page.evaluate(() => localStorage.removeItem('dppk-spec-table-hidden-cols'));
+        await page.reload();
+
+        const propsSection = page.locator('[data-section="properties"]');
+        const table = propsSection.locator('table.spec-table[data-table-id="class-properties"]');
+        await expect(table).toHaveCount(1);
+
+        // Strictly 3 headers (Property, Expected Type, Description)
+        await expect(table.locator('thead th')).toHaveCount(3);
+        await expect(table.locator('thead th', { hasText: 'Unit' })).toHaveCount(0);
+        await expect(table.locator('thead th', { hasText: 'Visibility' })).toHaveCount(0);
+
+        // Direct and inherited rows share pixel-identical column alignment
+        const directCells = table.locator('tbody[data-property-group="direct"] tr').first().locator('td');
+        const inheritedCells = table.locator('tbody[data-property-group="inherited"] tr:not(.spec-table-group-row)').first().locator('td');
+        for (let col = 0; col < 3; col++) {
+            const dBox = await directCells.nth(col).boundingBox();
+            const iBox = await inheritedCells.nth(col).boundingBox();
+            expect(Math.abs(dBox.x - iBox.x)).toBeLessThanOrEqual(1);
+            expect(Math.abs(dBox.width - iBox.width)).toBeLessThanOrEqual(1);
+        }
+
+        // Toggle "Expected Type" column off via .spec-table-toolbar
+        const toolbar = propsSection.locator('.spec-table-toolbar');
+        await expect(toolbar).toBeVisible();
+        const typeToggle = toolbar.locator('input[data-col-key="expected-type"]');
+        await expect(typeToggle).toBeChecked();
+        await typeToggle.uncheck();
+
+        await expect(table.locator('thead th[data-col-key="expected-type"]')).toBeHidden();
+        await expect(directCells.nth(1)).toBeHidden();
+        await expect(inheritedCells.nth(1)).toBeHidden();
+        await expect(table.locator('tr.spec-table-group-row th').first()).toHaveAttribute('colspan', '2');
+
+        // Navigate to Product.html and verify hidden-column preference persists
+        await page.goto(`${TERMS_BASE}/Product.html`);
+        await expect(page.locator('[data-section="properties"] thead th[data-col-key="expected-type"]')).toBeHidden();
+
+        // Click Reset to restore all columns
+        await page.locator('[data-section="properties"] .spec-table-reset-btn').click();
+        await expect(page.locator('[data-section="properties"] thead th[data-col-key="expected-type"]')).toBeVisible();
+
+        // Drag-resize Property column header wider by +80px
+        const propTh = page.locator('[data-section="properties"] thead th[data-col-key="property"]');
+        const resizer = propTh.locator('.spec-col-resizer');
+        await expect(resizer).toBeVisible();
+        const beforeBox = await propTh.boundingBox();
+        const handleBox = await resizer.boundingBox();
+
+        await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(handleBox.x + handleBox.width / 2 + 80, handleBox.y + handleBox.height / 2, { steps: 5 });
+        await page.mouse.up();
+
+        const afterBox = await propTh.boundingBox();
+        expect(afterBox.width).toBeGreaterThan(beforeBox.width + 40);
+
+        // Reset restores default layout
+        await page.locator('[data-section="properties"] .spec-table-reset-btn').click();
+        const resetBox = await propTh.boundingBox();
+        expect(Math.abs(resetBox.width - beforeBox.width)).toBeLessThanOrEqual(5);
     });
 });

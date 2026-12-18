@@ -1,10 +1,9 @@
 /**
  * @file render-class-page.mjs
  * @description Renders canonical Schema.org-style HTML body content for
- * ontology class and datatype terms (`Class`, `Datatype`, and `EnumerationClass`
- * in Step 1.5).
+ * ontology class and datatype terms (`Class`, `Datatype`, and `EnumerationClass`).
  *
- * Implements Contracts 1–6 and Steps 1.3–1.5 of
+ * Implements Contracts 1–6 and Steps 1.3–1.5, 1.8 of
  * `designs/2026-12-10-schema-org-style-term-documentation.md`.
  */
 import {
@@ -14,9 +13,9 @@ import {
     renderCollapsibleList,
     renderFactTable,
     renderI18nSpan,
-    renderPropertyTable,
     renderTermHeaderCard,
     renderTermLink,
+    renderUnifiedPropertyTable,
     renderUniversalSections
 } from './html-helpers.mjs';
 
@@ -90,7 +89,7 @@ function renderEnumValuesSection(term, renderCtx) {
         .map(({ id, record }) => {
             const valueLink = renderTermLink(id, renderCtx, { showLabel: true });
             const symbolCell = hasSymbols
-                ? `<td>${record?.unitSymbol ? `<span class="term-unit-symbol-badge">${escapeHtml(record.unitSymbol)}</span>` : '—'}</td>`
+                ? `<td class="col-symbol-cell">${record?.unitSymbol ? `<span class="term-unit-symbol-badge">${escapeHtml(record.unitSymbol)}</span>` : '—'}</td>`
                 : '';
             const descHtml = record?.comment?.text ? renderI18nSpan(record.comment) : '—';
 
@@ -104,18 +103,23 @@ function renderEnumValuesSection(term, renderCtx) {
 
     return `<section class="term-section" data-section="enum-values">
         <h2>Enumeration Values</h2>
-        <table class="spec-table">
+        <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="enum-values">
+            <colgroup>
+                <col class="col-value">
+                ${hasSymbols ? '<col class="col-symbol">' : ''}
+                <col class="col-description">
+            </colgroup>
             <thead>
                 <tr>
-                    <th>Value</th>
-                    ${hasSymbols ? '<th>Symbol</th>' : ''}
-                    <th><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="value">Value</th>
+                    ${hasSymbols ? '<th data-col-key="symbol">Symbol</th>' : ''}
+                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
                 </tr>
             </thead>
             <tbody>
                 ${rowsHtml}
             </tbody>
-        </table>
+        </table></div>
     </section>`;
 }
 
@@ -130,7 +134,7 @@ function renderEnumValuesSection(term, renderCtx) {
  * @returns {string}
  */
 function renderInstancesSection(term, renderCtx) {
-    if (term.isEnumeration || term.kind === 'EnumerationClass' || !term.instances || term.instances.length === 0) {
+    if (term.kind === 'EnumerationClass' || term.isEnumeration || !term.instances || term.instances.length === 0) {
         return '';
     }
 
@@ -147,7 +151,7 @@ function renderInstancesSection(term, renderCtx) {
         .map(({ id, record }) => {
             const instLink = renderTermLink(id, renderCtx, { showLabel: true });
             const symbolCell = hasSymbols
-                ? `<td>${record?.unitSymbol ? `<span class="term-unit-symbol-badge">${escapeHtml(record.unitSymbol)}</span>` : '—'}</td>`
+                ? `<td class="col-symbol-cell">${record?.unitSymbol ? `<span class="term-unit-symbol-badge">${escapeHtml(record.unitSymbol)}</span>` : '—'}</td>`
                 : '';
             const descHtml = record?.comment?.text ? renderI18nSpan(record.comment) : '—';
 
@@ -161,24 +165,29 @@ function renderInstancesSection(term, renderCtx) {
 
     return `<section class="term-section" data-section="instances">
         <h2>Instances</h2>
-        <table class="spec-table">
+        <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="class-instances">
+            <colgroup>
+                <col class="col-instance">
+                ${hasSymbols ? '<col class="col-symbol">' : ''}
+                <col class="col-description">
+            </colgroup>
             <thead>
                 <tr>
-                    <th>Instance</th>
-                    ${hasSymbols ? '<th>Symbol</th>' : ''}
-                    <th><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="instance">Instance</th>
+                    ${hasSymbols ? '<th data-col-key="symbol">Symbol</th>' : ''}
+                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
                 </tr>
             </thead>
             <tbody>
                 ${rowsHtml}
             </tbody>
-        </table>
+        </table></div>
     </section>`;
 }
 
 /**
  * Renders the canonical body HTML for a class or datatype term (`Class`,
- * `Datatype`, and `EnumerationClass` in Step 1.5).
+ * `Datatype`, or `EnumerationClass`).
  *
  * @param {object} term - TermRecord from `term-registry.mjs`
  * @param {object} renderCtx - Locked Contract 1 render context
@@ -236,40 +245,20 @@ export function renderClassPage(term, renderCtx) {
         </section>`
         : '';
 
-    // Enumeration Values (`data-section="enum-values"`) for EnumerationClass terms (Step 1.5)
+    // Enumeration Values (`data-section="enum-values"`) for EnumerationClass
     const enumValuesSectionHtml = renderEnumValuesSection(term, renderCtx);
 
-    // Direct Properties
-    const directPropsTableHtml = term.directProperties.length > 0
-        ? renderPropertyTable(term.directProperties, renderCtx)
-        : '';
-    const directPropsSectionHtml = directPropsTableHtml
-        ? `<section class="term-section" data-section="direct-properties">
+    // Unified 3-column Schema.org-style Properties table (Direct + Inherited in one multi-<tbody> table)
+    const unifiedPropsTableHtml = renderUnifiedPropertyTable({
+        directProperties: term.directProperties,
+        inheritedProperties: term.inheritedProperties
+    }, renderCtx);
+    const propertiesSectionHtml = unifiedPropsTableHtml
+        ? `<section class="term-section" data-section="properties">
             <h2><span data-i18n-key="properties-header">Properties</span></h2>
-            ${directPropsTableHtml}
+            ${unifiedPropsTableHtml}
         </section>`
         : '';
-
-    // Inherited Properties grouped by superclass (Schema.org style)
-    let inheritedPropsSectionHtml = '';
-    if (term.inheritedProperties.length > 0) {
-        const groupsHtml = term.inheritedProperties
-            .map((group) => {
-                const tableHtml = renderPropertyTable(group.properties, renderCtx);
-                if (!tableHtml) return '';
-                const ancestorLink = renderTermLink(group.fromClass, renderCtx);
-                return `<h3 class="term-subsection-heading">Properties from ${ancestorLink}</h3>\n${tableHtml}`;
-            })
-            .filter(Boolean)
-            .join('\n');
-
-        if (groupsHtml) {
-            inheritedPropsSectionHtml = `<section class="term-section" data-section="inherited-properties">
-                <h2>Inherited Properties</h2>
-                ${groupsHtml}
-            </section>`;
-        }
-    }
 
     // Typed Instances (e.g. dppk:Unit -> Percent, Kilogram, KilowattHour, ...)
     const instancesSectionHtml = renderInstancesSection(term, renderCtx);
@@ -306,8 +295,7 @@ export function renderClassPage(term, renderCtx) {
         renderTermHeaderCard(term, renderCtx),
         isDatatype ? factsSectionHtml : '',
         enumValuesSectionHtml,
-        directPropsSectionHtml,
-        inheritedPropsSectionHtml,
+        propertiesSectionHtml,
         instancesSectionHtml,
         subtypesSectionHtml,
         usedAsRangeSectionHtml,
