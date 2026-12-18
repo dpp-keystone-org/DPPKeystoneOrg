@@ -964,3 +964,59 @@ test.describe('Step 1.8: Table Layout Polish', () => {
         }
     });
 });
+
+test.describe('Step 2.1: Context Description Pages', () => {
+    test('renders dpp-tyre.context with shared header, CSS, language switching, and bidirectional navigation to canonical term pages', async ({ page }) => {
+        const pageErrors = [];
+        const failedLocalRequests = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        page.on('response', (res) => {
+            if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                failedLocalRequests.push(`${res.status()} ${res.url()}`);
+            }
+        });
+
+        const ctxUrl = `/spec/contexts/${KEYSTONE_VERSION}/dpp-tyre.context/index.html`;
+        const res = await page.goto(ctxUrl);
+        expect(res.status()).toBe(200);
+
+        await expect(page.locator('#dpp-header-container header')).toBeVisible();
+        await expect(page.locator('#language-selector')).toBeVisible();
+        await expect(page.locator('[data-section="imports"]')).toBeVisible();
+        await expect(page.locator('[data-section="prefixes"]')).toBeVisible();
+        await expect(page.locator('[data-section="term-mappings"]')).toBeVisible();
+
+        const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+        expect(cardBg).toBe('rgb(255, 255, 255)');
+
+        // Language switching updates mapped term Labels dynamically (e.g. Tyre Class -> Reifenklasse)
+        const tyreClassRow = page.locator('[data-section="term-mappings"] tbody tr', {
+            has: page.locator('code', { hasText: /^tyreClass$/ })
+        });
+        const labelEl = tyreClassRow.locator('td:last-child .i18n-text');
+        const enLabel = await labelEl.innerText();
+        await page.locator('#language-selector').selectOption('de');
+        await expect(labelEl).not.toHaveText(enLabel);
+        await page.locator('#language-selector').selectOption('en');
+        await expect(labelEl).toHaveText(enLabel);
+
+        // Navigate Context Description -> Canonical Term Page (tyre/tyreClass.html)
+        const [termRes] = await Promise.all([
+            page.waitForResponse((r) => r.url().endsWith(`${TERMS_BASE}/tyre/tyreClass.html`)),
+            tyreClassRow.locator(`a[href="../../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"]`).click()
+        ]);
+        expect(termRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:tyreClass');
+
+        // Navigate back from Canonical Term Page -> Context Description (dpp-tyre.context/index.html)
+        const [backCtxRes] = await Promise.all([
+            page.waitForResponse((r) => r.url().endsWith(ctxUrl)),
+            page.locator('[data-section="context-mappings"] a[href*="dpp-tyre.context/index.html"]').first().click()
+        ]);
+        expect(backCtxRes.status()).toBe(200);
+        await expect(page.locator('[data-section="term-mappings"]')).toBeVisible();
+
+        expect(failedLocalRequests).toEqual([]);
+        expect(pageErrors).toEqual([]);
+    });
+});

@@ -16,6 +16,7 @@ import { renderTermPageShell } from './spec-docs/html-helpers.mjs';
 import { renderPropertyPage } from './spec-docs/render-property-page.mjs';
 import { renderClassPage } from './spec-docs/render-class-page.mjs';
 import { renderIndividualPage } from './spec-docs/render-individual-page.mjs';
+import { renderContextDescriptionPage } from './spec-docs/render-context-page.mjs';
 
 const DPPK_PREFIX_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
 const isDppkCurie = (value) => typeof value === 'string' && DPPK_PREFIX_REGEX.test(value);
@@ -1053,7 +1054,15 @@ export async function generateSpecDocs({
     await writeFile(globalIndexPath, globalIndexContent);
 
 
-    // 4. Process Contexts for HTML documentation
+    // 4. Build unified TermRegistry once for both Context Descriptions (Step 2.1) and Canonical Term Pages (Step 1)
+    const termsRootDir = join(distDir, KEYSTONE_VERSION, 'terms');
+    const termRegistry = await buildTermRegistry({
+        ontologyDir,
+        contextDir,
+        version: KEYSTONE_VERSION
+    });
+
+    // 5. Process Contexts for HTML documentation (Step 2.1: upgraded Context Description pages)
     for (const dirSuffix of contextDirsToProcess) {
         const fullPath = join(contextDir, dirSuffix);
         const directoryName = `contexts/${KEYSTONE_VERSION}${dirSuffix === '.' ? '' : '/' + dirSuffix}`;
@@ -1063,15 +1072,16 @@ export async function generateSpecDocs({
             continue;
         }
 
+        const siblingContextFiles = new Set(files.map((file) => basename(file)));
+
         const fileMetadata = await Promise.all(files.map(async (file) => {
-            const { imports, localTerms } = await getContextMetadata(file, termDictionary, prefixMap);
+            const rawContent = await readFile(file, 'utf-8');
             const relativePath = relative(fullPath, file).replace(/\\/g, '/');
             const dirName = relativePath.replace('.jsonld', '');
             return {
                 name: relativePath,
                 dirName: dirName,
-                imports,
-                localTerms
+                rawContent
             };
         }));
         
@@ -1079,18 +1089,26 @@ export async function generateSpecDocs({
         const htmlContent = generateContextHtml(directoryName, fileMetadata, distDir, outputPath);
         await writeFile(outputPath, htmlContent);
 
-        // Now, generate individual pages for each context
+        // Now, generate upgraded Schema.org-style Context Description pages linking to canonical term pages
         for (const metadata of fileMetadata) {
             const contextPageDir = join(fullPath, metadata.dirName);
             await mkdir(contextPageDir, { recursive: true });
 
             const currentHtmlPath = join(contextPageDir, 'index.html');
-            const contextPageHtml = generateIndividualContextPageHtml(metadata, currentHtmlPath, ontologyDir, distDir, allMetadata);
+            const contextPageHtml = renderContextDescriptionPage({
+                contextFileName: metadata.name,
+                rawContent: metadata.rawContent,
+                currentHtmlPath,
+                termsRootDir,
+                distDir,
+                registry: termRegistry,
+                siblingContextFiles
+            });
             await writeFile(currentHtmlPath, contextPageHtml);
         }
     }
 
-    // 5. Generate Top-Level Context Index for "latest"
+    // 6. Generate Top-Level Context Index for "latest"
     const topLevelContextDir = join(distDir, 'contexts');
     const topLevelContextFiles = await getJsonLdFiles(topLevelContextDir);
     if (topLevelContextFiles.length > 0) {
@@ -1101,17 +1119,14 @@ export async function generateSpecDocs({
         console.log(`Generated latest contexts index at: ${outputPath}`);
     }
 
-    // 6. Generate Canonical Schema.org-Style Term Pages (100% coverage across all kinds & namespaces)
-    //    - Steps 1.1 & 1.2: All properties (default dppk: and sub-namespaces dppk-<ns>:)
-    //    - Steps 1.3–1.5: All classes, datatypes, and enumeration classes (default & sub-namespaces)
-    //    - Step 1.6: All units, enumeration members, and named individuals (default & sub-namespaces)
-    const termsRootDir = join(distDir, KEYSTONE_VERSION, 'terms');
+    // 7. Generate Canonical Schema.org-Style Term Pages (100% coverage across all kinds & namespaces)
     await generateCanonicalTermPages({
         ontologyDir,
         contextDir,
         termsRootDir,
         distDir,
         version: KEYSTONE_VERSION,
+        registry: termRegistry,
         filter: () => true
     });
 }
@@ -1127,6 +1142,7 @@ export async function generateSpecDocs({
  * @param {string} options.termsRootDir
  * @param {string} options.distDir
  * @param {string} [options.version=KEYSTONE_VERSION]
+ * @param {object} [options.registry] - Optional pre-built TermRegistry to avoid rebuilding
  * @param {(term: any) => boolean} [options.filter]
  * @returns {Promise<{ registry: any, emittedTermIds: Set<string>, generatedFiles: string[] }>}
  */
@@ -1136,9 +1152,10 @@ export async function generateCanonicalTermPages({
     termsRootDir,
     distDir,
     version = KEYSTONE_VERSION,
+    registry: prebuiltRegistry = null,
     filter = () => true
 }) {
-    const registry = await buildTermRegistry({ ontologyDir, contextDir, version });
+    const registry = prebuiltRegistry || await buildTermRegistry({ ontologyDir, contextDir, version });
     const termsToEmit = registry.allTerms.filter(filter);
     const emittedTermIds = new Set(termsToEmit.map((t) => t.curie));
     const generatedFiles = [];

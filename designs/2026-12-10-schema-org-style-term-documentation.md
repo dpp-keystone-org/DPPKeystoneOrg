@@ -295,25 +295,49 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
 
 ---
 
-### [PENDING] Step 2: Migrate All Site Links to Canonical Term Pages & Upgrade Module / Context / Explorer Docs
+### [IN PROGRESS] Step 2: Migrate All Site Links to Canonical Term Pages & Upgrade Module / Context / Explorer Docs
 
-*(Pause before starting Step 2 to break into detailed atomic sub-steps with the user.)*
+*Goal:* Connect every documentation entry point (Context Descriptions, Module/Sector Overviews, Global Vocabulary Index, and Ontology Explorer) to the canonical term pages under `dist/spec/{{VERSION}}/terms/`, keeping `crawler.test.js` 100% green at every atomic step. *(Old duplicate per-module `<Class>.html` pages are retired alongside root `index.html` cleanup in Step 3 so `index.html` never has dangling links.)*
 
-* Upgrade **Context Description pages** (`spec/contexts/{{VERSION}}/<ctx>/index.html`) to fix the `{{VERSION}}` lookup bug, link every mapped term (classes, properties, enum individuals, units, and external terms) to its canonical term page (or external URI), and display `@type` / `@container` metadata + localized descriptions.
-* Refactor **Module / Sector overview pages** (`spec/ontology/{{VERSION}}/<core|sectors>/<Module>/index.html`) to remove the jarring Class-vs-Property separation: show module metadata, sources, imports, raw `.jsonld`, and cohesive linked tables/sections for Classes, Properties (with clickable links to each property's term page), Enumerations & Controlled Values (grouped by enum class), Units, and Annotation Properties.
-* Update **Ontology Explorer** (`src/lib/ontology-indexer.js`, `src/lib/ontology-loader.js`, `src/explorer/explorer.js`) to preserve namespace prefixes and link every term, domain, range, and unit to its canonical term page.
-* Remove generation of old duplicate per-module `<Class>.html` pages under `spec/ontology/{{VERSION}}/<core|sectors>/<Module>/`.
-* Fix and upgrade the Global Vocabulary Index (fixing broken relative paths) and verify `testing/scripts/crawler.mjs` crawls all canonical term pages with 0 broken links.
+* [ ] **Step 2.1: Upgrade Context Description Pages (`spec/contexts/{{VERSION}}/<ctx>/index.html`)** *(implemented — awaiting build, Jest/Playwright & IDE browser review)*
+  * [x] **2.1.1:** Created `scripts/spec-docs/render-context-page.mjs` powered by `TermRegistry`, `html-helpers.mjs`, and `spec-docs.css`: header card with canonical URL + raw `.jsonld` link, sibling-linked Imported Contexts, Namespace Prefixes table, and full dotted-path Term Mappings table (`JSON Key Path | Mapped Term | [Expanded By] | Label`) linking every Keystone class, property, enum value, and unit directly to `../../../{{VERSION}}/terms/[<ns>/]<LocalName>.html` (with clean CURIE links + localized 24-language `Label` column, plus external links & JSON-LD keyword aliases), fixing the `{{VERSION}}` lookup bug.
+  * [x] **2.1.2:** Wired `renderContextDescriptionPage` into `scripts/generate-spec-docs.mjs` (building `TermRegistry` once and sharing it across Context Descriptions and Canonical Term Pages).
+  * [x] **2.1.3:** Added Jest fixture + real-`dist` link-integrity tests in `testing/integration/spec-docs-generation.test.js` and bidirectional navigation Playwright tests in `testing/integration/playwright/term-docs.spec.js`.
+
+* [ ] **Step 2.2: Overhaul Module & Sector Overview Pages (`spec/ontology/{{VERSION}}/<core|sectors>/<Module>/index.html`)**
+  * [ ] **2.2.1:** Create `scripts/spec-docs/render-module-page.mjs` powered by `TermRegistry`, `html-helpers.mjs`, and `spec-docs.css`, eliminating the jarring Classes-vs-unlinked-Properties split: show module metadata, sources, imports, raw `.jsonld`, and cohesive linked tables for Classes & Datatypes, Properties (3-column Schema.org table linked to canonical pages), Enumerations & Values, Units (with symbols), and Annotation Properties.
+  * [ ] **2.2.2:** Wire into `scripts/generate-spec-docs.mjs` and add Jest + Playwright tests (keeping legacy `<Class>.html` intact until Step 3 `index.html` migration).
+
+* [ ] **Step 2.3: Upgrade Global Vocabulary Index (`spec/ontology/{{VERSION}}/index.html`)**
+  * [ ] **2.3.1:** Fix broken relative paths and rebuild `spec/ontology/{{VERSION}}/index.html` from `TermRegistry` + `spec-docs.css`, linking every Class, Datatype, Enumeration, Property, Unit, and Individual across all namespaces directly to `../../{{VERSION}}/terms/[<ns>/]<LocalName>.html` with 24-language support.
+  * [ ] **2.3.2:** Add Jest + Playwright verification tests.
+
+* [ ] **Step 2.4: Migrate Ontology Explorer (`src/lib/ontology-indexer.js`, `src/lib/ontology-loader.js`, `src/explorer/explorer.js`)**
+  * [ ] **2.4.1:** Preserve full namespace prefixes (`dppk-tyre:`, `dppk-unit:`, etc.) and update all Explorer term, domain, range, superclass, and unit links to point to canonical `../spec/{{VERSION}}/terms/[<ns>/]<LocalName>.html` pages.
+  * [ ] **2.4.2:** Add/update Explorer unit & Playwright tests.
+
+* [ ] **Step 2.5: Full-Site Crawler & Regression Verification**
+  * [ ] **2.5.1:** Run full Jest suite, `crawler.test.js` (now crawling all 300+ canonical term pages via Context Descriptions, Module Overviews, and Global Vocabulary Index with 0 broken links), and Playwright suite.
 
 ---
 
-### [PENDING] Step 3: Streamline `index.html`, Context/Ontology Index Pages & Final Verification
+### [PENDING] Step 3: Streamline `index.html`, Retire Duplicate `<Class>.html` Pages & Final Structure Cleanup
 
 *(Pause before starting Step 3 to break into detailed atomic sub-steps with the user.)*
 
 * Clean up `index.html` and `scripts/update-index-html.mjs`:
-  * Remove the 4-way duplicated Context lists, consolidating cleanly so each context provides direct access to its raw `.jsonld` file and its "Context Description" page (renaming "Documentation" → "Context Descriptions").
-  * Remove the old nested class-only `<details>` trees (which pointed to dropped `<Class>.html` pages) and replace with clean Core & Sector module overview links + Vocabulary Index + Ontology Explorer links.
-* Update `index.i18n.json` (English + 24-language translations per `docs/translation-workflow.md` if any keys change) and ensure `scripts/validate-i18n.mjs`, `scripts/validate-ontology-integrity.mjs`, full Jest suite, Crawler, and Playwright suite all pass.
+  * Remove the 4-way duplicated Context lists, consolidating cleanly so each context provides direct access to its raw `.jsonld` file and its **"Context Description"** page (renaming "Documentation" → "Context Descriptions").
+  * Remove the old nested class-only `<details>` trees and replace with clean Core & Sector module overview links + Global Vocabulary Index + Ontology Explorer links.
+* Remove generation of old duplicate per-module `<Class>.html` pages under `spec/ontology/{{VERSION}}/<core|sectors>/<Module>/` (now safe because `index.html` no longer links to them) and verify `crawler.test.js` passes with 0 broken links.
 * Update `scripts/README.md` (and any relevant READMEs) to document the new canonical term documentation layout.
-* Rename this design doc with `-COMPLETED.md` once all steps are verified.
+
+---
+
+### [PENDING] Step 4: UI Chrome Internationalization (24-Language Machine-Consensus Round)
+
+*(Pause before starting Step 4 to audit all English UI chrome strings across Steps 1–3 and batch them per `docs/translation-workflow.md`.)*
+
+* Inventory every hardcoded English UI chrome label introduced across Canonical Term Pages, Context Description Pages, Module/Sector Overviews, Global Vocabulary Index, and streamlined `index.html` (headings, table headers, badges, fact-table row labels, breadcrumbs, notes).
+* Wire `data-i18n-key` attributes onto all UI chrome strings and add their English entries to `index.i18n.json`.
+* Translate all new keys into all 24 EU languages using the strict multi-worker + auditor **machine-consensus workflow** in `docs/translation-workflow.md` (splitting into batches of ≤10 keys per worker and running auditor loops until consensus).
+* Verify `scripts/validate-i18n.mjs`, full Jest suite, Crawler, and Playwright multi-language switching pass 100%, then rename this design doc with `-COMPLETED.md`.

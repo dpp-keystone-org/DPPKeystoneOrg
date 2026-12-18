@@ -253,12 +253,31 @@
     width: 40%;
 }
 
-/* Keep CURIEs in Property, Expected Type, Instance, and Enum Value cells unwrapped (never break at '-') */
+.spec-table[data-table-id="context-term-mappings"] col.col-json-path {
+    width: 28%;
+}
+
+.spec-table[data-table-id="context-term-mappings"] col.col-mapped-term {
+    width: 30%;
+}
+
+.spec-table[data-table-id="context-term-mappings"] col.col-expanded-by {
+    width: 16%;
+}
+
+.spec-table[data-table-id="context-term-mappings"] col.col-label {
+    width: auto;
+}
+
+/* Keep CURIEs in Property, Expected Type, Instance, Enum Value, and Context Mapping cells unwrapped (never break at '-') */
 .spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(1) code,
 .spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(2) a,
 .spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(2) code,
 .spec-table[data-table-id="class-instances"] tbody td:nth-child(1) code,
-.spec-table[data-table-id="enum-values"] tbody td:nth-child(1) code {
+.spec-table[data-table-id="enum-values"] tbody td:nth-child(1) code,
+.spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(1) code,
+.spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(2) a,
+.spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(2) code {
     white-space: nowrap;
 }
 

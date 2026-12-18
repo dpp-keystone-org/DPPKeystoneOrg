@@ -3297,4 +3297,291 @@ describe('generate-spec-docs.mjs', () => {
             expect(css).not.toContain('.spec-col-resizer');
         });
     });
+
+    describe('Step 2.1: Context Description Pages Linked to Canonical Term Pages', () => {
+        it('renders Context Description pages with canonical term links, sibling context imports, prefixes, nested paths, Expanded By directives, keyword aliases, and localized descriptions', async () => {
+            const ctxRoot = join(TEMP_DIR, 'step-2-1-context-descriptions');
+            const srcDir = join(ctxRoot, 'src');
+            const distSpecDir = join(ctxRoot, 'dist', 'spec');
+            const srcCoreOnt = join(srcDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const distCoreOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const distSectorsOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const srcCtxDir = join(srcDir, 'contexts', KEYSTONE_VERSION);
+            const distCtxDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+
+            await fs.mkdir(srcCoreOnt, { recursive: true });
+            await fs.mkdir(distCoreOnt, { recursive: true });
+            await fs.mkdir(distSectorsOnt, { recursive: true });
+            await fs.mkdir(srcCtxDir, { recursive: true });
+            await fs.mkdir(distCtxDir, { recursive: true });
+
+            const coreOntContent = JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Core.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Core Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk:Product',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Product' },
+                            { '@language': 'de', '@value': 'Produkt' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'A general product.' },
+                            { '@language': 'de', '@value': 'Ein allgemeines Produkt.' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk:gtin',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'xsd:string' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'GTIN' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Global Trade Item Number.' }]
+                    }
+                ]
+            });
+
+            const tyreOntContent = JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Tyre Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:Tyre',
+                        '@type': 'rdfs:Class',
+                        'rdfs:subClassOf': { '@id': 'dppk:Product' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'A road tyre.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreClassValue',
+                        '@type': 'rdfs:Class',
+                        'owl:oneOf': [{ '@id': 'dppk-tyre:TyreClassC1' }],
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Class Value' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreClassC1',
+                        '@type': 'dppk-tyre:TyreClassValue',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'C1' }],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Class C1 passenger tyre.' },
+                            { '@language': 'de', '@value': 'Pkw-Reifen der Klasse C1.' }
+                        ]
+                    },
+                    {
+                        '@id': 'dppk-tyre:tyreClass',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:domain': { '@id': 'dppk-tyre:Tyre' },
+                        'rdfs:range': { '@id': 'dppk-tyre:TyreClassValue' },
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Tyre Class' },
+                            { '@language': 'de', '@value': 'Reifenklasse' }
+                        ],
+                        'rdfs:comment': [
+                            { '@language': 'en', '@value': 'Regulatory tyre class.' },
+                            { '@language': 'de', '@value': 'Regulatorische Reifenklasse.' }
+                        ]
+                    }
+                ]
+            });
+
+            const coreCtxContent = JSON.stringify({
+                '@context': {
+                    type: '@type',
+                    id: '@id',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    Product: 'dppk:Product',
+                    gtin: 'dppk:gtin'
+                }
+            });
+
+            const tyreCtxContent = JSON.stringify({
+                '@context': [
+                    `https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/dpp-core.context.jsonld`,
+                    {
+                        '@version': 1.1,
+                        dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                        'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`,
+                        schema: 'https://schema.org/',
+                        Tyre: 'dppk-tyre:Tyre',
+                        tyreClass: {
+                            '@id': 'dppk-tyre:tyreClass',
+                            '@type': '@vocab',
+                            '@context': {
+                                '@vocab': 'https://example.org/ignored-vocab#',
+                                C1: 'dppk-tyre:TyreClassC1'
+                            }
+                        },
+                        externalLabel: {
+                            '@id': 'schema:name',
+                            '@container': '@language'
+                        }
+                    }
+                ]
+            });
+
+            await fs.writeFile(join(srcCoreOnt, 'Core.jsonld'), coreOntContent);
+            await fs.writeFile(join(distCoreOnt, 'Core.jsonld'), coreOntContent);
+            await fs.writeFile(join(distSectorsOnt, 'Tyre.jsonld'), tyreOntContent);
+            await fs.writeFile(join(srcCtxDir, 'dpp-core.context.jsonld'), coreCtxContent);
+            await fs.writeFile(join(distCtxDir, 'dpp-core.context.jsonld'), coreCtxContent);
+            await fs.writeFile(join(srcCtxDir, 'dpp-tyre.context.jsonld'), tyreCtxContent);
+            await fs.writeFile(join(distCtxDir, 'dpp-tyre.context.jsonld'), tyreCtxContent);
+
+            await generateSpecDocs({ srcDir, distDir: distSpecDir });
+
+            const tyreCtxHtml = await fs.readFile(join(distCtxDir, 'dpp-tyre.context', 'index.html'), 'utf-8');
+            expect(tyreCtxHtml).toContain('href="../../../../branding/css/keystone-style.css"');
+            expect(tyreCtxHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(tyreCtxHtml).toContain("loadHeader('dpp-header-container', '../../../..')");
+            expect(tyreCtxHtml).toContain("LanguageManager.init('../../../../index.i18n.json')");
+            expect(tyreCtxHtml).toContain('data-section="header"');
+            expect(tyreCtxHtml).toContain('data-section="imports"');
+            // Sibling import links to local Context Description + raw file
+            expect(tyreCtxHtml).toContain('href="../dpp-core.context/index.html"');
+            expect(tyreCtxHtml).toContain('href="../dpp-core.context.jsonld"');
+            // Namespace prefixes section
+            expect(tyreCtxHtml).toContain('data-section="prefixes"');
+            expect(tyreCtxHtml).toContain('<code>dppk-tyre</code>');
+            // Term mappings table linking to canonical term pages under ../../../v3/terms/ with CURIE + localized Label columns
+            const mappingsMatch = tyreCtxHtml.match(/<section class="term-section" data-section="term-mappings">[\s\S]*?<\/section>/);
+            expect(mappingsMatch).not.toBeNull();
+            expect(mappingsMatch[0]).toContain('<th data-col-key="expanded-by">Expanded By</th>');
+            expect(mappingsMatch[0]).toContain('<th data-col-key="label">Label</th>');
+            expect(mappingsMatch[0]).not.toContain('data-col-key="description"');
+            expect(mappingsMatch[0]).toContain('<code>Tyre</code>');
+            expect(mappingsMatch[0]).toContain(`<td><a href="../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html">dppk-tyre:Tyre</a></td>`);
+            expect(mappingsMatch[0]).toContain('<code>tyreClass</code>');
+            expect(mappingsMatch[0]).toContain(`<td><a href="../../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html">dppk-tyre:tyreClass</a></td>`);
+            expect(mappingsMatch[0]).toContain('<code>@type: @vocab</code>');
+            expect(mappingsMatch[0]).toContain('Reifenklasse');
+            expect(mappingsMatch[0]).toContain('<code>tyreClass.C1</code>');
+            expect(mappingsMatch[0]).toContain(`<td><a href="../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC1.html">dppk-tyre:TyreClassC1</a></td>`);
+            expect(mappingsMatch[0]).toContain('<code>externalLabel</code>');
+            expect(mappingsMatch[0]).toContain('href="https://schema.org/name"');
+            expect(mappingsMatch[0]).toContain('<code>@container: @language</code>');
+            // Long rdfs:comment descriptions are omitted from Context Description tables (kept on canonical term pages)
+            expect(mappingsMatch[0]).not.toContain('Pkw-Reifen der Klasse C1.');
+            // Context-level @version and @vocab must NOT appear as mapped JSON keys
+            expect(mappingsMatch[0]).not.toContain('<code>@version</code>');
+            expect(mappingsMatch[0]).not.toContain('<code>tyreClass.@vocab</code>');
+            expect(tyreCtxHtml).not.toContain('[object Object]');
+
+            // Core context: keyword aliases (type, id) and default-namespace canonical term links
+            const coreCtxHtml = await fs.readFile(join(distCtxDir, 'dpp-core.context', 'index.html'), 'utf-8');
+            expect(coreCtxHtml).toContain('<code>type</code>');
+            expect(coreCtxHtml).toContain('JSON-LD keyword alias for @type');
+            expect(coreCtxHtml).toContain('<code>id</code>');
+            expect(coreCtxHtml).toContain('JSON-LD keyword alias for @id');
+            expect(coreCtxHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/Product.html"`);
+            expect(coreCtxHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/gtin.html"`);
+        });
+
+        it('emits upgraded Context Description pages in dist/spec/contexts/v3/ with valid canonical term links, sibling imports, and zero broken links', async () => {
+            const contextsDir = join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION);
+
+            // 1. dpp-core.context/index.html
+            const coreHtml = await fs.readFile(join(contextsDir, 'dpp-core.context', 'index.html'), 'utf-8');
+            expect(coreHtml).toContain('href="../../../../branding/css/spec-docs.css"');
+            expect(coreHtml).toContain('href="../dpp-general-product.context/index.html"');
+            expect(coreHtml).toContain('href="../dpp-packaging.context/index.html"');
+            expect(coreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/DigitalProductPassport.html"`);
+            expect(coreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/uniqueProductIdentifier.html"`);
+            expect(coreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/Model.html"`);
+            expect(coreHtml).toContain('<code>@type: @id</code>');
+            expect(coreHtml).toContain('<code>@container: @set</code>');
+            expect(coreHtml).toContain('JSON-LD keyword alias for @type');
+
+            // 2. dpp-battery.context/index.html
+            const batteryHtml = await fs.readFile(join(contextsDir, 'dpp-battery.context', 'index.html'), 'utf-8');
+            expect(batteryHtml).toContain('href="../dpp-core.context/index.html"');
+            expect(batteryHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/BatteryProduct.html"`);
+            expect(batteryHtml).toContain('<code>materialComposition.percentage</code>');
+            expect(batteryHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/componentPercentage.html"`);
+
+            // 3. dpp-tyre.context/index.html
+            const tyreHtml = await fs.readFile(join(contextsDir, 'dpp-tyre.context', 'index.html'), 'utf-8');
+            expect(tyreHtml).toContain('href="../dpp-core.context/index.html"');
+            expect(tyreHtml).toContain('href="../dpp-eprel.context/index.html"');
+            expect(tyreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html"`);
+            expect(tyreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"`);
+            expect(tyreHtml).toContain('<code>tyreClass.C1</code>');
+            expect(tyreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC1.html"`);
+            expect(tyreHtml).toContain('<code>tyreFuelEfficiencyClass.A</code>');
+            expect(tyreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/tyre/TyreLabelGradeA.html"`);
+            expect(tyreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/tyre/tyreSectionWidth.html"`);
+
+            // 4. dpp-keystone-to-ec.context/index.html (external EC IRIs + @version/@vocab excluded)
+            const ecHtml = await fs.readFile(join(contextsDir, 'dpp-keystone-to-ec.context', 'index.html'), 'utf-8');
+            expect(ecHtml).toContain('https://repository.product-passport.ec.europa.eu/core/vocabs/core-vocabulary#DigitalProductPassport');
+            expect(ecHtml).not.toContain('<code>@version</code>');
+            expect(ecHtml).not.toContain('<code>granularity.@vocab</code>');
+
+            // 5. Link integrity & cleanliness across ALL generated Context Description pages
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const hrefRegex = /href="([^"]+)"/g;
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+            const brokenLinks = [];
+            const invalidI18nKeys = [];
+
+            const entries = await fs.readdir(contextsDir, { withFileTypes: true });
+            const ctxDirs = entries.filter((e) => e.isDirectory());
+            expect(ctxDirs.length).toBeGreaterThan(5);
+
+            for (const dir of ctxDirs) {
+                const fullPath = join(contextsDir, dir.name, 'index.html');
+                const html = await fs.readFile(fullPath, 'utf-8');
+                expect(html).not.toContain('[object Object]');
+                expect(html).not.toContain('pending-term-link');
+
+                let i18nMatch;
+                while ((i18nMatch = i18nKeyRegex.exec(html)) !== null) {
+                    if (!validRootKeys.has(i18nMatch[1])) {
+                        invalidI18nKeys.push(`${dir.name}: ${i18nMatch[1]}`);
+                    }
+                }
+
+                let hrefMatch;
+                while ((hrefMatch = hrefRegex.exec(html)) !== null) {
+                    const href = hrefMatch[1];
+                    if (
+                        href.startsWith('http://')
+                        || href.startsWith('https://')
+                        || href.startsWith('#')
+                        || href.startsWith('mailto:')
+                        || href.startsWith('javascript:')
+                    ) {
+                        continue;
+                    }
+                    const cleanHref = href.split('#')[0].split('?')[0];
+                    if (!cleanHref) continue;
+                    const resolvedTarget = resolve(dirname(fullPath), cleanHref);
+                    try {
+                        await fs.access(resolvedTarget);
+                    } catch {
+                        brokenLinks.push(`${dir.name}/index.html -> ${href}`);
+                    }
+                }
+            }
+
+            expect(invalidI18nKeys).toEqual([]);
+            expect(brokenLinks).toEqual([]);
+        });
+    });
 });

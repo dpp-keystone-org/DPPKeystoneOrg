@@ -41,10 +41,12 @@ describe('Context documentation page generation', () => {
         expect(content).toContain('<a href="../mock-core.context.jsonld">mock-core.context.jsonld</a>');
 
         // Check for imported contexts
-        expect(content).toContain('<h4>Imports</h4>');
-        expect(content).toContain('<li><a href="https://dpp-keystone.org/spec/{{VERSION}}/contexts/dpp-core.context.jsonld">https://dpp-keystone.org/spec/{{VERSION}}/contexts/dpp-core.context.jsonld</a></li>');
+        expect(content).toContain('data-section="imports"');
+        expect(content).toContain('<h2>Imported Contexts</h2>');
+        expect(content).toContain('https://dpp-keystone.org/spec/{{VERSION}}/contexts/dpp-core.context.jsonld');
 
-        // Check for locally defined terms
-        expect(content).toContain('<h4>Locally Defined Terms</h4>');
+        // Check for mapped terms table
+        expect(content).toContain('data-section="term-mappings"');
+        expect(content).toContain('<h2>Term Mappings</h2>');
     });
 });
