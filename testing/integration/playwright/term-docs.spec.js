@@ -1080,7 +1080,7 @@ test.describe('Step 2.2: Module & Sector Overview Pages', () => {
         expect(res.status()).toBe(200);
 
         await expect(page.locator('[data-section="classes"]')).toBeVisible();
-        await expect(page.locator('[data-section="annotation-properties"]')).toBeVisible();
+        await expect(page.locator('[data-section="properties"]')).toBeVisible();
         const unitsSection = page.locator('[data-section="units"]');
         await expect(unitsSection).toBeVisible();
 

@@ -32,12 +32,13 @@ describe('class-links', () => {
 
         const moduleDirPath = join(TEMP_DIST_DIR, 'ontology', KEYSTONE_VERSION, 'core', 'mock-core');
         
-        // Check that the module's own index was created
+        // Check that the module's own index was created and links to canonical term pages without dppk_ prefix
         const moduleIndex = join(moduleDirPath, 'index.html');
         await expect(fs.access(moduleIndex)).resolves.not.toThrow();
         const moduleIndexHtml = await fs.readFile(moduleIndex, 'utf-8');
-        expect(moduleIndexHtml).toContain('<h3><span data-i18n-key="classes-and-concepts">Classes &amp; Concepts</span></h3>');
-        expect(moduleIndexHtml).toContain('<li><a href="MockProduct.html"><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Mock Product&quot;}]">Mock Product</span></a></li>');
+        expect(moduleIndexHtml).toContain('data-page-kind="module-overview"');
+        expect(moduleIndexHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/MockProduct.html"`);
+        expect(moduleIndexHtml).not.toContain('dppk_MockProduct');
         
         // Check for the individual class file, using the name derived from its ID without the prefix
         const classFilePath = join(moduleDirPath, 'MockProduct.html');

@@ -3759,20 +3759,23 @@ describe('generate-spec-docs.mjs', () => {
             expect(unitHtml).toContain('Kern-Einheitenontologie');
             expect(unitHtml).toContain('href="../Unit.jsonld"');
 
-            // Classes section has Unit ONLY (not Kilogram/AmpereHour!)
+            // Classes section has Unit ONLY (not Kilogram/AmpereHour!) and uses core heading
             const unitClassesSection = unitHtml.match(/<section class="term-section" data-section="classes">[\s\S]*?<\/section>/);
             expect(unitClassesSection).not.toBeNull();
+            expect(unitClassesSection[0]).toContain('<h2>Classes</h2>');
             expect(unitClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/Unit.html"`);
             expect(unitClassesSection[0]).not.toContain('Kilogram');
 
             // Annotation Properties section has dppk:unit linked to canonical page
             const unitAnnotSection = unitHtml.match(/<section class="term-section" data-section="annotation-properties">[\s\S]*?<\/section>/);
             expect(unitAnnotSection).not.toBeNull();
+            expect(unitAnnotSection[0]).toContain('<h2>Annotation Properties</h2>');
             expect(unitAnnotSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit.html"`);
 
             // Units section lists AmpereHour before Kilogram (alphabetical by localName) with symbol badges
             const unitUnitsSection = unitHtml.match(/<section class="term-section" data-section="units">[\s\S]*?<\/section>/);
             expect(unitUnitsSection).not.toBeNull();
+            expect(unitUnitsSection[0]).toContain('<h2>Units</h2>');
             expect(unitUnitsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit/AmpereHour.html"`);
             expect(unitUnitsSection[0]).toContain('<span class="term-unit-symbol-badge">Ah</span>');
             expect(unitUnitsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit/Kilogram.html"`);
@@ -3801,6 +3804,7 @@ describe('generate-spec-docs.mjs', () => {
             // Classes & Datatypes section includes Tyre and TyreCodeLiteral, NOT TyreClassC1/C2
             const tyreClassesSection = tyreHtml.match(/<section class="term-section" data-section="classes">[\s\S]*?<\/section>/);
             expect(tyreClassesSection).not.toBeNull();
+            expect(tyreClassesSection[0]).toContain('<h2>Sector-Specific Classes &amp; Datatypes</h2>');
             expect(tyreClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html"`);
             expect(tyreClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreCodeLiteral.html"`);
             expect(tyreClassesSection[0]).not.toContain('TyreClassC1');
@@ -3808,6 +3812,7 @@ describe('generate-spec-docs.mjs', () => {
             // Enumerations section groups TyreClassValue with inline linked C1, C2 in owl:oneOf order
             const tyreEnumsSection = tyreHtml.match(/<section class="term-section" data-section="enumerations">[\s\S]*?<\/section>/);
             expect(tyreEnumsSection).not.toBeNull();
+            expect(tyreEnumsSection[0]).toContain('<h2>Sector-Specific Enumerations</h2>');
             expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassValue.html"`);
             expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC1.html"`);
             expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC2.html"`);
@@ -3816,6 +3821,7 @@ describe('generate-spec-docs.mjs', () => {
             // Properties section uses 3-column Schema.org table linking every property to canonical term page, sorted alphabetically
             const tyrePropsSection = tyreHtml.match(/<section class="term-section" data-section="properties">[\s\S]*?<\/section>/);
             expect(tyrePropsSection).not.toBeNull();
+            expect(tyrePropsSection[0]).toContain('<h2>Sector-Specific Properties</h2>');
             expect(tyrePropsSection[0]).toContain('data-table-id="class-properties"');
             expect(tyrePropsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"`);
             expect(tyrePropsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/tyreWidth.html"`);
@@ -3830,9 +3836,12 @@ describe('generate-spec-docs.mjs', () => {
         it('emits upgraded Module & Sector overview pages across dist/spec/ontology/v3/ with 100% link integrity and zero inline styles', async () => {
             const ontologyDir = join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION);
 
-            // 1. Tyre sector overview: classes, enumerations (with inline C1/C2/C3), 3-column linked properties, core imports
+            // 1. Tyre sector overview: sector-specific headings, classes, enumerations (with inline C1/C2/C3), 3-column linked properties, core imports
             const tyreHtml = await fs.readFile(join(ontologyDir, 'sectors', 'Tyre', 'index.html'), 'utf-8');
             expect(tyreHtml).toContain('data-page-kind="module-overview"');
+            expect(tyreHtml).toContain('<h2>Sector-Specific Classes');
+            expect(tyreHtml).toContain('<h2>Sector-Specific Enumerations</h2>');
+            expect(tyreHtml).toContain('<h2>Sector-Specific Properties</h2>');
             expect(tyreHtml).toContain('href="../../../../../branding/css/spec-docs.css"');
             expect(tyreHtml).toContain('href="../../core/Product/index.html"');
             expect(tyreHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html"`);
@@ -3846,10 +3855,11 @@ describe('generate-spec-docs.mjs', () => {
             expect(ironHtml).toContain('Joint Research Centre (JRC)');
             expect(ironHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/IronSteelProduct.html"`);
 
-            // 3. Unit core overview: separates Units with symbols from Unit class & annotation properties
+            // 3. Unit core overview: separates Units with symbols from Unit class & unitSymbol property
             const unitHtml = await fs.readFile(join(ontologyDir, 'core', 'Unit', 'index.html'), 'utf-8');
             expect(unitHtml).toContain('data-section="classes"');
-            expect(unitHtml).toContain('data-section="annotation-properties"');
+            expect(unitHtml).toContain('data-section="properties"');
+            expect(unitHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unitSymbol.html"`);
             expect(unitHtml).toContain('data-section="units"');
             expect(unitHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit/Kilogram.html"`);
             expect(unitHtml).toContain('<span class="term-unit-symbol-badge">kg</span>');

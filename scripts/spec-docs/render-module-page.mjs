@@ -152,12 +152,14 @@ export function renderModuleOverviewPage({
         )
         .sort(compareTermsByLocalName);
 
+    const isSector = moduleRecord.module === 'sectors';
+    const sectionPrefix = isSector ? 'Sector-Specific ' : '';
     const sections = [headerCardHtml];
 
     // 3. Classes & Datatypes
     if (classes.length > 0) {
         const hasDatatypes = classes.some((t) => t.kind === 'Datatype');
-        const headingText = hasDatatypes ? 'Classes &amp; Datatypes' : 'Classes';
+        const headingText = `${sectionPrefix}${hasDatatypes ? 'Classes &amp; Datatypes' : 'Classes'}`;
         const classRowsHtml = classes.map((cls) => {
             const nameHtml = renderTermLink(cls.curie, linkOpts, { showLabel: true, stackCurie: true });
             let superHtml = '—';
@@ -218,7 +220,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="enumerations">
-        <h2>Enumerations</h2>
+        <h2>${sectionPrefix}Enumerations</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-enumerations">
             <colgroup>
                 <col class="col-enumeration">
@@ -245,8 +247,11 @@ export function renderModuleOverviewPage({
             properties.map((p) => p.curie),
             { ...linkOpts, addRowIds: true }
         );
+        const propsHeadingHtml = isSector
+            ? 'Sector-Specific Properties'
+            : '<span data-i18n-key="properties-header">Properties</span>';
         sections.push(`<section class="term-section" data-section="properties">
-        <h2><span data-i18n-key="properties-header">Properties</span></h2>
+        <h2>${propsHeadingHtml}</h2>
         ${propsTableHtml}
     </section>`);
     }
@@ -258,7 +263,7 @@ export function renderModuleOverviewPage({
             { ...linkOpts, addRowIds: true }
         );
         sections.push(`<section class="term-section" data-section="annotation-properties">
-        <h2>Annotation Properties</h2>
+        <h2>${sectionPrefix}Annotation Properties</h2>
         ${annotTableHtml}
     </section>`);
     }
@@ -279,7 +284,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="units">
-        <h2>Units</h2>
+        <h2>${sectionPrefix}Units</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-units">
             <colgroup>
                 <col class="col-instance">
@@ -316,7 +321,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="individuals">
-        <h2>Individuals</h2>
+        <h2>${sectionPrefix}Individuals</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-individuals">
             <colgroup>
                 <col class="col-instance">
