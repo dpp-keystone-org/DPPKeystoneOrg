@@ -21,14 +21,18 @@ describe('Ontology Indexer', () => {
         mockLoadOntology.mockClear();
     });
 
-    it('should build an index with context labels and doc URLs', async () => {
+    it('should build an index with context labels and canonical term doc URLs', async () => {
         const mockMap = new Map();
         mockMap.set('TestClass', {
+            curie: 'dppk:TestClass',
+            namespace: '',
             label: { en: 'Test Class' },
             type: 'rdfs:Class',
             definedIn: { type: 'core', name: 'Product' }
         });
         mockMap.set('testProp', {
+            curie: 'dppk:testProp',
+            namespace: '',
             label: { en: 'Test Property' },
             type: 'rdf:Property',
             definedIn: { type: 'sectors', name: 'Battery' }
@@ -42,15 +46,17 @@ describe('Ontology Indexer', () => {
 
         const classItem = index.find(i => i.id === 'TestClass');
         expect(classItem).toBeDefined();
+        expect(classItem.curie).toBe('dppk:TestClass');
         expect(classItem.contextLabel).toBe('Core / Product');
         expect(classItem.contextDocUrl).toBe(`../spec/ontology/${KEYSTONE_VERSION}/core/Product/index.html`);
-        expect(classItem.docUrl).toBe(`../spec/ontology/${KEYSTONE_VERSION}/core/Product/TestClass.html`);
+        expect(classItem.docUrl).toBe(`../spec/${KEYSTONE_VERSION}/terms/TestClass.html`);
 
         const propItem = index.find(i => i.id === 'testProp');
         expect(propItem).toBeDefined();
+        expect(propItem.curie).toBe('dppk:testProp');
         expect(propItem.contextLabel).toBe('Sectors / Battery');
         expect(propItem.contextDocUrl).toBe(`../spec/ontology/${KEYSTONE_VERSION}/sectors/Battery/index.html`);
-        expect(propItem.docUrl).toBe(`../spec/ontology/${KEYSTONE_VERSION}/sectors/Battery/index.html#testProp`);
+        expect(propItem.docUrl).toBe(`../spec/${KEYSTONE_VERSION}/terms/testProp.html`);
     });
 
     it('should handle terms without defined source context', async () => {
@@ -71,20 +77,86 @@ describe('Ontology Indexer', () => {
         expect(item.docUrl).toBeNull();
     });
 
-    it('should handle multiple types (array) for Class detection', async () => {
+    it('should resolve canonical sub-namespace term, domain, range, unit, and superclass links (Step 2.4)', async () => {
         const mockMap = new Map();
-        mockMap.set('ComplexClass', {
-            label: { en: 'Complex' },
+        mockMap.set('Product', {
+            curie: 'dppk:Product',
+            namespace: '',
+            label: { en: 'Product' },
+            type: 'rdfs:Class',
+            definedIn: { type: 'core', name: 'Product' }
+        });
+        mockMap.set('Tyre', {
+            curie: 'dppk-tyre:Tyre',
+            namespace: 'tyre',
+            label: { en: 'Tyre' },
             type: ['owl:Class', 'rdfs:Class'],
-            definedIn: { type: 'core', name: 'Core' }
+            rawSubClassOf: ['dppk:Product'],
+            definedIn: { type: 'sectors', name: 'Tyre' }
+        });
+        mockMap.set('TyreClassValue', {
+            curie: 'dppk-tyre:TyreClassValue',
+            namespace: 'tyre',
+            label: { en: 'Tyre Class Value' },
+            type: 'rdfs:Class',
+            definedIn: { type: 'sectors', name: 'Tyre' }
+        });
+        mockMap.set('Millimeter', {
+            curie: 'dppk-unit:Millimeter',
+            namespace: 'unit',
+            label: { en: 'Millimeter' },
+            unitSymbol: 'mm',
+            type: 'dppk:Unit',
+            definedIn: { type: 'core', name: 'Unit' }
+        });
+        mockMap.set('tyreClass', {
+            curie: 'dppk-tyre:tyreClass',
+            namespace: 'tyre',
+            label: { en: 'Tyre Class' },
+            type: 'owl:ObjectProperty',
+            domain: 'Tyre',
+            rawDomain: 'dppk-tyre:Tyre',
+            range: 'TyreClassValue',
+            rawRange: 'dppk-tyre:TyreClassValue',
+            definedIn: { type: 'sectors', name: 'Tyre' }
+        });
+        mockMap.set('tyreSectionWidth', {
+            curie: 'dppk-tyre:tyreSectionWidth',
+            namespace: 'tyre',
+            label: { en: 'Tyre Section Width' },
+            type: 'owl:DatatypeProperty',
+            domain: 'Tyre',
+            rawDomain: 'dppk-tyre:Tyre',
+            range: 'decimal',
+            rawRange: 'xsd:decimal',
+            unit: 'mm',
+            rawUnit: 'dppk-unit:Millimeter',
+            definedIn: { type: 'sectors', name: 'Tyre' }
         });
 
         mockLoadOntology.mockResolvedValue(mockMap);
 
         const index = await buildIndex();
-        const item = index[0];
 
-        // Should be treated as a class
-        expect(item.docUrl).toBe(`../spec/ontology/${KEYSTONE_VERSION}/core/Core/ComplexClass.html`);
+        const tyreItem = index.find(i => i.id === 'Tyre');
+        expect(tyreItem.curie).toBe('dppk-tyre:Tyre');
+        expect(tyreItem.docUrl).toBe(`../spec/${KEYSTONE_VERSION}/terms/tyre/Tyre.html`);
+        expect(tyreItem.subClassOf).toEqual([
+            { label: 'dppk:Product', docUrl: `../spec/${KEYSTONE_VERSION}/terms/Product.html` }
+        ]);
+
+        const tyreClassItem = index.find(i => i.id === 'tyreClass');
+        expect(tyreClassItem.curie).toBe('dppk-tyre:tyreClass');
+        expect(tyreClassItem.docUrl).toBe(`../spec/${KEYSTONE_VERSION}/terms/tyre/tyreClass.html`);
+        expect(tyreClassItem.domain).toBe('dppk-tyre:Tyre');
+        expect(tyreClassItem.domainDocUrl).toBe(`../spec/${KEYSTONE_VERSION}/terms/tyre/Tyre.html`);
+        expect(tyreClassItem.range).toBe('dppk-tyre:TyreClassValue');
+        expect(tyreClassItem.rangeDocUrl).toBe(`../spec/${KEYSTONE_VERSION}/terms/tyre/TyreClassValue.html`);
+
+        const widthItem = index.find(i => i.id === 'tyreSectionWidth');
+        expect(widthItem.range).toBe('xsd:decimal');
+        expect(widthItem.rangeDocUrl).toBeNull();
+        expect(widthItem.unit).toBe('mm');
+        expect(widthItem.unitDocUrl).toBe(`../spec/${KEYSTONE_VERSION}/terms/unit/Millimeter.html`);
     });
 });

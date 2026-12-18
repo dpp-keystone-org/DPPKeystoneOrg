@@ -18,6 +18,7 @@ import { renderClassPage } from './spec-docs/render-class-page.mjs';
 import { renderIndividualPage } from './spec-docs/render-individual-page.mjs';
 import { renderContextDescriptionPage } from './spec-docs/render-context-page.mjs';
 import { renderModuleOverviewPage } from './spec-docs/render-module-page.mjs';
+import { renderGlobalVocabularyIndexPage } from './spec-docs/render-global-index-page.mjs';
 
 const DPPK_PREFIX_REGEX = /^dppk(?:-[A-Za-z0-9_-]+)?:/;
 const isDppkCurie = (value) => typeof value === 'string' && DPPK_PREFIX_REGEX.test(value);
@@ -1069,9 +1070,15 @@ export async function generateSpecDocs({
         }
     }
 
-    // 3. Generate Global Index
+    // 3. Generate upgraded Schema.org-style Global Vocabulary Index (Step 2.3)
     const globalIndexPath = join(ontologyDir, 'index.html');
-    const globalIndexContent = generateGlobalOntologyIndex(allMetadata, globalIndexPath, ontologyDir);
+    const globalIndexContent = renderGlobalVocabularyIndexPage({
+        currentHtmlPath: globalIndexPath,
+        termsRootDir,
+        ontologyDir,
+        distDir,
+        registry: termRegistry
+    });
     await writeFile(globalIndexPath, globalIndexContent);
 
     // 5. Process Contexts for HTML documentation (Step 2.1: upgraded Context Description pages)

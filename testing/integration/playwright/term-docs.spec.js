@@ -1094,3 +1094,51 @@ test.describe('Step 2.2: Module & Sector Overview Pages', () => {
         }
     });
 });
+
+test.describe('Step 2.3: Global Vocabulary Index', () => {
+    test('loads dist/spec/ontology/v3/index.html with zero 404 assets, shared header, language switching, and live navigation to canonical term pages', async ({ page }) => {
+        const pageErrors = [];
+        const failedLocalRequests = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        page.on('response', (res) => {
+            if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                failedLocalRequests.push(`${res.status()} ${res.url()}`);
+            }
+        });
+
+        const indexUrl = `/spec/ontology/${KEYSTONE_VERSION}/index.html`;
+        const res = await page.goto(indexUrl);
+        expect(res.status()).toBe(200);
+
+        await expect(page.locator('#dpp-header-container header')).toBeVisible();
+        await expect(page.locator('#language-selector')).toBeVisible();
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-page-kind', 'global-vocabulary-index');
+        await expect(page.locator('[data-section="modules"]')).toBeVisible();
+        await expect(page.locator('[data-section="classes"]')).toBeVisible();
+        await expect(page.locator('[data-section="enumerations"]')).toBeVisible();
+        await expect(page.locator('[data-section="properties"]')).toBeVisible();
+        await expect(page.locator('[data-section="units"]')).toBeVisible();
+
+        const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
+        expect(cardBg).toBe('rgb(255, 255, 255)');
+
+        // Language switching updates localized labels dynamically
+        const productLink = page.locator(`[data-section="classes"] a[href="../../${KEYSTONE_VERSION}/terms/Product.html"] .i18n-text`).first();
+        const enLabel = await productLink.innerText();
+        await page.locator('#language-selector').selectOption('de');
+        await expect(productLink).not.toHaveText(enLabel);
+        await page.locator('#language-selector').selectOption('en');
+        await expect(productLink).toHaveText(enLabel);
+
+        // Live click-through from Global Vocabulary Index -> Canonical sub-namespace property page
+        const [termRes] = await Promise.all([
+            page.waitForResponse((r) => r.url().endsWith(`${TERMS_BASE}/tyre/tyreClass.html`)),
+            page.locator(`[data-section="properties"] a[href="../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"]`).first().click()
+        ]);
+        expect(termRes.status()).toBe(200);
+        await expect(page.locator('main.term-page')).toHaveAttribute('data-term-id', 'dppk-tyre:tyreClass');
+
+        expect(failedLocalRequests).toEqual([]);
+        expect(pageErrors).toEqual([]);
+    });
+});

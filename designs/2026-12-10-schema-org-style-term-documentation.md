@@ -304,13 +304,13 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * [x] **2.1.2:** Wired `renderContextDescriptionPage` into `scripts/generate-spec-docs.mjs` (building `TermRegistry` once and sharing it across Context Descriptions and Canonical Term Pages).
   * [x] **2.1.3:** Added Jest fixture + real-`dist` link-integrity tests in `testing/integration/spec-docs-generation.test.js` and bidirectional navigation Playwright tests in `testing/integration/playwright/term-docs.spec.js`.
 
-* [ ] **Step 2.2: Overhaul Module & Sector Overview Pages (`spec/ontology/{{VERSION}}/<core|sectors>/<Module>/index.html`)** *(implemented — awaiting build, Jest/Playwright & IDE browser review)*
+* [x] **[COMPLETED] Step 2.2: Overhaul Module & Sector Overview Pages (`spec/ontology/{{VERSION}}/<core|sectors>/<Module>/index.html`)** *(verified in Jest, Crawler, Playwright & IDE browser; sector modules use "Sector-Specific ..." headings)*
   * [x] **2.2.1:** Created `scripts/spec-docs/render-module-page.mjs` powered by `TermRegistry` (`registry.modules`), `html-helpers.mjs`, and `spec-docs.css`, eliminating the jarring Classes-vs-unlinked-Properties split: shows module metadata, sources, linked imports, raw `.jsonld`, and cohesive linked tables for Classes & Datatypes, Enumerations (with inline pill links to ordered `owl:oneOf` values), Properties (3-column Schema.org table linked to canonical pages with preserved row anchor IDs), Annotation Properties, Units (with single-line symbol badges), and Other Individuals.
   * [x] **2.2.2:** Wired into `scripts/generate-spec-docs.mjs` and added Jest + Playwright tests (keeping legacy `<Class>.html` intact until Step 3 `index.html` migration).
 
-* [ ] **Step 2.3: Upgrade Global Vocabulary Index (`spec/ontology/{{VERSION}}/index.html`)**
-  * [ ] **2.3.1:** Fix broken relative paths and rebuild `spec/ontology/{{VERSION}}/index.html` from `TermRegistry` + `spec-docs.css`, linking every Class, Datatype, Enumeration, Property, Unit, and Individual across all namespaces directly to `../../{{VERSION}}/terms/[<ns>/]<LocalName>.html` with 24-language support.
-  * [ ] **2.3.2:** Add Jest + Playwright verification tests.
+* [x] **[COMPLETED] Step 2.3: Upgrade Global Vocabulary Index (`spec/ontology/{{VERSION}}/index.html`)** *(verified in Jest, Crawler, Playwright & IDE browser)*
+  * [x] **2.3.1:** Created `scripts/spec-docs/render-global-index-page.mjs` powered by `TermRegistry` + `spec-docs.css` + `loadHeader`, fixing broken 2-level asset paths to 3-level (`../../../...`), adding section jump navigation & Core/Sector module links, and linking 100% of every Class, Datatype, Enumeration, Enumeration Member, Property, Annotation Property, Unit, and Individual across all namespaces directly to `../../{{VERSION}}/terms/[<ns>/]<LocalName>.html` with 24-language support.
+  * [x] **2.3.2:** Added Jest fixture + real-`dist` 100% coverage & link-integrity tests and Playwright verification tests.
 
 * [ ] **Step 2.4: Migrate Ontology Explorer (`src/lib/ontology-indexer.js`, `src/lib/ontology-loader.js`, `src/explorer/explorer.js`)**
   * [ ] **2.4.1:** Preserve full namespace prefixes (`dppk-tyre:`, `dppk-unit:`, etc.) and update all Explorer term, domain, range, superclass, and unit links to point to canonical `../spec/{{VERSION}}/terms/[<ns>/]<LocalName>.html` pages.

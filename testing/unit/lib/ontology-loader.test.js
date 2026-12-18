@@ -395,4 +395,60 @@ describe('DPP Wizard - Ontology Loader', () => {
         expect(indMap).toBe(evMap);
         expect(indMap.get('hazardousSubstances').label.en).toBe('Hazardous substances');
     });
+
+    test('should preserve full CURIEs, sub-namespaces, rawDomain, rawRange, rawUnit, and rawSubClassOf for canonical linking (Step 2.4)', async () => {
+        const mockTyreOntology = {
+            '@context': {
+                dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`,
+                'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+            },
+            '@graph': [
+                {
+                    '@id': 'dppk-tyre:Tyre',
+                    '@type': 'rdfs:Class',
+                    'rdfs:subClassOf': { '@id': 'dppk:Product' },
+                    'rdfs:label': [{ '@language': 'en', '@value': 'Tyre' }]
+                },
+                {
+                    '@id': 'dppk-tyre:tyreSectionWidth',
+                    '@type': 'owl:DatatypeProperty',
+                    'rdfs:domain': { '@id': 'dppk-tyre:Tyre' },
+                    'rdfs:range': { '@id': 'xsd:decimal' },
+                    'dppk:unit': { '@id': 'dppk-unit:Millimeter' },
+                    'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Section Width' }]
+                },
+                {
+                    '@id': 'dppk-unit:Millimeter',
+                    '@type': 'dppk:Unit',
+                    'dppk:unitSymbol': 'mm',
+                    'rdfs:label': [{ '@language': 'en', '@value': 'Millimeter' }]
+                }
+            ]
+        };
+
+        fetch.mockResolvedValueOnce({
+            ok: true,
+            json: async () => mockTyreOntology
+        });
+
+        const map = await loadOntology('tyre');
+        const tyre = map.get('Tyre');
+        expect(tyre.curie).toBe('dppk-tyre:Tyre');
+        expect(tyre.namespace).toBe('tyre');
+        expect(tyre.rawSubClassOf).toEqual(['dppk:Product']);
+
+        const width = map.get('tyreSectionWidth');
+        expect(width.curie).toBe('dppk-tyre:tyreSectionWidth');
+        expect(width.namespace).toBe('tyre');
+        expect(width.rawDomain).toBe('dppk-tyre:Tyre');
+        expect(width.rawRange).toBe('xsd:decimal');
+        expect(width.rawUnit).toBe('dppk-unit:Millimeter');
+        // Second-pass symbol resolution for Wizard display stays intact
+        expect(width.unit).toBe('mm');
+
+        const mm = map.get('Millimeter');
+        expect(mm.curie).toBe('dppk-unit:Millimeter');
+        expect(mm.namespace).toBe('unit');
+    });
 });

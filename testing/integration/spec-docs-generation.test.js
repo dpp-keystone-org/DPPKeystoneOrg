@@ -357,12 +357,15 @@ describe('generate-spec-docs.mjs', () => {
             const contextDocPath = join(TEMP_DIST_DIR, 'contexts', KEYSTONE_VERSION, 'index.html');
             await expect(fs.access(contextDocPath)).resolves.not.toThrow();
             
-            // Check if global index was created and contains the correct link
+            // Check if global vocabulary index was created using Step 2.3 renderer and links to canonical term pages
             const globalIndexDocPath = join(TEMP_DIST_DIR, 'ontology', KEYSTONE_VERSION, 'index.html');
             await expect(fs.access(globalIndexDocPath)).resolves.not.toThrow();
             const globalIndexHtml = await fs.readFile(globalIndexDocPath, 'utf-8');
-            expect(globalIndexHtml).toContain('<h3><span data-i18n-key="classes-and-concepts">All Classes &amp; Concepts</span></h3>');
-            expect(globalIndexHtml).toContain('<a href="./core/mock-core/MockProduct.html">dppk:MockProduct</a>');
+            expect(globalIndexHtml).toContain('data-page-kind="global-vocabulary-index"');
+            expect(globalIndexHtml).toContain('href="../../../branding/css/spec-docs.css"');
+            expect(globalIndexHtml).not.toContain('href="../../branding/');
+            expect(globalIndexHtml).toContain(`href="../../${KEYSTONE_VERSION}/terms/MockProduct.html"`);
+            expect(globalIndexHtml).toContain(`href="../../${KEYSTONE_VERSION}/terms/mockProperty.html"`);
         });
 
         it('should generate an individual HTML file for each class', async () => {
@@ -3930,6 +3933,259 @@ describe('generate-spec-docs.mjs', () => {
 
             expect(moduleCount).toBeGreaterThan(15);
             expect(invalidI18nKeys).toEqual([]);
+            expect(brokenLinks).toEqual([]);
+        });
+    });
+
+    describe('Step 2.3: Global Vocabulary Index', () => {
+        it('renders Global Vocabulary Index with fixed 3-level root paths, module links, jump nav, and categorized canonical links across all namespaces', async () => {
+            const idxRoot = join(TEMP_DIR, 'step23-global-index');
+            const srcDir = join(idxRoot, 'src');
+            const distSpecDir = join(idxRoot, 'dist', 'spec');
+
+            const srcCoreOnt = join(srcDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const distCoreOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const srcSectorsOnt = join(srcDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const distSectorsOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const srcCtxDir = join(srcDir, 'contexts', KEYSTONE_VERSION);
+            const distCtxDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
+
+            await fs.mkdir(srcCoreOnt, { recursive: true });
+            await fs.mkdir(distCoreOnt, { recursive: true });
+            await fs.mkdir(srcSectorsOnt, { recursive: true });
+            await fs.mkdir(distSectorsOnt, { recursive: true });
+            await fs.mkdir(srcCtxDir, { recursive: true });
+            await fs.mkdir(distCtxDir, { recursive: true });
+
+            const coreOntContent = JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dcterms: 'http://purl.org/dc/terms/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-unit': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/unit#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/core/Core.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Core Test Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk:Product',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Product' },
+                            { '@language': 'de', '@value': 'Produkt' }
+                        ],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'A physical product.' }]
+                    },
+                    {
+                        '@id': 'dppk:Unit',
+                        '@type': 'rdfs:Class',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Unit' }]
+                    },
+                    {
+                        '@id': 'dppk:visibility',
+                        '@type': 'owl:AnnotationProperty',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Visibility' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Visibility tier.' }]
+                    },
+                    {
+                        '@id': 'dppk:gtin',
+                        '@type': 'owl:DatatypeProperty',
+                        'rdfs:domain': { '@id': 'dppk:Product' },
+                        'rdfs:range': { '@id': 'xsd:string' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'GTIN' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Global Trade Item Number.' }]
+                    },
+                    {
+                        '@id': 'dppk-unit:Kilogram',
+                        '@type': 'dppk:Unit',
+                        'dppk:unitSymbol': 'kg',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Kilogram' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'SI unit of mass.' }]
+                    }
+                ]
+            });
+
+            const tyreOntContent = JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    xsd: 'http://www.w3.org/2001/XMLSchema#',
+                    dcterms: 'http://purl.org/dc/terms/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'Tyre Sector Ontology' }],
+                '@graph': [
+                    {
+                        '@id': 'dppk-tyre:Tyre',
+                        '@type': 'rdfs:Class',
+                        'rdfs:subClassOf': { '@id': 'dppk:Product' },
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre' }],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'A road tyre.' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreClassValue',
+                        '@type': 'rdfs:Class',
+                        'owl:oneOf': [{ '@id': 'dppk-tyre:TyreClassC1' }],
+                        'rdfs:label': [{ '@language': 'en', '@value': 'Tyre Class Value' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:TyreClassC1',
+                        '@type': 'dppk-tyre:TyreClassValue',
+                        'rdfs:label': [{ '@language': 'en', '@value': 'C1' }]
+                    },
+                    {
+                        '@id': 'dppk-tyre:tyreClass',
+                        '@type': 'owl:ObjectProperty',
+                        'rdfs:domain': { '@id': 'dppk-tyre:Tyre' },
+                        'rdfs:range': { '@id': 'dppk-tyre:TyreClassValue' },
+                        'rdfs:label': [
+                            { '@language': 'en', '@value': 'Tyre Class' },
+                            { '@language': 'de', '@value': 'Reifenklasse' }
+                        ],
+                        'rdfs:comment': [{ '@language': 'en', '@value': 'Regulatory tyre class.' }]
+                    }
+                ]
+            });
+
+            await fs.writeFile(join(srcCoreOnt, 'Core.jsonld'), coreOntContent);
+            await fs.writeFile(join(distCoreOnt, 'Core.jsonld'), coreOntContent);
+            await fs.writeFile(join(srcSectorsOnt, 'Tyre.jsonld'), tyreOntContent);
+            await fs.writeFile(join(distSectorsOnt, 'Tyre.jsonld'), tyreOntContent);
+
+            await generateSpecDocs({ srcDir, distDir: distSpecDir });
+
+            const html = await fs.readFile(join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'index.html'), 'utf-8');
+            expect(html).toContain('data-page-kind="global-vocabulary-index"');
+            // Fixed 3-level relative paths to dist/ root (no broken ../../branding/ or ../../lib/)
+            expect(html).toContain('href="../../../branding/css/keystone-style.css"');
+            expect(html).toContain('href="../../../branding/css/spec-docs.css"');
+            expect(html).toContain("loadHeader('dpp-header-container', '../../..')");
+            expect(html).toContain("LanguageManager.init('../../../index.i18n.json')");
+            expect(html).not.toContain('href="../../branding/');
+            expect(html).not.toContain("'../../lib/");
+            expect(html).not.toContain('<style>');
+            expect(html).not.toContain('[object Object]');
+
+            // Jump navigation links
+            expect(html).toContain('href="#modules"');
+            expect(html).toContain('href="#classes"');
+            expect(html).toContain('href="#enumerations"');
+            expect(html).toContain('href="#properties"');
+            expect(html).toContain('href="#annotation-properties"');
+            expect(html).toContain('href="#units"');
+
+            // Modules section links both core and sectors overviews + raw JSON-LD
+            const modSection = html.match(/<section class="term-section" id="modules" data-section="modules">[\s\S]*?<\/section>/);
+            expect(modSection).not.toBeNull();
+            expect(modSection[0]).toContain('href="./core/Core/index.html"');
+            expect(modSection[0]).toContain('href="./sectors/Tyre/index.html"');
+
+            // Classes section includes Product, Tyre, Unit sorted alphabetically by localName (NOT Kilogram or TyreClassC1)
+            const clsSection = html.match(/<section class="term-section" id="classes" data-section="classes">[\s\S]*?<\/section>/);
+            expect(clsSection).not.toBeNull();
+            expect(clsSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/Product.html"`);
+            expect(clsSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html"`);
+            expect(clsSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/Unit.html"`);
+            expect(clsSection[0]).toContain('Produkt');
+            expect(clsSection[0]).not.toContain('Kilogram');
+            expect(clsSection[0]).not.toContain('TyreClassC1');
+            expect(clsSection[0].indexOf('Product.html')).toBeLessThan(clsSection[0].indexOf('Tyre.html'));
+            expect(clsSection[0].indexOf('Tyre.html')).toBeLessThan(clsSection[0].indexOf('Unit.html'));
+
+            // Enumerations section includes TyreClassValue + inline linked C1
+            const enumSection = html.match(/<section class="term-section" id="enumerations" data-section="enumerations">[\s\S]*?<\/section>/);
+            expect(enumSection).not.toBeNull();
+            expect(enumSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/tyre/TyreClassValue.html"`);
+            expect(enumSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC1.html"`);
+
+            // Properties section links gtin and tyreClass via 3-column Schema.org table
+            const propSection = html.match(/<section class="term-section" id="properties" data-section="properties">[\s\S]*?<\/section>/);
+            expect(propSection).not.toBeNull();
+            expect(propSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/gtin.html"`);
+            expect(propSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"`);
+            expect(propSection[0]).toContain('Reifenklasse');
+            expect(propSection[0].indexOf('gtin.html')).toBeLessThan(propSection[0].indexOf('tyreClass.html'));
+
+            // Annotation Properties & Units sections
+            const annotSection = html.match(/<section class="term-section" id="annotation-properties" data-section="annotation-properties">[\s\S]*?<\/section>/);
+            expect(annotSection).not.toBeNull();
+            expect(annotSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/visibility.html"`);
+
+            const unitsSection = html.match(/<section class="term-section" id="units" data-section="units">[\s\S]*?<\/section>/);
+            expect(unitsSection).not.toBeNull();
+            expect(unitsSection[0]).toContain(`href="../../${KEYSTONE_VERSION}/terms/unit/Kilogram.html"`);
+            expect(unitsSection[0]).toContain('<span class="term-unit-symbol-badge">kg</span>');
+        });
+
+        it('emits upgraded Global Vocabulary Index in dist/spec/ontology/v3/index.html linking 100% of registered terms with zero broken links', async () => {
+            const ontologyDir = join(PROJECT_ROOT, 'dist', 'spec', 'ontology', KEYSTONE_VERSION);
+            const contextDir = join(PROJECT_ROOT, 'dist', 'spec', 'contexts', KEYSTONE_VERSION);
+            const globalIndexPath = join(ontologyDir, 'index.html');
+            const html = await fs.readFile(globalIndexPath, 'utf-8');
+
+            expect(html).toContain('data-page-kind="global-vocabulary-index"');
+            expect(html).toContain('href="../../../branding/css/keystone-style.css"');
+            expect(html).toContain('href="../../../branding/css/spec-docs.css"');
+            expect(html).not.toContain('href="../../branding/');
+            expect(html).not.toContain("'../../lib/");
+            expect(html).not.toContain('<style>');
+            expect(html).not.toContain('[object Object]');
+            expect(html).not.toContain('pending-term-link');
+
+            // 100% coverage: every single registered term across all namespaces is linked from the Global Vocabulary Index
+            const registry = await buildTermRegistry({ ontologyDir, contextDir, version: KEYSTONE_VERSION });
+            const missingTermLinks = [];
+            for (const term of registry.allTerms) {
+                const expectedHref = `href="../../${KEYSTONE_VERSION}/terms/${term.relativeOutputPath}"`;
+                if (!html.includes(expectedHref)) {
+                    missingTermLinks.push(`${term.curie} (${expectedHref})`);
+                }
+            }
+            expect(missingTermLinks).toEqual([]);
+
+            // Valid root i18n keys
+            const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
+            const validRootKeys = new Set(Object.keys(rootI18n));
+            const i18nKeyRegex = /data-i18n-key=["']([^"']+)["']/g;
+            const invalidI18nKeys = [];
+            let i18nMatch;
+            while ((i18nMatch = i18nKeyRegex.exec(html)) !== null) {
+                if (!validRootKeys.has(i18nMatch[1])) {
+                    invalidI18nKeys.push(i18nMatch[1]);
+                }
+            }
+            expect(invalidI18nKeys).toEqual([]);
+
+            // 100% local link integrity
+            const hrefRegex = /href="([^"]+)"/g;
+            const brokenLinks = [];
+            let hrefMatch;
+            while ((hrefMatch = hrefRegex.exec(html)) !== null) {
+                const href = hrefMatch[1];
+                if (
+                    href.startsWith('http://')
+                    || href.startsWith('https://')
+                    || href.startsWith('#')
+                    || href.startsWith('mailto:')
+                    || href.startsWith('javascript:')
+                ) {
+                    continue;
+                }
+                const cleanHref = href.split('#')[0].split('?')[0];
+                if (!cleanHref) continue;
+                const resolvedTarget = resolve(dirname(globalIndexPath), cleanHref);
+                try {
+                    await fs.access(resolvedTarget);
+                } catch {
+                    brokenLinks.push(href);
+                }
+            }
             expect(brokenLinks).toEqual([]);
         });
     });
