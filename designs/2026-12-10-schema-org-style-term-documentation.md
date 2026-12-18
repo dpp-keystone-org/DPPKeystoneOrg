@@ -179,7 +179,7 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * `.fact-table` — 2-column key/value summary table (Properties, Classes, Datatypes, Units, Individuals). When a row label corresponds to a defined ontology annotation property (e.g., `Visibility` → `dppk:visibility`, or `Unit` → `dppk:unit` / `Governing Standards` → `dppk:governedBy` if defined), the `<th>` links directly to that annotation property's term page.
   * `.term-ref-list` — clean, borderless vertical list (`<ul class="term-ref-list">`) inside `.fact-table` cells whenever a field has multiple values (e.g., `Used on types`), putting every term on its own line to prevent awkward comma wrapping.
   * `.table-scroll-wrapper` — horizontal scroll container (`overflow-x: auto`) wrapping every `.spec-table`.
-  * `.spec-table` — multi-column structured data table (Unified 3-column Properties on Class with `<tbody data-property-group="direct">` and `<tbody data-property-group="inherited">` + `.spec-table-group-row` subheaders, Instances, Enumeration Values, Context Mappings, External Alignments, Additional Annotations), enhanced at runtime by `src/lib/spec-table-controls.js` (`.spec-table-toolbar`, `.spec-col-toggle`, `.spec-col-resizer`, `.spec-col-hidden`, `.spec-table-reset-btn`).
+  * `.spec-table` — multi-column structured data table (Unified 3-column Properties on Class with `<tbody data-property-group="direct">` and `<tbody data-property-group="inherited">` + `.spec-table-group-row` subheaders, Instances, Enumeration Values, Context Mappings, External Alignments, Additional Annotations).
   * `.pill-list` / `.pill-link` — compact inline tag links (Subtypes, Referenced-by, Used-by, Sub-properties).
   * `.term-collapsible` — `<details class="term-collapsible">` used for high-fan-in reverse lists and raw JSON-LD.
   * `.jsonld-snippet` — `<pre class="jsonld-snippet"><code>...</code></pre>`.
@@ -288,10 +288,10 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * [x] **1.7.2:** Rebuilt and verified Jest + Playwright suites and inspected every kind/namespace in the IDE built-in browser.
   * [x] **1.7.3:** Captured and resolved every review item test-first (deduplicated `Enumeration`, `Used as value of`, generic structural `Used as <Predicate> in definitions of:`).
 
-* [ ] **Step 1.8: Table Layout Polish & Interactive Column Controls** *(implemented — awaiting build, Jest/Playwright & IDE browser review)*
+* [ ] **Step 1.8: Table Layout Polish** *(implemented — pure static Schema.org-style 3-column tables, awaiting build & verification)*
   * [x] **1.8.1:** Streamlined class property tables (`renderPropertyTable` / `renderUnifiedPropertyTable`) to Schema.org's crisp 3-column layout (**`Property` | `Expected Type` | `Description`** — dropping `Unit` and `Visibility`) and unified Direct Properties + Inherited Properties into a single multi-`<tbody>` table (`data-section="properties"`, with full-width `Properties from <Ancestor>` group headers).
   * [x] **1.8.2:** Improved `.spec-table` baseline CSS in `src/branding/css/spec-docs.css`: `white-space: nowrap` on `.term-unit-symbol-badge` and `.col-symbol-cell`, `<colgroup>` column proportions, `overflow-wrap: break-word` (replacing aggressive `word-break: break-word`), and `.table-scroll-wrapper` (`overflow-x: auto`).
-  * [x] **1.8.3:** Created zero-dependency `src/lib/spec-table-controls.js` loaded by `renderTermPageShell` to provide interactive hideable column toggles (persisted in `localStorage`, auto-updating group-row `colspan`) and drag-to-resize column headers (with double-click/Reset), with Jest + Playwright verification.
+  * [x] **1.8.3:** Dropped JS column-toggle/drag-resize chrome (`spec-table-controls.js`) per visual review — the 3-column unified tables are clean and readable as pure static HTML/CSS like Schema.org.
 
 ---
 

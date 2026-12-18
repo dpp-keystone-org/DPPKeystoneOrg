@@ -887,7 +887,7 @@ test.describe('Step 1.6: Individual & Unit Pages + End-to-End Round-Trip Navigat
     });
 });
 
-test.describe('Step 1.8: Table Layout Polish & Interactive Column Controls', () => {
+test.describe('Step 1.8: Table Layout Polish', () => {
     test('keeps every Unit symbol badge on a single unwrapped line on Unit.html', async ({ page }) => {
         await page.goto(`${TERMS_BASE}/Unit.html`);
 
@@ -903,15 +903,13 @@ test.describe('Step 1.8: Table Layout Polish & Interactive Column Controls', () 
         }
     });
 
-    test('aligns direct and inherited properties in one 3-column table on BatteryProduct.html and supports column hiding + persistence + drag resize + reset', async ({ page }) => {
+    test('aligns direct and inherited properties in one clean 3-column table on BatteryProduct.html', async ({ page }) => {
         await page.goto(`${TERMS_BASE}/BatteryProduct.html`);
-        // Start clean
-        await page.evaluate(() => localStorage.removeItem('dppk-spec-table-hidden-cols'));
-        await page.reload();
 
         const propsSection = page.locator('[data-section="properties"]');
         const table = propsSection.locator('table.spec-table[data-table-id="class-properties"]');
         await expect(table).toHaveCount(1);
+        await expect(propsSection.locator('.spec-table-toolbar')).toHaveCount(0);
 
         // Strictly 3 headers (Property, Expected Type, Description)
         await expect(table.locator('thead th')).toHaveCount(3);
@@ -927,45 +925,5 @@ test.describe('Step 1.8: Table Layout Polish & Interactive Column Controls', () 
             expect(Math.abs(dBox.x - iBox.x)).toBeLessThanOrEqual(1);
             expect(Math.abs(dBox.width - iBox.width)).toBeLessThanOrEqual(1);
         }
-
-        // Toggle "Expected Type" column off via .spec-table-toolbar
-        const toolbar = propsSection.locator('.spec-table-toolbar');
-        await expect(toolbar).toBeVisible();
-        const typeToggle = toolbar.locator('input[data-col-key="expected-type"]');
-        await expect(typeToggle).toBeChecked();
-        await typeToggle.uncheck();
-
-        await expect(table.locator('thead th[data-col-key="expected-type"]')).toBeHidden();
-        await expect(directCells.nth(1)).toBeHidden();
-        await expect(inheritedCells.nth(1)).toBeHidden();
-        await expect(table.locator('tr.spec-table-group-row th').first()).toHaveAttribute('colspan', '2');
-
-        // Navigate to Product.html and verify hidden-column preference persists
-        await page.goto(`${TERMS_BASE}/Product.html`);
-        await expect(page.locator('[data-section="properties"] thead th[data-col-key="expected-type"]')).toBeHidden();
-
-        // Click Reset to restore all columns
-        await page.locator('[data-section="properties"] .spec-table-reset-btn').click();
-        await expect(page.locator('[data-section="properties"] thead th[data-col-key="expected-type"]')).toBeVisible();
-
-        // Drag-resize Property column header wider by +80px
-        const propTh = page.locator('[data-section="properties"] thead th[data-col-key="property"]');
-        const resizer = propTh.locator('.spec-col-resizer');
-        await expect(resizer).toBeVisible();
-        const beforeBox = await propTh.boundingBox();
-        const handleBox = await resizer.boundingBox();
-
-        await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2);
-        await page.mouse.down();
-        await page.mouse.move(handleBox.x + handleBox.width / 2 + 80, handleBox.y + handleBox.height / 2, { steps: 5 });
-        await page.mouse.up();
-
-        const afterBox = await propTh.boundingBox();
-        expect(afterBox.width).toBeGreaterThan(beforeBox.width + 40);
-
-        // Reset restores default layout
-        await page.locator('[data-section="properties"] .spec-table-reset-btn').click();
-        const resetBox = await propTh.boundingBox();
-        expect(Math.abs(resetBox.width - beforeBox.width)).toBeLessThanOrEqual(5);
     });
 });

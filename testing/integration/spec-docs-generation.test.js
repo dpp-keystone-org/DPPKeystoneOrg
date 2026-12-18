@@ -3236,8 +3236,8 @@ describe('generate-spec-docs.mjs', () => {
         });
     });
 
-    describe('Step 1.8: Table Layout Polish & Interactive Column Controls', () => {
-        it('renders 3-column Schema.org property tables unified across direct and inherited groups, nowrap unit symbols, scroll wrappers, and spec-table-controls.js hook', async () => {
+    describe('Step 1.8: Table Layout Polish', () => {
+        it('renders 3-column Schema.org property tables unified across direct and inherited groups, nowrap unit symbols, scroll wrappers, and zero table-control JS chrome', async () => {
             const termsDir = join(PROJECT_ROOT, 'dist', 'spec', KEYSTONE_VERSION, 'terms');
 
             // 1. BatteryProduct.html: unified single <table> with strictly 3 columns (Property, Expected Type, Description — NO Unit or Visibility)
@@ -3263,14 +3263,12 @@ describe('generate-spec-docs.mjs', () => {
             expect(batteryTheadMatch[0]).toContain('data-col-key="description"');
             expect(batteryTheadMatch[0]).not.toContain('>Unit</th>');
             expect(batteryTheadMatch[0]).not.toContain('>Visibility</th>');
-            // No legacy separate direct-properties / inherited-properties sections
+            // No legacy separate direct-properties / inherited-properties sections and no table-controls JS
             expect(batteryHtml).not.toContain('data-section="direct-properties"');
             expect(batteryHtml).not.toContain('data-section="inherited-properties"');
-            // Loads shared interactive table controls script
-            expect(batteryHtml).toContain("import { initSpecTableControls } from '../../../lib/spec-table-controls.js';");
-            expect(batteryHtml).toContain('initSpecTableControls();');
+            expect(batteryHtml).not.toContain('spec-table-controls');
 
-            // 2. Sub-namespace multi-ancestor class (eprel/EprelRegistration.html): 1 unified table, 2 inherited tbodies, 4-level script path
+            // 2. Sub-namespace multi-ancestor class (eprel/EprelRegistration.html): 1 unified table, 2 inherited tbodies
             const eprelHtml = await fs.readFile(join(termsDir, 'eprel', 'EprelRegistration.html'), 'utf-8');
             const eprelPropsMatch = eprelHtml.match(/<section class="term-section" data-section="properties">[\s\S]*?<\/section>/);
             expect(eprelPropsMatch).not.toBeNull();
@@ -3278,7 +3276,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(eprelPropsMatch[0]).toContain('<tbody data-property-group="direct">');
             expect(eprelPropsMatch[0]).toContain('<tbody data-property-group="inherited" data-from-class="dppk:Certification">');
             expect(eprelPropsMatch[0]).toContain('<tbody data-property-group="inherited" data-from-class="dppk:RelatedResource">');
-            expect(eprelHtml).toContain("import { initSpecTableControls } from '../../../../lib/spec-table-controls.js';");
+            expect(eprelHtml).not.toContain('spec-table-controls');
 
             // 3. Unit.html Instances table: wrapped in .table-scroll-wrapper with .col-symbol & .col-symbol-cell
             const unitHtml = await fs.readFile(join(termsDir, 'Unit.html'), 'utf-8');
@@ -3288,19 +3286,14 @@ describe('generate-spec-docs.mjs', () => {
             expect(unitInstancesMatch[0]).toContain('<col class="col-symbol">');
             expect(unitInstancesMatch[0]).toContain('<td class="col-symbol-cell">');
 
-            // 4. Shared CSS contains nowrap rules for unit symbols, scroll wrapper, and interactive table control styles
+            // 4. Shared CSS contains nowrap rules for unit symbols, scroll wrapper, and group-row styling
             const css = await fs.readFile(join(PROJECT_ROOT, 'src', 'branding', 'css', 'spec-docs.css'), 'utf-8');
             expect(css).toContain('.table-scroll-wrapper');
             expect(css).toContain('.col-symbol-cell');
             expect(css).toContain('.spec-table-group-row');
-            expect(css).toContain('.spec-table-toolbar');
-            expect(css).toContain('.spec-col-resizer');
-            expect(css).toContain('.spec-col-hidden');
             expect(css).toMatch(/\.term-unit-symbol-badge[\s\S]*?white-space:\s*nowrap/);
-
-            // 5. Shared JS module src/lib/spec-table-controls.js exists and exports initSpecTableControls
-            const controlsSource = await fs.readFile(join(PROJECT_ROOT, 'src', 'lib', 'spec-table-controls.js'), 'utf-8');
-            expect(controlsSource).toContain('export function initSpecTableControls');
+            expect(css).not.toContain('.spec-table-toolbar');
+            expect(css).not.toContain('.spec-col-resizer');
         });
     });
 });

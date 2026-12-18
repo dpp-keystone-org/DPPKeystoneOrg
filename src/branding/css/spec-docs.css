@@ -218,7 +218,6 @@
 }
 
 .spec-table thead th {
-    position: relative;
     background-color: #f1f5f9;
     font-weight: 600;
     color: var(--text-dark);
@@ -267,75 +266,6 @@
     font-size: 0.95em;
     padding: 8px 12px;
     border-top: 2px solid #cbd5e1;
-}
-
-/* Interactive column visibility toolbar & drag-resize handles (spec-table-controls.js) */
-.spec-table-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 14px;
-    margin-top: 4px;
-    margin-bottom: 6px;
-    font-size: 0.85em;
-    color: var(--text-light);
-}
-
-.spec-table-toolbar-label {
-    font-weight: 600;
-    color: var(--text-dark);
-}
-
-.spec-col-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    user-select: none;
-    color: var(--text-dark);
-}
-
-.spec-col-toggle input[type="checkbox"] {
-    width: auto;
-    margin: 0;
-    cursor: pointer;
-}
-
-.spec-table-reset-btn {
-    margin-left: auto;
-    padding: 2px 10px;
-    font-size: 0.9em;
-    color: var(--keystone-blue);
-    background: transparent;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.spec-table-reset-btn:hover {
-    background-color: var(--background-blue);
-    border-color: var(--keystone-blue);
-}
-
-.spec-col-resizer {
-    position: absolute;
-    top: 0;
-    right: -3px;
-    width: 7px;
-    height: 100%;
-    cursor: col-resize;
-    user-select: none;
-    touch-action: none;
-    z-index: 2;
-}
-
-.spec-col-resizer:hover,
-.spec-col-resizer.is-resizing {
-    background-color: rgba(13, 110, 253, 0.35);
-}
-
-.spec-col-hidden {
-    display: none !important;
 }
 
 .term-ref-list {

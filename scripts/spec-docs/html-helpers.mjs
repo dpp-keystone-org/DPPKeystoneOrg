@@ -758,10 +758,8 @@ export function renderTermPageShell({
     <script type="module">
         import { loadHeader } from '${escapeAttr(relativePathToRoot)}/branding/header.js';
         import { LanguageManager } from '${escapeAttr(relativePathToRoot)}/lib/language-manager.js';
-        import { initSpecTableControls } from '${escapeAttr(relativePathToRoot)}/lib/spec-table-controls.js';
         loadHeader('dpp-header-container', '${escapeAttr(relativePathToRoot)}');
         LanguageManager.init('${escapeAttr(relativePathToRoot)}/index.i18n.json');
-        initSpecTableControls();
     </script>
 </body>
 </html>
