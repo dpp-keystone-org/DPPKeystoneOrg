@@ -135,11 +135,11 @@ export function resolveTermHref(targetIdOrUri, options) {
  *
  * @param {string | { '@id': string }} targetIdOrUri
  * @param {object} options - Same options as `resolveTermHref`
- * @param {{ showLabel?: boolean, labelOnly?: boolean, className?: string }} [displayOptions]
+ * @param {{ showLabel?: boolean, labelOnly?: boolean, stackCurie?: boolean, className?: string }} [displayOptions]
  * @returns {string}
  */
 export function renderTermLink(targetIdOrUri, options, displayOptions = {}) {
-    const { showLabel = false, labelOnly = false, className = '' } = displayOptions;
+    const { showLabel = false, labelOnly = false, stackCurie = false, className = '' } = displayOptions;
     const res = resolveTermHref(targetIdOrUri, options);
     if (!res.curie) return '';
 
@@ -151,7 +151,8 @@ export function renderTermLink(targetIdOrUri, options, displayOptions = {}) {
         if (labelOnly) {
             innerHtml = labelHtml || escapeHtml(res.curie);
         } else if (labelHtml) {
-            innerHtml = `${labelHtml} <code>(${escapeHtml(res.curie)})</code>`;
+            const sep = stackCurie ? '<br>' : ' ';
+            innerHtml = `${labelHtml}${sep}<code>(${escapeHtml(res.curie)})</code>`;
         }
     }
 
@@ -343,7 +344,7 @@ function renderPropertyRowsHtml(propertyCuries, options) {
             const prop = registry.byCurie.get(propCurie);
             if (!prop) return '';
 
-            const propLink = renderTermLink(prop.curie, options, { showLabel: true });
+            const propLink = renderTermLink(prop.curie, options, { showLabel: true, stackCurie: true });
             const rangeHtml = prop.ranges.length > 0
                 ? prop.ranges.map((r) => renderTermLink(r, options)).join(', ')
                 : '—';

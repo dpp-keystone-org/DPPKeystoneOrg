@@ -916,9 +916,16 @@ test.describe('Step 1.8: Table Layout Polish', () => {
         await expect(table.locator('thead th', { hasText: 'Unit' })).toHaveCount(0);
         await expect(table.locator('thead th', { hasText: 'Visibility' })).toHaveCount(0);
 
-        // Direct and inherited rows share pixel-identical column alignment
         const directCells = table.locator('tbody[data-property-group="direct"] tr').first().locator('td');
         const inheritedCells = table.locator('tbody[data-property-group="inherited"] tr:not(.spec-table-group-row)').first().locator('td');
+
+        // Property label and (dppk:...) CURIE are stacked on separate lines
+        const firstPropCell = directCells.nth(0);
+        const labelBox = await firstPropCell.locator('.i18n-text').boundingBox();
+        const curieBox = await firstPropCell.locator('code').boundingBox();
+        expect(curieBox.y).toBeGreaterThan(labelBox.y);
+
+        // Direct and inherited rows share pixel-identical column alignment
         for (let col = 0; col < 3; col++) {
             const dBox = await directCells.nth(col).boundingBox();
             const iBox = await inheritedCells.nth(col).boundingBox();

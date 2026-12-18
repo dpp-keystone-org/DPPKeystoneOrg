@@ -3252,6 +3252,7 @@ describe('generate-spec-docs.mjs', () => {
             // Strictly 1 table inside data-section="properties" containing both direct & inherited tbodies
             expect([...batteryPropsMatch[0].matchAll(/<table\b/g)]).toHaveLength(1);
             expect(batteryPropsMatch[0]).toContain('<tbody data-property-group="direct">');
+            expect(batteryPropsMatch[0]).toContain('</span><br><code>(dppk:');
             expect(batteryPropsMatch[0]).toContain('<tbody data-property-group="inherited" data-from-class="dppk:Product">');
             expect(batteryPropsMatch[0]).toContain('<tr class="spec-table-group-row"><th colspan="3" scope="colgroup">Properties from <a href="Product.html">dppk:Product</a></th></tr>');
             // Strictly 3 column headers in <thead> — no Unit or Visibility columns

@@ -229,16 +229,16 @@
 
 /* Baseline column proportions */
 .spec-table col.col-property {
-    width: 28%;
+    width: 34%;
 }
 
 .spec-table col.col-type {
-    width: 22%;
+    width: 26%;
 }
 
 .spec-table col.col-instance,
 .spec-table col.col-value {
-    width: 28%;
+    width: 34%;
 }
 
 .spec-table col.col-symbol {
@@ -246,7 +246,7 @@
 }
 
 .spec-table col.col-description {
-    width: 50%;
+    width: auto;
 }
 
 .spec-table th[data-col-key="symbol"],
