@@ -43,7 +43,7 @@
                 }
               },
               {
-                "datatype": "dppk:PefcrCategoryValue"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#PefcrCategoryValue"
               }
             ]
           },
@@ -105,7 +105,7 @@
                 }
               },
               {
-                "datatype": "dppk:Certification"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#Certification"
               }
             ]
           }
@@ -124,7 +124,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -183,7 +183,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -282,7 +282,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -301,7 +301,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -320,7 +320,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -339,7 +339,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -358,7 +358,7 @@
                 }
               },
               {
-                "datatype": "dppk:Component"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#Component"
               }
             ]
           }
@@ -377,7 +377,7 @@
                 }
               },
               {
-                "datatype": "dppk:Component"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#Component"
               }
             ]
           }

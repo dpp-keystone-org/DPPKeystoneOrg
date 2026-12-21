@@ -107,7 +107,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }

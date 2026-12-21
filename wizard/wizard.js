@@ -1,16 +1,16 @@
 // src/wizard/wizard.js
-import { loadHeader } from '../branding/header.js?v=1796214172109';
+import { loadHeader } from '../branding/header.js?v=1797870281963';
 loadHeader('dpp-header-container', '..');
-import { loadSchema } from '../lib/schema-loader.js?v=1796214172109';
-import { loadOntology, loadContext } from '../lib/ontology-loader.js?v=1796214172109';
-import { SECTOR_DISPLAY_NAMES } from '../lib/sector-mappings.js?v=1796214172109';
-import { buildForm, createVoluntaryFieldRow } from './form-builder.js?v=1796214172109';
-import { generateDpp } from './dpp-generator.js?v=1796214172109';
-import { generateHTML } from '../lib/html-generator.js?v=1796214172109';
-import { transformDpp } from '../util/js/client/dpp-schema-adapter.js?v=1796214172109';
+import { loadSchema } from '../lib/schema-loader.js?v=1797870281963';
+import { loadOntology, loadContext } from '../lib/ontology-loader.js?v=1797870281963';
+import { SECTOR_DISPLAY_NAMES } from '../lib/sector-mappings.js?v=1797870281963';
+import { buildForm, createVoluntaryFieldRow } from './form-builder.js?v=1797870281963';
+import { generateDpp } from './dpp-generator.js?v=1797870281963';
+import { generateHTML } from '../lib/html-generator.js?v=1797870281963';
+import { transformDpp } from '../util/js/client/dpp-schema-adapter.js?v=1797870281963';
 import * as jsonld from 'jsonld';
-import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from '../lib/keystone-version.js?v=1796214172109';
-import { LanguageManager } from '../lib/language-manager.js?v=1796214172109';
+import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from '../lib/keystone-version.js?v=1797870281963';
+import { LanguageManager } from '../lib/language-manager.js?v=1797870281963';
 
 // --- Module-level state ---
 let currentLanguage = LanguageManager.getPreferredLanguage();
@@ -214,7 +214,7 @@ async function rerenderAllForms() {
             sectorContainer.id = `sector-form-${sector}`;
             sectorContainer.className = 'sector-form-container';
             const sectorHeader = document.createElement('h3');
-            sectorHeader.textContent = `${sector.charAt(0).toUpperCase() + sector.slice(1)}`;
+            sectorHeader.textContent = SECTOR_DISPLAY_NAMES[sector] || (sector.charAt(0).toUpperCase() + sector.slice(1));
             sectorContainer.appendChild(sectorHeader);
             sectorContainer.appendChild(formFragment);
 
@@ -227,6 +227,8 @@ async function rerenderAllForms() {
             restoreFormState(sectorContainer, sectorStates.get(sector));
         }
     }
+
+    LanguageManager.localizeDOM(currentLanguage, LanguageManager.translations);
 }
 
 

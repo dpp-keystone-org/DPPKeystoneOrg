@@ -19,7 +19,8 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "dppk-epd": "https://dpp-keystone.org/spec/v3/terms/epd#"
   },
   "@id": "https://dpp-keystone.org/spec/validation/v3/shacl/core/EPDMetadata",
   "@type": "ShapesGraph",
@@ -43,7 +44,7 @@
                 }
               },
               {
-                "datatype": "dppk:EPDBlock"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#EPDBlock"
               }
             ]
           }

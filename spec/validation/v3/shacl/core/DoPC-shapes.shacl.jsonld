@@ -19,7 +19,8 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "dppk-dopc": "https://dpp-keystone.org/spec/v3/terms/dopc#"
   },
   "@id": "https://dpp-keystone.org/spec/validation/v3/shacl/core/DoPC",
   "@type": "ShapesGraph",
@@ -94,7 +95,7 @@
                 }
               },
               {
-                "datatype": "dppk-dopc:DangerousSubstanceComponent"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/dopc#DangerousSubstanceComponent"
               }
             ]
           }

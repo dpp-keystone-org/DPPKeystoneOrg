@@ -1,6 +1,6 @@
 // src/wizard/form-builder.js
-import { isURI, isCountryCode, isNumber, isInteger, validateText, validateKey } from './validator.js?v=1796214172109';
-import { LanguageManager } from '../lib/language-manager.js?v=1796214172109';
+import { isURI, isCountryCode, isNumber, isInteger, validateText, validateKey } from './validator.js?v=1797870281963';
+import { LanguageManager } from '../lib/language-manager.js?v=1797870281963';
 
 function triggerLocalization() {
     document.dispatchEvent(new CustomEvent('languageChanged', { detail: { language: LanguageManager.getPreferredLanguage() } }));
@@ -1174,10 +1174,10 @@ export function buildForm(schema, ontologyMap = new Map(), contextMap = new Map(
 
         // Add headers
         grid.innerHTML = `
-            <div class="grid-header">Field</div>
-            <div class="grid-header">Value</div>
-            <div class="grid-header">Unit</div>
-            <div class="grid-header">Label</div>
+            <div class="grid-header" data-i18n-key="column-field">Field</div>
+            <div class="grid-header" data-i18n-key="column-value">Value</div>
+            <div class="grid-header" data-i18n-key="column-unit">Unit</div>
+            <div class="grid-header" data-i18n-key="column-label">Label</div>
             <div class="grid-header"></div>
         `;
         

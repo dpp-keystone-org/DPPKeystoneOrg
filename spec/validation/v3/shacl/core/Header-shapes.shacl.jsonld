@@ -91,7 +91,7 @@
                 }
               },
               {
-                "datatype": "dppk:GranularityValue"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#GranularityValue"
               }
             ]
           },

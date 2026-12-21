@@ -59,7 +59,7 @@
                 }
               },
               {
-                "datatype": "dppk:Organization"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#Organization"
               }
             ]
           }
@@ -78,7 +78,7 @@
                 }
               },
               {
-                "datatype": "dppk:Organization"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#Organization"
               }
             ]
           }
@@ -97,7 +97,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -116,7 +116,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -135,7 +135,7 @@
                 }
               },
               {
-                "datatype": "dppk:QuantitativeValue"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#QuantitativeValue"
               }
             ]
           }
@@ -154,18 +154,11 @@
                 }
               },
               {
-                "datatype": "dppk:QuantitativeValue"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#QuantitativeValue"
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "@id": "https://dpp-keystone.org/spec/validation/v3/shacl/shapes#dppk_ProductShape",
-      "@type": "NodeShape",
-      "targetClass": "https://dpp-keystone.org/spec/v3/terms#Product",
-      "property": [
+        },
         {
           "path": "https://dpp-keystone.org/spec/v3/terms#steelGrade",
           "message": "Auto-generated rule for dppk:steelGrade",

@@ -19,7 +19,8 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "dppk-epd": "https://dpp-keystone.org/spec/v3/terms/epd#"
   },
   "@id": "https://dpp-keystone.org/spec/validation/v3/shacl/core/EPDIndicators",
   "@type": "ShapesGraph",
@@ -47,7 +48,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -66,7 +67,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -85,7 +86,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -104,7 +105,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -123,7 +124,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -142,7 +143,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -161,7 +162,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -180,7 +181,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -199,7 +200,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -218,7 +219,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -237,7 +238,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -256,7 +257,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -275,7 +276,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -294,7 +295,7 @@
                 }
               },
               {
-                "datatype": "dppk:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms#ImpactValues"
               }
             ]
           }
@@ -320,7 +321,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -339,7 +340,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -358,7 +359,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -377,7 +378,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -396,7 +397,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -415,7 +416,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -434,7 +435,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -453,7 +454,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -472,7 +473,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -491,7 +492,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -510,7 +511,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -529,7 +530,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -548,7 +549,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -567,7 +568,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -586,7 +587,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -605,7 +606,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -624,7 +625,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -643,7 +644,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -662,7 +663,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -681,7 +682,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -700,7 +701,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -719,7 +720,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }
@@ -738,7 +739,7 @@
                 }
               },
               {
-                "datatype": "dppk-epd:ImpactValues"
+                "datatype": "https://dpp-keystone.org/spec/v3/terms/epd#ImpactValues"
               }
             ]
           }

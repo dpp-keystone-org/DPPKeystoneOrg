@@ -12,7 +12,7 @@
     "@base": "https://dpp-keystone.org/spec/v3/terms",
     "skos": "http://www.w3.org/2004/02/skos/core#"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/v3/sectors/Electronics",
+  "@id": "https://dpp-keystone.org/spec/ontology/v3/sectors/Electronics.jsonld",
   "@type": "owl:Ontology",
   "owl:versionInfo": "v3",
   "dcterms:title": [
