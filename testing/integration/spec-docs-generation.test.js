@@ -34,6 +34,11 @@ import { setupTestEnvironment, PROJECT_ROOT } from '../scripts/test-helpers.mjs'
 import { KEYSTONE_VERSION } from '../../src/lib/keystone-version.js';
 
 describe('generate-spec-docs.mjs', () => {
+    const isExternalOrFragmentHref = (href) =>
+        href.startsWith('http://')
+        || href.startsWith('https://')
+        || href.startsWith('#')
+        || href.startsWith('mailto:');
 
     let FIXTURES_DIR;
     let TEMP_DIR;
@@ -2997,13 +3002,7 @@ describe('generate-spec-docs.mjs', () => {
                 let hrefMatch;
                 while ((hrefMatch = hrefRegex.exec(html)) !== null) {
                     const href = hrefMatch[1];
-                    if (
-                        href.startsWith('http://')
-                        || href.startsWith('https://')
-                        || href.startsWith('#')
-                        || href.startsWith('mailto:')
-                        || href.startsWith('javascript:')
-                    ) {
+                    if (isExternalOrFragmentHref(href)) {
                         continue;
                     }
                     const cleanHref = href.split('#')[0].split('?')[0];
@@ -3356,13 +3355,7 @@ describe('generate-spec-docs.mjs', () => {
                 let hrefMatch;
                 while ((hrefMatch = hrefRegex.exec(html)) !== null) {
                     const href = hrefMatch[1];
-                    if (
-                        href.startsWith('http://')
-                        || href.startsWith('https://')
-                        || href.startsWith('#')
-                        || href.startsWith('mailto:')
-                        || href.startsWith('javascript:')
-                    ) {
+                    if (isExternalOrFragmentHref(href)) {
                         continue;
                     }
                     const cleanHref = href.split('#')[0].split('?')[0];
@@ -3700,13 +3693,7 @@ describe('generate-spec-docs.mjs', () => {
                     let hrefMatch;
                     while ((hrefMatch = hrefRegex.exec(html)) !== null) {
                         const href = hrefMatch[1];
-                        if (
-                            href.startsWith('http://')
-                            || href.startsWith('https://')
-                            || href.startsWith('#')
-                            || href.startsWith('mailto:')
-                            || href.startsWith('javascript:')
-                        ) {
+                        if (isExternalOrFragmentHref(href)) {
                             continue;
                         }
                         const cleanHref = href.split('#')[0].split('?')[0];
@@ -3958,13 +3945,7 @@ describe('generate-spec-docs.mjs', () => {
             let hrefMatch;
             while ((hrefMatch = hrefRegex.exec(html)) !== null) {
                 const href = hrefMatch[1];
-                if (
-                    href.startsWith('http://')
-                    || href.startsWith('https://')
-                    || href.startsWith('#')
-                    || href.startsWith('mailto:')
-                    || href.startsWith('javascript:')
-                ) {
+                if (isExternalOrFragmentHref(href)) {
                     continue;
                 }
                 const cleanHref = href.split('#')[0].split('?')[0];
@@ -4428,13 +4409,7 @@ describe('generate-spec-docs.mjs', () => {
                 let hrefMatch;
                 while ((hrefMatch = hrefRegex.exec(html)) !== null) {
                     const href = hrefMatch[1];
-                    if (
-                        href.startsWith('http://')
-                        || href.startsWith('https://')
-                        || href.startsWith('#')
-                        || href.startsWith('mailto:')
-                        || href.startsWith('javascript:')
-                    ) {
+                    if (isExternalOrFragmentHref(href)) {
                         continue;
                     }
                     const cleanHref = href.split('#')[0].split('?')[0];
