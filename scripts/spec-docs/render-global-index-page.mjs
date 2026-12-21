@@ -111,6 +111,13 @@ export function renderGlobalVocabularyIndexPage({
         : '';
 
     // 1. Header Card
+    const coreCountHtml = coreModules.length > 0
+        ? `<a href="./core/index.html">${coreModules.length} Core</a>`
+        : `${coreModules.length} Core`;
+    const sectorCountHtml = sectorModules.length > 0
+        ? `<a href="./sectors/index.html">${sectorModules.length} Sector</a>`
+        : `${sectorModules.length} Sector`;
+
     const headerCardHtml = `<section class="term-card" data-section="header">
         <div class="term-header">
             <h1 class="term-title">
@@ -121,7 +128,7 @@ export function renderGlobalVocabularyIndexPage({
         </div>
         <div class="term-meta-bar">
             <div class="term-defined-in"><strong>Total Terms:</strong> ${allTerms.length}</div>
-            <div class="term-defined-in"><strong>Modules:</strong> ${coreModules.length} Core, ${sectorModules.length} Sector</div>
+            <div class="term-defined-in"><strong>Modules:</strong> ${coreCountHtml}, ${sectorCountHtml}</div>
             ${hasMasterOntology ? '<div class="term-defined-in"><strong>Master Ontology:</strong> <a href="./dpp-ontology.jsonld">dpp-ontology.jsonld</a></div>' : ''}
             <div class="term-defined-in"><strong>Interactive Search:</strong> <a href="${escapeAttr(relativePathToRoot)}/explorer/index.html">Ontology Explorer</a></div>
         </div>
@@ -139,10 +146,10 @@ export function renderGlobalVocabularyIndexPage({
         }).join('\n');
 
         const coreBlock = coreModules.length > 0
-            ? `<h3 class="term-subsection-heading">Core Modules</h3><ul>${renderModuleList(coreModules)}</ul>`
+            ? `<h3 class="term-subsection-heading"><a href="./core/index.html">Core Modules</a></h3><ul>${renderModuleList(coreModules)}</ul>`
             : '';
         const sectorBlock = sectorModules.length > 0
-            ? `<h3 class="term-subsection-heading">Sector Modules</h3><ul>${renderModuleList(sectorModules)}</ul>`
+            ? `<h3 class="term-subsection-heading"><a href="./sectors/index.html">Sector Modules</a></h3><ul>${renderModuleList(sectorModules)}</ul>`
             : '';
 
         sections.push(`<section class="term-section" id="modules" data-section="modules">

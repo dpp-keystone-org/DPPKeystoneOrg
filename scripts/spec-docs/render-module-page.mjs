@@ -71,8 +71,16 @@ export function renderModuleOverviewPage({
     distDir,
     registry
 }) {
+    const version = registry?.version || 'v3';
+    const isSector = moduleRecord.module === 'sectors';
+    const parentHubLabel = isSector ? 'Sector Ontology Modules' : 'Core Ontology Modules';
+
     const siteRootDir = join(distDir, '..');
     const relativePathToRoot = relative(dirname(currentHtmlPath), siteRootDir).replace(/\\/g, '/');
+    const vocabIndexHref = relative(
+        dirname(currentHtmlPath),
+        join(ontologyDir, 'index.html')
+    ).replace(/\\/g, '/');
     const parentIndexHref = relative(
         dirname(currentHtmlPath),
         join(ontologyDir, moduleRecord.module, 'index.html')
@@ -92,7 +100,7 @@ export function renderModuleOverviewPage({
     };
 
     // 1. Header Card
-    const moduleBadge = moduleRecord.module === 'sectors'
+    const moduleBadge = isSector
         ? renderBadge('Sector Module', 'enum')
         : renderBadge('Core Module', 'class');
     const descriptionHtml = moduleRecord.description?.text
@@ -101,7 +109,7 @@ export function renderModuleOverviewPage({
 
     const headerCardHtml = `<section class="term-card" data-section="header">
         <nav class="term-breadcrumbs" aria-label="Ontology module hierarchy">
-            <div class="term-breadcrumb-row"><a href="${escapeAttr(parentIndexHref)}">Ontology (${escapeHtml(moduleRecord.module)})</a><span class="term-breadcrumb-sep">/</span><span>${escapeHtml(moduleRecord.dirName)}</span></div>
+            <div class="term-breadcrumb-row"><a href="${escapeAttr(vocabIndexHref)}">Vocabulary Index (${escapeHtml(version)})</a><span class="term-breadcrumb-sep">/</span><a href="${escapeAttr(parentIndexHref)}">${escapeHtml(parentHubLabel)}</a><span class="term-breadcrumb-sep">/</span><span>${escapeHtml(moduleRecord.dirName)}</span></div>
         </nav>
         <div class="term-header">
             <h1 class="term-title">
@@ -152,7 +160,6 @@ export function renderModuleOverviewPage({
         )
         .sort(compareTermsByLocalName);
 
-    const isSector = moduleRecord.module === 'sectors';
     const sectionPrefix = isSector ? 'Sector-Specific ' : '';
     const sections = [headerCardHtml];
 

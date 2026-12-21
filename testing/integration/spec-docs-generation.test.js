@@ -30,6 +30,11 @@ import {
     renderUniversalSections,
     renderTermPageShell
 } from '../../scripts/spec-docs/html-helpers.mjs';
+import {
+    renderContextDirectoryIndexPage,
+    renderValidationHubPage,
+    renderExamplesHubPage
+} from '../../scripts/spec-docs/render-hub-pages.mjs';
 import { dirname, join, resolve } from 'path';
 import { promises as fs } from 'fs';
 import { setupTestEnvironment, PROJECT_ROOT } from '../scripts/test-helpers.mjs';
@@ -4194,6 +4199,187 @@ describe('generate-spec-docs.mjs', () => {
     });
 
     describe('Step 3.1: Dedicated Styled Hub Index Pages', () => {
+        const findRowByHref = (html, href) => {
+            const rows = html.match(/<tr\b[\s\S]*?<\/tr>/g) || [];
+            return rows.find((row) => row.includes(`href="${href}"`)) || null;
+        };
+
+        const getTableById = (html, tableId) => {
+            const tables = html.match(/<table\b[\s\S]*?<\/table>/g) || [];
+            return tables.find((t) => t.includes(`data-table-id="${tableId}"`)) || null;
+        };
+
+        const assertNoTemplateLeaks = (html) => {
+            expect(html).not.toContain('escapeHtml(');
+            expect(html).not.toContain('escapeAttr(');
+            expect(html).not.toContain("' + ");
+            expect(html).not.toContain('{{VERSION}}');
+        };
+
+        const assertContextFirstColHasNoCode = (ctxHtml) => {
+            const ctxTable = getTableById(ctxHtml, 'hub-contexts');
+            expect(ctxTable).not.toBeNull();
+            const tbodyMatch = ctxTable.match(/<tbody>[\s\S]*?<\/tbody>/);
+            expect(tbodyMatch).not.toBeNull();
+            const rows = tbodyMatch[0].match(/<tr\b[\s\S]*?<\/tr>/g) || [];
+            expect(rows.length).toBeGreaterThan(0);
+            for (const row of rows) {
+                const firstTdMatch = row.match(/<td\b[^>]*>[\s\S]*?<\/td>/);
+                expect(firstTdMatch).not.toBeNull();
+                expect(firstTdMatch[0]).not.toContain('<code');
+            }
+        };
+
+        const assertValidationSchemaOrder = (valHtml) => {
+            const jsonSchemasSection = valHtml.match(/<section class="term-section" id="json-schemas" data-section="json-schemas">[\s\S]*?<\/section>/);
+            expect(jsonSchemasSection).not.toBeNull();
+            const schemasHtml = jsonSchemasSection[0];
+            const rootIdx = schemasHtml.indexOf('DPP Root Schema');
+            const sharedIdx = schemasHtml.indexOf('Shared');
+            const sectorIdx = schemasHtml.indexOf('Sector');
+            expect(rootIdx).toBeGreaterThan(-1);
+            expect(sharedIdx).toBeGreaterThan(rootIdx);
+            expect(sectorIdx).toBeGreaterThan(sharedIdx);
+
+            const shaclSection = valHtml.match(/<section class="term-section" id="shacl-shapes" data-section="shacl-shapes">[\s\S]*?<\/section>/);
+            expect(shaclSection).not.toBeNull();
+            const coreShaclIdx = shaclSection[0].indexOf('Core SHACL Shapes');
+            const sectorShaclIdx = shaclSection[0].indexOf('Sector SHACL Shapes');
+            expect(coreShaclIdx).toBeGreaterThan(-1);
+            expect(sectorShaclIdx).toBeGreaterThan(coreShaclIdx);
+        };
+
+        it('enforces CSS table overflow & scoped table-layout contracts in src/branding/css/spec-docs.css', async () => {
+            const css = await fs.readFile(join(PROJECT_ROOT, 'src', 'branding', 'css', 'spec-docs.css'), 'utf-8');
+            const strippedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
+            const cssRules = [];
+            const ruleRegex = /([^{}]+)\{([^{}]+)\}/g;
+            let ruleMatch;
+            while ((ruleMatch = ruleRegex.exec(strippedCss)) !== null) {
+                const selectors = ruleMatch[1].split(',').map((s) => s.trim()).filter(Boolean);
+                cssRules.push({ selectors, body: ruleMatch[2] });
+            }
+
+            // 1. .spec-table td (or shared .fact-table td, .spec-table td block) allows breaking long tokens anywhere
+            const hasOverflowAnywhereOnSpecTd = cssRules.some(
+                (r) => r.selectors.includes('.spec-table td') && /overflow-wrap\s*:\s*anywhere\s*;/.test(r.body)
+            );
+            expect(hasOverflowAnywhereOnSpecTd).toBe(true);
+
+            // 2. table-layout: fixed is scoped to class-properties & context-term-mappings, NOT global .spec-table
+            const hasFixedLayoutFor = (selector) => cssRules.some(
+                (r) => r.selectors.includes(selector) && /table-layout\s*:\s*fixed\s*;/.test(r.body)
+            );
+            expect(hasFixedLayoutFor('.spec-table[data-table-id="class-properties"]')).toBe(true);
+            expect(hasFixedLayoutFor('.spec-table[data-table-id="context-term-mappings"]')).toBe(true);
+            expect(hasFixedLayoutFor('.spec-table')).toBe(false);
+
+            // 3. white-space: nowrap is NOT applied to class-properties or context-term-mappings cells,
+            //    while td.col-symbol-cell retains white-space: nowrap
+            const nowrapSelectors = cssRules
+                .filter((r) => /white-space\s*:\s*nowrap\b/.test(r.body))
+                .flatMap((r) => r.selectors);
+            expect(nowrapSelectors.some((s) => s.includes('data-table-id="class-properties"'))).toBe(false);
+            expect(nowrapSelectors.some((s) => s.includes('data-table-id="context-term-mappings"'))).toBe(false);
+            expect(nowrapSelectors.some((s) => s.includes('td.col-symbol-cell'))).toBe(true);
+        });
+
+        it('formats artifact titles cleanly, orders Validation schemas General -> Specific, surfaces Deprecated badges, and avoids triple filenames in rendered hub HTML', () => {
+            const fakeDistSpecDir = join(TEMP_DIR, 'step31-renderer-unit', 'dist', 'spec');
+
+            // 1. Examples hub: non-trailing version token stripping (drill-dpp-v1-private.json)
+            const exHtml = renderExamplesHubPage({
+                exampleFiles: ['drill-dpp-v1-private.json', 'tyre-dpp-v1.json'],
+                htmlPreviewSet: new Set(['tyre-dpp-v1.html']),
+                epcisFiles: ['epcis-publishing-event.json'],
+                currentHtmlPath: join(fakeDistSpecDir, 'examples', 'index.html'),
+                distDir: fakeDistSpecDir
+            });
+            assertNoTemplateLeaks(exHtml);
+            expect(exHtml).toContain('Drill DPP Private');
+            expect(exHtml).not.toContain('Drill DPP V1 Private');
+            const exTable = getTableById(exHtml, 'hub-examples');
+            expect(exTable).not.toBeNull();
+            expect(exTable).toContain('<colgroup>');
+
+            // 2. Validation hub: SHACL Shapes + CamelCase + Iron & Steel + DoPC + LMV/LMT + ordering + Deprecated badge
+            const valHtml = renderValidationHubPage({
+                dppSchemas: ['dpp.schema.json'],
+                sharedSchemas: ['organization.schema.json'],
+                sectorSchemas: ['battery.schema.json', 'battery-lmv.schema.json', 'battery-lmt.schema.json', 'tyre.schema.json'],
+                deprecatedSchemas: new Set(['sector/battery.schema.json']),
+                coreShacl: [
+                    'EPDIndicators-shapes.shacl.jsonld',
+                    'EPDLifecycle-shapes.shacl.jsonld',
+                    'EPDMetadata-shapes.shacl.jsonld',
+                    'RelatedResource-shapes.shacl.jsonld',
+                    'DoPC-shapes.shacl.jsonld'
+                ],
+                sectorShacl: [
+                    'EUApparelSizeSystem-shapes.shacl.jsonld',
+                    'IronSteel-shapes.shacl.jsonld'
+                ],
+                currentHtmlPath: join(fakeDistSpecDir, 'validation', KEYSTONE_VERSION, 'index.html'),
+                distDir: fakeDistSpecDir,
+                version: KEYSTONE_VERSION
+            });
+            assertNoTemplateLeaks(valHtml);
+            expect(valHtml).not.toContain('Shapes SHACL');
+            expect(valHtml).toContain('EPD Indicators SHACL Shapes');
+            expect(valHtml).not.toContain('EPDIndicators Shapes SHACL');
+            expect(valHtml).toContain('EPD Lifecycle SHACL Shapes');
+            expect(valHtml).toContain('EPD Metadata SHACL Shapes');
+            expect(valHtml).toContain('Related Resource SHACL Shapes');
+            expect(valHtml).toContain('EU Apparel Size System SHACL Shapes');
+            expect(valHtml).toContain('Iron &amp; Steel SHACL Shapes');
+            expect(valHtml).toContain('DoPC SHACL Shapes');
+            expect(valHtml).toContain('Battery LMV Schema');
+            expect(valHtml).toContain('Battery LMT Schema');
+
+            assertValidationSchemaOrder(valHtml);
+
+            const batteryRow = findRowByHref(valHtml, './json-schema/sector/battery.schema.json');
+            expect(batteryRow).not.toBeNull();
+            expect(batteryRow).toContain('term-badge--deprecated');
+            expect(batteryRow).toContain('Deprecated');
+
+            const tyreRow = findRowByHref(valHtml, './json-schema/sector/tyre.schema.json');
+            expect(tyreRow).not.toBeNull();
+            expect(tyreRow).not.toContain('term-badge--deprecated');
+            expect(tyreRow).not.toContain('Deprecated');
+
+            const valTables = (valHtml.match(/<table\b[\s\S]*?<\/table>/g) || [])
+                .filter((t) => /class="[^"]*\bspec-table\b/.test(t));
+            expect(valTables.length).toBeGreaterThanOrEqual(5);
+            for (const tbl of valTables) {
+                expect(tbl).toContain('data-table-id="hub-artifacts"');
+                expect(tbl).toContain('<colgroup>');
+            }
+
+            // 3. Context Descriptions hub: lowercase "to", Iron & Steel, Vocabulary Index link, no template leaks, no 3rd filename
+            const ctxFiles = [
+                { name: 'dpp-ec-to-keystone.context.jsonld' },
+                { name: 'dpp-keystone-to-ec.context.jsonld' },
+                { name: 'dpp-iron-steel.context.jsonld' }
+            ];
+            const ctxHtml = renderContextDirectoryIndexPage({
+                files: ctxFiles,
+                latestFilesSet: new Set(ctxFiles.map((f) => f.name)),
+                currentHtmlPath: join(fakeDistSpecDir, 'contexts', KEYSTONE_VERSION, 'index.html'),
+                distDir: fakeDistSpecDir,
+                version: KEYSTONE_VERSION
+            });
+            assertNoTemplateLeaks(ctxHtml);
+            expect(ctxHtml).toContain(`href="../../ontology/${KEYSTONE_VERSION}/index.html"`);
+            expect(ctxHtml).toContain(`Global Vocabulary Index (${KEYSTONE_VERSION})`);
+            expect(ctxHtml).toContain('DPP EC to Keystone Context');
+            expect(ctxHtml).toContain('DPP Keystone to EC Context');
+            expect(ctxHtml).toContain('DPP Iron &amp; Steel Context');
+            assertContextFirstColHasNoCode(ctxHtml);
+            const ctxTable = getTableById(ctxHtml, 'hub-contexts');
+            expect(ctxTable).toContain('<colgroup>');
+        });
+
         it('renders styled Ontology Directory, Context Descriptions, Validation Rules, and Reference Examples hubs from synthetic fixtures', async () => {
             const hubRoot = join(TEMP_DIR, 'step31-hub-pages');
             const srcDir = join(hubRoot, 'src');
@@ -4201,6 +4387,8 @@ describe('generate-spec-docs.mjs', () => {
 
             const srcCoreOnt = join(srcDir, 'ontology', KEYSTONE_VERSION, 'core');
             const distCoreOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'core');
+            const srcSectorsOnt = join(srcDir, 'ontology', KEYSTONE_VERSION, 'sectors');
+            const distSectorsOnt = join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'sectors');
             const srcCtxDir = join(srcDir, 'contexts', KEYSTONE_VERSION);
             const distCtxDir = join(distSpecDir, 'contexts', KEYSTONE_VERSION);
             const distLatestCtxDir = join(distSpecDir, 'contexts');
@@ -4215,6 +4403,8 @@ describe('generate-spec-docs.mjs', () => {
             await Promise.all([
                 fs.mkdir(srcCoreOnt, { recursive: true }),
                 fs.mkdir(distCoreOnt, { recursive: true }),
+                fs.mkdir(srcSectorsOnt, { recursive: true }),
+                fs.mkdir(distSectorsOnt, { recursive: true }),
                 fs.mkdir(srcCtxDir, { recursive: true }),
                 fs.mkdir(distCtxDir, { recursive: true }),
                 fs.mkdir(distSchemaSector, { recursive: true }),
@@ -4244,6 +4434,25 @@ describe('generate-spec-docs.mjs', () => {
                     'rdfs:label': [{ '@language': 'en', '@value': 'Product' }]
                 }]
             });
+            const sectorOntJson = JSON.stringify({
+                '@context': {
+                    rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+                    owl: 'http://www.w3.org/2002/07/owl#',
+                    dcterms: 'http://purl.org/dc/terms/',
+                    dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
+                    'dppk-tyre': `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms/tyre#`
+                },
+                '@id': `https://dpp-keystone.org/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre.jsonld`,
+                '@type': 'owl:Ontology',
+                'dcterms:title': [{ '@language': 'en', '@value': 'DPP Tyre Sector' }],
+                'dcterms:description': [{ '@language': 'en', '@value': 'Tyre sector model.' }],
+                '@graph': [{
+                    '@id': 'dppk-tyre:Tyre',
+                    '@type': 'rdfs:Class',
+                    'rdfs:subClassOf': { '@id': 'dppk:Product' },
+                    'rdfs:label': [{ '@language': 'en', '@value': 'Tyre' }]
+                }]
+            });
             const ctxJson = JSON.stringify({
                 '@context': {
                     dppk: `https://dpp-keystone.org/spec/${KEYSTONE_VERSION}/terms#`,
@@ -4253,84 +4462,159 @@ describe('generate-spec-docs.mjs', () => {
 
             await fs.writeFile(join(srcCoreOnt, 'Product.jsonld'), ontJson);
             await fs.writeFile(join(distCoreOnt, 'Product.jsonld'), ontJson);
+            await fs.writeFile(join(srcSectorsOnt, 'Tyre.jsonld'), sectorOntJson);
+            await fs.writeFile(join(distSectorsOnt, 'Tyre.jsonld'), sectorOntJson);
             await fs.writeFile(join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'dpp-ontology.jsonld'), '{}');
             await fs.writeFile(join(srcCtxDir, 'dpp-core.context.jsonld'), ctxJson);
             await fs.writeFile(join(distCtxDir, 'dpp-core.context.jsonld'), ctxJson);
             await fs.writeFile(join(distLatestCtxDir, 'dpp-core.context.jsonld'), ctxJson);
             await fs.writeFile(join(distSchemaRoot, 'dpp.schema.json'), '{}');
+            await fs.writeFile(join(distSchemaSector, 'battery.schema.json'), JSON.stringify({ deprecated: true }));
             await fs.writeFile(join(distSchemaSector, 'tyre.schema.json'), '{}');
             await fs.writeFile(join(distSchemaShared, 'organization.schema.json'), '{}');
             await fs.writeFile(join(distShaclCore, 'Product-shapes.shacl.jsonld'), '{}');
             await fs.writeFile(join(distShaclSectors, 'Tyre-shapes.shacl.jsonld'), '{}');
             await fs.writeFile(join(distExamples, 'tyre-dpp-v1.json'), '{}');
+            await fs.writeFile(join(distExamples, 'drill-dpp-v1-private.json'), '{}');
             await fs.writeFile(join(distExamplesEpcis, 'epcis-publishing-event.json'), '{}');
 
             await generateSpecDocs({ srcDir, distDir: distSpecDir });
 
-            // 1. Core ontology directory index
+            // 1. Core & Sector ontology directory indexes + cross-hub links + colgroup
             const coreIdxHtml = await fs.readFile(join(distCoreOnt, 'index.html'), 'utf-8');
+            assertNoTemplateLeaks(coreIdxHtml);
             expect(coreIdxHtml).toContain('data-page-kind="ontology-directory-index"');
             expect(coreIdxHtml).toContain('href="../../../../branding/css/spec-docs.css"');
             expect(coreIdxHtml).toContain("loadHeader('dpp-header-container', '../../../..')");
             expect(coreIdxHtml).not.toContain('<style>');
             expect(coreIdxHtml).toContain('href="../index.html"');
+            expect(coreIdxHtml).toContain('href="../sectors/index.html"');
             expect(coreIdxHtml).toContain('href="./Product/index.html"');
             expect(coreIdxHtml).toContain('href="./Product.jsonld"');
             expect(coreIdxHtml).toContain('DPP-Kernprodukt');
+            expect(getTableById(coreIdxHtml, 'hub-modules')).toContain('<colgroup>');
 
-            // 2. Context Descriptions index (v3) — renamed from "Context Explorer" & unified Description + v3 + Latest
+            const sectorsIdxHtml = await fs.readFile(join(distSectorsOnt, 'index.html'), 'utf-8');
+            assertNoTemplateLeaks(sectorsIdxHtml);
+            expect(sectorsIdxHtml).toContain('data-page-kind="ontology-directory-index"');
+            expect(sectorsIdxHtml).toContain('href="../index.html"');
+            expect(sectorsIdxHtml).toContain('href="../core/index.html"');
+            expect(sectorsIdxHtml).toContain('href="./Tyre/index.html"');
+            expect(getTableById(sectorsIdxHtml, 'hub-modules')).toContain('<colgroup>');
+
+            // 2. Context Descriptions index (v3) — renamed from "Context Explorer", unified links, fixed Vocabulary Index link, no triple filename
             const ctxIdxHtml = await fs.readFile(join(distCtxDir, 'index.html'), 'utf-8');
+            assertNoTemplateLeaks(ctxIdxHtml);
             expect(ctxIdxHtml).toContain('data-page-kind="context-directory-index"');
             expect(ctxIdxHtml).toContain('Context Descriptions');
             expect(ctxIdxHtml).not.toContain('Context Explorer');
             expect(ctxIdxHtml).toContain('href="../../../branding/css/spec-docs.css"');
+            expect(ctxIdxHtml).toContain(`href="../../ontology/${KEYSTONE_VERSION}/index.html"`);
+            expect(ctxIdxHtml).toContain(`Global Vocabulary Index (${KEYSTONE_VERSION})`);
             expect(ctxIdxHtml).toContain('href="./dpp-core.context/index.html"');
             expect(ctxIdxHtml).toContain('href="./dpp-core.context.jsonld"');
             expect(ctxIdxHtml).toContain('href="../dpp-core.context.jsonld"');
+            assertContextFirstColHasNoCode(ctxIdxHtml);
+            expect(getTableById(ctxIdxHtml, 'hub-contexts')).toContain('<colgroup>');
 
             // 3. Latest Contexts index
             const latestCtxHtml = await fs.readFile(join(distLatestCtxDir, 'index.html'), 'utf-8');
+            assertNoTemplateLeaks(latestCtxHtml);
             expect(latestCtxHtml).toContain('data-page-kind="latest-contexts-index"');
             expect(latestCtxHtml).not.toContain('Context Explorer');
             expect(latestCtxHtml).toContain('href="../../branding/css/spec-docs.css"');
             expect(latestCtxHtml).toContain('href="./dpp-core.context.jsonld"');
             expect(latestCtxHtml).toContain(`href="./${KEYSTONE_VERSION}/dpp-core.context/index.html"`);
+            expect(getTableById(latestCtxHtml, 'hub-latest-contexts')).toContain('<colgroup>');
 
-            // 4. Validation Rules hub
+            // 4. Validation Rules hub: General -> Specific ordering, Deprecated badge, colgroup + data-table-id
             const valHubHtml = await fs.readFile(join(distSpecDir, 'validation', KEYSTONE_VERSION, 'index.html'), 'utf-8');
+            assertNoTemplateLeaks(valHubHtml);
             expect(valHubHtml).toContain('data-page-kind="validation-hub"');
             expect(valHubHtml).toContain('href="../../../branding/css/spec-docs.css"');
             expect(valHubHtml).toContain("loadHeader('dpp-header-container', '../../..')");
             expect(valHubHtml).not.toContain('<style>');
             expect(valHubHtml).toContain('href="./json-schema/dpp.schema.json"');
             expect(valHubHtml).toContain('href="./json-schema/sector/tyre.schema.json"');
+            expect(valHubHtml).toContain('href="./json-schema/sector/battery.schema.json"');
             expect(valHubHtml).toContain('href="./json-schema/shared/organization.schema.json"');
             expect(valHubHtml).toContain('href="./shacl/core/Product-shapes.shacl.jsonld"');
             expect(valHubHtml).toContain('href="./shacl/sectors/Tyre-shapes.shacl.jsonld"');
+            expect(valHubHtml).not.toContain('Shapes SHACL');
+            assertValidationSchemaOrder(valHubHtml);
+
+            const synBatteryRow = findRowByHref(valHubHtml, './json-schema/sector/battery.schema.json');
+            expect(synBatteryRow).not.toBeNull();
+            expect(synBatteryRow).toContain('term-badge--deprecated');
+            expect(synBatteryRow).toContain('Deprecated');
+            const synTyreRow = findRowByHref(valHubHtml, './json-schema/sector/tyre.schema.json');
+            expect(synTyreRow).not.toBeNull();
+            expect(synTyreRow).not.toContain('term-badge--deprecated');
+            expect(synTyreRow).not.toContain('Deprecated');
+
+            const synValTables = (valHubHtml.match(/<table\b[\s\S]*?<\/table>/g) || [])
+                .filter((t) => /class="[^"]*\bspec-table\b/.test(t));
+            expect(synValTables.length).toBeGreaterThanOrEqual(5);
+            for (const tbl of synValTables) {
+                expect(tbl).toContain('data-table-id="hub-artifacts"');
+                expect(tbl).toContain('<colgroup>');
+            }
 
             // 5. Reference Examples hub
             const exHubHtml = await fs.readFile(join(distExamples, 'index.html'), 'utf-8');
+            assertNoTemplateLeaks(exHubHtml);
             expect(exHubHtml).toContain('data-page-kind="examples-hub"');
             expect(exHubHtml).toContain('href="../../branding/css/spec-docs.css"');
             expect(exHubHtml).toContain("loadHeader('dpp-header-container', '../..')");
             expect(exHubHtml).not.toContain('<style>');
             expect(exHubHtml).toContain('href="./tyre-dpp-v1.json"');
+            expect(exHubHtml).toContain('href="./drill-dpp-v1-private.json"');
+            expect(exHubHtml).toContain('Drill DPP Private');
+            expect(exHubHtml).not.toContain('Drill DPP V1 Private');
             expect(exHubHtml).toContain('href="./epcis/epcis-publishing-event.json"');
+            const synExTable = getTableById(exHubHtml, 'hub-examples');
+            expect(synExTable).not.toBeNull();
+            expect(synExTable).toContain('<colgroup>');
 
-            // 6. Global Vocabulary Index links master dpp-ontology.jsonld entry point
+            // 6. Global Vocabulary Index links master dpp-ontology.jsonld + core/ & sectors/ hubs
             const globalIdxHtml = await fs.readFile(join(distSpecDir, 'ontology', KEYSTONE_VERSION, 'index.html'), 'utf-8');
             expect(globalIdxHtml).toContain('href="./dpp-ontology.jsonld"');
+            expect(globalIdxHtml).toContain('href="./core/index.html"');
+            expect(globalIdxHtml).toContain('href="./sectors/index.html"');
+
+            // 7. Module overview pages have 3-step breadcrumbs linking BOTH Vocabulary Index and Core/Sector Modules
+            const productModHtml = await fs.readFile(join(distCoreOnt, 'Product', 'index.html'), 'utf-8');
+            const productBreadcrumbs = productModHtml.match(/<nav class="term-breadcrumbs"[\s\S]*?<\/nav>/);
+            expect(productBreadcrumbs).not.toBeNull();
+            expect(productBreadcrumbs[0]).toContain('href="../../index.html"');
+            expect(productBreadcrumbs[0]).toContain('Vocabulary Index');
+            expect(productBreadcrumbs[0]).toContain('href="../index.html"');
+            expect(productBreadcrumbs[0]).toContain('Core Ontology Modules');
+
+            const tyreModHtml = await fs.readFile(join(distSectorsOnt, 'Tyre', 'index.html'), 'utf-8');
+            const tyreBreadcrumbs = tyreModHtml.match(/<nav class="term-breadcrumbs"[\s\S]*?<\/nav>/);
+            expect(tyreBreadcrumbs).not.toBeNull();
+            expect(tyreBreadcrumbs[0]).toContain('href="../../index.html"');
+            expect(tyreBreadcrumbs[0]).toContain('Vocabulary Index');
+            expect(tyreBreadcrumbs[0]).toContain('href="../index.html"');
+            expect(tyreBreadcrumbs[0]).toContain('Sector Ontology Modules');
         });
 
         it('emits all Step 3.1 hub pages in dist/spec/ with 100% file coverage and zero broken links', async () => {
             const specDir = join(PROJECT_ROOT, 'dist', 'spec');
+            const coreHubPath = join(specDir, 'ontology', KEYSTONE_VERSION, 'core', 'index.html');
+            const sectorsHubPath = join(specDir, 'ontology', KEYSTONE_VERSION, 'sectors', 'index.html');
+            const ctxHubPath = join(specDir, 'contexts', KEYSTONE_VERSION, 'index.html');
+            const latestCtxHubPath = join(specDir, 'contexts', 'index.html');
+            const valHubPath = join(specDir, 'validation', KEYSTONE_VERSION, 'index.html');
+            const exHubPath = join(specDir, 'examples', 'index.html');
             const hubPaths = [
-                join(specDir, 'ontology', KEYSTONE_VERSION, 'core', 'index.html'),
-                join(specDir, 'ontology', KEYSTONE_VERSION, 'sectors', 'index.html'),
-                join(specDir, 'contexts', KEYSTONE_VERSION, 'index.html'),
-                join(specDir, 'contexts', 'index.html'),
-                join(specDir, 'validation', KEYSTONE_VERSION, 'index.html'),
-                join(specDir, 'examples', 'index.html')
+                coreHubPath,
+                sectorsHubPath,
+                ctxHubPath,
+                latestCtxHubPath,
+                valHubPath,
+                exHubPath
             ];
 
             const rootI18n = JSON.parse(await fs.readFile(join(PROJECT_ROOT, 'index.i18n.json'), 'utf-8'));
@@ -4347,6 +4631,7 @@ describe('generate-spec-docs.mjs', () => {
                 expect(html).toContain('loadHeader(');
                 expect(html).not.toContain('<style>');
                 expect(html).not.toContain('[object Object]');
+                assertNoTemplateLeaks(html);
 
                 let i18nMatch;
                 while ((i18nMatch = i18nKeyRegex.exec(html)) !== null) {
@@ -4378,23 +4663,177 @@ describe('generate-spec-docs.mjs', () => {
                 }
             }
 
-            // Spot-check key artifacts are linked from the hubs
-            const valHtml = await fs.readFile(join(specDir, 'validation', KEYSTONE_VERSION, 'index.html'), 'utf-8');
-            expect(valHtml).toContain('href="./json-schema/dpp.schema.json"');
-            expect(valHtml).toContain('href="./json-schema/sector/tyre.schema.json"');
-            expect(valHtml).toContain('href="./json-schema/sector/battery.schema.json"');
-            expect(valHtml).toContain('href="./shacl/sectors/Tyre-shapes.shacl.jsonld"');
+            const [coreHtml, sectorsHtml, ctxHtml, latestCtxHtml, valHtml, exHtml, globalIdxHtml] = await Promise.all([
+                fs.readFile(coreHubPath, 'utf-8'),
+                fs.readFile(sectorsHubPath, 'utf-8'),
+                fs.readFile(ctxHubPath, 'utf-8'),
+                fs.readFile(latestCtxHubPath, 'utf-8'),
+                fs.readFile(valHubPath, 'utf-8'),
+                fs.readFile(exHubPath, 'utf-8'),
+                fs.readFile(join(specDir, 'ontology', KEYSTONE_VERSION, 'index.html'), 'utf-8')
+            ]);
 
-            const exHtml = await fs.readFile(join(specDir, 'examples', 'index.html'), 'utf-8');
-            expect(exHtml).toContain('href="./tyre-dpp-v1.json"');
-            expect(exHtml).toContain('href="./sock-dpp-v2.json"');
-            expect(exHtml).toContain('href="./epcis/epcis-publishing-event.json"');
+            // 1. Validation hub: General -> Specific ordering, Deprecated badge, formatArtifactTitle, colgroup & data-table-id
+            assertValidationSchemaOrder(valHtml);
+            expect(valHtml).not.toContain('Shapes SHACL');
+            expect(valHtml).toContain('EPD Indicators SHACL Shapes');
+            expect(valHtml).toContain('EPD Lifecycle SHACL Shapes');
+            expect(valHtml).toContain('EPD Metadata SHACL Shapes');
+            expect(valHtml).toContain('Related Resource SHACL Shapes');
+            expect(valHtml).toContain('EU Apparel Size System SHACL Shapes');
+            expect(valHtml).toContain('Iron &amp; Steel SHACL Shapes');
+            expect(valHtml).toContain('DoPC SHACL Shapes');
+            expect(valHtml).toContain('Battery LMV Schema');
 
-            const ctxHtml = await fs.readFile(join(specDir, 'contexts', KEYSTONE_VERSION, 'index.html'), 'utf-8');
-            expect(ctxHtml).toContain('href="./dpp-tyre.context/index.html"');
-            expect(ctxHtml).toContain('href="./dpp-tyre.context.jsonld"');
-            expect(ctxHtml).toContain('href="../dpp-tyre.context.jsonld"');
+            const batteryRow = findRowByHref(valHtml, './json-schema/sector/battery.schema.json');
+            expect(batteryRow).not.toBeNull();
+            expect(batteryRow).toContain('term-badge--deprecated');
+            expect(batteryRow).toContain('Deprecated');
+            const tyreRow = findRowByHref(valHtml, './json-schema/sector/tyre.schema.json');
+            expect(tyreRow).not.toBeNull();
+            expect(tyreRow).not.toContain('term-badge--deprecated');
+            expect(tyreRow).not.toContain('Deprecated');
 
+            const valTables = (valHtml.match(/<table\b[\s\S]*?<\/table>/g) || [])
+                .filter((t) => /class="[^"]*\bspec-table\b/.test(t));
+            expect(valTables.length).toBeGreaterThanOrEqual(5);
+            for (const tbl of valTables) {
+                expect(tbl).toContain('data-table-id="hub-artifacts"');
+                expect(tbl).toContain('<colgroup>');
+            }
+
+            // 2. Examples hub: non-trailing version stripping + hub-examples colgroup
+            expect(exHtml).toContain('Drill DPP Private');
+            expect(exHtml).not.toContain('Drill DPP V1 Private');
+            const exTable = getTableById(exHtml, 'hub-examples');
+            expect(exTable).not.toBeNull();
+            expect(exTable).toContain('<colgroup>');
+
+            // 3. Context hubs: Vocabulary Index link, titles, no redundant 3rd filename, colgroups
+            expect(ctxHtml).toContain(`href="../../ontology/${KEYSTONE_VERSION}/index.html"`);
+            expect(ctxHtml).toContain(`Global Vocabulary Index (${KEYSTONE_VERSION})`);
+            expect(ctxHtml).toContain('DPP EC to Keystone Context');
+            expect(ctxHtml).toContain('DPP Keystone to EC Context');
+            expect(ctxHtml).toContain('DPP Iron &amp; Steel Context');
+            assertContextFirstColHasNoCode(ctxHtml);
+            expect(getTableById(ctxHtml, 'hub-contexts')).toContain('<colgroup>');
+            expect(getTableById(latestCtxHtml, 'hub-latest-contexts')).toContain('<colgroup>');
+
+            // 4. Cross-hub navigation & 3-step module breadcrumbs
+            expect(globalIdxHtml).toContain('href="./core/index.html"');
+            expect(globalIdxHtml).toContain('href="./sectors/index.html"');
+            expect(coreHtml).toContain('href="../sectors/index.html"');
+            expect(sectorsHtml).toContain('href="../core/index.html"');
+            expect(getTableById(coreHtml, 'hub-modules')).toContain('<colgroup>');
+            expect(getTableById(sectorsHtml, 'hub-modules')).toContain('<colgroup>');
+
+            const [productModHtml, tyreModHtml] = await Promise.all([
+                fs.readFile(join(specDir, 'ontology', KEYSTONE_VERSION, 'core', 'Product', 'index.html'), 'utf-8'),
+                fs.readFile(join(specDir, 'ontology', KEYSTONE_VERSION, 'sectors', 'Tyre', 'index.html'), 'utf-8')
+            ]);
+            const productBreadcrumbs = productModHtml.match(/<nav class="term-breadcrumbs"[\s\S]*?<\/nav>/);
+            expect(productBreadcrumbs).not.toBeNull();
+            expect(productBreadcrumbs[0]).toContain('href="../../index.html"');
+            expect(productBreadcrumbs[0]).toContain('Vocabulary Index');
+            expect(productBreadcrumbs[0]).toContain('href="../index.html"');
+            expect(productBreadcrumbs[0]).toContain('Core Ontology Modules');
+
+            const tyreBreadcrumbs = tyreModHtml.match(/<nav class="term-breadcrumbs"[\s\S]*?<\/nav>/);
+            expect(tyreBreadcrumbs).not.toBeNull();
+            expect(tyreBreadcrumbs[0]).toContain('href="../../index.html"');
+            expect(tyreBreadcrumbs[0]).toContain('Vocabulary Index');
+            expect(tyreBreadcrumbs[0]).toContain('href="../index.html"');
+            expect(tyreBreadcrumbs[0]).toContain('Sector Ontology Modules');
+
+            // 5. True 100% on-disk file coverage across every Step 3.1 hub
+            const listMatchingFiles = async (dir, predicate) => {
+                const entries = await fs.readdir(dir, { withFileTypes: true });
+                return entries
+                    .filter((e) => e.isFile() && !e.name.startsWith('.') && predicate(e.name))
+                    .map((e) => e.name)
+                    .sort((a, b) => a.localeCompare(b));
+            };
+
+            const [
+                coreOntFiles,
+                sectorOntFiles,
+                versionedCtxFiles,
+                latestCtxFiles,
+                rootSchemaFiles,
+                sharedSchemaFiles,
+                sectorSchemaFiles,
+                coreShaclFiles,
+                sectorShaclFiles,
+                exampleJsonFiles,
+                epcisJsonFiles
+            ] = await Promise.all([
+                listMatchingFiles(join(specDir, 'ontology', KEYSTONE_VERSION, 'core'), (n) => n.endsWith('.jsonld')),
+                listMatchingFiles(join(specDir, 'ontology', KEYSTONE_VERSION, 'sectors'), (n) => n.endsWith('.jsonld')),
+                listMatchingFiles(join(specDir, 'contexts', KEYSTONE_VERSION), (n) => n.endsWith('.jsonld')),
+                listMatchingFiles(join(specDir, 'contexts'), (n) => n.endsWith('.jsonld')),
+                listMatchingFiles(join(specDir, 'validation', KEYSTONE_VERSION, 'json-schema'), (n) => n.endsWith('.json')),
+                listMatchingFiles(join(specDir, 'validation', KEYSTONE_VERSION, 'json-schema', 'shared'), (n) => n.endsWith('.json')),
+                listMatchingFiles(join(specDir, 'validation', KEYSTONE_VERSION, 'json-schema', 'sector'), (n) => n.endsWith('.json')),
+                listMatchingFiles(join(specDir, 'validation', KEYSTONE_VERSION, 'shacl', 'core'), (n) => n.endsWith('.jsonld')),
+                listMatchingFiles(join(specDir, 'validation', KEYSTONE_VERSION, 'shacl', 'sectors'), (n) => n.endsWith('.jsonld')),
+                listMatchingFiles(join(specDir, 'examples'), (n) => n.endsWith('.json') || n.endsWith('.jsonld')),
+                listMatchingFiles(join(specDir, 'examples', 'epcis'), (n) => n.endsWith('.json') || n.endsWith('.jsonld'))
+            ]);
+
+            expect(coreOntFiles.length).toBeGreaterThan(0);
+            expect(sectorOntFiles.length).toBeGreaterThan(0);
+            expect(versionedCtxFiles.length).toBeGreaterThan(0);
+            expect(latestCtxFiles.length).toBeGreaterThan(0);
+            expect(rootSchemaFiles.length).toBeGreaterThan(0);
+            expect(sharedSchemaFiles.length).toBeGreaterThan(0);
+            expect(sectorSchemaFiles.length).toBeGreaterThan(0);
+            expect(coreShaclFiles.length).toBeGreaterThan(0);
+            expect(sectorShaclFiles.length).toBeGreaterThan(0);
+            expect(exampleJsonFiles.length).toBeGreaterThan(0);
+            expect(epcisJsonFiles.length).toBeGreaterThan(0);
+
+            const missingHubLinks = [];
+            for (const f of coreOntFiles) {
+                const stem = f.replace(/\.jsonld$/, '');
+                if (!coreHtml.includes(`href="./${f}"`)) missingHubLinks.push(`ontology/core: ./${f}`);
+                if (!coreHtml.includes(`href="./${stem}/index.html"`)) missingHubLinks.push(`ontology/core: ./${stem}/index.html`);
+            }
+            for (const f of sectorOntFiles) {
+                const stem = f.replace(/\.jsonld$/, '');
+                if (!sectorsHtml.includes(`href="./${f}"`)) missingHubLinks.push(`ontology/sectors: ./${f}`);
+                if (!sectorsHtml.includes(`href="./${stem}/index.html"`)) missingHubLinks.push(`ontology/sectors: ./${stem}/index.html`);
+            }
+            for (const f of versionedCtxFiles) {
+                const stem = f.replace(/\.jsonld$/, '');
+                if (!ctxHtml.includes(`href="./${f}"`)) missingHubLinks.push(`contexts/${KEYSTONE_VERSION}: ./${f}`);
+                if (!ctxHtml.includes(`href="./${stem}/index.html"`)) missingHubLinks.push(`contexts/${KEYSTONE_VERSION}: ./${stem}/index.html`);
+            }
+            for (const f of latestCtxFiles) {
+                if (!latestCtxHtml.includes(`href="./${f}"`)) missingHubLinks.push(`contexts/latest: ./${f}`);
+            }
+            for (const f of rootSchemaFiles) {
+                if (!valHtml.includes(`href="./json-schema/${f}"`)) missingHubLinks.push(`validation: ./json-schema/${f}`);
+            }
+            for (const f of sharedSchemaFiles) {
+                if (!valHtml.includes(`href="./json-schema/shared/${f}"`)) missingHubLinks.push(`validation: ./json-schema/shared/${f}`);
+            }
+            for (const f of sectorSchemaFiles) {
+                if (!valHtml.includes(`href="./json-schema/sector/${f}"`)) missingHubLinks.push(`validation: ./json-schema/sector/${f}`);
+            }
+            for (const f of coreShaclFiles) {
+                if (!valHtml.includes(`href="./shacl/core/${f}"`)) missingHubLinks.push(`validation: ./shacl/core/${f}`);
+            }
+            for (const f of sectorShaclFiles) {
+                if (!valHtml.includes(`href="./shacl/sectors/${f}"`)) missingHubLinks.push(`validation: ./shacl/sectors/${f}`);
+            }
+            for (const f of exampleJsonFiles) {
+                if (!exHtml.includes(`href="./${f}"`)) missingHubLinks.push(`examples: ./${f}`);
+            }
+            for (const f of epcisJsonFiles) {
+                if (!exHtml.includes(`href="./epcis/${f}"`)) missingHubLinks.push(`examples: ./epcis/${f}`);
+            }
+
+            expect(missingHubLinks).toEqual([]);
             expect(invalidI18nKeys).toEqual([]);
             expect(brokenLinks).toEqual([]);
         });

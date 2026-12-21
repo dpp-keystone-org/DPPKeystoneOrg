@@ -1205,11 +1205,29 @@ export async function generateSpecDocs({
         listFilesInDir(join(shaclDir, 'sectors'), (n) => n.endsWith('.jsonld'))
     ]);
     if (dppSchemas.length + sectorSchemas.length + sharedSchemas.length + coreShacl.length + sectorShacl.length > 0) {
+        const deprecatedSchemas = new Set();
+        const schemaEntries = [
+            ...dppSchemas.map((f) => ({ key: f, filePath: join(jsonSchemaDir, f) })),
+            ...sharedSchemas.map((f) => ({ key: `shared/${f}`, filePath: join(jsonSchemaDir, 'shared', f) })),
+            ...sectorSchemas.map((f) => ({ key: `sector/${f}`, filePath: join(jsonSchemaDir, 'sector', f) }))
+        ];
+        await Promise.all(schemaEntries.map(async ({ key, filePath }) => {
+            try {
+                const parsed = JSON.parse(await readFile(filePath, 'utf-8'));
+                if (parsed?.deprecated === true) {
+                    deprecatedSchemas.add(key);
+                }
+            } catch {
+                // Ignore malformed or unreadable JSON files when checking deprecated metadata
+            }
+        }));
+
         const valHubPath = join(validationVersionDir, 'index.html');
         const valHubHtml = renderValidationHubPage({
             dppSchemas,
             sectorSchemas,
             sharedSchemas,
+            deprecatedSchemas,
             coreShacl,
             sectorShacl,
             currentHtmlPath: valHubPath,

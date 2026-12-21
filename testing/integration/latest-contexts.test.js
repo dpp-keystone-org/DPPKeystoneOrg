@@ -34,8 +34,9 @@ describe('Latest Contexts Generation', () => {
         expect(stats.isFile()).toBe(true);
         
         const content = await fs.readFile(indexPath, 'utf-8');
-        expect(content).toContain('<h1>Context Explorer</h1>');
-        expect(content).toContain('<h2 style="margin: 0; color: var(--text-light);">Latest Contexts</h2>');
+        expect(content).toContain('data-page-kind="latest-contexts-index"');
+        expect(content).toContain('Latest JSON-LD Context Files');
+        expect(content).toContain('href="./dpp-core.context.jsonld"');
     });
 
     test('main index.html should link to the latest contexts', async () => {

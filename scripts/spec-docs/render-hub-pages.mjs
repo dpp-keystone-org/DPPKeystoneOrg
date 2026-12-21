@@ -20,25 +20,44 @@ import {
  *      `tyre-dpp-v1.json` -> `Tyre DPP`
  */
 function formatArtifactTitle(fileName) {
-    const stem = basename(fileName, extname(fileName))
-        .replace(/\.schema$/, ' Schema')
-        .replace(/\.context$/, ' Context')
-        .replace(/\.shacl$/, ' SHACL')
-        .replace(/-shapes$/, ' Shapes');
+    let stem = basename(fileName, extname(fileName))
+        .replace(/-shapes\.shacl$/i, ' SHACL Shapes')
+        .replace(/\.schema$/i, ' Schema')
+        .replace(/\.context$/i, ' Context')
+        .replace(/\.shacl$/i, ' SHACL')
+        .replace(/-shapes$/i, ' Shapes');
+
+    // Protect mixed-case DoPC acronym before CamelCase splitting
+    stem = stem.replace(/DoPC/g, ' \x01 ');
+
+    stem = stem
+        .replace(/[-_]+/g, ' ')
+        .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+        .replace(/\bv\d+\b/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
     return stem
-        .replace(/-/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase())
-        .replace(/\bDpp\b/g, 'DPP')
-        .replace(/\bEpd\b/g, 'EPD')
-        .replace(/\bEprel\b/g, 'EPREL')
-        .replace(/\bDopc\b/g, 'DoPC')
-        .replace(/\bMtc\b/g, 'MTC')
-        .replace(/\bEc\b/g, 'EC')
-        .replace(/\bEv\b/g, 'EV')
-        .replace(/\bLmv\b/g, 'LMV')
-        .replace(/\bEpcis\b/g, 'EPCIS')
-        .replace(/\bShacl\b/g, 'SHACL')
-        .replace(/ V\d+$/, '')
+        .replace(/\b[a-z]/g, (c) => c.toUpperCase())
+        .replace(/\x01/g, 'DoPC')
+        .replace(/\bDpp\b/gi, 'DPP')
+        .replace(/\bEpd\b/gi, 'EPD')
+        .replace(/\bEprel\b/gi, 'EPREL')
+        .replace(/\bDopc\b/gi, 'DoPC')
+        .replace(/\bMtc\b/gi, 'MTC')
+        .replace(/\bEc\b/gi, 'EC')
+        .replace(/\bEv\b/gi, 'EV')
+        .replace(/\bLmv\b/gi, 'LMV')
+        .replace(/\bLmt\b/gi, 'LMT')
+        .replace(/\bEu\b/gi, 'EU')
+        .replace(/\bEpcis\b/gi, 'EPCIS')
+        .replace(/\bShacl\b/gi, 'SHACL')
+        .replace(/\bJson Ld\b/gi, 'JSON-LD')
+        .replace(/\bJsonld\b/gi, 'JSON-LD')
+        .replace(/\bIron Steel\b/g, 'Iron & Steel')
+        .replace(/(\S)\s+To\b/g, '$1 to')
+        .replace(/\s+/g, ' ')
         .trim();
 }
 
@@ -106,6 +125,10 @@ export function renderOntologyDirectoryIndexPage({
 
     const sortedModules = [...modules].sort((a, b) => a.dirName.localeCompare(b.dirName));
 
+    const siblingLinkHtml = isSectors
+        ? '<div class="term-defined-in"><strong>Core Modules:</strong> <a href="../core/index.html">Core Ontology Modules</a></div>'
+        : '<div class="term-defined-in"><strong>Sector Modules:</strong> <a href="../sectors/index.html">Sector Ontology Modules</a></div>';
+
     const headerHtml = `<section class="term-card" data-section="header">
         <nav class="term-breadcrumbs" aria-label="Ontology hierarchy">
             <div class="term-breadcrumb-row"><a href="../index.html">Vocabulary Index (${escapeHtml(version)})</a><span class="term-breadcrumb-sep">/</span><span>${escapeHtml(heading)}</span></div>
@@ -120,6 +143,7 @@ export function renderOntologyDirectoryIndexPage({
         <div class="term-meta-bar">
             <div class="term-defined-in"><strong>Modules:</strong> ${sortedModules.length}</div>
             <div class="term-defined-in"><strong>All Terms:</strong> <a href="../index.html">Global Vocabulary Index (${escapeHtml(version)})</a></div>
+            ${siblingLinkHtml}
         </div>
     </section>`;
 
@@ -137,6 +161,11 @@ export function renderOntologyDirectoryIndexPage({
     const tableSectionHtml = `<section class="term-section" data-section="modules">
         <h2>${escapeHtml(heading)}</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-modules">
+            <colgroup>
+                <col class="col-hub-module">
+                <col class="col-hub-file">
+                <col class="col-description">
+            </colgroup>
             <thead>
                 <tr>
                     <th data-col-key="module">Module Overview</th>
@@ -184,7 +213,7 @@ export function renderContextDirectoryIndexPage({
         <div class="term-meta-bar">
             <div class="term-defined-in"><strong>Contexts:</strong> ${sortedFiles.length}</div>
             ${hasLatest ? '<div class="term-defined-in"><strong>Unversioned Aliases:</strong> <a href="../index.html">Latest Context Files</a></div>' : ''}
-            <div class="term-defined-in"><strong>Vocabulary:</strong> <a href="../../ontology/' + escapeAttr(version) + '/index.html">Global Vocabulary Index (' + escapeHtml(version) + ')</a></div>
+            <div class="term-defined-in"><strong>Vocabulary:</strong> <a href="../../ontology/${escapeAttr(version)}/index.html">Global Vocabulary Index (${escapeHtml(version)})</a></div>
         </div>
     </section>`;
 
@@ -200,15 +229,27 @@ export function renderContextDirectoryIndexPage({
             : '';
 
         return `<tr>
-            <td><a href="${escapeAttr(descHref)}">${escapeHtml(formatArtifactTitle(fileName))}</a><br><code>${escapeHtml(fileName)}</code></td>
+            <td><a href="${escapeAttr(descHref)}">${escapeHtml(formatArtifactTitle(fileName))}</a></td>
             <td><a href="${escapeAttr(rawHref)}"><code>${escapeHtml(fileName)}</code></a></td>
             ${latestCell}
         </tr>`;
     }).join('\n');
 
+    const colgroupHtml = hasLatest
+        ? `<colgroup>
+                <col class="col-hub-title">
+                <col class="col-hub-file">
+                <col class="col-hub-latest">
+            </colgroup>`
+        : `<colgroup>
+                <col class="col-hub-title-wide">
+                <col class="col-hub-file-wide">
+            </colgroup>`;
+
     const tableSectionHtml = `<section class="term-section" data-section="contexts">
         <h2>JSON-LD Contexts</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-contexts">
+            ${colgroupHtml}
             <thead>
                 <tr>
                     <th data-col-key="context-description">Context Description</th>
@@ -274,6 +315,10 @@ export function renderLatestContextsIndexPage({
     const tableSectionHtml = `<section class="term-section" data-section="latest-contexts">
         <h2>Context Files</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-latest-contexts">
+            <colgroup>
+                <col class="col-hub-file">
+                <col class="col-hub-title">
+            </colgroup>
             <thead>
                 <tr>
                     <th data-col-key="latest-file">Latest JSON-LD File</th>
@@ -302,6 +347,7 @@ export function renderValidationHubPage({
     dppSchemas = [],
     sectorSchemas = [],
     sharedSchemas = [],
+    deprecatedSchemas = new Set(),
     coreShacl = [],
     sectorShacl = [],
     currentHtmlPath,
@@ -336,17 +382,28 @@ export function renderValidationHubPage({
         ${jumpNavHtml}
     </section>`;
 
-    const renderFileRows = (items, hrefPrefix) => [...items]
+    const renderFileRows = (items, hrefPrefix, subPathPrefix = null) => [...items]
         .sort((a, b) => a.localeCompare(b))
-        .map((fileName) => `<tr>
-            <td>${escapeHtml(formatArtifactTitle(fileName))}</td>
+        .map((fileName) => {
+            const isDeprecated = subPathPrefix !== null && (
+                deprecatedSchemas.has(`${subPathPrefix}${fileName}`)
+                || deprecatedSchemas.has(fileName)
+            );
+            const badgeHtml = isDeprecated ? ` ${renderBadge('Deprecated', 'deprecated')}` : '';
+            return `<tr>
+            <td>${escapeHtml(formatArtifactTitle(fileName))}${badgeHtml}</td>
             <td><a href="${escapeAttr(`${hrefPrefix}${fileName}`)}"><code>${escapeHtml(fileName)}</code></a></td>
-        </tr>`).join('\n');
+        </tr>`;
+        }).join('\n');
 
-    const renderSubgroupTable = (heading, items, hrefPrefix) => {
+    const renderSubgroupTable = (heading, items, hrefPrefix, subPathPrefix = null) => {
         if (items.length === 0) return '';
         return `<h3 class="term-subsection-heading">${escapeHtml(heading)}</h3>
-        <div class="table-scroll-wrapper"><table class="spec-table">
+        <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-artifacts">
+            <colgroup>
+                <col class="col-hub-title">
+                <col class="col-hub-file">
+            </colgroup>
             <thead>
                 <tr>
                     <th>Artifact</th>
@@ -354,7 +411,7 @@ export function renderValidationHubPage({
                 </tr>
             </thead>
             <tbody>
-                ${renderFileRows(items, hrefPrefix)}
+                ${renderFileRows(items, hrefPrefix, subPathPrefix)}
             </tbody>
         </table></div>`;
     };
@@ -363,9 +420,9 @@ export function renderValidationHubPage({
 
     if (totalSchemas > 0) {
         const schemaContent = [
-            renderSubgroupTable('DPP Root Schema', dppSchemas, './json-schema/'),
-            renderSubgroupTable('Content Specification Schemas (Sector)', sectorSchemas, './json-schema/sector/'),
-            renderSubgroupTable('Auxiliary / Shared Schemas', sharedSchemas, './json-schema/shared/')
+            renderSubgroupTable('DPP Root Schema', dppSchemas, './json-schema/', ''),
+            renderSubgroupTable('Shared / Core Schemas', sharedSchemas, './json-schema/shared/', 'shared/'),
+            renderSubgroupTable('Sector Content Specification Schemas', sectorSchemas, './json-schema/sector/', 'sector/')
         ].filter(Boolean).join('\n');
 
         sections.push(`<section class="term-section" id="json-schemas" data-section="json-schemas">
@@ -443,9 +500,21 @@ export function renderExamplesHubPage({
             </tr>`;
         }).join('\n');
 
+        const colgroupHtml = hasPreviews
+            ? `<colgroup>
+                <col class="col-hub-title">
+                <col class="col-hub-file">
+                <col class="col-hub-preview">
+            </colgroup>`
+            : `<colgroup>
+                <col class="col-hub-title-wide">
+                <col class="col-hub-file-wide">
+            </colgroup>`;
+
         sections.push(`<section class="term-section" id="reference-examples" data-section="reference-examples">
         <h2>Reference DPP JSON-LD Examples</h2>
-        <div class="table-scroll-wrapper"><table class="spec-table">
+        <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-examples">
+            ${colgroupHtml}
             <thead>
                 <tr>
                     <th>Example</th>

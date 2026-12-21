@@ -934,9 +934,23 @@ test.describe('Step 1.8: Table Layout Polish', () => {
         }
     });
 
-    test('never breaks hyphenated CURIEs across lines in Property or Expected Type columns on tyre/Tyre.html', async ({ page }) => {
-        // Test at IDE side-pane viewport width (900px) where auto-table layout breaks at '-' hyphens without nowrap
-        await page.setViewportSize({ width: 900, height: 800 });
+    test('keeps standard hyphenated CURIEs single-line at desktop width without horizontal overflow on tyre/Tyre.html', async ({ page }) => {
+        for (const viewport of [{ width: 1280, height: 800 }, { width: 900, height: 800 }]) {
+            await page.setViewportSize(viewport);
+            await page.goto(`${TERMS_BASE}/tyre/Tyre.html`);
+
+            const wrapperMetrics = await page.locator('[data-section="properties"] .table-scroll-wrapper').evaluate((el) => ({
+                scrollWidth: el.scrollWidth,
+                clientWidth: el.clientWidth
+            }));
+            expect(
+                wrapperMetrics.scrollWidth,
+                `tyre/Tyre.html (${viewport.width}x${viewport.height}) must have zero horizontal overflow`
+            ).toBeLessThanOrEqual(wrapperMetrics.clientWidth + 1);
+        }
+
+        // At desktop 1280x800, verify balanced Property column width and unwrapped standard short hyphenated CURIEs
+        await page.setViewportSize({ width: 1280, height: 800 });
         await page.goto(`${TERMS_BASE}/tyre/Tyre.html`);
 
         const table = page.locator('[data-section="properties"] table.spec-table[data-table-id="class-properties"]');
@@ -945,22 +959,101 @@ test.describe('Step 1.8: Table Layout Polish', () => {
         // Property column should not be crushed narrow by Description prose
         expect(propHeaderBox.width / tableBox.width).toBeGreaterThanOrEqual(0.28);
 
-        // Every CURIE <code> in column 1 must stay on a single unwrapped line (never breaking at '-')
-        const propCuries = table.locator('tbody tr:not(.spec-table-group-row) td:nth-child(1) code');
-        const curieCount = await propCuries.count();
-        expect(curieCount).toBeGreaterThan(10);
-        for (let i = 0; i < curieCount; i++) {
-            const box = await propCuries.nth(i).boundingBox();
-            expect(box.height).toBeLessThanOrEqual(28);
+        // Standard short hyphenated CURIE in column 1 remains single-line
+        const tyreClassCurie = table.locator('tbody tr:not(.spec-table-group-row) td:nth-child(1) code', {
+            hasText: /\bdppk-tyre:tyreClass\b/
+        });
+        await expect(tyreClassCurie).toHaveCount(1);
+        const tyreClassBox = await tyreClassCurie.boundingBox();
+        expect(tyreClassBox).not.toBeNull();
+        expect(tyreClassBox.height).toBeLessThanOrEqual(28);
+
+        // Standard short hyphenated Expected Type CURIEs in column 2 remain single-line
+        for (const typeCurie of ['dppk-tyre:TyreClassValue', 'dppk-tyre:TyreLabelGradeValue']) {
+            const typeLinks = table.locator('tbody tr:not(.spec-table-group-row) td:nth-child(2) a', {
+                hasText: new RegExp(`^${typeCurie}$`)
+            });
+            const typeCount = await typeLinks.count();
+            expect(typeCount, `Expected at least one ${typeCurie} link in Expected Type column`).toBeGreaterThan(0);
+            for (let i = 0; i < typeCount; i++) {
+                const box = await typeLinks.nth(i).boundingBox();
+                expect(box).not.toBeNull();
+                expect(box.height, `${typeCurie}[${i}] should stay on a single line at 1280x800`).toBeLessThanOrEqual(28);
+            }
+        }
+    });
+
+    test('prevents horizontal table overflow and right-edge clipping across key spec pages at 1280x800 and 900x800', async ({ page }) => {
+        const pagesToCheck = [
+            `/spec/ontology/${KEYSTONE_VERSION}/index.html`,
+            `/spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre/index.html`,
+            `/spec/ontology/${KEYSTONE_VERSION}/core/EPREL/index.html`,
+            `${TERMS_BASE}/tyre/Tyre.html`,
+            `${TERMS_BASE}/Product.html`,
+            `/spec/contexts/${KEYSTONE_VERSION}/dpp-tyre.context/index.html`
+        ];
+        const viewports = [
+            { width: 1280, height: 800 },
+            { width: 900, height: 800 }
+        ];
+
+        for (const viewport of viewports) {
+            await page.setViewportSize(viewport);
+            for (const url of pagesToCheck) {
+                const res = await page.goto(url);
+                expect(res.status(), `Expected HTTP 200 for ${url}`).toBe(200);
+
+                const metrics = await page.evaluate(() => {
+                    const wrappers = Array.from(document.querySelectorAll('.table-scroll-wrapper'));
+                    return wrappers.map((wrapper, index) => {
+                        const table = wrapper.querySelector('table.spec-table');
+                        const wrapperRect = wrapper.getBoundingClientRect();
+                        const tableRect = table ? table.getBoundingClientRect() : null;
+                        return {
+                            index,
+                            tableId: table?.getAttribute('data-table-id') || null,
+                            hasTable: Boolean(table),
+                            scrollOverflow: wrapper.scrollWidth - wrapper.clientWidth,
+                            rightClip: tableRect ? Math.round(tableRect.right - wrapperRect.right) : null
+                        };
+                    });
+                });
+
+                expect(metrics.length, `Expected at least one .table-scroll-wrapper on ${url}`).toBeGreaterThan(0);
+
+                for (const m of metrics) {
+                    const label = `${url} (${viewport.width}x${viewport.height}) table[${m.index}] (${m.tableId})`;
+                    expect(m.hasTable, `${label} missing table.spec-table`).toBe(true);
+                    expect(m.scrollOverflow, `${label} horizontal scroll overflow`).toBeLessThanOrEqual(1);
+                    expect(m.rightClip, `${label} right-edge clipping`).toBeLessThanOrEqual(1);
+                }
+            }
         }
 
-        // Every Expected Type link in column 2 (e.g. dppk-tyre:TyreLabelGradeValue) must stay on a single unwrapped line
-        const typeLinks = table.locator('tbody tr:not(.spec-table-group-row) td:nth-child(2) a');
-        const typeCount = await typeLinks.count();
-        expect(typeCount).toBeGreaterThan(10);
-        for (let i = 0; i < typeCount; i++) {
-            const box = await typeLinks.nth(i).boundingBox();
-            expect(box.height).toBeLessThanOrEqual(28);
+        // Explicitly guard against long-CURIE and long-URL <td> cell overflow in Global Vocabulary Index #properties at 1280x800
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.goto(`/spec/ontology/${KEYSTONE_VERSION}/index.html`);
+
+        for (const propName of ['tyreRecyclingHindranceRemovalInstructions', 'eprelProductInformationSheet']) {
+            const row = page.locator('#properties tbody tr', {
+                has: page.locator('code', { hasText: propName })
+            });
+            await expect(row, `Expected #properties row for ${propName}`).toHaveCount(1);
+
+            const cellMetrics = await row.locator('td').evaluateAll((cells) =>
+                cells.map((td, idx) => ({
+                    col: idx + 1,
+                    scrollWidth: td.scrollWidth,
+                    clientWidth: td.clientWidth
+                }))
+            );
+            expect(cellMetrics.length).toBe(3);
+            for (const cell of cellMetrics) {
+                expect(
+                    cell.scrollWidth,
+                    `#properties row "${propName}" col ${cell.col} overflows its <td>`
+                ).toBeLessThanOrEqual(cell.clientWidth + 1);
+            }
         }
     });
 });
@@ -1144,7 +1237,7 @@ test.describe('Step 2.3: Global Vocabulary Index', () => {
 });
 
 test.describe('Step 3.1: Styled Hub Index Pages', () => {
-    test('loads Ontology Core/Sector, Context Descriptions, Validation Rules, and Reference Examples hubs with shared header, CSS, and zero 404 assets', async ({ page }) => {
+    test('loads Ontology Core/Sector, Context Descriptions, Latest Contexts, Validation Rules, and Reference Examples hubs with shared header, CSS, clean text, and zero 404 assets', async ({ page }) => {
         const pageErrors = [];
         const failedLocalRequests = [];
         page.on('pageerror', (err) => pageErrors.push(err.message));
@@ -1155,21 +1248,29 @@ test.describe('Step 3.1: Styled Hub Index Pages', () => {
         });
 
         const hubUrls = [
-            { url: `/spec/ontology/${KEYSTONE_VERSION}/core/index.html`, kind: 'ontology-directory-index' },
-            { url: `/spec/ontology/${KEYSTONE_VERSION}/sectors/index.html`, kind: 'ontology-directory-index' },
-            { url: `/spec/contexts/${KEYSTONE_VERSION}/index.html`, kind: 'context-directory-index' },
-            { url: `/spec/validation/${KEYSTONE_VERSION}/index.html`, kind: 'validation-hub' },
-            { url: '/spec/examples/index.html', kind: 'examples-hub' }
+            { url: `/spec/ontology/${KEYSTONE_VERSION}/core/index.html`, expectedKind: 'ontology-directory-index' },
+            { url: `/spec/ontology/${KEYSTONE_VERSION}/sectors/index.html`, expectedKind: 'ontology-directory-index' },
+            { url: `/spec/contexts/${KEYSTONE_VERSION}/index.html`, expectedKind: 'context-directory-index' },
+            { url: '/spec/contexts/index.html', expectedKind: 'latest-contexts-index' },
+            { url: `/spec/validation/${KEYSTONE_VERSION}/index.html`, expectedKind: 'validation-hub' },
+            { url: '/spec/examples/index.html', expectedKind: 'examples-hub' }
         ];
 
-        for (const { url, kind } of hubUrls) {
+        for (const { url, expectedKind } of hubUrls) {
             const res = await page.goto(url);
-            expect(res.status()).toBe(200);
+            expect(res.status(), `Expected HTTP 200 for ${url}`).toBe(200);
             await expect(page.locator('#dpp-header-container header')).toBeVisible();
             await expect(page.locator('#language-selector')).toBeVisible();
-            await expect(page.locator('main.term-page')).toHaveAttribute('data-page-kind', kind);
+            await expect(page.locator('main.term-page')).toHaveAttribute('data-page-kind', expectedKind);
             const cardBg = await page.locator('.term-card').evaluate((el) => getComputedStyle(el).backgroundColor);
             expect(cardBg).toBe('rgb(255, 255, 255)');
+
+            // Guard against JS template-string / placeholder leaks in rendered text
+            const bodyText = await page.locator('body').innerText();
+            expect(bodyText, `${url} must not leak escapeHtml/escapeAttr`).not.toMatch(/escape(?:Html|Attr)\(/);
+            expect(bodyText, `${url} must not leak JS string concatenation`).not.toContain("' + ");
+            expect(bodyText, `${url} must not contain [object Object]`).not.toContain('[object Object]');
+            expect(bodyText, `${url} must not leak {{VERSION}}`).not.toContain('{{VERSION}}');
         }
 
         // Verify language switching updates localized module titles on Core Modules directory
@@ -1183,5 +1284,70 @@ test.describe('Step 3.1: Styled Hub Index Pages', () => {
 
         expect(failedLocalRequests).toEqual([]);
         expect(pageErrors).toEqual([]);
+    });
+
+    test('navigates from Context Descriptions hub to Global Vocabulary Index cleanly', async ({ page }) => {
+        const res = await page.goto(`/spec/contexts/${KEYSTONE_VERSION}/index.html`);
+        expect(res.status()).toBe(200);
+
+        const vocabLink = page.locator('a', { hasText: `Global Vocabulary Index (${KEYSTONE_VERSION})` });
+        await expect(vocabLink).toBeVisible();
+
+        const [vocabRes] = await Promise.all([
+            page.waitForResponse((r) => r.url().endsWith(`/spec/ontology/${KEYSTONE_VERSION}/index.html`)),
+            vocabLink.click()
+        ]);
+        expect(vocabRes.status()).toBe(200);
+        await expect(page.locator('main[data-page-kind="global-vocabulary-index"]')).toBeVisible();
+    });
+
+    test('links Global Vocabulary Index to Core and Sector ontology directory hubs', async ({ page }) => {
+        const res = await page.goto(`/spec/ontology/${KEYSTONE_VERSION}/index.html`);
+        expect(res.status()).toBe(200);
+
+        const coreDirLink = page.locator('a[href="./core/index.html"]').first();
+        const sectorsDirLink = page.locator('a[href="./sectors/index.html"]').first();
+        await expect(coreDirLink).toBeVisible();
+        await expect(sectorsDirLink).toBeVisible();
+
+        const [coreDirRes] = await Promise.all([
+            page.waitForResponse((r) => r.url().endsWith(`/spec/ontology/${KEYSTONE_VERSION}/core/index.html`)),
+            coreDirLink.click()
+        ]);
+        expect(coreDirRes.status()).toBe(200);
+        await expect(page.locator('main[data-page-kind="ontology-directory-index"]')).toBeVisible();
+    });
+
+    test('aligns stacked validation hub tables and displays Deprecated badge for battery.schema.json', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        const res = await page.goto(`/spec/validation/${KEYSTONE_VERSION}/index.html`);
+        expect(res.status()).toBe(200);
+
+        const tables = page.locator('table.spec-table');
+        const tableCount = await tables.count();
+        expect(tableCount).toBeGreaterThanOrEqual(4);
+
+        const col1Widths = await tables.evaluateAll((els) =>
+            els.map((tbl) => {
+                const firstHeader = tbl.querySelector('thead th:first-child');
+                return firstHeader ? firstHeader.getBoundingClientRect().width : 0;
+            })
+        );
+        const firstWidth = col1Widths[0];
+        expect(firstWidth).toBeGreaterThan(100);
+        for (let i = 1; i < col1Widths.length; i++) {
+            expect(
+                Math.abs(col1Widths[i] - firstWidth),
+                `Stacked validation table[${i}] Col 1 width (${col1Widths[i]}) must match table[0] (${firstWidth})`
+            ).toBeLessThanOrEqual(2);
+        }
+
+        const batteryRow = page.locator('table.spec-table tbody tr', {
+            has: page.locator('code', { hasText: /^battery\.schema\.json$/ })
+        });
+        await expect(batteryRow).toHaveCount(1);
+        const deprecatedBadge = batteryRow.locator('.term-badge--deprecated');
+        await expect(deprecatedBadge).toBeVisible();
+        await expect(deprecatedBadge).toHaveText('Deprecated');
     });
 });

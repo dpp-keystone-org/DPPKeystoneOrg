@@ -206,8 +206,25 @@
     padding: 10px 12px;
     text-align: left;
     vertical-align: top;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
     word-break: normal;
+}
+
+.spec-table td code {
+    font-size: 0.85em;
+}
+
+.spec-table[data-table-id="class-properties"],
+.spec-table[data-table-id="context-term-mappings"],
+.spec-table[data-table-id="module-classes"],
+.spec-table[data-table-id="module-enumerations"],
+.spec-table[data-table-id="module-individuals"],
+.spec-table[data-table-id="hub-artifacts"],
+.spec-table[data-table-id="hub-modules"],
+.spec-table[data-table-id="hub-contexts"],
+.spec-table[data-table-id="hub-latest-contexts"],
+.spec-table[data-table-id="hub-examples"] {
+    table-layout: fixed;
 }
 
 .fact-table th {
@@ -266,7 +283,7 @@
 }
 
 .spec-table[data-table-id="context-term-mappings"] col.col-label {
-    width: auto;
+    width: 26%;
 }
 
 .spec-table[data-table-id="module-classes"] col.col-class,
@@ -296,24 +313,64 @@
     width: 40%;
 }
 
-/* Keep CURIEs in Property, Expected Type, Instance, Enum Value, Context Mapping, and Module Overview cells unwrapped (never break at '-') */
-.spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(1) code,
-.spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(2) a,
-.spec-table[data-table-id="class-properties"] tbody tr:not(.spec-table-group-row) td:nth-child(2) code,
-.spec-table[data-table-id="class-instances"] tbody td:nth-child(1) code,
-.spec-table[data-table-id="enum-values"] tbody td:nth-child(1) code,
-.spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(1) code,
-.spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(2) a,
-.spec-table[data-table-id="context-term-mappings"] tbody td:nth-child(2) code,
-.spec-table[data-table-id="module-classes"] tbody td:nth-child(1) code,
-.spec-table[data-table-id="module-classes"] tbody td:nth-child(2) a,
-.spec-table[data-table-id="module-classes"] tbody td:nth-child(2) code,
-.spec-table[data-table-id="module-enumerations"] tbody td:nth-child(1) code,
-.spec-table[data-table-id="module-units"] tbody td:nth-child(1) code,
-.spec-table[data-table-id="module-individuals"] tbody td:nth-child(1) code,
-.spec-table[data-table-id="module-individuals"] tbody td:nth-child(2) a,
-.spec-table[data-table-id="module-individuals"] tbody td:nth-child(2) code {
-    white-space: nowrap;
+/* Consistent hub table column proportions (Step 3.1) */
+.spec-table[data-table-id="hub-modules"] col.col-hub-module {
+    width: 28%;
+}
+
+.spec-table[data-table-id="hub-modules"] col.col-hub-file {
+    width: 22%;
+}
+
+.spec-table[data-table-id="hub-modules"] col.col-description {
+    width: 50%;
+}
+
+.spec-table[data-table-id="hub-contexts"] col.col-hub-title {
+    width: 34%;
+}
+
+.spec-table[data-table-id="hub-contexts"] col.col-hub-file {
+    width: 33%;
+}
+
+.spec-table[data-table-id="hub-contexts"] col.col-hub-latest {
+    width: 33%;
+}
+
+.spec-table[data-table-id="hub-contexts"] col.col-hub-title-wide,
+.spec-table[data-table-id="hub-contexts"] col.col-hub-file-wide {
+    width: 50%;
+}
+
+.spec-table[data-table-id="hub-latest-contexts"] col.col-hub-file,
+.spec-table[data-table-id="hub-latest-contexts"] col.col-hub-title {
+    width: 50%;
+}
+
+.spec-table[data-table-id="hub-artifacts"] col.col-hub-title,
+.spec-table[data-table-id="hub-artifacts"] col.col-hub-file {
+    width: 50%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-title {
+    width: 35%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-file {
+    width: 45%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-preview {
+    width: 20%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-title-wide {
+    width: 45%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-file-wide {
+    width: 55%;
 }
 
 .spec-table td .pill-list {
