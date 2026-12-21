@@ -353,7 +353,7 @@ test.describe('CSV DPP Adapter E2E', () => {
             'lastUpdate',
             'economicOperatorId',
             'contentSpecificationIds',
-            'eprelSupplierOrTrademark',
+            'brand',
             'tyreTypeIdentifier',
             'tyreClass',
             'tyreSizeDesignation',

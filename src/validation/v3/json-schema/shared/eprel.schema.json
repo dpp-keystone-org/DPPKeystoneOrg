@@ -9,6 +9,10 @@
             "type": "string",
             "minLength": 1
         },
+        "supplierOrTrademark": {
+            "type": "string",
+            "minLength": 1
+        },
         "productUrl": {
             "type": "string",
             "format": "uri"

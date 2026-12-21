@@ -49,9 +49,9 @@ test.describe('Wizard HTML Generator Integration', () => {
     await fillRequiredFields(page, 'dpp');
     await fillRequiredFields(page, 'tyre');
 
-    const supplierInput = page.locator('input[name="eprelSupplierOrTrademark"]');
-    await supplierInput.fill('Keystone');
-    await supplierInput.blur();
+    const brandInput = page.locator('input[name="brand"]');
+    await brandInput.fill('Keystone');
+    await brandInput.blur();
 
     const typeIdInput = page.locator('input[name="tyreTypeIdentifier"]');
     await typeIdInput.fill('KS-C1-TEST');

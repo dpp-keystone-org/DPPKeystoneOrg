@@ -87,10 +87,10 @@
     "website": "https://example.com/keystone-commercial-tyres/support"
   },
 
-  // --- EPREL Identification & Optional Registration Record ---
-  "eprelSupplierOrTrademark": "Keystone",
+  // --- Optional EPREL Registration Record ---
   "eprelRegistration": {
     "registrationNumber": "9005678",
+    "supplierOrTrademark": "Keystone",
     "productUrl": "https://example.com/eprel/qr/9005678",
     "labelIcon": {
       "resourceTitle": "EPREL Fuel Efficiency Rating Icon (Class B)",

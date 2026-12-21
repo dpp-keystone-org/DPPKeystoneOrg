@@ -796,10 +796,7 @@
         { "@language": "sv", "@value": "Leverantörens handelsnamn eller varumärke som registrerats i EPREL och visas på EU:s energi- eller däcketiketter samt produktinformationsblad." }
       ],
       "dppk:visibility": { "@id": "dppk:Public" },
-      "schema:domainIncludes": [
-        { "@id": "dppk-eprel:EprelRegistration" },
-        { "@id": "dppk:Product" }
-      ],
+      "rdfs:domain": { "@id": "dppk-eprel:EprelRegistration" },
       "rdfs:range": { "@id": "xsd:string" },
       "dcterms:source": {
         "@id": "https://eur-lex.europa.eu/eli/reg/2017/1369/oj",
@@ -893,10 +890,7 @@
         { "@language": "sv", "@value": "Datum då enheter av produktmodellen först släpptes ut på unionsmarknaden enligt registreringen i EPREL, kodat som ett kalenderdatum enligt ISO 8601 (YYYY-MM-DD)." }
       ],
       "dppk:visibility": { "@id": "dppk:Public" },
-      "schema:domainIncludes": [
-        { "@id": "dppk-eprel:EprelRegistration" },
-        { "@id": "dppk:Product" }
-      ],
+      "rdfs:domain": { "@id": "dppk-eprel:EprelRegistration" },
       "rdfs:range": { "@id": "xsd:date" },
       "dppk:governedBy": "ISO 8601",
       "dcterms:source": {
@@ -986,10 +980,7 @@
         { "@language": "sv", "@value": "Datum då utsläppandet av enheter av produktmodellen på unionsmarknaden upphörde enligt registreringen i EPREL, kodat som ett kalenderdatum enligt ISO 8601 (YYYY-MM-DD)." }
       ],
       "dppk:visibility": { "@id": "dppk:Public" },
-      "schema:domainIncludes": [
-        { "@id": "dppk-eprel:EprelRegistration" },
-        { "@id": "dppk:Product" }
-      ],
+      "rdfs:domain": { "@id": "dppk-eprel:EprelRegistration" },
       "rdfs:range": { "@id": "xsd:date" },
       "dppk:governedBy": "ISO 8601",
       "dcterms:source": {

@@ -326,6 +326,7 @@ for (const sector of sectors) {
         // Optional nested EPREL registration object
         await page.locator('button[data-optional-object="eprelRegistration"]').click();
         await expect(page.locator('input[name="eprelRegistration.registrationNumber"]')).toBeVisible();
+        await expect(page.locator('input[name="eprelRegistration.supplierOrTrademark"]')).toBeVisible();
         await expect(page.locator('input[name="eprelRegistration.productUrl"]')).toBeVisible();
 
         // Plain string productName input (matching general-product.schema.json)

@@ -409,7 +409,7 @@ test.describe('DPP Validator', () => {
       lastUpdate: '2026-04-18T09:15:00Z',
       economicOperatorId: 'urn:gln:4012345000018',
       contentSpecificationIds: [getSectorSpecId('tyre')],
-      eprelSupplierOrTrademark: 'Keystone',
+      brand: 'Keystone',
       // Intentionally missing mandatory Reg. (EU) 2020/740 fields (e.g. tyreTypeIdentifier)
       // and providing an invalid tyreClass enum value
       tyreClass: 'C9'

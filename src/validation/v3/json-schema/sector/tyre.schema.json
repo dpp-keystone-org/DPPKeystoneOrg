@@ -261,10 +261,6 @@
                     }
                 ]
             },
-            "eprelSupplierOrTrademark": {
-                "type": "string",
-                "minLength": 1
-            },
             "eprelRegistration": {
                 "$ref": "../shared/eprel.schema.json"
             },
@@ -522,7 +518,6 @@
             }
         },
         "required": [
-            "eprelSupplierOrTrademark",
             "tyreTypeIdentifier",
             "tyreClass",
             "tyreSizeDesignation",

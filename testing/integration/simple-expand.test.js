@@ -50,10 +50,10 @@ describe('Simple DPP Expansion', () => {
         expect(root[`${TYRE}tyreExternalRollingNoiseClass`]).toEqual([{ '@id': `${TYRE}TyreNoiseClassB` }]);
         expect(root[`${TYRE}tyreUnrestrictedMobility`]).toEqual([{ '@id': `${TYRE}TyreMobilitySelfSealing` }]);
 
-        // Flat EPREL supplier + nested EPREL registration with inner RelatedResource url
-        expect(root[`${EPREL}eprelSupplierOrTrademark`]).toEqual([{ '@value': 'Keystone' }]);
+        // Nested EPREL registration with supplier/trademark and inner RelatedResource url
         const eprelReg = root[`${DPPK}eprelRegistration`][0];
         expect(eprelReg[`${EPREL}eprelRegistrationNumber`]).toEqual([{ '@value': '9001234' }]);
+        expect(eprelReg[`${EPREL}eprelSupplierOrTrademark`]).toEqual([{ '@value': 'Keystone' }]);
         expect(eprelReg[`${EPREL}eprelProductUrl`]).toEqual([
             { '@value': 'https://example.com/eprel/qr/9001234', '@type': `${XSD}anyURI` }
         ]);
