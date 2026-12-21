@@ -41,7 +41,9 @@ describe('HTTP API - Keystone DPP Validation (POST /validate/keystone)', () => {
                 dpp.manufacturer.address.addressCountry = 'CH';
                 dpp.notifiedBody.address.addressCountry = 'AT';
             }
-        }
+        },
+        { sector: 'tyre (C1)', file: 'tyre-dpp-v1.json' },
+        { sector: 'tyre (C3)', file: 'tyre-c3-dpp-v1.json' }
     ];
 
     test.each(sectorExamples)(
@@ -112,6 +114,36 @@ describe('HTTP API - Keystone DPP Validation (POST /validate/keystone)', () => {
         expect(body.version).toBe(KEYSTONE_VERSION);
         expect(Array.isArray(body.errors)).toBe(true);
         expect(body.errors.length).toBeGreaterThan(0);
+    });
+
+    it('returns 422 with structured errors for an invalid Tyre DPP', async () => {
+        const invalidTyre = await loadKeystoneExample('tyre-dpp-v1.json');
+        delete invalidTyre.tyreTypeIdentifier;
+        invalidTyre.tyreFuelEfficiencyClass = 'Z';
+
+        const resp = await fetch(`${baseUrl}/validate/keystone`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ dpp: invalidTyre })
+        });
+
+        expect(resp.status).toBe(422);
+        const body = await resp.json();
+        expect(body.valid).toBe(false);
+        expect(body.version).toBe(KEYSTONE_VERSION);
+        expect(Array.isArray(body.errors)).toBe(true);
+        expect(body.errors.length).toBeGreaterThan(0);
+
+        const hasMissingTypeId = body.errors.some(err =>
+            (err.params && err.params.missingProperty === 'tyreTypeIdentifier') ||
+            (err.message && err.message.includes('tyreTypeIdentifier'))
+        );
+        const hasInvalidFuelClass = body.errors.some(err =>
+            (err.instancePath && err.instancePath.includes('tyreFuelEfficiencyClass')) ||
+            (err.message && err.message.includes('tyreFuelEfficiencyClass'))
+        );
+        expect(hasMissingTypeId).toBe(true);
+        expect(hasInvalidFuelClass).toBe(true);
     });
 
     describe('Error Handling', () => {

@@ -10,7 +10,7 @@
         "skos": "http://www.w3.org/2004/02/skos/core#",
         "dcterms": "http://purl.org/dc/terms/"
     },
-    "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/EUApparelSizeSystem",
+    "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/sectors/EUApparelSizeSystem.jsonld",
     "@type": "owl:Ontology",
     "owl:versionInfo": "{{VERSION}}",
     "dcterms:title": [

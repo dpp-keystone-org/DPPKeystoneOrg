@@ -214,7 +214,7 @@ async function rerenderAllForms() {
             sectorContainer.id = `sector-form-${sector}`;
             sectorContainer.className = 'sector-form-container';
             const sectorHeader = document.createElement('h3');
-            sectorHeader.textContent = `${sector.charAt(0).toUpperCase() + sector.slice(1)}`;
+            sectorHeader.textContent = SECTOR_DISPLAY_NAMES[sector] || (sector.charAt(0).toUpperCase() + sector.slice(1));
             sectorContainer.appendChild(sectorHeader);
             sectorContainer.appendChild(formFragment);
 
@@ -227,6 +227,8 @@ async function rerenderAllForms() {
             restoreFormState(sectorContainer, sectorStates.get(sector));
         }
     }
+
+    LanguageManager.localizeDOM(currentLanguage, LanguageManager.translations);
 }
 
 

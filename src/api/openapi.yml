@@ -39,7 +39,7 @@ paths:
       summary: Validate a DPP Keystone payload (all sectors)
       description: |
         Validates any DPP Keystone JSON / JSON-LD payload (battery, electronics, construction,
-        textile, iron & steel, or general core) against the target Keystone specification version's
+        textile, iron & steel, tyre, or general core) against the target Keystone specification version's
         JSON Schema Draft 2020-12 and Ontology / JSON-LD Context semantic rules.
 
         Also reachable via the version-pinned alias `POST /v3/validate/keystone`.

@@ -19,6 +19,8 @@ const testCases = [
     'sock-dpp-v2.json',
     'rail-dpp-v1.json',
     'construction-product-dpp-v1.json',
+    'tyre-dpp-v1.json',
+    'tyre-c3-dpp-v1.json',
 ];
 
 describe('DPP JSON Schema Validation', () => {
@@ -125,4 +127,117 @@ describe('DPP JSON Schema Validation', () => {
     createBatteryTests('battery-dpp-v1.json', getSectorSpecId('battery-ev'));
     createBatteryTests('battery-lmv-dpp-v1.json', getSectorSpecId('battery-lmv'));
     createBatteryTests('battery-industrial-dpp-v1.json', getSectorSpecId('battery-industrial'));
+
+    describe('Tyre sector conditional schema, EPREL & Signature mixin assertions', () => {
+        const tyreSpecId = getSectorSpecId('tyre');
+        const loadExample = async (exampleFile) => {
+            const exampleFilePath = path.join(EXAMPLES_DIR, exampleFile);
+            return JSON.parse(await fs.promises.readFile(exampleFilePath, 'utf-8'));
+        };
+
+        test.each(['tyre-dpp-v1.json', 'tyre-c3-dpp-v1.json'])(
+            '%s should activate and be INVALID if tyreClass is missing',
+            async (exampleFile) => {
+                const data = await loadExample(exampleFile);
+                delete data.tyreClass;
+
+                const result = validateDpp(data, schemaContext);
+                expect(result.valid).toBe(false);
+                expect(result.errors).toEqual(
+                    expect.arrayContaining([
+                        expect.objectContaining({
+                            keyword: 'required',
+                            params: { missingProperty: 'tyreClass' },
+                        }),
+                    ])
+                );
+            }
+        );
+
+        test.each(['tyre-dpp-v1.json', 'tyre-c3-dpp-v1.json'])(
+            '%s should inactivate and be VALID if tyreClass is missing and tyre specId is removed',
+            async (exampleFile) => {
+                const data = await loadExample(exampleFile);
+                delete data.tyreClass;
+                data.contentSpecificationIds = data.contentSpecificationIds.filter(id => id !== tyreSpecId);
+
+                const result = validateDpp(data, schemaContext);
+                expect(result.valid).toBe(true);
+            }
+        );
+
+        test('tyre-dpp-v1.json should allow omitting optional eprelRegistration but fail if eprelRegistration lacks registrationNumber', async () => {
+            const withoutEprel = await loadExample('tyre-dpp-v1.json');
+            delete withoutEprel.eprelRegistration;
+            expect(validateDpp(withoutEprel, schemaContext).valid).toBe(true);
+
+            const brokenEprel = await loadExample('tyre-dpp-v1.json');
+            delete brokenEprel.eprelRegistration.registrationNumber;
+            const res = validateDpp(brokenEprel, schemaContext);
+            expect(res.valid).toBe(false);
+            expect(res.errors).toEqual(
+                expect.arrayContaining([
+                    expect.objectContaining({
+                        keyword: 'required',
+                        params: { missingProperty: 'registrationNumber' },
+                    }),
+                ])
+            );
+        });
+
+        test('tyre.schema.json should reject invalid epd objects under mutually exclusive oneOf', async () => {
+            const data = await loadExample('tyre-dpp-v1.json');
+            data.epd = { url: 123 };
+            expect(validateDpp(data, schemaContext).valid).toBe(false);
+        });
+
+        test('shared/signature.schema.json mixin on tyreLifecycleEvents should accept single or array proof and reject empty proof array', async () => {
+            const data = await loadExample('tyre-dpp-v1.json');
+            const singleProof = data.tyreLifecycleEvents[0].proof;
+            data.tyreLifecycleEvents[0].proof = [singleProof, { ...singleProof, domain: 'example.com' }];
+            expect(validateDpp(data, schemaContext).valid).toBe(true);
+
+            data.tyreLifecycleEvents[0].proof = [];
+            expect(validateDpp(data, schemaContext).valid).toBe(false);
+        });
+
+        test('shared/signature.schema.json should require cryptosuite when type is DataIntegrityProof and allow omitting it for other proof types', async () => {
+            const missingSuite = await loadExample('tyre-dpp-v1.json');
+            delete missingSuite.tyreLifecycleEvents[0].proof.cryptosuite;
+            const failed = validateDpp(missingSuite, schemaContext);
+            expect(failed.valid).toBe(false);
+            expect(failed.errors).toEqual(
+                expect.arrayContaining([
+                    expect.objectContaining({
+                        keyword: 'required',
+                        params: { missingProperty: 'cryptosuite' },
+                    }),
+                ])
+            );
+
+            const legacySuite = await loadExample('tyre-dpp-v1.json');
+            legacySuite.tyreLifecycleEvents[0].proof.type = 'Ed25519Signature2020';
+            delete legacySuite.tyreLifecycleEvents[0].proof.cryptosuite;
+            expect(validateDpp(legacySuite, schemaContext).valid).toBe(true);
+        });
+
+        test('shared/signature.schema.json should reject invalid proofPurpose and missing required proofValue', async () => {
+            const badPurpose = await loadExample('tyre-dpp-v1.json');
+            badPurpose.tyreLifecycleEvents[0].proof.proofPurpose = 'notAValidPurpose';
+            expect(validateDpp(badPurpose, schemaContext).valid).toBe(false);
+
+            const missingProofValue = await loadExample('tyre-dpp-v1.json');
+            delete missingProofValue.tyreLifecycleEvents[0].proof.proofValue;
+            const res = validateDpp(missingProofValue, schemaContext);
+            expect(res.valid).toBe(false);
+            expect(res.errors).toEqual(
+                expect.arrayContaining([
+                    expect.objectContaining({
+                        keyword: 'required',
+                        params: { missingProperty: 'proofValue' },
+                    }),
+                ])
+            );
+        });
+    });
 });

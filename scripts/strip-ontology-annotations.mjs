@@ -66,6 +66,7 @@ async function processDirectory(dir, targetDir) {
         console.log(`Successfully stripped: ${targetPath}`);
       } catch (err) {
         console.error(`Error processing file ${fullPath}:`, err);
+        throw err;
       }
     }
   }
@@ -77,6 +78,7 @@ async function main() {
     const sourcePath = path.join(cwd, SOURCE_DIR);
     const targetPath = path.join(cwd, TARGET_DIR);
 
+    await fs.rm(targetPath, { recursive: true, force: true });
     await fs.mkdir(targetPath, { recursive: true });
     await processDirectory(sourcePath, targetPath);
     console.log('Finished stripping annotations.');

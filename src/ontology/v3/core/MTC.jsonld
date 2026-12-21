@@ -10,7 +10,7 @@
         "skos": "http://www.w3.org/2004/02/skos/core#",
         "gs1": "https://gs1.org/voc/"
     },
-    "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/MTC",
+    "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/MTC.jsonld",
     "@type": "owl:Ontology",
     "owl:versionInfo": "{{VERSION}}",
     "owl:imports": { "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Product.jsonld" },

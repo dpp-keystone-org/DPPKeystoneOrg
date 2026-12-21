@@ -178,9 +178,8 @@ export function validateTermTranslations(term, requiredLanguages = EU_LANGUAGES,
         return { valid: true, errors: [] };
     }
 
-    const checkField = (fieldName) => {
-        const value = term[fieldName];
-        if (!value) return; 
+    const checkFieldValue = (fieldName, value) => {
+        if (value === undefined || value === null) return; 
         
         if (typeof value === 'string') {
             errors.push(`'${fieldName}' is a plain string, missing language tags. Required: ${requiredLanguages.length} languages.`);
@@ -202,7 +201,20 @@ export function validateTermTranslations(term, requiredLanguages = EU_LANGUAGES,
         }
     };
 
-    fieldsToCheck.forEach(checkField);
+    fieldsToCheck.forEach(fieldName => checkFieldValue(fieldName, term[fieldName]));
+
+    if (term['dcterms:source']) {
+        const isArray = Array.isArray(term['dcterms:source']);
+        const sources = isArray ? term['dcterms:source'] : [term['dcterms:source']];
+        sources.forEach((source, index) => {
+            if (source && typeof source === 'object' && source['rdfs:label'] !== undefined) {
+                const labelField = isArray
+                    ? `dcterms:source[${index}].rdfs:label`
+                    : 'dcterms:source.rdfs:label';
+                checkFieldValue(labelField, source['rdfs:label']);
+            }
+        });
+    }
 
     return {
         valid: errors.length === 0,

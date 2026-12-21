@@ -9,7 +9,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "schema": "http://schema.org/"
   },
-  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/EPDLifecycle",
+  "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/EPDLifecycle.jsonld",
   "@type": "owl:Ontology",
   "dcterms:title": [
     { "@language": "en", "@value": "DPP Core Ontology - EPD Lifecycle Stages" },

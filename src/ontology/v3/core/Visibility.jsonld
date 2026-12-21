@@ -8,7 +8,7 @@
         "dcterms": "http://purl.org/dc/terms/",
         "schema": "http://schema.org/"
     },
-    "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Visibility",
+    "@id": "https://dpp-keystone.org/spec/ontology/{{VERSION}}/core/Visibility.jsonld",
     "@type": "owl:Ontology",
     "owl:versionInfo": "{{VERSION}}",
     "dcterms:title": [

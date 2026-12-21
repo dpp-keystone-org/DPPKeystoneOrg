@@ -20,6 +20,12 @@
         "gtin": {
             "type": "string"
         },
+        "batchNumber": {
+            "type": "string"
+        },
+        "serialNumber": {
+            "type": "string"
+        },
         "color": {
             "type": "string"
         },

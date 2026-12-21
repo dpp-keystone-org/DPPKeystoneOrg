@@ -59,10 +59,19 @@ describe('index.html generation', () => {
     // Check Schemas
     expect(indexContent).toContain('Dpp Schema</a>'); 
     expect(indexContent).toContain('Battery Schema</a>'); 
+    expect(indexContent).toContain('Tyre Schema</a>');
+    expect(indexContent).toContain('Eprel Schema</a>');
     expect(indexContent).toContain('Related Resource Schema</a>');
     
-    // Check SHACL
+    // Check Tyre Context, Ontology, Examples & SHACL
+    expect(indexContent).toContain(`<a href="spec/contexts/${KEYSTONE_VERSION}/dpp-tyre.context/index.html">Dpp Tyre Context</a>`);
+    expect(indexContent).toContain(`<a href="spec/contexts/${KEYSTONE_VERSION}/dpp-eprel.context/index.html">Dpp Eprel Context</a>`);
+    expect(indexContent).toContain(`<a href="spec/ontology/${KEYSTONE_VERSION}/sectors/Tyre/index.html">Tyre</a>`);
+    expect(indexContent).toContain(`<a href="spec/ontology/${KEYSTONE_VERSION}/core/EPREL/index.html">EPREL</a>`);
+    expect(indexContent).toContain('<a href="spec/examples/tyre-dpp-v1.json">Tyre Dpp</a>');
+    expect(indexContent).toContain('<a href="spec/examples/tyre-c3-dpp-v1.json">Tyre C3 Dpp</a>');
     expect(indexContent).toContain('Battery Shapes.Shacl</a>');
+    expect(indexContent).toContain('Tyre Shapes.Shacl</a>');
   });
 
   it('should generate a dedicated utility index at dist/util/index.html', async () => {

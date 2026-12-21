@@ -1,5 +1,6 @@
 import { renderProductPage, detectTableStructure } from '../util/js/common/rendering/dpp-html-renderer.js';
 import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js';
+import { SPEC_URL_TO_SECTOR_MAP } from './sector-mappings.js';
 
 // Re-export for testing compatibility
 export { detectTableStructure };
@@ -96,11 +97,42 @@ export async function generateHTML(dppJson, optionsOrCssUrl) {
   try {
     const { loadOntology } = await import('./ontology-loader.js');
     let sector = 'dpp';
-    if (dppJson.contentSpecificationIds && dppJson.contentSpecificationIds.length > 0) {
-      const specId = dppJson.contentSpecificationIds[0];
-      const match = specId.match(/^([a-zA-Z0-9\-]+)-product-dpp/);
-      if (match) {
-        sector = match[1];
+    if (Array.isArray(dppJson.contentSpecificationIds) && dppJson.contentSpecificationIds.length > 0) {
+      for (const specId of dppJson.contentSpecificationIds) {
+        if (typeof specId === 'string' && Object.prototype.hasOwnProperty.call(SPEC_URL_TO_SECTOR_MAP, specId)) {
+          sector = SPEC_URL_TO_SECTOR_MAP[specId];
+          break;
+        }
+      }
+      if (sector === 'dpp') {
+        for (const specId of dppJson.contentSpecificationIds) {
+          if (typeof specId !== 'string') continue;
+          const match = specId.match(/^([a-zA-Z0-9\-]+)-product-dpp/);
+          if (match) {
+            sector = match[1];
+            break;
+          }
+          const lowerSpecId = specId.toLowerCase();
+          if (lowerSpecId.includes('battery')) {
+            sector = 'battery-ev';
+            break;
+          } else if (lowerSpecId.includes('textile')) {
+            sector = 'textile';
+            break;
+          } else if (lowerSpecId.includes('steel') || lowerSpecId.includes('iron')) {
+            sector = 'iron-steel';
+            break;
+          } else if (lowerSpecId.includes('construction')) {
+            sector = 'construction';
+            break;
+          } else if (lowerSpecId.includes('electronic')) {
+            sector = 'electronics';
+            break;
+          } else if (lowerSpecId.includes('tyre')) {
+            sector = 'tyre';
+            break;
+          }
+        }
       }
     }
     ontologyMap = await loadOntology(sector);
