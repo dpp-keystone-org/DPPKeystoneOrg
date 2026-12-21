@@ -1,4 +1,4 @@
-import { validateAgainstOntology, validateTermTranslations } from '../ontology-validator.js?v=1796840269629';
+import { validateAgainstOntology, validateTermTranslations } from '../ontology-validator.js?v=1797869938569';
 
 describe('Ontology Validator', () => {
     // 1. Basic Primitive Checks
