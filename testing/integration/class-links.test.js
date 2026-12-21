@@ -40,9 +40,13 @@ describe('class-links', () => {
         expect(moduleIndexHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/MockProduct.html"`);
         expect(moduleIndexHtml).not.toContain('dppk_MockProduct');
         
-        // Check for the individual class file, using the name derived from its ID without the prefix
+        // Verify legacy duplicate per-module class HTML file is no longer generated
         const classFilePath = join(moduleDirPath, 'MockProduct.html');
-        await expect(fs.access(classFilePath)).resolves.not.toThrow();
+        await expect(fs.access(classFilePath)).rejects.toThrow();
+
+        // Verify canonical term page exists without dppk_ prefix
+        const canonicalTermPath = join(TEMP_DIST_DIR, KEYSTONE_VERSION, 'terms', 'MockProduct.html');
+        await expect(fs.access(canonicalTermPath)).resolves.not.toThrow();
 
         // Check if global vocabulary index was created and links to canonical term pages without dppk_ prefix
         const globalIndexDocPath = join(TEMP_DIST_DIR, 'ontology', KEYSTONE_VERSION, 'index.html');
