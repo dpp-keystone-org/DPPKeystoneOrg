@@ -1,5 +1,5 @@
-import { loadOntology } from './ontology-loader.js?v=1797853979990';
-import { KEYSTONE_VERSION } from './keystone-version.js?v=1797853979990';
+import { loadOntology } from './ontology-loader.js?v=1797856814530';
+import { KEYSTONE_VERSION } from './keystone-version.js?v=1797856814530';
 
 const DPPK_CURIE_REGEX = /^dppk(?:-([A-Za-z0-9_-]+))?:(.+)$/;
 

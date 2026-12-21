@@ -2,7 +2,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse as jsoncParse } from 'jsonc-parser';
-import { KEYSTONE_VERSION } from './keystone-version.js?v=1797853979990';
+import { KEYSTONE_VERSION } from './keystone-version.js?v=1797856814530';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

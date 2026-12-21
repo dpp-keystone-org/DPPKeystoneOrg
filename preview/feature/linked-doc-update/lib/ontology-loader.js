@@ -1,5 +1,5 @@
-import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js?v=1797853979990';
-import { SECTOR_ONTOLOGY_MAP, SECTOR_CONTEXT_MAP } from './sector-mappings.js?v=1797853979990';
+import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js?v=1797856814530';
+import { SECTOR_ONTOLOGY_MAP, SECTOR_CONTEXT_MAP } from './sector-mappings.js?v=1797856814530';
 
 const DPPK_CURIE_REGEX = /^dppk(?:-([A-Za-z0-9_-]+))?:(.+)$/;
 const DPPK_IRI_REGEX = /^https:\/\/dpp-keystone\.org(?:\/preview\/.+?)?\/spec\/(?:[^/]+\/)?terms(?:\/([A-Za-z0-9_-]+))?#(.+)$/;
