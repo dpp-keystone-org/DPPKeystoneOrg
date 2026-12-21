@@ -24,8 +24,88 @@ const crawledPages = new Set();
 const pagesWithCssIssues = [];
 const pagesWithImageIssues = [];
 const pagesWithObjectObjectIssues = [];
+const untranslatedStrings = new Map(); // normalizedText -> Set<relPath>
 const brokenExternalLinks = [];
 const externalLinksToCheck = new Set();
+
+const SKIP_I18N_TAGS = new Set([
+  'script', 'style', 'noscript', 'code', 'pre', 'svg', 'title', 'template', 'option'
+]);
+
+/**
+ * Returns true if a visible text node is non-prose technical data (numbers, punctuation,
+ * version tags, CURIEs, URLs, filenames, or standalone brand/standard acronyms) rather
+ * than a translatable UI chrome string.
+ */
+function isIgnorableNonProseText(text) {
+  if (!text || !/[A-Za-z]/.test(text)) return true;
+  const stripped = text.replace(/^[\s()[\]{}:;,./|—–-]+|[\s()[\]{}:;,./|—–-]+$/g, '');
+  if (!stripped || !/[A-Za-z]/.test(stripped)) return true;
+  if (/^v\d+(?:\.\d+)*$/i.test(stripped)) return true;
+  if (/^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$/i.test(stripped)) return true;
+  if (/^(?:https?:\/\/|urn:|mailto:|\/|\.\/|\.\.\/)/i.test(stripped)) return true;
+  if (/^[\w./-]+\.(?:json|jsonld|html|js|mjs|css|yml|yaml|xml|pdf|png|jpg|svg)$/i.test(stripped)) return true;
+  if (/^(?:DPP Keystone|JSON-LD|SHACL|OWL|RDFS|RDF|URI|IRI|URL|UUID|GTIN|EPREL|EPD|DoPC|MTC|EPCIS(?:\s+2\.0)?|EU|EC|EN|ISO|GS1|W3C)$/i.test(stripped)) return true;
+  return false;
+}
+
+/**
+ * Walks visible DOM nodes under <body> on LanguageManager-enabled pages and records any
+ * prose text not covered by [data-i18n-key], [data-i18n], [translate="no"], or non-prose tags.
+ */
+function collectUntranslatedStrings($, relPath) {
+  const record = (rawText) => {
+    const normalized = rawText.replace(/\s+/g, ' ').trim();
+    if (isIgnorableNonProseText(normalized)) return;
+    if (!untranslatedStrings.has(normalized)) {
+      untranslatedStrings.set(normalized, new Set());
+    }
+    untranslatedStrings.get(normalized).add(relPath);
+  };
+
+  function walk(node) {
+    if (!node) return;
+    if (node.type === 'text') {
+      record(node.data || '');
+      return;
+    }
+    if (node.type === 'script' || node.type === 'style') return;
+    if (node.type !== 'tag') {
+      if (Array.isArray(node.children)) {
+        for (const child of node.children) walk(child);
+      }
+      return;
+    }
+
+    const tagName = (node.name || '').toLowerCase();
+    if (SKIP_I18N_TAGS.has(tagName)) return;
+
+    const attribs = node.attribs || {};
+    if (
+      Object.prototype.hasOwnProperty.call(attribs, 'data-i18n-key') ||
+      Object.prototype.hasOwnProperty.call(attribs, 'data-i18n') ||
+      attribs.translate === 'no'
+    ) {
+      return;
+    }
+
+    const classes = (attribs.class || '').split(/\s+/);
+    if (classes.includes('term-unit-symbol-badge') || classes.includes('term-curie')) {
+      return;
+    }
+
+    if ((tagName === 'input' || tagName === 'textarea') && attribs.placeholder) {
+      record(attribs.placeholder);
+    }
+
+    if (Array.isArray(node.children)) {
+      for (const child of node.children) walk(child);
+    }
+  }
+
+  const body = $('body')[0];
+  if (body) walk(body);
+}
 
 /**
  * Recursively finds all files with a given extension in a directory.
@@ -176,6 +256,11 @@ async function crawlPage(pagePath) {
       }
   }
 
+  // --- Untranslated UI String Check (LanguageManager-enabled pages) ---
+  if (pageContent.includes('LanguageManager') && !relPath.startsWith('spec/examples/html/')) {
+    collectUntranslatedStrings($, relPath);
+  }
+
   // --- Image Link Check ---
   const imagePromises = [];
   $('img[src]').each((i, el) => {
@@ -306,6 +391,17 @@ async function main() {
       console.log(`     Link Text: "${issue.linkText}"`);
       console.log(`     Link Href: "${issue.href}"`);
     });
+  }
+
+  if (untranslatedStrings.size > 0) {
+    console.log(`\n--- Pages with Untranslated UI Strings (${untranslatedStrings.size} unique string(s)) ---`);
+    const sorted = [...untranslatedStrings.entries()].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]));
+    for (const [text, pages] of sorted) {
+      const pageList = [...pages].sort();
+      const sample = pageList.slice(0, 3).join(', ');
+      const more = pageList.length > 3 ? ` (+${pageList.length - 3} more)` : '';
+      console.log(`  -> "${text}" [${pageList.length} page(s): ${sample}${more}]`);
+    }
   }
 
   const totalBroken = stats.html.broken + stats.json.broken + stats.jsonld.broken + stats.external.broken;
