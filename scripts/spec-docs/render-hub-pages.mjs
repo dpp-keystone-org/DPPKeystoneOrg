@@ -224,13 +224,13 @@ export function renderContextDirectoryIndexPage({
         const rawHref = `./${fileName}`;
         const latestCell = hasLatest
             ? (latestFilesSet.has(fileName)
-                ? `<td><a href="../${escapeAttr(fileName)}"><code>${escapeHtml(fileName)}</code></a></td>`
+                ? `<td><a href="../${escapeAttr(fileName)}"><code>contexts/${escapeHtml(fileName)}</code></a></td>`
                 : '<td>—</td>')
             : '';
 
         return `<tr>
             <td><a href="${escapeAttr(descHref)}">${escapeHtml(formatArtifactTitle(fileName))}</a></td>
-            <td><a href="${escapeAttr(rawHref)}"><code>${escapeHtml(fileName)}</code></a></td>
+            <td><a href="${escapeAttr(rawHref)}"><code>contexts/${escapeHtml(version)}/${escapeHtml(fileName)}</code></a></td>
             ${latestCell}
         </tr>`;
     }).join('\n');
@@ -246,8 +246,13 @@ export function renderContextDirectoryIndexPage({
                 <col class="col-hub-file-wide">
             </colgroup>`;
 
+    const versionedNoteHtml = hasLatest
+        ? `<p class="term-note">Use the versioned URL (<code>spec/contexts/${escapeHtml(version)}/...</code>) to pin a DPP payload to ${escapeHtml(version)}, or the unversioned latest alias (<code>spec/contexts/...</code>) to always track the newest published release.</p>`
+        : '';
+
     const tableSectionHtml = `<section class="term-section" data-section="contexts">
         <h2>JSON-LD Contexts</h2>
+        ${versionedNoteHtml}
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-contexts">
             ${colgroupHtml}
             <thead>

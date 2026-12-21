@@ -4376,6 +4376,9 @@ describe('generate-spec-docs.mjs', () => {
             expect(ctxHtml).toContain('DPP Keystone to EC Context');
             expect(ctxHtml).toContain('DPP Iron &amp; Steel Context');
             assertContextFirstColHasNoCode(ctxHtml);
+            expect(ctxHtml).toContain(`<code>contexts/${KEYSTONE_VERSION}/dpp-iron-steel.context.jsonld</code>`);
+            expect(ctxHtml).toContain('<code>contexts/dpp-iron-steel.context.jsonld</code>');
+            expect(ctxHtml).toContain(`spec/contexts/${KEYSTONE_VERSION}/...`);
             const ctxTable = getTableById(ctxHtml, 'hub-contexts');
             expect(ctxTable).toContain('<colgroup>');
         });
@@ -4716,6 +4719,9 @@ describe('generate-spec-docs.mjs', () => {
             expect(ctxHtml).toContain('DPP Keystone to EC Context');
             expect(ctxHtml).toContain('DPP Iron &amp; Steel Context');
             assertContextFirstColHasNoCode(ctxHtml);
+            expect(ctxHtml).toContain(`<code>contexts/${KEYSTONE_VERSION}/dpp-core.context.jsonld</code>`);
+            expect(ctxHtml).toContain('<code>contexts/dpp-core.context.jsonld</code>');
+            expect(ctxHtml).toContain(`spec/contexts/${KEYSTONE_VERSION}/...`);
             expect(getTableById(ctxHtml, 'hub-contexts')).toContain('<colgroup>');
             expect(getTableById(latestCtxHtml, 'hub-latest-contexts')).toContain('<colgroup>');
 
