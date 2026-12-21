@@ -1,16 +1,16 @@
 // src/wizard/wizard.js
-import { loadHeader } from '../branding/header.js?v=1797871311721';
+import { loadHeader } from '../branding/header.js?v=1797872347453';
 loadHeader('dpp-header-container', '..');
-import { loadSchema } from '../lib/schema-loader.js?v=1797871311721';
-import { loadOntology, loadContext } from '../lib/ontology-loader.js?v=1797871311721';
-import { SECTOR_DISPLAY_NAMES } from '../lib/sector-mappings.js?v=1797871311721';
-import { buildForm, createVoluntaryFieldRow } from './form-builder.js?v=1797871311721';
-import { generateDpp } from './dpp-generator.js?v=1797871311721';
-import { generateHTML } from '../lib/html-generator.js?v=1797871311721';
-import { transformDpp } from '../util/js/client/dpp-schema-adapter.js?v=1797871311721';
+import { loadSchema } from '../lib/schema-loader.js?v=1797872347453';
+import { loadOntology, loadContext } from '../lib/ontology-loader.js?v=1797872347453';
+import { SECTOR_DISPLAY_NAMES } from '../lib/sector-mappings.js?v=1797872347453';
+import { buildForm, createVoluntaryFieldRow } from './form-builder.js?v=1797872347453';
+import { generateDpp } from './dpp-generator.js?v=1797872347453';
+import { generateHTML } from '../lib/html-generator.js?v=1797872347453';
+import { transformDpp } from '../util/js/client/dpp-schema-adapter.js?v=1797872347453';
 import * as jsonld from 'jsonld';
-import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from '../lib/keystone-version.js?v=1797871311721';
-import { LanguageManager } from '../lib/language-manager.js?v=1797871311721';
+import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from '../lib/keystone-version.js?v=1797872347453';
+import { LanguageManager } from '../lib/language-manager.js?v=1797872347453';
 
 // --- Module-level state ---
 let currentLanguage = LanguageManager.getPreferredLanguage();

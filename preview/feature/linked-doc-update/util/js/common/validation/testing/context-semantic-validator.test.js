@@ -1,5 +1,5 @@
-import { validateContextAwarePayload } from '../context-semantic-validator.js?v=1797871311721';
-import { KEYSTONE_VERSION } from '../../../../../lib/keystone-version.js?v=1797871311721';
+import { validateContextAwarePayload } from '../context-semantic-validator.js?v=1797872347453';
+import { KEYSTONE_VERSION } from '../../../../../lib/keystone-version.js?v=1797872347453';
 
 describe('Context Semantic Validator (JSON-LD Native Isolations)', () => {
 
