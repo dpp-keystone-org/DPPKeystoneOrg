@@ -30,20 +30,21 @@ describe('index.html generation', () => {
     // Verify all {{VERSION}} placeholders are resolved
     expect(indexContent).not.toContain('{{VERSION}}');
 
-    // Verify all streamlined hub links are present
+    // Verify all streamlined hub links are present (without redundant sub-index links)
     const expectedHubHrefs = [
       `href="spec/ontology/${KEYSTONE_VERSION}/index.html"`,
-      `href="spec/ontology/${KEYSTONE_VERSION}/core/index.html"`,
-      `href="spec/ontology/${KEYSTONE_VERSION}/sectors/index.html"`,
       `href="spec/ontology/${KEYSTONE_VERSION}/dpp-ontology.jsonld"`,
       `href="spec/contexts/${KEYSTONE_VERSION}/index.html"`,
-      'href="spec/contexts/index.html"',
       `href="spec/validation/${KEYSTONE_VERSION}/index.html"`,
       'href="spec/examples/index.html"'
     ];
     for (const expectedHref of expectedHubHrefs) {
       expect(indexContent).toContain(expectedHref);
     }
+    expect(indexContent).toContain(`Context Index (${KEYSTONE_VERSION})`);
+    expect(indexContent).not.toContain(`href="spec/ontology/${KEYSTONE_VERSION}/core/index.html"`);
+    expect(indexContent).not.toContain(`href="spec/ontology/${KEYSTONE_VERSION}/sectors/index.html"`);
+    expect(indexContent).not.toContain('href="spec/contexts/index.html"');
 
     // Verify all legacy raw file list placeholders are removed
     const removedPlaceholders = [

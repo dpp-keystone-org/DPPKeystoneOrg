@@ -4505,11 +4505,11 @@ describe('generate-spec-docs.mjs', () => {
             expect(sectorsIdxHtml).toContain('href="./Tyre/index.html"');
             expect(getTableById(sectorsIdxHtml, 'hub-modules')).toContain('<colgroup>');
 
-            // 2. Context Descriptions index (v3) — renamed from "Context Explorer", unified links, fixed Vocabulary Index link, no triple filename
+            // 2. Context Index (v3) — renamed from "Context Explorer", unified links, fixed Vocabulary Index link, no triple filename
             const ctxIdxHtml = await fs.readFile(join(distCtxDir, 'index.html'), 'utf-8');
             assertNoTemplateLeaks(ctxIdxHtml);
             expect(ctxIdxHtml).toContain('data-page-kind="context-directory-index"');
-            expect(ctxIdxHtml).toContain('Context Descriptions');
+            expect(ctxIdxHtml).toContain('Context Index');
             expect(ctxIdxHtml).not.toContain('Context Explorer');
             expect(ctxIdxHtml).toContain('href="../../../branding/css/spec-docs.css"');
             expect(ctxIdxHtml).toContain(`href="../../ontology/${KEYSTONE_VERSION}/index.html"`);

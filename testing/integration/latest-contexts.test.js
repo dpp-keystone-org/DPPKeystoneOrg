@@ -39,17 +39,22 @@ describe('Latest Contexts Generation', () => {
         expect(content).toContain('href="./dpp-core.context.jsonld"');
     });
 
-    test('main index.html should link to the latest contexts', async () => {
+    test('main index.html should link to the Context Index which links to latest contexts', async () => {
         const mainIndexPath = path.join(DIST_DIR, 'index.html');
         const content = await fs.readFile(mainIndexPath, 'utf-8');
 
-        // Verify Contexts hub heading and links to versioned Context Descriptions and Latest Contexts index
+        // Verify Contexts hub heading and single clean link to Context Index (no redundant latest link)
         expect(content).toMatch(/<h[1-6][^>]*data-i18n-key="contexts-implementation-vocabularies"[^>]*>Contexts \(Implementation Vocabularies\)<\/h[1-6]>/);
         expect(content).toContain(`href="spec/contexts/${KEYSTONE_VERSION}/index.html"`);
-        expect(content).toContain('href="spec/contexts/index.html"');
+        expect(content).toContain(`Context Index (${KEYSTONE_VERSION})`);
+        expect(content).not.toContain('href="spec/contexts/index.html"');
 
         // Verify legacy raw list dump placeholder is gone
         expect(content).not.toContain('<!-- LATEST_CONTEXTS_LIST_START -->');
         expect(content).not.toContain('spec/contexts/dpp-core.context.jsonld');
+
+        // Verify the Context Index itself links cleanly to the Latest Contexts directory index
+        const versionedIndexContent = await fs.readFile(path.join(versionedContextsPath, 'index.html'), 'utf-8');
+        expect(versionedIndexContent).toContain('href="../index.html"');
     });
 });

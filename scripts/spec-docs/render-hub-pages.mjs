@@ -205,7 +205,7 @@ export function renderContextDirectoryIndexPage({
     const headerHtml = `<section class="term-card" data-section="header">
         <div class="term-header">
             <h1 class="term-title">
-                Context Descriptions (${escapeHtml(version)})
+                Context Index (${escapeHtml(version)})
                 <span class="term-label-subtitle">JSON-LD implementation contexts and canonical term mappings</span>
             </h1>
             <div class="term-badges">${renderBadge(version, 'class')}</div>
@@ -257,7 +257,7 @@ export function renderContextDirectoryIndexPage({
             ${colgroupHtml}
             <thead>
                 <tr>
-                    <th data-col-key="context-description">Context Description</th>
+                    <th data-col-key="context-description">Context</th>
                     <th data-col-key="versioned-file">Versioned JSON-LD (${escapeHtml(version)})</th>
                     ${hasLatest ? '<th data-col-key="latest-file">Latest Alias</th>' : ''}
                 </tr>
@@ -269,7 +269,7 @@ export function renderContextDirectoryIndexPage({
     </section>`;
 
     return renderHubPageShell({
-        title: `Context Descriptions (${version})`,
+        title: `Context Index (${version})`,
         pageKind: 'context-directory-index',
         dataAttrs: ` data-version="${escapeAttr(version)}"`,
         bodyHtml: `${headerHtml}\n${tableSectionHtml}`,
@@ -300,7 +300,7 @@ export function renderLatestContextsIndexPage({
         </div>
         <div class="term-meta-bar">
             <div class="term-defined-in"><strong>Context Files:</strong> ${sortedFiles.length}</div>
-            <div class="term-defined-in"><strong>Descriptions:</strong> <a href="./${escapeAttr(version)}/index.html">Context Descriptions (${escapeHtml(version)})</a></div>
+            <div class="term-defined-in"><strong>Index:</strong> <a href="./${escapeAttr(version)}/index.html">Context Index (${escapeHtml(version)})</a></div>
         </div>
         <p class="term-description">These unversioned URLs always resolve to the latest published version (${escapeHtml(version)}) of the DPP Keystone JSON-LD contexts.</p>
     </section>`;

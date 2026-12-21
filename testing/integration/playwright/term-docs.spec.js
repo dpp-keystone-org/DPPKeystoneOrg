@@ -1378,7 +1378,6 @@ test.describe('Step 3.2: Streamlined Front Page Hub Navigation', () => {
         const expectedHubHrefs = [
             `spec/ontology/${KEYSTONE_VERSION}/index.html`,
             `spec/contexts/${KEYSTONE_VERSION}/index.html`,
-            'spec/contexts/index.html',
             `spec/validation/${KEYSTONE_VERSION}/index.html`,
             'spec/examples/index.html'
         ];
