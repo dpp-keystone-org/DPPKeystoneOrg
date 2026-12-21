@@ -43,17 +43,13 @@ describe('Latest Contexts Generation', () => {
         const mainIndexPath = path.join(DIST_DIR, 'index.html');
         const content = await fs.readFile(mainIndexPath, 'utf-8');
 
-        // Check for the new "Latest" section
-        expect(content).toMatch(/<h4[^>]*>Contexts \(Implementation Vocabularies\)<\/h4>/);
-        expect(content).toMatch(/<a[^>]*href="spec\/contexts\/index\.html"[^>]*>Index of "Latest" Context Files<\/a>/);
+        // Verify Contexts hub heading and links to versioned Context Descriptions and Latest Contexts index
+        expect(content).toMatch(/<h[1-6][^>]*data-i18n-key="contexts-implementation-vocabularies"[^>]*>Contexts \(Implementation Vocabularies\)<\/h[1-6]>/);
+        expect(content).toContain(`href="spec/contexts/${KEYSTONE_VERSION}/index.html"`);
+        expect(content).toContain('href="spec/contexts/index.html"');
 
-        // Check that the "Latest" list is populated
-        const latestListRegex = /<!-- LATEST_CONTEXTS_LIST_START -->([\s\S]*)<!-- LATEST_CONTEXTS_LIST_END -->/;
-        const match = content.match(latestListRegex);
-        
-        expect(match).not.toBeNull();
-        // Check that there is content between the placeholders, but not just whitespace
-        expect(match[1].trim()).not.toBe('');
-        expect(match[1]).toContain('<li><a href="spec/contexts/dpp-core.context.jsonld">Dpp Core Context</a></li>');
+        // Verify legacy raw list dump placeholder is gone
+        expect(content).not.toContain('<!-- LATEST_CONTEXTS_LIST_START -->');
+        expect(content).not.toContain('spec/contexts/dpp-core.context.jsonld');
     });
 });

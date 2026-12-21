@@ -1351,3 +1351,55 @@ test.describe('Step 3.1: Styled Hub Index Pages', () => {
         await expect(deprecatedBadge).toHaveText('Deprecated');
     });
 });
+
+test.describe('Step 3.2: Streamlined Front Page Hub Navigation', () => {
+    test('loads streamlined front page with 3-layer hub links, zero raw file list dumps, and navigates cleanly to Global Vocabulary Index', async ({ page }) => {
+        const pageErrors = [];
+        const consoleErrors = [];
+        const failedLocalRequests = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        page.on('console', (msg) => {
+            if (msg.type() === 'error') {
+                consoleErrors.push(msg.text());
+            }
+        });
+        page.on('response', (res) => {
+            if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                failedLocalRequests.push(`${res.status()} ${res.url()}`);
+            }
+        });
+
+        const res = await page.goto('/');
+        expect(res.status()).toBe(200);
+
+        await expect(page.locator('#dpp-header-container header')).toBeVisible();
+        await expect(page.locator('#language-selector')).toBeVisible();
+
+        const expectedHubHrefs = [
+            `spec/ontology/${KEYSTONE_VERSION}/index.html`,
+            `spec/contexts/${KEYSTONE_VERSION}/index.html`,
+            'spec/contexts/index.html',
+            `spec/validation/${KEYSTONE_VERSION}/index.html`,
+            'spec/examples/index.html'
+        ];
+        for (const href of expectedHubHrefs) {
+            await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+        }
+
+        const html = await page.content();
+        expect(html).not.toContain('<!-- ONTOLOGY_CORE_LIST_START -->');
+        expect(html).not.toContain('{{VERSION}}');
+
+        const vocabIndexLink = page.locator(`a[href="spec/ontology/${KEYSTONE_VERSION}/index.html"]`).first();
+        const [vocabRes] = await Promise.all([
+            page.waitForResponse((r) => r.url().endsWith(`/spec/ontology/${KEYSTONE_VERSION}/index.html`)),
+            vocabIndexLink.click()
+        ]);
+        expect(vocabRes.status()).toBe(200);
+        await expect(page.locator('main[data-page-kind="global-vocabulary-index"]')).toBeVisible();
+
+        expect(failedLocalRequests).toEqual([]);
+        expect(consoleErrors).toEqual([]);
+        expect(pageErrors).toEqual([]);
+    });
+});

@@ -1,16 +1,14 @@
 /**
  * @file update-index-html.mjs
- * @description Dynamically populates the static HTML index pages with up-to-date links to all generated artifacts.
+ * @description Builds the production `dist/index.html` and `dist/util/index.html` pages.
  * 
- * USE CASE: This script is run automatically by `build-and-clean.mjs`. It reads the stub `index.html` from the 
- * project root, scans the `src/` directory for contexts, ontologies, schemas, examples, and utilities, 
- * and generates HTML link lists to inject into the `<!-- LIST_START -->` blocks. It also injects the baseline 
- * English translations into the DOM and outputs the final file to `dist/index.html`.
+ * USE CASE: This script is run automatically by `build-and-clean.mjs`. It reads the root `index.html`
+ * template, expands `{{VERSION}}` placeholders, rewrites the `language-manager.js` import path for `dist/`,
+ * injects baseline English translations from `index.i18n.json` into the DOM, writes `dist/index.html`,
+ * and generates the `dist/util/index.html` directory listing for public JavaScript utilities.
  */
 import { promises as fs } from 'fs';
 import path from 'path';
-// Import the parser from the other script to read ontology files
-import { parseOntologyMetadata, getFragment, renderI18nSpan } from './generate-spec-docs.mjs';
 import { KEYSTONE_VERSION } from '../src/lib/keystone-version.js';
 import * as cheerio from 'cheerio';
 
@@ -28,7 +26,7 @@ const SRC_DIR = path.join(PROJECT_ROOT, 'src');
  */
 export async function generateFileList(dirPath, baseHref, options = {}, rootPath = dirPath) {
   const entries = await fs.readdir(dirPath, { withFileTypes: true });
-  let listItems = [];
+  const listItems = [];
 
   for (const entry of entries) {
     const fullPath = path.join(dirPath, entry.name);
@@ -36,136 +34,50 @@ export async function generateFileList(dirPath, baseHref, options = {}, rootPath
       // If recursive, call self and add the results to the list
       const subList = await generateFileList(fullPath, baseHref, options, rootPath);
       if (options.hierarchical && subList.trim() !== '') {
-          const dirName = entry.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-          listItems.push(`                            <li>${dirName}\n                                <ul>\n${subList}\n                                </ul>\n                            </li>`);
+        const dirName = entry.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        listItems.push(`                            <li>${dirName}\n                                <ul>\n${subList}\n                                </ul>\n                            </li>`);
       } else if (subList.trim() !== '') {
-          listItems.push(subList);
+        listItems.push(subList);
       }
     } else if (entry.isFile()) {
-      // Process files
       let filteredOut = false;
       if (options.isUtil) {
         if (!entry.name.endsWith('.js') || entry.name.endsWith('.test.js')) {
           filteredOut = true;
         }
-      } else {
-        if (entry.name.startsWith('.') || (!entry.name.endsWith('.json') && !entry.name.endsWith('.jsonld')) || entry.name === 'ProductDetails.jsonld' || entry.name === 'desktop.ini') {
-          filteredOut = true;
-        }
+      } else if (
+        entry.name.startsWith('.') ||
+        (!entry.name.endsWith('.json') && !entry.name.endsWith('.jsonld')) ||
+        entry.name === 'ProductDetails.jsonld' ||
+        entry.name === 'desktop.ini'
+      ) {
+        filteredOut = true;
       }
 
       if (!filteredOut) {
         const fileName = path.basename(entry.name, path.extname(entry.name));
-        let linkText;
-        
-        // Use relative path for link text and href to show the structure
         const relativePath = path.relative(rootPath, fullPath).replace(/\\/g, '/');
 
+        let linkText;
         if (options.isUtil) {
           linkText = relativePath;
         } else {
           linkText = fileName
             .replace(/-/g, ' ')
             .replace(/\.context$/, ' Context')
-            .replace(/\b\w/g, l => l.toUpperCase());
-          
-          // Automatically remove trailing version strings (e.g., " V1", " V2")
-          linkText = linkText.replace(/ V\d+$/, '');
+            .replace(/\b\w/g, l => l.toUpperCase())
+            .replace(/ V\d+$/, '');
         }
 
-        if (options.isOntology) {
-          const linkHref = `${baseHref}${fileName}/index.html`;
-          const content = await fs.readFile(fullPath, 'utf-8');
-          const { classes } = parseOntologyMetadata(content);
-
-          if (classes.length > 0) {
-            const classLinks = classes.map(c => {
-              const classLinkHref = `${baseHref}${fileName}/${getFragment(c.id)}.html`;
-              return `                                        <li><a href="${classLinkHref}">${renderI18nSpan(c.label)}</a></li>`;
-            }).join('\n');
-            listItems.push(`                            <li class="expandable"><details><summary><a href="${linkHref}">${linkText}</a></summary><ul>
-${classLinks}
-                                    </ul></details></li>`);
-          } else {
-            listItems.push(`                            <li><a href="${linkHref}">${linkText}</a></li>`);
-          }
-        } else if (options.isContext) {
-          const linkHref = `${baseHref}${fileName}/index.html`;
-          listItems.push(`                            <li><a href="${linkHref}">${linkText}</a></li>`);
-        } else {
-          // For examples and utils, the link is to the raw file
-          const linkHref = `${baseHref}${relativePath}`;
-          listItems.push(`                            <li><a href="${linkHref}">${linkText}</a></li>`);
-        }
+        const linkHref = options.isContext
+          ? `${baseHref}${fileName}/index.html`
+          : `${baseHref}${relativePath}`;
+        listItems.push(`                            <li><a href="${linkHref}">${linkText}</a></li>`);
       }
     }
   }
   return listItems.join('\n');
 }
-
-/**
- * Categorizes and generates HTML lists for schemas.
- * @param {string} dirPath The path to the directory.
- * @param {string} baseHref The base href for the links.
- * @returns {Promise<{dppList: string, contentSpecList: string, auxList: string}>}
- */
-async function generateSchemaLists(dirPath, baseHref) {
-  const dppSchemas = [];
-  const contentSpecSchemas = [];
-  const auxSchemas = [];
-
-  const processFile = (subDir, fileName, listArray) => {
-        const linkText = fileName
-            .replace('.schema.json', '')
-            .replace(/-/g, ' ')
-            .replace(/\b\w/g, l => l.toUpperCase()) + ' Schema';
-            
-        const link = `<a href="${baseHref}${subDir ? subDir + '/' : ''}${fileName}">${linkText}</a>`;
-        const listItem = `                            <li>${link}</li>`;
-        listArray.push(listItem);
-  };
-
-  try {
-      const rootEntries = await fs.readdir(dirPath, { withFileTypes: true });
-      for (const entry of rootEntries) {
-          if (entry.isFile() && entry.name.endsWith('.json')) {
-              processFile('', entry.name, dppSchemas);
-          }
-      }
-  } catch (e) {}
-
-  try {
-      const sectorPath = path.join(dirPath, 'sector');
-      const sectorEntries = await fs.readdir(sectorPath, { withFileTypes: true });
-      for (const entry of sectorEntries) {
-          if (entry.isFile() && entry.name.endsWith('.json')) {
-              processFile('sector', entry.name, contentSpecSchemas);
-          }
-      }
-  } catch (e) {}
-
-  try {
-      const sharedPath = path.join(dirPath, 'shared');
-      const sharedEntries = await fs.readdir(sharedPath, { withFileTypes: true });
-      for (const entry of sharedEntries) {
-          if (entry.isFile() && entry.name.endsWith('.json')) {
-              processFile('shared', entry.name, auxSchemas);
-          }
-      }
-  } catch (e) {}
-
-  // Sort lists alphabetically
-  dppSchemas.sort();
-  contentSpecSchemas.sort();
-  auxSchemas.sort();
-
-  return {
-    dppList: dppSchemas.join('\n'),
-    contentSpecList: contentSpecSchemas.join('\n'),
-    auxList: auxSchemas.join('\n')
-  };
-}
-
 
 /**
  * Generates a dedicated index page for the utilities directory.
@@ -227,90 +139,16 @@ export async function updateIndexHtml({
   templatePath = TEMPLATE_PATH,
   outputPath = OUTPUT_PATH
 } = {}) {
-  console.log('Updating index.html with the latest file lists...');
+  console.log('Building dist/index.html and dist/util/index.html...');
 
   try {
-    // Read from the template path now
     let indexContent = await fs.readFile(templatePath, 'utf-8');
-    
+
     // Replace version placeholders
     indexContent = indexContent.replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION);
 
-    // Generate and inject contexts list (non-recursive)
-    const contextsPath = path.join(srcDir, 'contexts', KEYSTONE_VERSION);
-    const contextsList = await generateFileList(contextsPath, `spec/contexts/${KEYSTONE_VERSION}/`, { isContext: true });
-    indexContent = indexContent.replace(
-      /<!-- CONTEXTS_LIST_START -->[\s\S]*<!-- CONTEXTS_LIST_END -->/,
-      '<!-- CONTEXTS_LIST_START -->\n' + contextsList + '\n                            <!-- CONTEXTS_LIST_END -->'
-    );
-
-    // Generate and inject LATEST contexts list (non-recursive)
-    const latestContextsPath = path.join(DIST_DIR, 'spec', 'contexts');
-    // We read from dist, which is where the shadow files are. We link to the raw files.
-    const latestContextsList = await generateFileList(latestContextsPath, 'spec/contexts/', { recursive: false });
-    indexContent = indexContent.replace(
-      /<!-- LATEST_CONTEXTS_LIST_START -->[\s\S]*<!-- LATEST_CONTEXTS_LIST_END -->/,
-      '<!-- LATEST_CONTEXTS_LIST_START -->\n' + latestContextsList + '\n                            <!-- LATEST_CONTEXTS_LIST_END -->'
-    );
-
-    // Generate and inject ontology core list (non-recursive)
-    const ontologyCorePath = path.join(srcDir, 'ontology', KEYSTONE_VERSION, 'core');
-    const ontologyCoreList = await generateFileList(ontologyCorePath, `spec/ontology/${KEYSTONE_VERSION}/core/`, { isOntology: true });
-    indexContent = indexContent.replace(
-      /<!-- ONTOLOGY_CORE_LIST_START -->[\s\S]*<!-- ONTOLOGY_CORE_LIST_END -->/,
-      '<!-- ONTOLOGY_CORE_LIST_START -->\n' + ontologyCoreList + '\n                                    <!-- ONTOLOGY_CORE_LIST_END -->'
-    );
-
-    // Generate and inject ontology sectors list (non-recursive)
-    const ontologySectorsPath = path.join(srcDir, 'ontology', KEYSTONE_VERSION, 'sectors');
-    const ontologySectorsList = await generateFileList(ontologySectorsPath, `spec/ontology/${KEYSTONE_VERSION}/sectors/`, { isOntology: true });
-    indexContent = indexContent.replace(
-      /<!-- ONTOLOGY_SECTORS_LIST_START -->[\s\S]*<!-- ONTOLOGY_SECTORS_LIST_END -->/,
-      '<!-- ONTOLOGY_SECTORS_LIST_START -->\n' + ontologySectorsList + '\n                                    <!-- ONTOLOGY_SECTORS_LIST_END -->'
-    );
-
-    // Generate and inject schema lists
-    const schemasPath = path.join(srcDir, 'validation', KEYSTONE_VERSION, 'json-schema');
-    const { dppList, contentSpecList, auxList } = await generateSchemaLists(schemasPath, `spec/validation/${KEYSTONE_VERSION}/json-schema/`);
-    
-    indexContent = indexContent.replace(
-        /<!-- DPP_SCHEMA_LIST_START -->[\s\S]*<!-- DPP_SCHEMA_LIST_END -->/,
-        '<!-- DPP_SCHEMA_LIST_START -->\n' + dppList + '\n                            <!-- DPP_SCHEMA_LIST_END -->'
-    );
-    indexContent = indexContent.replace(
-        /<!-- CONTENT_SPEC_SCHEMAS_LIST_START -->[\s\S]*<!-- CONTENT_SPEC_SCHEMAS_LIST_END -->/,
-        '<!-- CONTENT_SPEC_SCHEMAS_LIST_START -->\n' + contentSpecList + '\n                            <!-- CONTENT_SPEC_SCHEMAS_LIST_END -->'
-    );
-    indexContent = indexContent.replace(
-        /<!-- AUX_SCHEMAS_LIST_START -->[\s\S]*<!-- AUX_SCHEMAS_LIST_END -->/,
-        '<!-- AUX_SCHEMAS_LIST_START -->\n' + auxList + '\n                            <!-- AUX_SCHEMAS_LIST_END -->'
-    );
-
-    // Generate and inject SHACL shapes list
-    const shaclPath = path.join(DIST_DIR, 'spec', 'validation', KEYSTONE_VERSION, 'shacl');
-    const shaclList = await generateFileList(shaclPath, `spec/validation/${KEYSTONE_VERSION}/shacl/`, { recursive: true, hierarchical: true });
-    indexContent = indexContent.replace(
-      /<!-- SHACL_SHAPES_LIST_START -->[\s\S]*<!-- SHACL_SHAPES_LIST_END -->/,
-      '<!-- SHACL_SHAPES_LIST_START -->\n' + shaclList + '\n                    <!-- SHACL_SHAPES_LIST_END -->'
-    );
-
-    // Generate and inject examples list (non-recursive)
-    const examplesPath = path.join(srcDir, 'examples');
-    const examplesList = await generateFileList(examplesPath, 'spec/examples/', { recursive: false });
-    indexContent = indexContent.replace(
-      /<!-- EXAMPLES_LIST_START -->[\s\S]*<!-- EXAMPLES_LIST_END -->/,
-      '<!-- EXAMPLES_LIST_START -->\n' + examplesList + '\n                    <!-- EXAMPLES_LIST_END -->'
-    );
-
-    // Generate and inject utilities list (recursive)
-    // We scan src/util but link to 'util/' because build-and-clean.mjs now copies src/util -> dist/util
+    // Generate the dedicated utility index page at dist/util/index.html
     const utilsPath = path.join(srcDir, 'util');
-    const utilsList = await generateFileList(utilsPath, 'util/', { recursive: true, isUtil: true });
-    indexContent = indexContent.replace(
-      /<!-- UTILITIES_LIST_START -->[\s\S]*<!-- UTILITIES_LIST_END -->/,
-      '<!-- UTILITIES_LIST_START -->\n' + utilsList + '\n                    <!-- UTILITIES_LIST_END -->'
-    );
-
     await generateUtilIndex(utilsPath, path.join(path.dirname(outputPath), 'util', 'index.html'));
 
     indexContent = indexContent.replace('./src/lib/language-manager.js', './lib/language-manager.js');
@@ -347,7 +185,6 @@ export async function updateIndexHtml({
     // Replace any {{VERSION}} placeholders that were injected from the i18n JSON
     indexContent = indexContent.replace(/\{\{VERSION\}\}/g, KEYSTONE_VERSION);
 
-    // Write to the output path now
     await fs.writeFile(outputPath, indexContent, 'utf-8');
     console.log('Successfully updated index.html.');
   } catch (error) {

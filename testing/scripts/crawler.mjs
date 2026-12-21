@@ -155,16 +155,24 @@ async function crawlPage(pagePath) {
   const cleanUrl = (url) => url ? url.split('?')[0].split('#')[0] : url;
 
   // --- CSS Link Check ---
-  const stylesheetLink = $(`link[rel="stylesheet"][href*="${STYLESHEET_NAME}"]`);
-  if (stylesheetLink.length === 0) {
-      pagesWithCssIssues.push(`${path.relative(DIST_DIR, pagePath)} (Stylesheet tag not found)`);
+  const relPath = path.relative(DIST_DIR, pagePath).replace(/\\/g, '/');
+  if (relPath.startsWith('spec/examples/html/')) {
+      // Standalone rendered DPP HTML examples inline self-contained product-page CSS rather than linking keystone-style.css.
+      if ($('style').length === 0) {
+          pagesWithCssIssues.push(`${relPath} (Inline <style> tag not found)`);
+      }
   } else {
-      const cssHref = cleanUrl(stylesheetLink.attr('href'));
-      const absoluteCssPath = path.resolve(path.dirname(pagePath), cssHref);
-      try {
-          await fs.access(absoluteCssPath, fs.constants.F_OK);
-      } catch {
-        pagesWithCssIssues.push(`${path.relative(DIST_DIR, pagePath)} (Stylesheet link is broken)`);
+      const stylesheetLink = $(`link[rel="stylesheet"][href*="${STYLESHEET_NAME}"]`);
+      if (stylesheetLink.length === 0) {
+          pagesWithCssIssues.push(`${path.relative(DIST_DIR, pagePath)} (Stylesheet tag not found)`);
+      } else {
+          const cssHref = cleanUrl(stylesheetLink.attr('href'));
+          const absoluteCssPath = path.resolve(path.dirname(pagePath), cssHref);
+          try {
+              await fs.access(absoluteCssPath, fs.constants.F_OK);
+          } catch {
+            pagesWithCssIssues.push(`${path.relative(DIST_DIR, pagePath)} (Stylesheet link is broken)`);
+          }
       }
   }
 
