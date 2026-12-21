@@ -139,6 +139,7 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.9em;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .term-meta-bar {
@@ -184,6 +185,11 @@
     padding-bottom: 0;
 }
 
+.table-scroll-wrapper {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
 .fact-table,
 .spec-table {
     width: 100%;
@@ -200,7 +206,25 @@
     padding: 10px 12px;
     text-align: left;
     vertical-align: top;
-    word-break: break-word;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.spec-table td code {
+    font-size: 0.85em;
+}
+
+.spec-table[data-table-id="class-properties"],
+.spec-table[data-table-id="context-term-mappings"],
+.spec-table[data-table-id="module-classes"],
+.spec-table[data-table-id="module-enumerations"],
+.spec-table[data-table-id="module-individuals"],
+.spec-table[data-table-id="hub-artifacts"],
+.spec-table[data-table-id="hub-modules"],
+.spec-table[data-table-id="hub-contexts"],
+.spec-table[data-table-id="hub-latest-contexts"],
+.spec-table[data-table-id="hub-examples"] {
+    table-layout: fixed;
 }
 
 .fact-table th {
@@ -218,6 +242,163 @@
 
 .spec-table tbody tr:hover {
     background-color: #f8fafc;
+}
+
+/* Baseline column proportions */
+.spec-table col.col-property {
+    width: 34%;
+}
+
+.spec-table col.col-type {
+    width: 26%;
+}
+
+.spec-table col.col-instance,
+.spec-table col.col-value {
+    width: 34%;
+}
+
+.spec-table col.col-symbol {
+    width: 1%;
+}
+
+.spec-table col.col-description {
+    width: auto;
+}
+
+.spec-table[data-table-id="class-properties"] col.col-description {
+    width: 40%;
+}
+
+.spec-table[data-table-id="context-term-mappings"] col.col-json-path {
+    width: 28%;
+}
+
+.spec-table[data-table-id="context-term-mappings"] col.col-mapped-term {
+    width: 30%;
+}
+
+.spec-table[data-table-id="context-term-mappings"] col.col-expanded-by {
+    width: 16%;
+}
+
+.spec-table[data-table-id="context-term-mappings"] col.col-label {
+    width: 26%;
+}
+
+.spec-table[data-table-id="module-classes"] col.col-class,
+.spec-table[data-table-id="module-individuals"] col.col-instance {
+    width: 34%;
+}
+
+.spec-table[data-table-id="module-classes"] col.col-superclass,
+.spec-table[data-table-id="module-individuals"] col.col-type {
+    width: 26%;
+}
+
+.spec-table[data-table-id="module-classes"] col.col-description,
+.spec-table[data-table-id="module-individuals"] col.col-description {
+    width: 40%;
+}
+
+.spec-table[data-table-id="module-enumerations"] col.col-enumeration {
+    width: 30%;
+}
+
+.spec-table[data-table-id="module-enumerations"] col.col-values {
+    width: 30%;
+}
+
+.spec-table[data-table-id="module-enumerations"] col.col-description {
+    width: 40%;
+}
+
+/* Consistent hub table column proportions (Step 3.1) */
+.spec-table[data-table-id="hub-modules"] col.col-hub-module {
+    width: 28%;
+}
+
+.spec-table[data-table-id="hub-modules"] col.col-hub-file {
+    width: 22%;
+}
+
+.spec-table[data-table-id="hub-modules"] col.col-description {
+    width: 50%;
+}
+
+.spec-table[data-table-id="hub-contexts"] col.col-hub-title {
+    width: 34%;
+}
+
+.spec-table[data-table-id="hub-contexts"] col.col-hub-file {
+    width: 33%;
+}
+
+.spec-table[data-table-id="hub-contexts"] col.col-hub-latest {
+    width: 33%;
+}
+
+.spec-table[data-table-id="hub-contexts"] col.col-hub-title-wide,
+.spec-table[data-table-id="hub-contexts"] col.col-hub-file-wide {
+    width: 50%;
+}
+
+.spec-table[data-table-id="hub-latest-contexts"] col.col-hub-file,
+.spec-table[data-table-id="hub-latest-contexts"] col.col-hub-title {
+    width: 50%;
+}
+
+.spec-table[data-table-id="hub-artifacts"] col.col-hub-title,
+.spec-table[data-table-id="hub-artifacts"] col.col-hub-file {
+    width: 50%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-title {
+    width: 35%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-file {
+    width: 45%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-preview {
+    width: 20%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-title-wide {
+    width: 45%;
+}
+
+.spec-table[data-table-id="hub-examples"] col.col-hub-file-wide {
+    width: 55%;
+}
+
+.spec-table td .pill-list {
+    gap: 6px;
+}
+
+.spec-table td .pill-link {
+    padding: 2px 8px;
+    font-size: 0.85em;
+}
+
+.spec-table th[data-col-key="symbol"],
+.spec-table td.col-symbol-cell {
+    white-space: nowrap;
+}
+
+.spec-table td.col-symbol-cell .term-unit-symbol-badge {
+    margin-left: 0;
+}
+
+/* Unified multi-tbody ancestor group header row */
+.spec-table tr.spec-table-group-row th {
+    background-color: #e7f1ff;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95em;
+    padding: 8px 12px;
+    border-top: 2px solid #cbd5e1;
 }
 
 .term-ref-list {
@@ -274,14 +455,6 @@
 
 .term-collapsible[open] > summary {
     margin-bottom: 12px;
-}
-
-.mermaid-wrapper {
-    overflow-x: auto;
-    padding: 12px;
-    background-color: #ffffff;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
 }
 
 .jsonld-snippet {
