@@ -380,9 +380,10 @@ test.describe('Step 1.3: Default dppk: Class & Datatype Pages', () => {
         expect(propLocalNames.length).toBeGreaterThan(20);
         const sorted = [...propLocalNames].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
         expect(propLocalNames).toEqual(sorted);
-        expect(propLocalNames.indexOf('additionalCertification')).toBeLessThan(
-            propLocalNames.indexOf('eprelOnMarketEndDate')
-        );
+        const addCertIdx = propLocalNames.indexOf('additionalCertification');
+        const gtinIdx = propLocalNames.indexOf('gtin');
+        expect(addCertIdx).toBeGreaterThanOrEqual(0);
+        expect(gtinIdx).toBeGreaterThan(addCertIdx);
     });
 
     test('renders Unit.html Instances table with symbols and translates instance labels on language switch', async ({ page }) => {

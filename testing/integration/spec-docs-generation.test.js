@@ -1759,10 +1759,11 @@ describe('generate-spec-docs.mjs', () => {
             expect(prodPropCuries.length).toBeGreaterThan(20);
             const sortedLocalNames = [...prodPropCuries].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
             expect(prodPropCuries).toEqual(sortedLocalNames);
-            // Specifically: additionalCertification comes before eprelOnMarketEndDate
-            expect(prodPropCuries.indexOf('additionalCertification')).toBeLessThan(
-                prodPropCuries.indexOf('eprelOnMarketEndDate')
-            );
+            // Specifically: additionalCertification comes before gtin
+            const addCertIdx = prodPropCuries.indexOf('additionalCertification');
+            const gtinIdx = prodPropCuries.indexOf('gtin');
+            expect(addCertIdx).toBeGreaterThanOrEqual(0);
+            expect(gtinIdx).toBeGreaterThan(addCertIdx);
 
             // Product.html section order: header -> properties -> ... -> facts -> raw-jsonld
             const realProdSections = [...productHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
