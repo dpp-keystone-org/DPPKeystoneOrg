@@ -42,11 +42,11 @@ describe('Context documentation page generation', () => {
 
         // Check for imported contexts
         expect(content).toContain('data-section="imports"');
-        expect(content).toContain('<h2>Imported Contexts</h2>');
+        expect(content).toMatch(/<h2\b[^>]*>Imported Contexts<\/h2>/);
         expect(content).toContain('https://dpp-keystone.org/spec/{{VERSION}}/contexts/dpp-core.context.jsonld');
 
         // Check for mapped terms table
         expect(content).toContain('data-section="term-mappings"');
-        expect(content).toContain('<h2>Term Mappings</h2>');
+        expect(content).toMatch(/<h2\b[^>]*>Term Mappings<\/h2>/);
     });
 });
