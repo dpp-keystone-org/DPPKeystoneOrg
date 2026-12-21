@@ -321,10 +321,10 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
 
 ---
 
-### [IN PROGRESS] Step 3: Streamline `index.html`, Dedicated Hub Pages, Retire Duplicate `<Class>.html` Pages & Docs Cleanup
+### [COMPLETED] Step 3: Streamline `index.html`, Dedicated Hub Pages, Retire Duplicate `<Class>.html` Pages & Docs Cleanup
 
 * [x] **[COMPLETED] Step 3.1: Upgrade & Create Styled Hub Index Pages (`scripts/spec-docs/render-hub-pages.mjs`)** *(verified green via full `npm test` & visually approved in browser)*
-  * [x] **3.1.1:** Created `scripts/spec-docs/render-hub-pages.mjs` powered by `spec-docs.css` + `loadHeader` + `LanguageManager` rendering: Ontology Module Directories (`spec/ontology/{{VERSION}}/core/index.html`, `spec/ontology/{{VERSION}}/sectors/index.html`), Context Descriptions Index (`spec/contexts/{{VERSION}}/index.html`, renaming "Context Explorer" → "Context Descriptions" and unifying Description + v3 JSON-LD + Latest Alias), Latest Context Files Index (`spec/contexts/index.html`, also fixing a legacy duplicate-file recursion bug), Validation Rules Hub (`spec/validation/{{VERSION}}/index.html` for all JSON Schemas & SHACL Shapes), and Reference Examples Hub (`spec/examples/index.html` for all DPP examples & EPCIS integration), plus added the `dpp-ontology.jsonld` master entry-point link to the Global Vocabulary Index header card.
+  * [x] **3.1.1:** Created `scripts/spec-docs/render-hub-pages.mjs` powered by `spec-docs.css` + `loadHeader` + `LanguageManager` rendering: Ontology Module Directories (`spec/ontology/{{VERSION}}/core/index.html`, `spec/ontology/{{VERSION}}/sectors/index.html`), Context Index (`spec/contexts/{{VERSION}}/index.html`, renamed from "Context Explorer" and unifying Context + v3 JSON-LD + Latest Alias), Latest Context Files Index (`spec/contexts/index.html`, also fixing a legacy duplicate-file recursion bug), Validation Rules Hub (`spec/validation/{{VERSION}}/index.html` for all JSON Schemas & SHACL Shapes), and Reference Examples Hub (`spec/examples/index.html` for all DPP examples & EPCIS integration), plus added the `dpp-ontology.jsonld` master entry-point link to the Global Vocabulary Index header card.
   * [x] **3.1.2:** Wired all hub page generators into `scripts/generate-spec-docs.mjs` and added Jest + Playwright tests.
   * [x] **3.1.3:** Test-first bug fixes & Step 3.1 polish *(verified green via full `npm test` & visually approved in browser)*:
     * [x] **3.1.3a (Red):** Added failing-first Jest (`spec-docs-generation.test.js`) and Playwright (`term-docs.spec.js`) tests for: table horizontal overflow across desktop (`1280×800`) & narrow (`900×800`) viewports, unescaped JS template leaks (`escapeHtml(` / `escapeAttr(` / `' + `), `formatArtifactTitle` edge cases, Validation schema ordering (`DPP Root → Shared / Core → Sector`), deprecated JSON Schema badge (`battery.schema.json`), stacked hub table column alignment, Context row non-duplication, Global Vocabulary Index → `core/` & `sectors/` links, module 3-step breadcrumbs, `/spec/contexts/index.html` Playwright coverage, and 100% on-disk hub file coverage.
@@ -336,12 +336,12 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * [x] **3.2.2:** Handled `crawler.mjs` landmine for standalone DPP HTML example renderings (`spec/examples/html/*.html` inline CSS checked via `<style>` instead of `keystone-style.css` while keeping image/link checks active).
   * [x] **3.2.3:** Simplified `scripts/update-index-html.mjs` and updated `testing/integration/index-html-generation.test.js`, `testing/integration/latest-contexts.test.js`, `testing/integration/index-html-structure.test.js`, and `testing/integration/playwright/term-docs.spec.js`.
 
-* [ ] **Step 3.3: Retire Duplicate Per-Module `<Class>.html` Pages & Clean Up Legacy Generators**
-  * [ ] **3.3.1:** Stop generating duplicate per-module `<Class>.html` files under `dist/spec/ontology/{{VERSION}}/<core|sectors>/<Module>/` and remove dead legacy generators (`generateIndividualClassPageHtml`, `generateModuleIndexHtml`, `generateIndividualContextPageHtml`, `generateGlobalOntologyIndex`, `generateMermaidDiagram`) from `scripts/generate-spec-docs.mjs`.
-  * [ ] **3.3.2:** Update obsolete assertions in `testing/integration/spec-docs-generation.test.js`, `testing/integration/class-links.test.js`, and `testing/integration/playwright/spec-docs-i18n.spec.js` (lines 7 & 45 still navigate to legacy `core/Product/Product.html`), and verify full `npm run build && npm test` (including `crawler.test.js` with 0 broken links).
+* [x] **[COMPLETED] Step 3.3: Retire Duplicate Per-Module `<Class>.html` Pages & Clean Up Legacy Generators** *(verified green via clean `npm test`, `crawler.test.js` 0 broken links, & full Playwright suite)*
+  * [x] **3.3.1:** Stopped generating duplicate per-module `<Class>.html` files under `dist/spec/ontology/{{VERSION}}/<core|sectors>/<Module>/` and removed all dead legacy generators & parsers from `scripts/generate-spec-docs.mjs` (reduced from 1,411 → 392 lines).
+  * [x] **3.3.2:** Updated obsolete assertions in `testing/integration/spec-docs-generation.test.js` (with full-build invariant asserting zero per-module `<Class>.html` duplicates remain), `testing/integration/class-links.test.js`, and `testing/integration/playwright/spec-docs-i18n.spec.js`, removed retired `testing/unit/mermaid-generator.test.js`, and verified full clean `npm test` (including `crawler.test.js` with 0 broken links).
 
-* [ ] **Step 3.4: Update Documentation (`scripts/README.md`)**
-  * [ ] **3.4.1:** Document `scripts/spec-docs/` modules, hub page generators, and the canonical `dist/spec/{{VERSION}}/terms/` architecture in `scripts/README.md`.
+* [x] **[COMPLETED] Step 3.4: Update Documentation (`scripts/README.md`)**
+  * [x] **3.4.1:** Documented `scripts/spec-docs/` (all 9 ESM modules), hub page generators, streamlined `update-index-html.mjs`, and the canonical `dist/spec/{{VERSION}}/terms/` architecture in `scripts/README.md`.
 
 ---
 
