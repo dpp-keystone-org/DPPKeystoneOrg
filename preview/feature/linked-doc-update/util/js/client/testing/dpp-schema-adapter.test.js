@@ -1,6 +1,6 @@
 import { jest } from '@jest/globals';
-import { transformDpp } from '../dpp-schema-adapter.js?v=1797856814530';
-import { KEYSTONE_VERSION } from '../../../../lib/keystone-version.js?v=1797856814530';
+import { transformDpp } from '../dpp-schema-adapter.js?v=1797871044566';
+import { KEYSTONE_VERSION } from '../../../../lib/keystone-version.js?v=1797871044566';
 
 describe('Client Adapter Loader Integration', () => {
     

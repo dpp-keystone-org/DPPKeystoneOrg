@@ -2748,14 +2748,9 @@
       "dppk:visibility": {
         "@id": "dppk:Public"
       },
-      "schema:domainIncludes": [
-        {
-          "@id": "dppk-eprel:EprelRegistration"
-        },
-        {
-          "@id": "dppk:Product"
-        }
-      ],
+      "rdfs:domain": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
       "rdfs:range": {
         "@id": "xsd:string"
       },
@@ -3077,14 +3072,9 @@
       "dppk:visibility": {
         "@id": "dppk:Public"
       },
-      "schema:domainIncludes": [
-        {
-          "@id": "dppk-eprel:EprelRegistration"
-        },
-        {
-          "@id": "dppk:Product"
-        }
-      ],
+      "rdfs:domain": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
       "rdfs:range": {
         "@id": "xsd:date"
       },
@@ -3396,14 +3386,9 @@
       "dppk:visibility": {
         "@id": "dppk:Public"
       },
-      "schema:domainIncludes": [
-        {
-          "@id": "dppk-eprel:EprelRegistration"
-        },
-        {
-          "@id": "dppk:Product"
-        }
-      ],
+      "rdfs:domain": {
+        "@id": "dppk-eprel:EprelRegistration"
+      },
       "rdfs:range": {
         "@id": "xsd:date"
       },

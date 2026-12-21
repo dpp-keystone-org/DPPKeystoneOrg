@@ -65,9 +65,9 @@
     "telephone": "+49-511-555-0199",
     "website": "https://example.com/keystone-tyres/support"
   },
-  "eprelSupplierOrTrademark": "Keystone",
   "eprelRegistration": {
     "registrationNumber": "9001234",
+    "supplierOrTrademark": "Keystone",
     "productUrl": "https://example.com/eprel/qr/9001234",
     "labelIcon": {
       "resourceTitle": "EPREL Fuel Efficiency Rating Icon (Class B)",

@@ -158,14 +158,7 @@
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "@id": "https://dpp-keystone.org/preview/feature/linked-doc-update/spec/validation/v3/shacl/shapes#dppk_ProductShape",
-      "@type": "NodeShape",
-      "targetClass": "https://dpp-keystone.org/spec/v3/terms#Product",
-      "property": [
+        },
         {
           "path": "https://dpp-keystone.org/spec/v3/terms#steelGrade",
           "message": "Auto-generated rule for dppk:steelGrade",

@@ -1003,12 +1003,13 @@ function dppToSchemaOrgProduct(sourceData, dictionary, rootNode, version) {
 
     // --- EPREL Additions (dppk-eprel:*, all Public) ---
     const eprelTermsBase = `https://dpp-keystone.org/spec/${version}/terms/eprel#`;
-    const eprelSupplier = getValue(rootNode, `${eprelTermsBase}eprelSupplierOrTrademark`);
+    const eprelNode = getNode(rootNode, `${termsBase}eprelRegistration`);
+    const eprelSupplier = (eprelNode && getValue(eprelNode, `${eprelTermsBase}eprelSupplierOrTrademark`))
+        || getValue(rootNode, `${eprelTermsBase}eprelSupplierOrTrademark`);
     if (eprelSupplier && !product.brand) {
         product.brand = eprelSupplier;
     }
 
-    const eprelNode = getNode(rootNode, `${termsBase}eprelRegistration`);
     if (eprelNode) {
         const eprelCert = {
             "@type": "Certification",

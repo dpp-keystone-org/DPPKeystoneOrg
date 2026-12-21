@@ -4,12 +4,12 @@
     "dppk-eprel": "https://dpp-keystone.org/spec/v3/terms/eprel#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "EprelRegistration": "dppk-eprel:EprelRegistration",
-    "eprelSupplierOrTrademark": "dppk-eprel:eprelSupplierOrTrademark",
     "eprelRegistration": {
       "@id": "dppk:eprelRegistration",
       "@context": {
         "@propagate": false,
         "registrationNumber": "dppk-eprel:eprelRegistrationNumber",
+        "supplierOrTrademark": "dppk-eprel:eprelSupplierOrTrademark",
         "productUrl": {
           "@id": "dppk-eprel:eprelProductUrl",
           "@type": "xsd:anyURI"
