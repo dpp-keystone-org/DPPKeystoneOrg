@@ -345,7 +345,7 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
 
 ---
 
-### [IN PROGRESS] Step 4: UI Chrome Internationalization (24-Language Machine-Consensus Round)
+### [COMPLETED] Step 4: UI Chrome Internationalization (24-Language Machine-Consensus Round)
 
 * [x] **4.1: Audit UI Chrome Strings & Add Automated Crawler i18n Gate**
   * [x] **4.1.1:** Added untranslated UI string detector to `testing/scripts/crawler.mjs` + `testing/integration/crawler.test.js` and triaged all 952 live crawler findings against static audit across `index.html`, all 8 `scripts/spec-docs/` renderers, and `dist/util/index.html` (identifying 7 reusable keys, **165 new keys** in 17 batches of ≤10 keys, and 5 false-positive fixes 4A–4E).
@@ -355,6 +355,6 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
   * [x] **4.2.3:** Merged all 17 verified batches (165 keys × 24 EU languages = 3,960 entries) cleanly into root `index.i18n.json`.
 * [x] **4.3: Wire `data-i18n-key` & `translate="no"` Attributes Across Renderers & Update Tests**
   * [x] **4.3.1:** Wired `data-i18n-key` (7 reused + 165 new keys) and `translate="no"` (fixes 4B–4E) across `index.html`, `scripts/update-index-html.mjs`, and all 8 `scripts/spec-docs/*.mjs` renderers (plus fix 4A in `testing/scripts/crawler.mjs`).
-  * [x] **4.3.2:** Updated exact-markup assertions in `testing/integration/spec-docs-generation.test.js`, `testing/integration/index-html-generation.test.js`, and `testing/integration/latest-contexts.test.js`, and added the Step 4 Playwright UI-chrome localization suite in `testing/integration/playwright/term-docs.spec.js`.
-* [ ] **4.4: Final Verification & Design Doc Completion**
-  * [ ] **4.4.1:** Verify full `npm test` (`validate-ontology-integrity.mjs`, `validate-i18n.mjs`, all Jest suites, `crawler.test.js` with **0 broken links and 0 untranslated UI strings**, and full Playwright suite), then rename this design doc with `-COMPLETED.md`.
+  * [x] **4.3.2:** Updated exact-markup assertions in `testing/integration/spec-docs-generation.test.js`, `testing/integration/index-html-generation.test.js`, `testing/integration/latest-contexts.test.js`, and `testing/integration/context-docs-generation.test.js`, and added the Step 4 Playwright UI-chrome localization suite in `testing/integration/playwright/term-docs.spec.js`.
+* [x] **4.4: Final Verification & Design Doc Completion**
+  * [x] **4.4.1:** Verified full `npm test` (`validate-ontology-integrity.mjs`, `validate-i18n.mjs`, all 54 Jest suites, `crawler.test.js` with **0 broken links and 0 untranslated UI strings**, and full Playwright E2E suite passing 100%). Ready to rename this design doc with `-COMPLETED.md`.
