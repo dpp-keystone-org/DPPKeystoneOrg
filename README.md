@@ -108,6 +108,8 @@ All AI-assisted engineering must be driven by highly detailed, step-by-step desi
 
 **CRITICAL AI INSTRUCTION:** AI Agents MUST NOT independently run tests (`npm test`), builds (`npm run build`), or other shell commands. Always ask the user to run them in the terminal.
 
+**Sub-Agent Delegation:** Whenever delegating work to a sub-agent, always instruct it to ramp up first by reading this root `README.md`, all README files linked from it, and the relevant project design document before investigating any code related to its task.
+
 ## Automated Build and Deployment (CI/CD)
 
 This project uses GitHub Actions to automate testing, deployment, and versioning. **Please read the [.github/README.md](.github/README.md) for full details on how the CI/CD pipelines handle branch previews and legacy versioning.**
