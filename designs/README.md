@@ -33,3 +33,7 @@ To ensure a productive, context-efficient, and hands-on collaboration between hu
 6. **Execution Limits (Testing & Building):**
    - **CRITICAL AI INSTRUCTION:** AI Agents MUST NOT independently run build (`npm run build`), test (`npm test`), or other shell commands. 
    - Agents should modify the code and then ask the user to run the commands in the terminal.
+
+7. **Sub-Agent Ramp-Up Requirement:**
+   - Whenever an AI agent delegates work to a sub-agent, it **must** instruct the sub-agent to ramp up first by reading the root `README.md`, all README files linked from it, and the active project design document before investigating any code or making changes related to its task.
+   - Sub-agents are bound by the same guardrails (including never running shell commands independently and reading `src/ontology/<version>_stripped/` rather than raw 24-language ontology files).

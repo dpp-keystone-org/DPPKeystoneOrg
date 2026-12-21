@@ -5,7 +5,7 @@ export function loadHeader(containerId, pathToRoot = '') {
 
     container.innerHTML = `
         <header style="display: flex; align-items: center;">
-            <a href="${prefix === '' ? '.' : prefix}/" style="text-decoration: none; display: flex; align-items: center; color: inherit;">
+            <a href="${prefix === '' ? './' : prefix}" style="text-decoration: none; display: flex; align-items: center; color: inherit;">
                 <img src="${prefix}branding/images/keystone_logo.png" alt="DPP Keystone Logo" style="height: 80px; margin-right: 20px;">
                 <div>
                     <h1 style="margin-bottom: 0; font-size: 2.2em;" data-i18n-key="dpp-keystone">DPP Keystone</h1>

@@ -43,6 +43,36 @@
             border: 1px solid var(--border-color);
         }
 
+        .spec-section > h3:first-child {
+            margin-top: 0;
+            color: var(--keystone-blue);
+        }
+
+        .spec-links {
+            list-style-type: none;
+            margin: 14px 0 0 0;
+            padding: 12px 0 0 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .spec-links li {
+            margin: 8px 0;
+            line-height: 1.45;
+        }
+
+        .spec-links li:first-child {
+            margin-top: 0;
+        }
+
+        .spec-links li:last-child {
+            margin-bottom: 0;
+        }
+
+        .spec-link-note {
+            color: var(--text-light);
+            font-size: 0.92em;
+        }
+
         .warning-banner {
             background-color: #fffbe6;
             border: 1px solid #ffe58f;
@@ -133,88 +163,31 @@
                 <h2 data-i18n-key="version-specifications-the-standard"></h2>
                 <p data-i18n-key="the-canonical-data-models-vocabulary"></p>
 
-                <div class="spec-section">
-                    <h3 data-i18n-key="semantics-amp-vocabulary"></h3>
-                    <p data-i18n-key="the-semantic-definitions-ontology-and"></p>
+                <div class="toolkit-grid">
+                    <div class="toolkit-card">
+                        <h3 data-i18n-key="ontology-semantic-definitions"></h3>
+                        <p data-i18n-key="spec-index-ontology-desc">The modular RDFS/OWL semantic source of truth—defining classes, properties, units, enumerations, and cross-standard equivalencies across shared Core and sector-specific vocabularies.</p>
+                        <ul class="spec-links">
+                            <li><a href="spec/ontology/{{VERSION}}/index.html"><strong><span data-i18n-key="spec-global-vocab-index">Global Vocabulary Index</span> ({{VERSION}})</strong></a> <span class="spec-link-note">— <span data-i18n-key="spec-index-ontology-note">complete reference of all terms &amp; modules</span></span></li>
+                            <li><a href="spec/ontology/{{VERSION}}/dpp-ontology.jsonld" data-i18n-key="version-ontology-entry-point"></a></li>
+                        </ul>
+                    </div>
 
-                    <h4 data-i18n-key="ontology-semantic-definitions"></h4>
-                    <ul>
-                        <li><strong data-i18n-key="browse-modules"></strong>
-                            <ul>
-                                <li><a href="spec/ontology/{{VERSION}}/core/index.html" data-i18n-key="browse-core-modules-html-docs"></a></li>
-                                <li><a href="spec/ontology/{{VERSION}}/sectors/index.html" data-i18n-key="browse-sector-modules-html-docs"></a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li><strong data-i18n-key="individual-classes"></strong>
-                            <ul>
-                                <li><a href="spec/ontology/{{VERSION}}/dpp-ontology.jsonld" data-i18n-key="version-ontology-entry-point"></a></li>
-                                <li>Core:
-                                    <ul>
-                                        <!-- ONTOLOGY_CORE_LIST_START -->
-                                        <!-- ONTOLOGY_CORE_LIST_END -->
-                                    </ul>
-                                </li>
-                                <li>Sectors:
-                                    <ul>
-                                        <!-- ONTOLOGY_SECTORS_LIST_START -->
-                                        <!-- ONTOLOGY_SECTORS_LIST_END -->
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
+                    <div class="toolkit-card">
+                        <h3 data-i18n-key="contexts-implementation-vocabularies"></h3>
+                        <p data-i18n-key="spec-index-contexts-desc">JSON-LD <code>@context</code> files bridging the formal ontology to clean, developer-friendly JSON keys using scoped contexts and type coercion.</p>
+                        <ul class="spec-links">
+                            <li><a href="spec/contexts/{{VERSION}}/index.html"><strong><span data-i18n-key="spec-context-index">Context Index</span> ({{VERSION}})</strong></a> <span class="spec-link-note">— <span data-i18n-key="spec-index-contexts-note">versioned JSON-LD contexts, latest aliases &amp; term mappings</span></span></li>
+                        </ul>
+                    </div>
 
-                    <h4 data-i18n-key="contexts-implementation-vocabularies"></h4>
-                    <ul>
-                        <li><a href="spec/contexts/index.html" data-i18n-key="index-of-latest-context-files"></a></li>
-                        <li><a href="spec/contexts/{{VERSION}}/index.html" data-i18n-key="version-version-context-documentation"></a></li>
-                        <li><strong data-i18n-key="direct-links-to-latest-files"></strong>
-                            <ul>
-                                <!-- LATEST_CONTEXTS_LIST_START -->
-                                <!-- LATEST_CONTEXTS_LIST_END -->
-                            </ul>
-                        </li>
-                        <li><strong data-i18n-key="browse-version-version-documentation"></strong>
-                            <ul>
-                                <!-- CONTEXTS_LIST_START -->
-                                <!-- CONTEXTS_LIST_END -->
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="spec-section">
-                    <h3 data-i18n-key="validation-rules"></h3>
-                    <p data-i18n-key="the-structural-and-constraint-validation"></p>
-
-                    <h4 data-i18n-key="dpp-json-schemas"></h4>
-                    <ul>
-                        <li><strong data-i18n-key="dpp-schema-root"></strong>
-                            <ul>
-                                <!-- DPP_SCHEMA_LIST_START -->
-                                <!-- DPP_SCHEMA_LIST_END -->
-                            </ul>
-                        </li>
-                        <li><strong data-i18n-key="content-specification-schemas"></strong>
-                            <ul>
-                                <!-- CONTENT_SPEC_SCHEMAS_LIST_START -->
-                                <!-- CONTENT_SPEC_SCHEMAS_LIST_END -->
-                            </ul>
-                        </li>
-                        <li><strong data-i18n-key="auxiliary-schemas"></strong>
-                            <ul>
-                                <!-- AUX_SCHEMAS_LIST_START -->
-                                <!-- AUX_SCHEMAS_LIST_END -->
-                            </ul>
-                        </li>
-                    </ul>
-
-                    <h4 data-i18n-key="shacl-shapes"></h4>
-                    <ul>
-                        <!-- SHACL_SHAPES_LIST_START -->
-                        <!-- SHACL_SHAPES_LIST_END -->
-                    </ul>
+                    <div class="toolkit-card">
+                        <h3 data-i18n-key="validation-rules"></h3>
+                        <p data-i18n-key="spec-index-validation-desc">A dual validation strategy combining public JSON Schemas (Draft 2020-12) for structural validation with SHACL shapes for semantic graph verification.</p>
+                        <ul class="spec-links">
+                            <li><a href="spec/validation/{{VERSION}}/index.html"><strong><span data-i18n-key="spec-index-validation-link">Validation Rules Hub</span> ({{VERSION}})</strong></a> <span class="spec-link-note">— <span data-i18n-key="spec-index-validation-note">JSON Schemas &amp; SHACL Shapes</span></span></li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
@@ -222,19 +195,13 @@
                 <h2 data-i18n-key="other-implementation-resources"></h2>
                 <p data-i18n-key="examples-and-guides-to-help"></p>
 
-                <h3 data-i18n-key="reference-examples"></h3>
-                <p data-i18n-key="illustrative-json-ld-examples-for"></p>
-                <ul>
-                    <!-- EXAMPLES_LIST_START -->
-                    <!-- EXAMPLES_LIST_END -->
-                </ul>
-
-                <h3 data-i18n-key="epcis-integration"></h3>
-                <p data-i18n-key="example-of-how-a-dpp"></p>
-                <ul>
-                    <li><a href="spec/examples/epcis/epcis-publishing-event.json" target="_blank" rel="noopener noreferrer" data-i18n-key="epcis-2-0-example-event"></a></li>
-                    <li><a href="https://gs1-epcis-reg.org/const/examples/dpp_rail_example_V3dhu_dh_mit%20URI.json" target="_blank" rel="noopener noreferrer" data-i18n-key="event-subject-dpp-json"></a></li>
-                </ul>
+                <div class="spec-section">
+                    <h3 data-i18n-key="reference-examples"></h3>
+                    <p data-i18n-key="illustrative-json-ld-examples-for"></p>
+                    <ul class="spec-links">
+                        <li><a href="spec/examples/index.html"><strong data-i18n-key="spec-index-examples-link">Browse Reference DPP Examples &amp; EPCIS Integration</strong></a> <span class="spec-link-note">— <span data-i18n-key="spec-index-examples-note">JSON-LD payloads, rendered HTML previews, and EPCIS 2.0 integration examples</span></span></li>
+                    </ul>
+                </div>
             </section>
 
             <section>

@@ -32,23 +32,29 @@ describe('class-links', () => {
 
         const moduleDirPath = join(TEMP_DIST_DIR, 'ontology', KEYSTONE_VERSION, 'core', 'mock-core');
         
-        // Check that the module's own index was created
+        // Check that the module's own index was created and links to canonical term pages without dppk_ prefix
         const moduleIndex = join(moduleDirPath, 'index.html');
         await expect(fs.access(moduleIndex)).resolves.not.toThrow();
         const moduleIndexHtml = await fs.readFile(moduleIndex, 'utf-8');
-        expect(moduleIndexHtml).toContain('<h3><span data-i18n-key="classes-and-concepts">Classes &amp; Concepts</span></h3>');
-        expect(moduleIndexHtml).toContain('<li><a href="MockProduct.html"><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Mock Product&quot;}]">Mock Product</span></a></li>');
+        expect(moduleIndexHtml).toContain('data-page-kind="module-overview"');
+        expect(moduleIndexHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/MockProduct.html"`);
+        expect(moduleIndexHtml).not.toContain('dppk_MockProduct');
         
-        // Check for the individual class file, using the name derived from its ID without the prefix
+        // Verify legacy duplicate per-module class HTML file is no longer generated
         const classFilePath = join(moduleDirPath, 'MockProduct.html');
-        await expect(fs.access(classFilePath)).resolves.not.toThrow();
+        await expect(fs.access(classFilePath)).rejects.toThrow();
 
-        // Check if global index was created and contains the correct link
+        // Verify canonical term page exists without dppk_ prefix
+        const canonicalTermPath = join(TEMP_DIST_DIR, KEYSTONE_VERSION, 'terms', 'MockProduct.html');
+        await expect(fs.access(canonicalTermPath)).resolves.not.toThrow();
+
+        // Check if global vocabulary index was created and links to canonical term pages without dppk_ prefix
         const globalIndexDocPath = join(TEMP_DIST_DIR, 'ontology', KEYSTONE_VERSION, 'index.html');
         await expect(fs.access(globalIndexDocPath)).resolves.not.toThrow();
         const globalIndexHtml = await fs.readFile(globalIndexDocPath, 'utf-8');
-        expect(globalIndexHtml).toContain('<h3><span data-i18n-key="classes-and-concepts">All Classes &amp; Concepts</span></h3>');
-        // The link in the global index should also NOT have the prefix
-        expect(globalIndexHtml).toContain('<a href="./core/mock-core/MockProduct.html">dppk:MockProduct</a>');
+        expect(globalIndexHtml).toContain('data-page-kind="global-vocabulary-index"');
+        // The link in the global index should point to canonical terms/ without the dppk_ prefix
+        expect(globalIndexHtml).toContain(`href="../../${KEYSTONE_VERSION}/terms/MockProduct.html"`);
+        expect(globalIndexHtml).not.toContain('dppk_MockProduct');
     });
 });

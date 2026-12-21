@@ -27,15 +27,17 @@ describe('Context documentation page link generation', () => {
         await fs.rm(TEMP_DIR, { recursive: true, force: true });
     });
 
-    it('should link a Class term to its own page', async () => {
-        const expectedLink = `../../../ontology/${KEYSTONE_VERSION}/core/mock-core/MockProduct.html`;
-        const expectedHtml = `<li><a href="${expectedLink}"><strong>mockProduct</strong></a> - <em><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Represents a generic product for testing.&quot;}]">Represents a generic product for testing.</span></em></li>`;
-        expect(content).toContain(expectedHtml);
+    it('should link a Class term to its canonical term page', async () => {
+        const expectedLink = `../../../${KEYSTONE_VERSION}/terms/MockProduct.html`;
+        expect(content).toContain('<td><code>mockProduct</code></td>');
+        expect(content).toContain(`<td><a href="${expectedLink}">dppk:MockProduct</a></td>`);
+        expect(content).toContain('Mock Product');
     });
 
-    it('should link a Property term to its parent Class page', async () => {
-        const expectedLink = `../../../ontology/${KEYSTONE_VERSION}/core/mock-core/MockProduct.html`;
-        const expectedHtml = `<li><a href="${expectedLink}"><strong>mockProp</strong></a> - <em><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;A test property for the Mock Product.&quot;}]">A test property for the Mock Product.</span></em></li>`;
-        expect(content).toContain(expectedHtml);
+    it('should link a Property term to its own canonical term page', async () => {
+        const expectedLink = `../../../${KEYSTONE_VERSION}/terms/mockProperty.html`;
+        expect(content).toContain('<td><code>mockProp</code></td>');
+        expect(content).toContain(`<td><a href="${expectedLink}">dppk:mockProperty</a></td>`);
+        expect(content).toContain('Mock Property');
     });
 });
