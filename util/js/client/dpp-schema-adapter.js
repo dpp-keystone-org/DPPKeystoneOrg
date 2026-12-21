@@ -1,4 +1,4 @@
-import { transform, buildDictionary } from '../common/transformation/dpp-schema-logic.js?v=1797870281963';
+import { transform, buildDictionary } from '../common/transformation/dpp-schema-logic.js?v=1797877107684';
 
 // Version-keyed dictionary cache with in-flight promise deduplication
 const dictionariesByVersion = new Map();

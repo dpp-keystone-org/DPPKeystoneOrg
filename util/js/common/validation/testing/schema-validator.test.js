@@ -1,4 +1,4 @@
-import { validateDpp } from '../schema-validator.js?v=1797870281963';
+import { validateDpp } from '../schema-validator.js?v=1797877107684';
 
 describe('validateDpp', () => {
     // Mock Schemas

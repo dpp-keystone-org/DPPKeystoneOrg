@@ -1,49 +1,157 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Context: dpp-construction.context.jsonld</title>
+    <title>Context Description: dpp-construction.context.jsonld | DPP Keystone</title>
     <link rel="stylesheet" href="../../../../branding/css/keystone-style.css">
+    <link rel="stylesheet" href="../../../../branding/css/spec-docs.css">
 </head>
 <body>
     <div class="container">
-        <header>
-            <a href="../../../../index.html"><img src="../../../../branding/images/keystone_logo.png" alt="DPP Keystone Logo" style="height: 60px;"></a>
-            <div>
-                <h1><a href="../index.html">Contexts</a> / dpp-construction.context.jsonld</h1>
-            </div>
-            <div id="language-widget-wrapper" style="margin-left: auto;"></div>
-        </header>
-        <main>
-            <p><strong>Source:</strong> <a href="../dpp-construction.context.jsonld">dpp-construction.context.jsonld</a></p>
-            <h4>Imports</h4><ul>
-                <li><a href="https://dpp-keystone.org/spec/contexts/v3/dpp-core.context.jsonld">https://dpp-keystone.org/spec/contexts/v3/dpp-core.context.jsonld</a></li>
-                <li><a href="https://dpp-keystone.org/spec/contexts/v3/dpp-epd.context.jsonld">https://dpp-keystone.org/spec/contexts/v3/dpp-epd.context.jsonld</a></li>
-                <li><a href="https://dpp-keystone.org/spec/contexts/v3/dpp-dopc.context.jsonld">https://dpp-keystone.org/spec/contexts/v3/dpp-dopc.context.jsonld</a></li>
-            </ul>
-            <h4>Locally Defined Terms</h4>
-<ul>
-<li><strong>cencpr</strong></li>
-<li><strong>ConstructionProduct</strong></li>
-<li><strong>notifiedBody</strong></li>
-<li><strong>technicalAssessmentBody</strong></li>
-<li><strong>validationReports</strong></li>
-<li><strong>europeanAssessmentDocument</strong></li>
-<li><strong>harmonisedStandardReference</strong></li>
-<li><strong>thermalConductivity</strong></li>
-<li><strong>compressiveStrength</strong></li>
-<li><strong>steelGrade</strong></li>
-<li><strong>railProfile</strong></li>
-</ul>
+        <div id="dpp-header-container"></div>
+        <main class="term-page" data-page-kind="context-description" data-context-file="dpp-construction.context.jsonld">
+            <section class="term-card" data-section="header">
+        <nav class="term-breadcrumbs" aria-label="Context hierarchy">
+            <div class="term-breadcrumb-row"><a href="../index.html"><span data-i18n-key="spec-contexts">Contexts</span> (v3)</a><span class="term-breadcrumb-sep">/</span><span translate="no">dpp-construction.context.jsonld</span></div>
+        </nav>
+        <div class="term-header">
+            <h1 class="term-title">
+                <span class="term-curie">dpp-construction.context.jsonld</span>
+                <span class="term-label-subtitle" data-i18n-key="spec-context-description-subtitle">JSON-LD Context Description</span>
+            </h1>
+            <div class="term-badges"><span class="term-badge term-badge--class" data-i18n-key="spec-kind-context">Context</span></div>
+        </div>
+        <div class="term-meta-bar">
+            <div class="term-iri"><strong><span data-i18n-key="spec-meta-canonical-url">Canonical URL</span>:</strong> <code>https://dpp-keystone.org/spec/contexts/v3/dpp-construction.context.jsonld</code></div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-raw-context-file">Raw Context File</span>:</strong> <a href="../dpp-construction.context.jsonld">dpp-construction.context.jsonld</a></div>
+        </div>
+    </section>
+<section class="term-section" data-section="imports">
+        <h2 data-i18n-key="spec-sec-imported-contexts">Imported Contexts</h2>
+        <ul>
+            <li><a href="../dpp-core.context/index.html">dpp-core.context.jsonld</a> (<a href="../dpp-core.context.jsonld" data-i18n-key="spec-link-raw">raw</a>)</li>
+<li><a href="../dpp-epd.context/index.html">dpp-epd.context.jsonld</a> (<a href="../dpp-epd.context.jsonld" data-i18n-key="spec-link-raw">raw</a>)</li>
+<li><a href="../dpp-dopc.context/index.html">dpp-dopc.context.jsonld</a> (<a href="../dpp-dopc.context.jsonld" data-i18n-key="spec-link-raw">raw</a>)</li>
+        </ul>
+    </section>
+<section class="term-section" data-section="prefixes">
+        <h2 data-i18n-key="spec-sec-namespace-prefixes">Namespace Prefixes</h2>
+        <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="context-prefixes">
+            <thead>
+                <tr>
+                    <th data-col-key="prefix" data-i18n-key="spec-col-prefix">Prefix</th>
+                    <th data-col-key="namespace-iri" data-i18n-key="spec-col-namespace-iri">Namespace IRI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+            <td><code>xsd</code></td>
+            <td><code>http://www.w3.org/2001/XMLSchema#</code></td>
+        </tr>
+<tr>
+            <td><code>dppk</code></td>
+            <td><code>https://dpp-keystone.org/spec/v3/terms#</code></td>
+        </tr>
+            </tbody>
+        </table></div>
+    </section>
+<section class="term-section" data-section="term-mappings">
+        <h2 data-i18n-key="spec-sec-term-mappings">Term Mappings</h2>
+        <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="context-term-mappings">
+            <colgroup>
+                <col class="col-json-path">
+                <col class="col-mapped-term">
+                <col class="col-expanded-by">
+                <col class="col-label">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th data-col-key="json-path" data-i18n-key="spec-col-json-key-path">JSON Key Path</th>
+                    <th data-col-key="mapped-term" data-i18n-key="spec-col-mapped-term">Mapped Term</th>
+                    <th data-col-key="expanded-by" data-i18n-key="spec-col-expanded-by">Expanded By</th>
+                    <th data-col-key="label" data-i18n-key="spec-col-label">Label</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                <td><code>cencpr</code></td>
+                <td><code>urn:cen:cpr:</code></td>
+                <td>—</td>
+                <td>—</td>
+            </tr>
+<tr>
+                <td><code>ConstructionProduct</code></td>
+                <td><a href="../../../v3/terms/ConstructionProduct.html">dppk:ConstructionProduct</a></td>
+                <td>—</td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Construction Product&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Строителен продукт&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Stavební výrobek&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Byggevare&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Bauprodukt&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Δομικό προϊόν&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Producto de construcción&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Ehitustoode&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Rakennustuote&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Produit de construction&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Táirge Tógála&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Građevni proizvod&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Építési termék&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Prodotto da costruzione&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Statybos produktas&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Būvizstrādājums&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Prodott tal-kostruzzjoni&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Bouwproduct&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Wyrób budowlany&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Produto de construção&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Produs pentru construcții&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Stavebný výrobok&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Gradbeni proizvod&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Byggprodukt&quot;}]">Construction Product</span></td>
+            </tr>
+<tr>
+                <td><code>notifiedBody</code></td>
+                <td><a href="../../../v3/terms/notifiedBody.html">dppk:notifiedBody</a></td>
+                <td><code>@type: @id</code></td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Notified Body (NB) Details&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Подробности за нотифицирания орган (NB)&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Podrobnosti o oznámeném subjektu (NB)&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Oplysninger om bemyndiget organ (NB)&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Angaben zur notifizierten Stelle (NB)&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Στοιχεία κοινοποιημένου οργανισμού (NB)&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Detalles del Organismo Notificado (NB)&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Teavitatud asutuse (NB) üksikasjad&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Ilmoitetun laitoksen (NB) tiedot&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Détails de l&amp;#39;organisme notifié (ON)&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Sonraí an Chomhlachta a dtugtar Fógra dó (NB)&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Pojedinosti o prijavljenom tijelu (NB)&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Bejelentett szervezet (NB) adatai&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Dettagli dell&amp;#39;organismo notificato (ON)&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Notifikuotosios įstaigos (NB) duomenys&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Informācija par paziņoto iestādi (NB)&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Dettalji tal-Korp Notifikat (NB)&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Gegevens aangemelde instantie (NB)&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Szczegóły jednostki notyfikowanej (NB)&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Detalhes do Organismo Notificado (ON)&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Detalii organism notificat (ON)&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Podrobnosti o notifikovanej osobe (NB)&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Podrobnosti o priglašenem organu (NB)&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Information om anmält organ (NB)&quot;}]">Notified Body (NB) Details</span></td>
+            </tr>
+<tr>
+                <td><code>technicalAssessmentBody</code></td>
+                <td><a href="../../../v3/terms/technicalAssessmentBody.html">dppk:technicalAssessmentBody</a></td>
+                <td><code>@type: @id</code></td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Technical Assessment Body (TAB) Details&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Подробности за органа за техническа оценка (TAB)&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Podrobnosti o subjektu pro technické posuzování (TAB)&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Oplysninger om teknisk vurderingsorgan (TAB)&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Angaben zur Technischen Bewertungsstelle (TAB)&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Στοιχεία οργανισμού τεχνικής αξιολόγησης (TAB)&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Detalles del Organismo de Evaluación Técnica (TAB)&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Tehnilise hindamise asutuse (TAB) üksikasjad&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Teknisestä arviointilaitoksesta (TAB) annettavat tiedot&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Détails de l&amp;#39;organisme d&amp;#39;évaluation technique (OET)&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Sonraí an Chomhlachta um Measúnú Teicniúil (TAB)&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Pojedinosti o tijelu za tehničko ocjenjivanje (TAB)&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Műszaki értékelő szervezet (TAB) adatai&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Dettagli dell&amp;#39;organismo di valutazione tecnica (TAB)&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Techninio vertinimo įstaigos (TAB) duomenys&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Informācija par tehniskā novērtējuma iestādi (TAB)&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Dettalji tal-Korp tal-Valutazzjoni Teknika (TAB)&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Gegevens technische beoordelingsinstantie (TAB)&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Szczegóły jednostki oceny technicznej (JOT)&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Detalhes do Organismo de Avaliação Técnica (OET)&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Detalii organism de evaluare tehnică (TAB)&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Podrobnosti o orgáne pre technické posudzovanie (TAB)&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Podrobnosti o organu za tehnično ocenjevanje (TAB)&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Information om tekniskt bedömningsorgan (TAB)&quot;}]">Technical Assessment Body (TAB) Details</span></td>
+            </tr>
+<tr>
+                <td><code>validationReports</code></td>
+                <td><a href="../../../v3/terms/validationReports.html">dppk:validationReports</a></td>
+                <td>—</td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Validation Reports Reference&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Референтни доклади за валидиране&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Reference na validační zprávy&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Reference til valideringsrapporter&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Verweis auf Validierungsberichte&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Αναφορά εκθέσεων επικύρωσης&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Referencia de informes de validación&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Valideerimisaruannete viide&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Validointiraporttien viite&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Référence des rapports de validation&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Tagairt Tuarascálacha Bailíochtaithe&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Referenca izvješća o validaciji&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Érvényesítési jelentések hivatkozása&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Riferimento ai rapporti di convalida&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Patvirtinimo ataskaitų nuoroda&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Validācijas ziņojumu atsauce&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Referenza tar-Rapporti ta&amp;#39; Validazzjoni&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Referentie validatierapporten&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Odniesienie do raportów walidacyjnych&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Referência dos relatórios de validação&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Referință rapoarte de validare&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Odkaz na validačné správy&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Referenca poročil o validaciji&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Referens till valideringsrapporter&quot;}]">Validation Reports Reference</span></td>
+            </tr>
+<tr>
+                <td><code>europeanAssessmentDocument</code></td>
+                <td><a href="../../../v3/terms/europeanAssessmentDocument.html">dppk:europeanAssessmentDocument</a></td>
+                <td>—</td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;European Assessment Document (EAD) Reference&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Референтен европейски документ за оценяване (EAD)&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Reference na evropský dokument pro posuzování (EAD)&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Reference til europæisk vurderingsdokument (EAD)&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Verweis auf Europäisches Bewertungsdokument (EAD)&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Αναφορά ευρωπαϊκού εγγράφου αξιολόγησης (EAD)&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Referencia del Documento de Evaluación Europeo (EAD)&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Euroopa hindamisdokumendi (EAD) viide&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Eurooppalaisen arviointiasiakirjan (EAD) viite&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Référence du document d&amp;#39;évaluation européen (DEE)&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Tagairt an Doiciméid Measúnaithe Eorpaigh (EAD)&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Referenca europskog dokumenta za ocjenjivanje (EAD)&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Európai értékelési dokumentum (EAD) hivatkozása&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Riferimento al documento per la valutazione europea (EAD)&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Europos vertinimo dokumento (EAD) nuoroda&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Eiropas novērtējuma dokumenta (EAD) atsauce&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Referenza tad-Dokument ta&amp;#39; Valutazzjoni Ewropew (EAD)&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Referentie Europees beoordelingsdocument (EAD)&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Odniesienie do europejskiego dokumentu oceny (EAD)&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Referência do Documento de Avaliação Europeu (EAD)&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Referință document de evaluare european (EAD)&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Odkaz na európsky hodnotiaci dokument (EAD)&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Referenca evropskega ocenjevalnega dokumenta (EAD)&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Referens till europeiskt bedömningsdokument (EAD)&quot;}]">European Assessment Document (EAD) Reference</span></td>
+            </tr>
+<tr>
+                <td><code>harmonisedStandardReference</code></td>
+                <td><a href="../../../v3/terms/harmonisedStandardReference.html">dppk:harmonisedStandardReference</a></td>
+                <td>—</td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Harmonised European Standard (hEN)&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Хармонизиран европейски стандарт (hEN)&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Harmonizovaná evropská norma (hEN)&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Harmoniseret europæisk standard (hEN)&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Harmonisierte Europäische Norm (hEN)&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Εναρμονισμένο ευρωπαϊκό πρότυπο (hEN)&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Norma europea armonizada (hEN)&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Harmoneeritud Euroopa standard (hEN)&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Yhdenmukaistettu eurooppalainen standardi (hEN)&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Norme européenne harmonisée (hEN)&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Caighdeán Eorpach Comhchuibhithe (hEN)&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Usklađena europska norma (hEN)&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Harmonizált európai szabvány (hEN)&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Norma europea armonizzata (hEN)&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Darnusis Europos standartas (hEN)&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Saskaņotais Eiropas standarts (hEN)&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Standard Ewropew Armonizzat (hEN)&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Geharmoniseerde Europese norm (hEN)&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Zharmonizowana norma europejska (hEN)&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Norma Europeia Harmonizada (hEN)&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Standard european armonizat (hEN)&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Harmonizovaná európska norma (hEN)&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Harmonizirani evropski standard (hEN)&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Harmoniserad europeisk standard (hEN)&quot;}]">Harmonised European Standard (hEN)</span></td>
+            </tr>
+<tr>
+                <td><code>thermalConductivity</code></td>
+                <td><a href="../../../v3/terms/thermalConductivity.html">dppk:thermalConductivity</a></td>
+                <td>—</td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Thermal Conductivity (Lambda)&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Топлопроводимост (ламбда)&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Tepelná vodivost (Lambda)&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Varmeledningsevne (Lambda)&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Wärmeleitfähigkeit (Lambda)&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Θερμική αγωγιμότητα (Λάμδα)&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Conductividad térmica (Lambda)&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Soojusjuhtivus (Lambda)&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Lämmönjohtavuus (Lambda)&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Conductivité thermique (Lambda)&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Seoltacht Theirmeach (Lambda)&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Toplinska provodljivost (Lambda)&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Hővezetési tényező (Lambda)&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Conducibilità termica (Lambda)&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Šilumos laidumas (Lambda)&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Siltumvadītspēja (Lambda)&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Konduttività Termali (Lambda)&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Warmtegeleidingscoëfficiënt (Lambda)&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Przewodność cieplna (Lambda)&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Condutividade Térmica (Lambda)&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Conductivitate termică (Lambda)&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Tepelná vodivosť (Lambda)&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Toplotna prevodnost (Lambda)&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Värmeledningsförmåga (Lambda)&quot;}]">Thermal Conductivity (Lambda)</span></td>
+            </tr>
+<tr>
+                <td><code>compressiveStrength</code></td>
+                <td><a href="../../../v3/terms/compressiveStrength.html">dppk:compressiveStrength</a></td>
+                <td>—</td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Compressive Strength&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Якост на натиск&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Pevnost v tlaku&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Trykstyrke&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Druckfestigkeit&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Θλιπτική αντοχή&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Resistencia a la compresión&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Survetugevus&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Puristuslujuus&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Résistance à la compression&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Neart Comhbhrú&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Tlačna čvrstoća&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Nyomószilárdság&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Resistenza alla compressione&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Gniuždymo stipris&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Spiedes stiprība&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Saħħa Kompressiva&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Druksterkte&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Wytrzymałość na ściskanie&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Resistência à compressão&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Rezistență la compresiune&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Pevnosť v tlaku&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Tlačna trdnost&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Tryckhållfasthet&quot;}]">Compressive Strength</span></td>
+            </tr>
+<tr>
+                <td><code>steelGrade</code></td>
+                <td><a href="../../../v3/terms/steelGrade.html">dppk:steelGrade</a></td>
+                <td>—</td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Steel Grade&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Клас на стоманата&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Třída oceli&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Stålkvalitet&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Stahlsorte&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Κατηγορία χάλυβα&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Grado de acero&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Terase klass&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Teräsluokka&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Nuance d&amp;#39;acier&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Grád Cruach&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Vrsta čelika&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Acélminőség&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Grado di acciaio&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Plieno markė&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Tērauda marka&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Grad tal-Azzar&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Staalkwaliteit&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Gatunek stali&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Grau de aço&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Calitatea oțelului&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Akosť ocele&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Vrsta jekla&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Stålsort&quot;}]">Steel Grade</span></td>
+            </tr>
+<tr>
+                <td><code>railProfile</code></td>
+                <td><a href="../../../v3/terms/railProfile.html">dppk:railProfile</a></td>
+                <td>—</td>
+                <td><span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Rail Profile&quot;},{&quot;@language&quot;:&quot;bg&quot;,&quot;@value&quot;:&quot;Профил на релсата&quot;},{&quot;@language&quot;:&quot;cs&quot;,&quot;@value&quot;:&quot;Profil kolejnice&quot;},{&quot;@language&quot;:&quot;da&quot;,&quot;@value&quot;:&quot;Skinneprofil&quot;},{&quot;@language&quot;:&quot;de&quot;,&quot;@value&quot;:&quot;Schienenprofil&quot;},{&quot;@language&quot;:&quot;el&quot;,&quot;@value&quot;:&quot;Προφίλ σιδηροτροχιάς&quot;},{&quot;@language&quot;:&quot;es&quot;,&quot;@value&quot;:&quot;Perfil de carril&quot;},{&quot;@language&quot;:&quot;et&quot;,&quot;@value&quot;:&quot;Rööpa profiil&quot;},{&quot;@language&quot;:&quot;fi&quot;,&quot;@value&quot;:&quot;Kiskoprofiili&quot;},{&quot;@language&quot;:&quot;fr&quot;,&quot;@value&quot;:&quot;Profil de rail&quot;},{&quot;@language&quot;:&quot;ga&quot;,&quot;@value&quot;:&quot;Próifíl Iarnróid&quot;},{&quot;@language&quot;:&quot;hr&quot;,&quot;@value&quot;:&quot;Profil tračnice&quot;},{&quot;@language&quot;:&quot;hu&quot;,&quot;@value&quot;:&quot;Sínprofil&quot;},{&quot;@language&quot;:&quot;it&quot;,&quot;@value&quot;:&quot;Profilo della rotaia&quot;},{&quot;@language&quot;:&quot;lt&quot;,&quot;@value&quot;:&quot;Bėgio profilis&quot;},{&quot;@language&quot;:&quot;lv&quot;,&quot;@value&quot;:&quot;Sliežu profils&quot;},{&quot;@language&quot;:&quot;mt&quot;,&quot;@value&quot;:&quot;Profil tal-Ferrovija&quot;},{&quot;@language&quot;:&quot;nl&quot;,&quot;@value&quot;:&quot;Railprofiel&quot;},{&quot;@language&quot;:&quot;pl&quot;,&quot;@value&quot;:&quot;Profil szyny&quot;},{&quot;@language&quot;:&quot;pt&quot;,&quot;@value&quot;:&quot;Perfil do carril&quot;},{&quot;@language&quot;:&quot;ro&quot;,&quot;@value&quot;:&quot;Profilul șinei&quot;},{&quot;@language&quot;:&quot;sk&quot;,&quot;@value&quot;:&quot;Profil koľajnice&quot;},{&quot;@language&quot;:&quot;sl&quot;,&quot;@value&quot;:&quot;Profil tirnice&quot;},{&quot;@language&quot;:&quot;sv&quot;,&quot;@value&quot;:&quot;Rälsprofil&quot;}]">Rail Profile</span></td>
+            </tr>
+            </tbody>
+        </table></div>
+    </section>
         </main>
         <footer>
-            <p><small>Part of the <a href="../../../../index.html">DPP Keystone</a> project. | <a href="../../../../impressum.html">Impressum / Legal Notice</a></small></p>
+            <p><small><a href="../../../../index.html" data-i18n-key="spec-footer-part-of">Part of the DPP Keystone project</a> | <a href="../../../../impressum.html" data-i18n-key="spec-footer-legal-notice">Impressum / Legal Notice</a></small></p>
         </footer>
     </div>
     <script type="module">
+        import { loadHeader } from '../../../../branding/header.js';
         import { LanguageManager } from '../../../../lib/language-manager.js';
+        loadHeader('dpp-header-container', '../../../..');
         LanguageManager.init('../../../../index.i18n.json');
     </script>
 </body>

@@ -7933,9 +7933,7 @@
       "dppk:unit": {
         "@id": "dppk-unit:KilogramCO2Equivalent"
       },
-      "dcterms:source": {
-        "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321"
-      },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         {
           "@language": "en",
@@ -8775,9 +8773,7 @@
     {
       "@id": "dppk:supplyChainIndices",
       "@type": "owl:ObjectProperty",
-      "dcterms:source": {
-        "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321"
-      },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         {
           "@language": "en",
@@ -16539,9 +16535,7 @@
       "dppk:unit": {
         "@id": "dppk-unit:KilowattHour"
       },
-      "dcterms:source": {
-        "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321"
-      },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         {
           "@language": "en",
@@ -16757,9 +16751,7 @@
       "dppk:unit": {
         "@id": "dppk-unit:KilowattHour"
       },
-      "dcterms:source": {
-        "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321"
-      },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         {
           "@language": "en",
@@ -21390,9 +21382,7 @@
       "dppk:unit": {
         "@id": "dppk-unit:PercentPerMonth"
       },
-      "dcterms:source": {
-        "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321"
-      },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         {
           "@language": "en",
@@ -21608,9 +21598,7 @@
       "dppk:unit": {
         "@id": "dppk-unit:PercentPerMonth"
       },
-      "dcterms:source": {
-        "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321"
-      },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         {
           "@language": "en",
@@ -28123,9 +28111,7 @@
       "dppk:unit": {
         "@id": "dppk-unit:Unitless"
       },
-      "dcterms:source": {
-        "@id": "https://www.dinmedia.de/en/technical-rule/din-dke-spec-99100/385692321"
-      },
+      "dppk:governedBy": "DIN DKE SPEC 99100",
       "rdfs:label": [
         {
           "@language": "en",
