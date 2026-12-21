@@ -96,41 +96,41 @@ export function renderGlobalVocabularyIndexPage({
 
     // Jump navigation pills with live item counts
     const jumpLinks = [];
-    if (allModules.length > 0) jumpLinks.push({ href: '#modules', label: `Modules (${allModules.length})` });
-    if (classes.length > 0) jumpLinks.push({ href: '#classes', label: `Classes (${classes.length})` });
-    if (enumerations.length > 0) jumpLinks.push({ href: '#enumerations', label: `Enumerations (${enumerations.length})` });
-    if (properties.length > 0) jumpLinks.push({ href: '#properties', label: `Properties (${properties.length})` });
-    if (annotationProperties.length > 0) jumpLinks.push({ href: '#annotation-properties', label: `Annotation Properties (${annotationProperties.length})` });
-    if (units.length > 0) jumpLinks.push({ href: '#units', label: `Units (${units.length})` });
-    if (otherIndividuals.length > 0) jumpLinks.push({ href: '#individuals', label: `Individuals (${otherIndividuals.length})` });
+    if (allModules.length > 0) jumpLinks.push({ href: '#modules', key: 'spec-modules', label: 'Modules', count: allModules.length });
+    if (classes.length > 0) jumpLinks.push({ href: '#classes', key: 'spec-sec-classes', label: 'Classes', count: classes.length });
+    if (enumerations.length > 0) jumpLinks.push({ href: '#enumerations', key: 'spec-sec-enumerations', label: 'Enumerations', count: enumerations.length });
+    if (properties.length > 0) jumpLinks.push({ href: '#properties', key: 'properties-header', label: 'Properties', count: properties.length });
+    if (annotationProperties.length > 0) jumpLinks.push({ href: '#annotation-properties', key: 'spec-sec-annotation-properties', label: 'Annotation Properties', count: annotationProperties.length });
+    if (units.length > 0) jumpLinks.push({ href: '#units', key: 'spec-sec-units', label: 'Units', count: units.length });
+    if (otherIndividuals.length > 0) jumpLinks.push({ href: '#individuals', key: 'spec-sec-individuals', label: 'Individuals', count: otherIndividuals.length });
 
     const jumpNavHtml = jumpLinks.length > 0
         ? `<nav class="term-jump-nav" aria-label="Jump to section">
-            <ul class="pill-list">${jumpLinks.map((j) => `<li><a href="${escapeAttr(j.href)}" class="pill-link">${escapeHtml(j.label)}</a></li>`).join('')}</ul>
+            <ul class="pill-list">${jumpLinks.map((j) => `<li><a href="${escapeAttr(j.href)}" class="pill-link"><span data-i18n-key="${j.key}">${escapeHtml(j.label)}</span> (${j.count})</a></li>`).join('')}</ul>
         </nav>`
         : '';
 
     // 1. Header Card
     const coreCountHtml = coreModules.length > 0
-        ? `<a href="./core/index.html">${coreModules.length} Core</a>`
-        : `${coreModules.length} Core`;
+        ? `<a href="./core/index.html">${coreModules.length} <span data-i18n-key="spec-core">Core</span></a>`
+        : `${coreModules.length} <span data-i18n-key="spec-core">Core</span>`;
     const sectorCountHtml = sectorModules.length > 0
-        ? `<a href="./sectors/index.html">${sectorModules.length} Sector</a>`
-        : `${sectorModules.length} Sector`;
+        ? `<a href="./sectors/index.html">${sectorModules.length} <span data-i18n-key="spec-sector">Sector</span></a>`
+        : `${sectorModules.length} <span data-i18n-key="spec-sector">Sector</span>`;
 
     const headerCardHtml = `<section class="term-card" data-section="header">
         <div class="term-header">
             <h1 class="term-title">
-                DPP Keystone Vocabulary Index
-                <span class="term-label-subtitle">Complete Reference of Ontology Terms (${escapeHtml(version)})</span>
+                <span data-i18n-key="spec-global-vocab-title">DPP Keystone Vocabulary Index</span>
+                <span class="term-label-subtitle"><span data-i18n-key="spec-global-vocab-subtitle">Complete Reference of Ontology Terms</span> (${escapeHtml(version)})</span>
             </h1>
             <div class="term-badges">${renderBadge(version, 'class')}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-defined-in"><strong>Total Terms:</strong> ${allTerms.length}</div>
-            <div class="term-defined-in"><strong>Modules:</strong> ${coreCountHtml}, ${sectorCountHtml}</div>
-            ${hasMasterOntology ? '<div class="term-defined-in"><strong>Master Ontology:</strong> <a href="./dpp-ontology.jsonld">dpp-ontology.jsonld</a></div>' : ''}
-            <div class="term-defined-in"><strong>Interactive Search:</strong> <a href="${escapeAttr(relativePathToRoot)}/explorer/index.html">Ontology Explorer</a></div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-total-terms">Total Terms</span>:</strong> ${allTerms.length}</div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-modules">Modules</span>:</strong> ${coreCountHtml}, ${sectorCountHtml}</div>
+            ${hasMasterOntology ? '<div class="term-defined-in"><strong><span data-i18n-key="spec-meta-master-ontology">Master Ontology</span>:</strong> <a href="./dpp-ontology.jsonld">dpp-ontology.jsonld</a></div>' : ''}
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-interactive-search">Interactive Search</span>:</strong> <a href="${escapeAttr(relativePathToRoot)}/explorer/index.html" data-i18n-key="spec-ontology-explorer-plain">Ontology Explorer</a></div>
         </div>
         ${jumpNavHtml}
     </section>`;
@@ -146,14 +146,14 @@ export function renderGlobalVocabularyIndexPage({
         }).join('\n');
 
         const coreBlock = coreModules.length > 0
-            ? `<h3 class="term-subsection-heading"><a href="./core/index.html">Core Modules</a></h3><ul>${renderModuleList(coreModules)}</ul>`
+            ? `<h3 class="term-subsection-heading"><a href="./core/index.html" data-i18n-key="spec-core-modules">Core Modules</a></h3><ul>${renderModuleList(coreModules)}</ul>`
             : '';
         const sectorBlock = sectorModules.length > 0
-            ? `<h3 class="term-subsection-heading"><a href="./sectors/index.html">Sector Modules</a></h3><ul>${renderModuleList(sectorModules)}</ul>`
+            ? `<h3 class="term-subsection-heading"><a href="./sectors/index.html" data-i18n-key="spec-sector-modules">Sector Modules</a></h3><ul>${renderModuleList(sectorModules)}</ul>`
             : '';
 
         sections.push(`<section class="term-section" id="modules" data-section="modules">
-        <h2>Ontology Modules</h2>
+        <h2 data-i18n-key="spec-sec-ontology-modules">Ontology Modules</h2>
         ${coreBlock}
         ${sectorBlock}
     </section>`);
@@ -163,6 +163,7 @@ export function renderGlobalVocabularyIndexPage({
     if (classes.length > 0) {
         const hasDatatypes = classes.some((t) => t.kind === 'Datatype');
         const headingText = hasDatatypes ? 'Classes &amp; Datatypes' : 'Classes';
+        const headingKey = hasDatatypes ? 'spec-sec-classes-datatypes' : 'spec-sec-classes';
         const classRowsHtml = classes.map((cls) => {
             const nameHtml = renderTermLink(cls.curie, linkOpts, { showLabel: true, stackCurie: true });
             let superHtml = '—';
@@ -180,7 +181,7 @@ export function renderGlobalVocabularyIndexPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" id="classes" data-section="classes">
-        <h2>${headingText}</h2>
+        <h2 data-i18n-key="${headingKey}">${headingText}</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-classes">
             <colgroup>
                 <col class="col-class">
@@ -189,9 +190,9 @@ export function renderGlobalVocabularyIndexPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="class">Class</th>
-                    <th data-col-key="superclass">Sub-class of</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="class" data-i18n-key="spec-kind-class">Class</th>
+                    <th data-col-key="superclass" data-i18n-key="spec-fact-sub-class-of">Sub-class of</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -223,7 +224,7 @@ export function renderGlobalVocabularyIndexPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" id="enumerations" data-section="enumerations">
-        <h2>Enumerations</h2>
+        <h2 data-i18n-key="spec-sec-enumerations">Enumerations</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-enumerations">
             <colgroup>
                 <col class="col-enumeration">
@@ -232,9 +233,9 @@ export function renderGlobalVocabularyIndexPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="enumeration">Enumeration</th>
-                    <th data-col-key="values">Values</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="enumeration" data-i18n-key="spec-col-enumeration">Enumeration</th>
+                    <th data-col-key="values" data-i18n-key="spec-col-values">Values</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -263,7 +264,7 @@ export function renderGlobalVocabularyIndexPage({
             linkOpts
         );
         sections.push(`<section class="term-section" id="annotation-properties" data-section="annotation-properties">
-        <h2>Annotation Properties</h2>
+        <h2 data-i18n-key="spec-sec-annotation-properties">Annotation Properties</h2>
         ${annotTableHtml}
     </section>`);
     }
@@ -284,7 +285,7 @@ export function renderGlobalVocabularyIndexPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" id="units" data-section="units">
-        <h2>Units</h2>
+        <h2 data-i18n-key="spec-sec-units">Units</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-units">
             <colgroup>
                 <col class="col-instance">
@@ -293,9 +294,9 @@ export function renderGlobalVocabularyIndexPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="unit">Unit</th>
-                    <th data-col-key="symbol">Symbol</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="unit" data-i18n-key="spec-kind-unit">Unit</th>
+                    <th data-col-key="symbol" data-i18n-key="spec-col-symbol">Symbol</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -321,7 +322,7 @@ export function renderGlobalVocabularyIndexPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" id="individuals" data-section="individuals">
-        <h2>Individuals</h2>
+        <h2 data-i18n-key="spec-sec-individuals">Individuals</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-individuals">
             <colgroup>
                 <col class="col-instance">
@@ -330,9 +331,9 @@ export function renderGlobalVocabularyIndexPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="individual">Individual</th>
-                    <th data-col-key="type">Type</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="individual" data-i18n-key="spec-col-individual">Individual</th>
+                    <th data-col-key="type" data-i18n-key="spec-col-type">Type</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -358,7 +359,7 @@ export function renderGlobalVocabularyIndexPage({
             ${sections.join('\n')}
         </main>
         <footer>
-            <p><small>Part of the <a href="${escapeAttr(relativePathToRoot)}/index.html">DPP Keystone</a> project. | <a href="${escapeAttr(relativePathToRoot)}/impressum.html">Impressum / Legal Notice</a></small></p>
+            <p><small><a href="${escapeAttr(relativePathToRoot)}/index.html" data-i18n-key="spec-footer-part-of">Part of the DPP Keystone project</a> | <a href="${escapeAttr(relativePathToRoot)}/impressum.html" data-i18n-key="spec-footer-legal-notice">Impressum / Legal Notice</a></small></p>
         </footer>
     </div>
     <script type="module">

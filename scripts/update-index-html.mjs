@@ -112,13 +112,13 @@ async function generateUtilIndex(srcUtilDir, outputHtmlPath) {
         </nav>
         <main class="card">
             <h1 data-i18n-key="developer-sdks">DPP Keystone Utilities</h1>
-            <p>Public-facing libraries and reference implementations.</p>
+            <p data-i18n-key="spec-util-index-desc">Public-facing libraries and reference implementations.</p>
             <ul>
 ${fileListHtml}
             </ul>
         </main>
         <footer>
-            <p><small data-i18n-key="part-of-the-dpp-keystone">DPP Keystone Project | <a href="../impressum.html">Impressum / Legal Notice</a></small></p>
+            <p><small><a href="../index.html" data-i18n-key="spec-footer-part-of">Part of the DPP Keystone project</a> | <a href="../impressum.html" data-i18n-key="spec-footer-legal-notice">Impressum / Legal Notice</a></small></p>
         </footer>
     </div>
     <script type="module">

@@ -34,7 +34,7 @@ function renderRefGroup(refs, renderCtx, summaryLabel) {
         .join('\n');
     const listHtml = `<ul class="term-ref-list">\n${itemsHtml}\n</ul>`;
     if (refs.length > COLLAPSE_THRESHOLD) {
-        return `<details class="term-collapsible"><summary>Show all ${refs.length} ${escapeHtml(summaryLabel)}</summary>${listHtml}</details>`;
+        return `<details class="term-collapsible"><summary><span data-i18n-key="spec-show-all">Show all</span> (${refs.length})</summary>${listHtml}</details>`;
     }
     return listHtml;
 }
@@ -80,43 +80,51 @@ export function renderPropertyPage(term, renderCtx) {
     const factTableHtml = renderFactTable([
         {
             label: 'Used on types',
+            i18nKey: 'spec-fact-used-on-types',
             valueHtml: renderRefGroup(term.domains, renderCtx, 'types')
         },
         {
             label: 'Expected value type',
+            i18nKey: 'spec-fact-expected-value-type',
             valueHtml: renderRefGroup(term.ranges, renderCtx, 'types')
         },
         {
             label: 'Unit',
-            labelHtml: renderAnnotationLabel('Unit', 'dppk:unit', renderCtx),
+            labelHtml: registry?.byCurie?.has('dppk:unit') ? renderAnnotationLabel('Unit', 'dppk:unit', renderCtx) : null,
+            i18nKey: 'spec-kind-unit',
             valueHtml: unitValueHtml
         },
         {
             label: 'Visibility',
-            labelHtml: renderAnnotationLabel('Visibility', 'dppk:visibility', renderCtx),
+            labelHtml: registry?.byCurie?.has('dppk:visibility') ? renderAnnotationLabel('Visibility', 'dppk:visibility', renderCtx) : null,
+            i18nKey: 'spec-fact-visibility',
             valueHtml: visibilityHtml
         },
         {
             label: 'Sub-property of',
+            i18nKey: 'spec-fact-sub-property-of',
             valueHtml: renderRefGroup(term.subPropertyOf, renderCtx, 'super-properties')
         },
         {
             label: 'Sub-properties',
+            i18nKey: 'spec-fact-sub-properties',
             valueHtml: subPropsHtml
         },
         {
             label: 'Inverse of',
+            i18nKey: 'spec-fact-inverse-of',
             valueHtml: renderRefGroup(term.inverseOf, renderCtx, 'inverse properties')
         },
         {
             label: 'RDF Type',
+            i18nKey: 'spec-fact-rdf-type',
             valueHtml: rdfTypesHtml
         }
     ]);
 
     const factsSectionHtml = factTableHtml
         ? `<section class="term-section" data-section="facts">
-            <h2>Property Details</h2>
+            <h2 data-i18n-key="spec-sec-property-details">Property Details</h2>
             ${factTableHtml}
         </section>`
         : '';

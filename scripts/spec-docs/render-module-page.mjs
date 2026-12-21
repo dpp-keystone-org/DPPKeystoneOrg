@@ -74,6 +74,7 @@ export function renderModuleOverviewPage({
     const version = registry?.version || 'v3';
     const isSector = moduleRecord.module === 'sectors';
     const parentHubLabel = isSector ? 'Sector Ontology Modules' : 'Core Ontology Modules';
+    const parentHubKey = isSector ? 'spec-sector-ontology-modules' : 'spec-core-ontology-modules';
 
     const siteRootDir = join(distDir, '..');
     const relativePathToRoot = relative(dirname(currentHtmlPath), siteRootDir).replace(/\\/g, '/');
@@ -101,15 +102,15 @@ export function renderModuleOverviewPage({
 
     // 1. Header Card
     const moduleBadge = isSector
-        ? renderBadge('Sector Module', 'enum')
-        : renderBadge('Core Module', 'class');
+        ? renderBadge('Sector Module', 'enum', 'spec-badge-sector-module')
+        : renderBadge('Core Module', 'class', 'spec-badge-core-module');
     const descriptionHtml = moduleRecord.description?.text
         ? `<p class="term-description">${renderI18nSpan(moduleRecord.description)}</p>`
         : '';
 
     const headerCardHtml = `<section class="term-card" data-section="header">
         <nav class="term-breadcrumbs" aria-label="Ontology module hierarchy">
-            <div class="term-breadcrumb-row"><a href="${escapeAttr(vocabIndexHref)}">Vocabulary Index (${escapeHtml(version)})</a><span class="term-breadcrumb-sep">/</span><a href="${escapeAttr(parentIndexHref)}">${escapeHtml(parentHubLabel)}</a><span class="term-breadcrumb-sep">/</span><span>${escapeHtml(moduleRecord.dirName)}</span></div>
+            <div class="term-breadcrumb-row"><a href="${escapeAttr(vocabIndexHref)}"><span data-i18n-key="spec-vocabulary-index">Vocabulary Index</span> (${escapeHtml(version)})</a><span class="term-breadcrumb-sep">/</span><a href="${escapeAttr(parentIndexHref)}" data-i18n-key="${parentHubKey}">${escapeHtml(parentHubLabel)}</a><span class="term-breadcrumb-sep">/</span><span translate="no">${escapeHtml(moduleRecord.dirName)}</span></div>
         </nav>
         <div class="term-header">
             <h1 class="term-title">
@@ -119,8 +120,8 @@ export function renderModuleOverviewPage({
             <div class="term-badges">${moduleBadge}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-iri"><strong>Canonical IRI:</strong> <code>${escapeHtml(moduleRecord.canonicalIri)}</code></div>
-            <div class="term-defined-in"><strong>Raw Ontology File:</strong> <a href="${escapeAttr(rawFileHref)}">${escapeHtml(moduleRecord.fileName)}</a></div>
+            <div class="term-iri"><strong><span data-i18n-key="spec-meta-canonical-iri">Canonical IRI</span>:</strong> <code>${escapeHtml(moduleRecord.canonicalIri)}</code></div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-raw-ontology-file">Raw Ontology File</span>:</strong> <a href="${escapeAttr(rawFileHref)}">${escapeHtml(moduleRecord.fileName)}</a></div>
         </div>
         ${descriptionHtml}
     </section>`;
@@ -167,6 +168,9 @@ export function renderModuleOverviewPage({
     if (classes.length > 0) {
         const hasDatatypes = classes.some((t) => t.kind === 'Datatype');
         const headingText = `${sectionPrefix}${hasDatatypes ? 'Classes &amp; Datatypes' : 'Classes'}`;
+        const headingKey = isSector
+            ? (hasDatatypes ? 'spec-sec-sector-classes-datatypes' : 'spec-sec-sector-classes')
+            : (hasDatatypes ? 'spec-sec-classes-datatypes' : 'spec-sec-classes');
         const classRowsHtml = classes.map((cls) => {
             const nameHtml = renderTermLink(cls.curie, linkOpts, { showLabel: true, stackCurie: true });
             let superHtml = '—';
@@ -184,7 +188,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="classes">
-        <h2>${headingText}</h2>
+        <h2 data-i18n-key="${headingKey}">${headingText}</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-classes">
             <colgroup>
                 <col class="col-class">
@@ -193,9 +197,9 @@ export function renderModuleOverviewPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="class">Class</th>
-                    <th data-col-key="superclass">Sub-class of</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="class" data-i18n-key="spec-kind-class">Class</th>
+                    <th data-col-key="superclass" data-i18n-key="spec-fact-sub-class-of">Sub-class of</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -227,7 +231,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="enumerations">
-        <h2>${sectionPrefix}Enumerations</h2>
+        <h2 data-i18n-key="${isSector ? 'spec-sec-sector-enumerations' : 'spec-sec-enumerations'}">${sectionPrefix}Enumerations</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-enumerations">
             <colgroup>
                 <col class="col-enumeration">
@@ -236,9 +240,9 @@ export function renderModuleOverviewPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="enumeration">Enumeration</th>
-                    <th data-col-key="values">Values</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="enumeration" data-i18n-key="spec-col-enumeration">Enumeration</th>
+                    <th data-col-key="values" data-i18n-key="spec-col-values">Values</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -254,11 +258,10 @@ export function renderModuleOverviewPage({
             properties.map((p) => p.curie),
             { ...linkOpts, addRowIds: true }
         );
-        const propsHeadingHtml = isSector
-            ? 'Sector-Specific Properties'
-            : '<span data-i18n-key="properties-header">Properties</span>';
+        const propsHeadingKey = isSector ? 'spec-sec-sector-properties' : 'properties-header';
+        const propsHeadingText = isSector ? 'Sector-Specific Properties' : 'Properties';
         sections.push(`<section class="term-section" data-section="properties">
-        <h2>${propsHeadingHtml}</h2>
+        <h2 data-i18n-key="${propsHeadingKey}">${propsHeadingText}</h2>
         ${propsTableHtml}
     </section>`);
     }
@@ -270,7 +273,7 @@ export function renderModuleOverviewPage({
             { ...linkOpts, addRowIds: true }
         );
         sections.push(`<section class="term-section" data-section="annotation-properties">
-        <h2>${sectionPrefix}Annotation Properties</h2>
+        <h2 data-i18n-key="${isSector ? 'spec-sec-sector-annotation-properties' : 'spec-sec-annotation-properties'}">${sectionPrefix}Annotation Properties</h2>
         ${annotTableHtml}
     </section>`);
     }
@@ -291,7 +294,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="units">
-        <h2>${sectionPrefix}Units</h2>
+        <h2 data-i18n-key="${isSector ? 'spec-sec-sector-units' : 'spec-sec-units'}">${sectionPrefix}Units</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-units">
             <colgroup>
                 <col class="col-instance">
@@ -300,9 +303,9 @@ export function renderModuleOverviewPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="unit">Unit</th>
-                    <th data-col-key="symbol">Symbol</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="unit" data-i18n-key="spec-kind-unit">Unit</th>
+                    <th data-col-key="symbol" data-i18n-key="spec-col-symbol">Symbol</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -328,7 +331,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="individuals">
-        <h2>${sectionPrefix}Individuals</h2>
+        <h2 data-i18n-key="${isSector ? 'spec-sec-sector-individuals' : 'spec-sec-individuals'}">${sectionPrefix}Individuals</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="module-individuals">
             <colgroup>
                 <col class="col-instance">
@@ -337,9 +340,9 @@ export function renderModuleOverviewPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="individual">Individual</th>
-                    <th data-col-key="type">Type</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="individual" data-i18n-key="spec-col-individual">Individual</th>
+                    <th data-col-key="type" data-i18n-key="spec-col-type">Type</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -371,7 +374,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="imports">
-        <h2>Imported Modules</h2>
+        <h2 data-i18n-key="spec-sec-imported-modules">Imported Modules</h2>
         <ul>
             ${importItemsHtml}
         </ul>
@@ -397,7 +400,7 @@ export function renderModuleOverviewPage({
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="sources">
-        <h2>Sources &amp; Attribution</h2>
+        <h2 data-i18n-key="spec-sec-sources-attribution">Sources &amp; Attribution</h2>
         <ul>
             ${sourceItemsHtml}
         </ul>
@@ -410,7 +413,7 @@ export function renderModuleOverviewPage({
             .map((g) => `<li><code>${escapeHtml(g)}</code></li>`)
             .join('\n');
         sections.push(`<section class="term-section" data-section="governing-standards">
-        <h2>Governing Standards</h2>
+        <h2 data-i18n-key="spec-sec-governing-standards">Governing Standards</h2>
         <ul>
             ${govItemsHtml}
         </ul>
@@ -435,7 +438,7 @@ export function renderModuleOverviewPage({
             ${sections.join('\n')}
         </main>
         <footer>
-            <p><small>Part of the <a href="${escapeAttr(relativePathToRoot)}/index.html">DPP Keystone</a> project. | <a href="${escapeAttr(relativePathToRoot)}/impressum.html">Impressum / Legal Notice</a></small></p>
+            <p><small><a href="${escapeAttr(relativePathToRoot)}/index.html" data-i18n-key="spec-footer-part-of">Part of the DPP Keystone project</a> | <a href="${escapeAttr(relativePathToRoot)}/impressum.html" data-i18n-key="spec-footer-legal-notice">Impressum / Legal Notice</a></small></p>
         </footer>
     </div>
     <script type="module">

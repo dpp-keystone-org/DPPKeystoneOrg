@@ -41,7 +41,7 @@ describe('index.html generation', () => {
     for (const expectedHref of expectedHubHrefs) {
       expect(indexContent).toContain(expectedHref);
     }
-    expect(indexContent).toContain(`Context Index (${KEYSTONE_VERSION})`);
+    expect(indexContent).toMatch(new RegExp(`<span[^>]*data-i18n-key="spec-context-index"[^>]*>Context Index</span>\\s*\\(${KEYSTONE_VERSION}\\)`));
     expect(indexContent).not.toContain(`href="spec/ontology/${KEYSTONE_VERSION}/core/index.html"`);
     expect(indexContent).not.toContain(`href="spec/ontology/${KEYSTONE_VERSION}/sectors/index.html"`);
     expect(indexContent).not.toContain('href="spec/contexts/index.html"');

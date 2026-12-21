@@ -349,12 +349,12 @@ Every generated term page is wrapped by `renderTermPageShell(...)` in `html-help
 
 * [x] **4.1: Audit UI Chrome Strings & Add Automated Crawler i18n Gate**
   * [x] **4.1.1:** Added untranslated UI string detector to `testing/scripts/crawler.mjs` + `testing/integration/crawler.test.js` and triaged all 952 live crawler findings against static audit across `index.html`, all 8 `scripts/spec-docs/` renderers, and `dist/util/index.html` (identifying 7 reusable keys, **165 new keys** in 17 batches of ≤10 keys, and 5 false-positive fixes 4A–4E).
-* [ ] **4.2: Translate All 165 Keys into 24 EU Languages via Machine-Consensus (`docs/translation-workflow.md`)**
-  * [ ] **4.2.1:** Run parallel Translation Workers (17 batches of ≤10 keys into isolated `scratch/i18n-batch-XX.json` files, built-in tools only, zero shell commands).
-  * [ ] **4.2.2:** Run consecutive Auditor Workers per batch until every batch reaches consensus (zero changes reported).
-  * [ ] **4.2.3:** Merge all 17 verified batches into root `index.i18n.json`.
-* [ ] **4.3: Wire `data-i18n-key` & `translate="no"` Attributes Across Renderers & Update Tests**
-  * [ ] **4.3.1:** Wire `data-i18n-key` (reused + 165 new keys) and `translate="no"` (fixes 4B–4E) across `index.html`, `scripts/update-index-html.mjs`, and `scripts/spec-docs/*.mjs`.
-  * [ ] **4.3.2:** Update exact-markup assertions in `testing/integration/spec-docs-generation.test.js`, `testing/integration/index-html-generation.test.js`, and `testing/integration/latest-contexts.test.js`, and extend Playwright `term-docs.spec.js` to assert UI chrome translates on language switch.
+* [x] **4.2: Translate All 165 Keys into 24 EU Languages via Machine-Consensus (`docs/translation-workflow.md`)**
+  * [x] **4.2.1:** Ran 17 parallel Translation Workers (≤10 keys each into isolated `scratch/i18n-batch-01.json` … `i18n-batch-17.json`, built-in tools only, zero shell commands).
+  * [x] **4.2.2:** Ran consecutive Auditor Workers per batch until all 17/17 batches reached zero-change consensus (`CONSENSUS: PERFECT`).
+  * [x] **4.2.3:** Merged all 17 verified batches (165 keys × 24 EU languages = 3,960 entries) cleanly into root `index.i18n.json`.
+* [x] **4.3: Wire `data-i18n-key` & `translate="no"` Attributes Across Renderers & Update Tests**
+  * [x] **4.3.1:** Wired `data-i18n-key` (7 reused + 165 new keys) and `translate="no"` (fixes 4B–4E) across `index.html`, `scripts/update-index-html.mjs`, and all 8 `scripts/spec-docs/*.mjs` renderers (plus fix 4A in `testing/scripts/crawler.mjs`).
+  * [x] **4.3.2:** Updated exact-markup assertions in `testing/integration/spec-docs-generation.test.js`, `testing/integration/index-html-generation.test.js`, and `testing/integration/latest-contexts.test.js`, and added the Step 4 Playwright UI-chrome localization suite in `testing/integration/playwright/term-docs.spec.js`.
 * [ ] **4.4: Final Verification & Design Doc Completion**
   * [ ] **4.4.1:** Verify full `npm test` (`validate-ontology-integrity.mjs`, `validate-i18n.mjs`, all Jest suites, `crawler.test.js` with **0 broken links and 0 untranslated UI strings**, and full Playwright suite), then rename this design doc with `-COMPLETED.md`.

@@ -46,7 +46,7 @@ describe('Latest Contexts Generation', () => {
         // Verify Contexts hub heading and single clean link to Context Index (no redundant latest link)
         expect(content).toMatch(/<h[1-6][^>]*data-i18n-key="contexts-implementation-vocabularies"[^>]*>Contexts \(Implementation Vocabularies\)<\/h[1-6]>/);
         expect(content).toContain(`href="spec/contexts/${KEYSTONE_VERSION}/index.html"`);
-        expect(content).toContain(`Context Index (${KEYSTONE_VERSION})`);
+        expect(content).toMatch(new RegExp(`<span[^>]*data-i18n-key="spec-context-index"[^>]*>Context Index</span>\\s*\\(${KEYSTONE_VERSION}\\)`));
         expect(content).not.toContain('href="spec/contexts/index.html"');
 
         // Verify legacy raw list dump placeholder is gone

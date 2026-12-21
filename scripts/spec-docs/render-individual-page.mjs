@@ -35,20 +35,20 @@ function renderRefGroup(refs, renderCtx, summaryLabel) {
         .join('\n');
     const listHtml = `<ul class="term-ref-list">\n${itemsHtml}\n</ul>`;
     if (refs.length > COLLAPSE_THRESHOLD) {
-        return `<details class="term-collapsible"><summary>Show all ${refs.length} ${escapeHtml(summaryLabel)}</summary>${listHtml}</details>`;
+        return `<details class="term-collapsible"><summary><span data-i18n-key="spec-show-all">Show all</span> (${refs.length})</summary>${listHtml}</details>`;
     }
     return listHtml;
 }
 
 /**
- * Resolves the Details section heading for an individual term kind.
+ * Resolves the Details section heading and i18n key for an individual term kind.
  * @param {string} kind
- * @returns {string}
+ * @returns {{ label: string, i18nKey: string }}
  */
 function getDetailsHeading(kind) {
-    if (kind === 'Unit') return 'Unit Details';
-    if (kind === 'EnumerationMember') return 'Enumeration Value Details';
-    return 'Individual Details';
+    if (kind === 'Unit') return { label: 'Unit Details', i18nKey: 'spec-sec-unit-details' };
+    if (kind === 'EnumerationMember') return { label: 'Enumeration Value Details', i18nKey: 'spec-sec-enum-value-details' };
+    return { label: 'Individual Details', i18nKey: 'spec-sec-individual-details' };
 }
 
 /**
@@ -74,19 +74,23 @@ export function renderIndividualPage(term, renderCtx) {
     const factTableHtml = renderFactTable([
         {
             label: 'Enumeration',
+            i18nKey: 'spec-col-enumeration',
             valueHtml: renderRefGroup(term.memberOfEnums, renderCtx, 'enumerations')
         },
         {
             label: 'Instance of',
+            i18nKey: 'spec-fact-instance-of',
             valueHtml: renderRefGroup(extraTypes, renderCtx, 'types')
         },
         {
             label: 'Unit Symbol',
-            labelHtml: renderAnnotationLabel('Unit Symbol', 'dppk:unitSymbol', renderCtx),
+            labelHtml: registry?.byCurie?.has('dppk:unitSymbol') ? renderAnnotationLabel('Unit Symbol', 'dppk:unitSymbol', renderCtx) : null,
+            i18nKey: 'spec-fact-unit-symbol',
             valueHtml: unitSymbolHtml
         },
         {
             label: 'Used as value of',
+            i18nKey: 'spec-fact-used-as-value-of',
             valueHtml: renderRefGroup(term.validValueForProperties, renderCtx, 'properties')
         }
     ]);
@@ -94,7 +98,7 @@ export function renderIndividualPage(term, renderCtx) {
     const factsHeading = getDetailsHeading(term.kind);
     const factsSectionHtml = factTableHtml
         ? `<section class="term-section" data-section="facts">
-            <h2>${factsHeading}</h2>
+            <h2 data-i18n-key="${factsHeading.i18nKey}">${factsHeading.label}</h2>
             ${factTableHtml}
         </section>`
         : '';
@@ -113,7 +117,7 @@ export function renderIndividualPage(term, renderCtx) {
         .map(([predCurie, referrerIds]) => {
             const predLabelHtml = renderTermLink(predCurie, renderCtx, { labelOnly: true });
             return `<section class="term-section" data-section="used-by-properties" data-predicate="${escapeAttr(predCurie)}">
-                <h2>Used as ${predLabelHtml} in definitions of:</h2>
+                <h2><span data-i18n-key="spec-used-as-prefix">Used as</span> ${predLabelHtml} <span data-i18n-key="spec-in-definitions-of-suffix">in definitions of:</span></h2>
                 ${renderCollapsibleList(
                     referrerIds.map((id) => renderTermLink(id, renderCtx, { className: 'pill-link' })),
                     { summaryLabel: 'terms' }

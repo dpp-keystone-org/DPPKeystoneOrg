@@ -1402,3 +1402,97 @@ test.describe('Step 3.2: Streamlined Front Page Hub Navigation', () => {
         expect(pageErrors).toEqual([]);
     });
 });
+
+test.describe('Step 4: 24-Language UI Chrome Internationalization', () => {
+    const pagesToVerify = [
+        {
+            name: 'Root index (/)',
+            url: '/',
+            selectors: [
+                '[data-i18n-key="spec-global-vocab-index"]',
+                '[data-i18n-key="spec-context-index"]',
+                '[data-i18n-key="spec-index-validation-link"]'
+            ]
+        },
+        {
+            name: `Canonical term page (${TERMS_BASE}/tyre/Tyre.html)`,
+            url: `${TERMS_BASE}/tyre/Tyre.html`,
+            selectors: [
+                '[data-i18n-key="spec-col-expected-type"]',
+                '[data-i18n-key="spec-sec-class-details"]',
+                '[data-i18n-key="spec-sec-jsonld-definition"]'
+            ]
+        },
+        {
+            name: `Context Index (/spec/contexts/${KEYSTONE_VERSION}/index.html)`,
+            url: `/spec/contexts/${KEYSTONE_VERSION}/index.html`,
+            selectors: [
+                '[data-i18n-key="spec-context-index"]',
+                '[data-i18n-key="spec-col-latest-alias"]'
+            ]
+        },
+        {
+            name: `Validation Rules Hub (/spec/validation/${KEYSTONE_VERSION}/index.html)`,
+            url: `/spec/validation/${KEYSTONE_VERSION}/index.html`,
+            selectors: [
+                '[data-i18n-key="validation-rules"]',
+                '[data-i18n-key="spec-hub-dpp-root-schema"]',
+                '.term-badge--deprecated[data-i18n-key="spec-badge-deprecated"]'
+            ]
+        }
+    ];
+
+    for (const target of pagesToVerify) {
+        test(`dynamically translates UI chrome across en -> de -> fr -> en on ${target.name}`, async ({ page }) => {
+            const pageErrors = [];
+            const failedLocalRequests = [];
+            page.on('pageerror', (err) => pageErrors.push(err.message));
+            page.on('response', (res) => {
+                if (res.url().startsWith('http://127.0.0.1:8080') && res.status() >= 400) {
+                    failedLocalRequests.push(`${res.status()} ${res.url()}`);
+                }
+            });
+
+            const res = await page.goto(target.url);
+            expect(res.status()).toBe(200);
+
+            const selector = page.locator('#language-selector');
+            await expect(selector).toBeVisible();
+            await expect(selector).toHaveValue('en');
+
+            // Capture baseline English UI chrome strings
+            const enTexts = [];
+            for (const cssSelector of target.selectors) {
+                const el = page.locator(cssSelector).first();
+                await expect(el, `${target.url} missing ${cssSelector}`).toBeVisible();
+                const text = (await el.innerText()).trim();
+                expect(text.length, `${target.url} empty text for ${cssSelector}`).toBeGreaterThan(0);
+                enTexts.push(text);
+            }
+
+            // Switch to German (de) and verify every UI chrome string translates away from English
+            await selector.selectOption('de');
+            for (let i = 0; i < target.selectors.length; i++) {
+                const el = page.locator(target.selectors[i]).first();
+                await expect(el, `${target.url} ${target.selectors[i]} did not translate to German`).not.toHaveText(enTexts[i]);
+            }
+
+            // Switch to French (fr) and verify every UI chrome string translates away from English
+            await selector.selectOption('fr');
+            for (let i = 0; i < target.selectors.length; i++) {
+                const el = page.locator(target.selectors[i]).first();
+                await expect(el, `${target.url} ${target.selectors[i]} did not translate to French`).not.toHaveText(enTexts[i]);
+            }
+
+            // Revert back to English (en) and verify clean restoration
+            await selector.selectOption('en');
+            for (let i = 0; i < target.selectors.length; i++) {
+                const el = page.locator(target.selectors[i]).first();
+                await expect(el, `${target.url} ${target.selectors[i]} did not revert to English`).toHaveText(enTexts[i]);
+            }
+
+            expect(failedLocalRequests).toEqual([]);
+            expect(pageErrors).toEqual([]);
+        });
+    }
+});

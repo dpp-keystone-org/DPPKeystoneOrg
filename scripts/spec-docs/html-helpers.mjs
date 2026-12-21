@@ -18,16 +18,16 @@ import {
 export const COLLAPSE_THRESHOLD = 12;
 
 const KIND_DISPLAY_META = Object.freeze({
-    Class: { label: 'Class', modifier: 'class' },
-    EnumerationClass: { label: 'Enumeration Class', modifier: 'enum' },
-    Datatype: { label: 'Datatype', modifier: 'datatype' },
-    ObjectProperty: { label: 'Object Property', modifier: 'property' },
-    DatatypeProperty: { label: 'Datatype Property', modifier: 'property' },
-    AnnotationProperty: { label: 'Annotation Property', modifier: 'property' },
-    Property: { label: 'Property', modifier: 'property' },
-    Unit: { label: 'Unit', modifier: 'unit' },
-    EnumerationMember: { label: 'Enumeration Value', modifier: 'individual' },
-    NamedIndividual: { label: 'Named Individual', modifier: 'individual' }
+    Class: { label: 'Class', modifier: 'class', i18nKey: 'spec-kind-class' },
+    EnumerationClass: { label: 'Enumeration Class', modifier: 'enum', i18nKey: 'spec-kind-enumeration-class' },
+    Datatype: { label: 'Datatype', modifier: 'datatype', i18nKey: 'spec-kind-datatype' },
+    ObjectProperty: { label: 'Object Property', modifier: 'property', i18nKey: 'spec-kind-object-property' },
+    DatatypeProperty: { label: 'Datatype Property', modifier: 'property', i18nKey: 'spec-kind-datatype-property' },
+    AnnotationProperty: { label: 'Annotation Property', modifier: 'property', i18nKey: 'spec-kind-annotation-property' },
+    Property: { label: 'Property', modifier: 'property', i18nKey: 'property-column' },
+    Unit: { label: 'Unit', modifier: 'unit', i18nKey: 'spec-kind-unit' },
+    EnumerationMember: { label: 'Enumeration Value', modifier: 'individual', i18nKey: 'spec-kind-enumeration-value' },
+    NamedIndividual: { label: 'Named Individual', modifier: 'individual', i18nKey: 'spec-kind-named-individual' }
 });
 
 /**
@@ -183,7 +183,7 @@ export function formatPredicateValue(value, options) {
         if (str.startsWith('http://') || str.startsWith('https://')) {
             return `<a href="${escapeAttr(str)}" target="_blank" rel="noopener noreferrer">${escapeHtml(str)}</a>`;
         }
-        return escapeHtml(str);
+        return `<span translate="no">${escapeHtml(str)}</span>`;
     }
 
     if (Array.isArray(value)) {
@@ -227,7 +227,7 @@ export function formatPredicateValue(value, options) {
         return `<code>${escapeHtml(JSON.stringify(value))}</code>`;
     }
 
-    return escapeHtml(String(value));
+    return `<span translate="no">${escapeHtml(String(value))}</span>`;
 }
 
 /**
@@ -278,16 +278,18 @@ export function renderAnnotationLabel(fallbackLabel, annotationCurie, options) {
 /**
  * Renders a styled kind/status badge.
  * @param {string} label
- * @param {'class'|'enum'|'property'|'unit'|'individual'|'deprecated'} modifier
+ * @param {'class'|'enum'|'datatype'|'property'|'unit'|'individual'|'deprecated'} modifier
+ * @param {string | null} [i18nKey=null]
  * @returns {string}
  */
-export function renderBadge(label, modifier) {
-    return `<span class="term-badge term-badge--${escapeAttr(modifier)}">${escapeHtml(label)}</span>`;
+export function renderBadge(label, modifier, i18nKey = null) {
+    const i18nAttr = i18nKey ? ` data-i18n-key="${escapeAttr(i18nKey)}"` : '';
+    return `<span class="term-badge term-badge--${escapeAttr(modifier)}"${i18nAttr}>${escapeHtml(label)}</span>`;
 }
 
 /**
  * Renders a 2-column key/value `.fact-table`, omitting empty rows.
- * @param {Array<{ label: string, labelHtml?: string, valueHtml: string }>} rows
+ * @param {Array<{ label: string, labelHtml?: string | null, i18nKey?: string | null, valueHtml: string }>} rows
  * @returns {string}
  */
 export function renderFactTable(rows) {
@@ -295,7 +297,13 @@ export function renderFactTable(rows) {
     if (validRows.length === 0) return '';
 
     const tbody = validRows
-        .map((r) => `<tr><th scope="row">${r.labelHtml || escapeHtml(r.label)}</th><td>${r.valueHtml}</td></tr>`)
+        .map((r) => {
+            if (r.labelHtml) {
+                return `<tr><th scope="row">${r.labelHtml}</th><td>${r.valueHtml}</td></tr>`;
+            }
+            const i18nAttr = r.i18nKey ? ` data-i18n-key="${escapeAttr(r.i18nKey)}"` : '';
+            return `<tr><th scope="row"${i18nAttr}>${escapeHtml(r.label)}</th><td>${r.valueHtml}</td></tr>`;
+        })
         .join('\n');
 
     return `<table class="fact-table"><tbody>\n${tbody}\n</tbody></table>`;
@@ -312,7 +320,6 @@ export function renderFactTable(rows) {
 export function renderCollapsibleList(itemsHtml, opts = {}) {
     const {
         threshold = COLLAPSE_THRESHOLD,
-        summaryLabel = 'terms',
         asPills = true
     } = opts;
 
@@ -323,7 +330,7 @@ export function renderCollapsibleList(itemsHtml, opts = {}) {
         : `<ul>${itemsHtml.map((html) => `<li>${html}</li>`).join('')}</ul>`;
 
     if (itemsHtml.length > threshold) {
-        return `<details class="term-collapsible"><summary>Show all ${itemsHtml.length} ${escapeHtml(summaryLabel)}</summary>${listHtml}</details>`;
+        return `<details class="term-collapsible"><summary><span data-i18n-key="spec-show-all">Show all</span> (${itemsHtml.length})</summary>${listHtml}</details>`;
     }
     return listHtml;
 }
@@ -407,7 +414,7 @@ export function renderUnifiedPropertyTable({
         if (!groupRowsHtml) continue;
         const ancestorLink = renderTermLink(group.fromClass, options);
         tbodies.push(`<tbody data-property-group="inherited" data-from-class="${escapeAttr(group.fromClass)}">
-            <tr class="spec-table-group-row"><th colspan="3" scope="colgroup">Properties from ${ancestorLink}</th></tr>
+            <tr class="spec-table-group-row"><th colspan="3" scope="colgroup"><span data-i18n-key="spec-properties-from">Properties from</span> ${ancestorLink}</th></tr>
             ${groupRowsHtml}
         </tbody>`);
     }
@@ -423,7 +430,7 @@ export function renderUnifiedPropertyTable({
         <thead>
             <tr>
                 <th data-col-key="property"><span data-i18n-key="property-column">Property</span></th>
-                <th data-col-key="expected-type">Expected Type</th>
+                <th data-col-key="expected-type" data-i18n-key="spec-col-expected-type">Expected Type</th>
                 <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
             </tr>
         </thead>
@@ -440,22 +447,22 @@ export function renderUnifiedPropertyTable({
  */
 export function renderTermHeaderCard(term, options) {
     const { currentHtmlPath, ontologyDir } = options;
-    const kindMeta = KIND_DISPLAY_META[term.kind] || { label: term.kind, modifier: 'individual' };
+    const kindMeta = KIND_DISPLAY_META[term.kind] || { label: term.kind, modifier: 'individual', i18nKey: null };
 
-    const badges = [renderBadge(kindMeta.label, kindMeta.modifier)];
+    const badges = [renderBadge(kindMeta.label, kindMeta.modifier, kindMeta.i18nKey)];
     if (term.deprecated) {
-        badges.push(renderBadge('Deprecated', 'deprecated'));
+        badges.push(renderBadge('Deprecated', 'deprecated', 'spec-badge-deprecated'));
     }
 
     const deprecatedBanner = term.deprecated
-        ? `<div class="term-deprecated-banner" role="alert">Deprecated: This term is marked as deprecated in the ontology and should not be used in new implementations.</div>`
+        ? `<div class="term-deprecated-banner" role="alert" data-i18n-key="spec-deprecated-banner">Deprecated: This term is marked as deprecated in the ontology and should not be used in new implementations.</div>`
         : '';
 
     // Namespace breadcrumb
     const nsSegments = ['terms'];
     if (term.namespace) nsSegments.push(term.namespace);
     nsSegments.push(term.localName);
-    const nsBreadcrumb = `<div class="term-breadcrumb-row">${nsSegments.map((seg) => `<span>${escapeHtml(seg)}</span>`).join('<span class="term-breadcrumb-sep">/</span>')}</div>`;
+    const nsBreadcrumb = `<div class="term-breadcrumb-row" translate="no">${nsSegments.map((seg) => `<span>${escapeHtml(seg)}</span>`).join('<span class="term-breadcrumb-sep">/</span>')}</div>`;
 
     // Schema.org-style class hierarchy breadcrumbs (for classes with ancestors)
     let hierarchyBreadcrumbs = '';
@@ -502,8 +509,8 @@ export function renderTermHeaderCard(term, options) {
             <div class="term-badges">${badges.join('')}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-iri"><strong>Canonical IRI:</strong> <code>${escapeHtml(term.canonicalIri)}</code></div>
-            ${definedInLinks ? `<div class="term-defined-in"><strong>Defined in:</strong> ${definedInLinks}</div>` : ''}
+            <div class="term-iri"><strong><span data-i18n-key="spec-meta-canonical-iri">Canonical IRI</span>:</strong> <code>${escapeHtml(term.canonicalIri)}</code></div>
+            ${definedInLinks ? `<div class="term-defined-in"><strong><span data-i18n-key="spec-meta-defined-in">Defined in</span>:</strong> ${definedInLinks}</div>` : ''}
         </div>
         ${descriptionHtml}
     </section>`;
@@ -530,10 +537,10 @@ export function renderCollapsibleJsonLd(term, options) {
         .join(', ');
 
     return `<section class="term-section" data-section="raw-jsonld">
-        <h2>JSON-LD Definition</h2>
+        <h2 data-i18n-key="spec-sec-jsonld-definition">JSON-LD Definition</h2>
         <details class="term-collapsible">
-            <summary>View JSON-LD definition (English projection)</summary>
-            <p class="term-note">English labels and comments are shown here for compactness. View the full 24-language ontology source: ${rawSourceLinks}.</p>
+            <summary data-i18n-key="spec-jsonld-summary">View JSON-LD definition (English projection)</summary>
+            <p class="term-note"><span data-i18n-key="spec-jsonld-note">English labels and comments are shown here for compactness. View the full 24-language ontology source:</span> ${rawSourceLinks}.</p>
             <pre class="jsonld-snippet"><code>${escapeHtml(jsonString)}</code></pre>
         </details>
     </section>`;
@@ -589,7 +596,7 @@ export function renderUniversalSections(term, options) {
             }
 
             return `<tr>
-                <td><a href="${escapeAttr(ctxHref)}">${escapeHtml(m.contextFile)}</a> (<a href="${escapeAttr(rawHref)}">raw</a>)</td>
+                <td><a href="${escapeAttr(ctxHref)}">${escapeHtml(m.contextFile)}</a> (<a href="${escapeAttr(rawHref)}" data-i18n-key="spec-link-raw">raw</a>)</td>
                 <td><code>${escapeHtml(m.jsonPath)}</code></td>
                 ${scopedCell}
                 ${expandedCell}
@@ -599,21 +606,21 @@ export function renderUniversalSections(term, options) {
         const tableHtml = `<div class="table-scroll-wrapper"><table class="spec-table" data-table-id="context-mappings">
                 <thead>
                     <tr>
-                        <th data-col-key="context-file">Context File</th>
-                        <th data-col-key="json-path">JSON Key Path</th>
-                        ${hasScopedUnder ? '<th data-col-key="scoped-under">Scoped Under</th>' : ''}
-                        ${hasExpandedBy ? '<th data-col-key="expanded-by">Expanded By</th>' : ''}
+                        <th data-col-key="context-file" data-i18n-key="spec-col-context-file">Context File</th>
+                        <th data-col-key="json-path" data-i18n-key="spec-col-json-key-path">JSON Key Path</th>
+                        ${hasScopedUnder ? '<th data-col-key="scoped-under" data-i18n-key="spec-col-scoped-under">Scoped Under</th>' : ''}
+                        ${hasExpandedBy ? '<th data-col-key="expanded-by" data-i18n-key="spec-col-expanded-by">Expanded By</th>' : ''}
                     </tr>
                 </thead>
                 <tbody>${rows}</tbody>
             </table></div>`;
 
         const contentHtml = term.contextMappings.length > COLLAPSE_THRESHOLD
-            ? `<details class="term-collapsible"><summary>Show all ${term.contextMappings.length} context mappings</summary>${tableHtml}</details>`
+            ? `<details class="term-collapsible"><summary><span data-i18n-key="spec-show-all">Show all</span> (${term.contextMappings.length})</summary>${tableHtml}</details>`
             : tableHtml;
 
         sections.push(`<section class="term-section" data-section="context-mappings">
-            <h2>Mapped in JSON-LD Contexts</h2>
+            <h2 data-i18n-key="spec-sec-mapped-in-contexts">Mapped in JSON-LD Contexts</h2>
             ${contentHtml}
         </section>`);
     }
@@ -637,7 +644,7 @@ export function renderUniversalSections(term, options) {
         }).join('\n');
 
         sections.push(`<section class="term-section" data-section="sources">
-            <h2>Legislative Sources</h2>
+            <h2 data-i18n-key="spec-sec-legislative-sources">Legislative Sources</h2>
             <ul>${sourceItems}</ul>
         </section>`);
     }
@@ -649,7 +656,7 @@ export function renderUniversalSections(term, options) {
             .join('\n');
 
         sections.push(`<section class="term-section" data-section="governing-standards">
-            <h2>Governing Standards</h2>
+            <h2 data-i18n-key="spec-sec-governing-standards">Governing Standards</h2>
             <ul>${standardItems}</ul>
         </section>`);
     }
@@ -677,12 +684,12 @@ export function renderUniversalSections(term, options) {
 
     if (alignmentRows.length > 0) {
         sections.push(`<section class="term-section" data-section="alignments">
-            <h2>Vocabulary Alignments &amp; Mappings</h2>
+            <h2 data-i18n-key="spec-sec-alignments">Vocabulary Alignments &amp; Mappings</h2>
             <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="alignments">
                 <thead>
                     <tr>
-                        <th data-col-key="relation">Relation</th>
-                        <th data-col-key="target">Target Term</th>
+                        <th data-col-key="relation" data-i18n-key="spec-col-relation">Relation</th>
+                        <th data-col-key="target" data-i18n-key="spec-col-target-term">Target Term</th>
                     </tr>
                 </thead>
                 <tbody>${alignmentRows.join('\n')}</tbody>
@@ -698,12 +705,12 @@ export function renderUniversalSections(term, options) {
             .join('\n');
 
         sections.push(`<section class="term-section" data-section="additional-annotations">
-            <h2>Additional Annotations</h2>
+            <h2 data-i18n-key="spec-sec-additional-annotations">Additional Annotations</h2>
             <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="additional-annotations">
                 <thead>
                     <tr>
-                        <th data-col-key="predicate">Predicate</th>
-                        <th data-col-key="value">Value</th>
+                        <th data-col-key="predicate" data-i18n-key="spec-col-predicate">Predicate</th>
+                        <th data-col-key="value" data-i18n-key="spec-col-value">Value</th>
                     </tr>
                 </thead>
                 <tbody>${extraRows}</tbody>
@@ -759,7 +766,7 @@ export function renderTermPageShell({
             ${bodyHtml}
         </main>
         <footer>
-            <p><small>Part of the <a href="${escapeAttr(relativePathToRoot)}/index.html">DPP Keystone</a> project. | <a href="${escapeAttr(relativePathToRoot)}/impressum.html">Impressum / Legal Notice</a></small></p>
+            <p><small><a href="${escapeAttr(relativePathToRoot)}/index.html" data-i18n-key="spec-footer-part-of">Part of the DPP Keystone project</a> | <a href="${escapeAttr(relativePathToRoot)}/impressum.html" data-i18n-key="spec-footer-legal-notice">Impressum / Legal Notice</a></small></p>
         </footer>
     </div>
     <script type="module">

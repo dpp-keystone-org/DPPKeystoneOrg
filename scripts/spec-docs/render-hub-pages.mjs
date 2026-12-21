@@ -91,7 +91,7 @@ function renderHubPageShell({
             ${bodyHtml}
         </main>
         <footer>
-            <p><small>Part of the <a href="${escapeAttr(relativePathToRoot)}/index.html">DPP Keystone</a> project. | <a href="${escapeAttr(relativePathToRoot)}/impressum.html">Impressum / Legal Notice</a></small></p>
+            <p><small><a href="${escapeAttr(relativePathToRoot)}/index.html" data-i18n-key="spec-footer-part-of">Part of the DPP Keystone project</a> | <a href="${escapeAttr(relativePathToRoot)}/impressum.html" data-i18n-key="spec-footer-legal-notice">Impressum / Legal Notice</a></small></p>
         </footer>
     </div>
     <script type="module">
@@ -117,32 +117,35 @@ export function renderOntologyDirectoryIndexPage({
 }) {
     const isSectors = moduleType === 'sectors';
     const heading = isSectors ? 'Sector Ontology Modules' : 'Core Ontology Modules';
+    const headingKey = isSectors ? 'spec-sector-ontology-modules' : 'spec-core-ontology-modules';
     const badgeLabel = isSectors ? 'Sector Modules' : 'Core Modules';
+    const badgeKey = isSectors ? 'spec-sector-modules' : 'spec-core-modules';
     const badgeMod = isSectors ? 'enum' : 'class';
-    const subtitle = isSectors
-        ? `Industry-specific DPP vocabulary extensions (${version})`
-        : `Shared cross-sector DPP building blocks (${version})`;
+    const subtitleText = isSectors
+        ? 'Industry-specific DPP vocabulary extensions'
+        : 'Shared cross-sector DPP building blocks';
+    const subtitleKey = isSectors ? 'spec-hub-sectors-subtitle' : 'spec-hub-core-subtitle';
 
     const sortedModules = [...modules].sort((a, b) => a.dirName.localeCompare(b.dirName));
 
     const siblingLinkHtml = isSectors
-        ? '<div class="term-defined-in"><strong>Core Modules:</strong> <a href="../core/index.html">Core Ontology Modules</a></div>'
-        : '<div class="term-defined-in"><strong>Sector Modules:</strong> <a href="../sectors/index.html">Sector Ontology Modules</a></div>';
+        ? '<div class="term-defined-in"><strong><span data-i18n-key="spec-core-modules">Core Modules</span>:</strong> <a href="../core/index.html" data-i18n-key="spec-core-ontology-modules">Core Ontology Modules</a></div>'
+        : '<div class="term-defined-in"><strong><span data-i18n-key="spec-sector-modules">Sector Modules</span>:</strong> <a href="../sectors/index.html" data-i18n-key="spec-sector-ontology-modules">Sector Ontology Modules</a></div>';
 
     const headerHtml = `<section class="term-card" data-section="header">
         <nav class="term-breadcrumbs" aria-label="Ontology hierarchy">
-            <div class="term-breadcrumb-row"><a href="../index.html">Vocabulary Index (${escapeHtml(version)})</a><span class="term-breadcrumb-sep">/</span><span>${escapeHtml(heading)}</span></div>
+            <div class="term-breadcrumb-row"><a href="../index.html"><span data-i18n-key="spec-vocabulary-index">Vocabulary Index</span> (${escapeHtml(version)})</a><span class="term-breadcrumb-sep">/</span><span data-i18n-key="${headingKey}">${escapeHtml(heading)}</span></div>
         </nav>
         <div class="term-header">
             <h1 class="term-title">
-                ${escapeHtml(heading)}
-                <span class="term-label-subtitle">${escapeHtml(subtitle)}</span>
+                <span data-i18n-key="${headingKey}">${escapeHtml(heading)}</span>
+                <span class="term-label-subtitle"><span data-i18n-key="${subtitleKey}">${escapeHtml(subtitleText)}</span> (${escapeHtml(version)})</span>
             </h1>
-            <div class="term-badges">${renderBadge(badgeLabel, badgeMod)}</div>
+            <div class="term-badges">${renderBadge(badgeLabel, badgeMod, badgeKey)}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-defined-in"><strong>Modules:</strong> ${sortedModules.length}</div>
-            <div class="term-defined-in"><strong>All Terms:</strong> <a href="../index.html">Global Vocabulary Index (${escapeHtml(version)})</a></div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-modules">Modules</span>:</strong> ${sortedModules.length}</div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-all-terms">All Terms</span>:</strong> <a href="../index.html"><span data-i18n-key="spec-global-vocab-index">Global Vocabulary Index</span> (${escapeHtml(version)})</a></div>
             ${siblingLinkHtml}
         </div>
     </section>`;
@@ -159,7 +162,7 @@ export function renderOntologyDirectoryIndexPage({
     }).join('\n');
 
     const tableSectionHtml = `<section class="term-section" data-section="modules">
-        <h2>${escapeHtml(heading)}</h2>
+        <h2 data-i18n-key="${headingKey}">${escapeHtml(heading)}</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-modules">
             <colgroup>
                 <col class="col-hub-module">
@@ -168,9 +171,9 @@ export function renderOntologyDirectoryIndexPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="module">Module Overview</th>
-                    <th data-col-key="raw-file">JSON-LD Source</th>
-                    <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
+                    <th data-col-key="module" data-i18n-key="spec-col-module-overview">Module Overview</th>
+                    <th data-col-key="raw-file" data-i18n-key="spec-col-jsonld-source">JSON-LD Source</th>
+                    <th data-col-key="description" data-i18n-key="description-column">Description</th>
                 </tr>
             </thead>
             <tbody>
@@ -205,15 +208,15 @@ export function renderContextDirectoryIndexPage({
     const headerHtml = `<section class="term-card" data-section="header">
         <div class="term-header">
             <h1 class="term-title">
-                Context Index (${escapeHtml(version)})
-                <span class="term-label-subtitle">JSON-LD implementation contexts and canonical term mappings</span>
+                <span data-i18n-key="spec-context-index">Context Index</span> (${escapeHtml(version)})
+                <span class="term-label-subtitle" data-i18n-key="spec-hub-contexts-subtitle">JSON-LD implementation contexts and canonical term mappings</span>
             </h1>
             <div class="term-badges">${renderBadge(version, 'class')}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-defined-in"><strong>Contexts:</strong> ${sortedFiles.length}</div>
-            ${hasLatest ? '<div class="term-defined-in"><strong>Unversioned Aliases:</strong> <a href="../index.html">Latest Context Files</a></div>' : ''}
-            <div class="term-defined-in"><strong>Vocabulary:</strong> <a href="../../ontology/${escapeAttr(version)}/index.html">Global Vocabulary Index (${escapeHtml(version)})</a></div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-contexts">Contexts</span>:</strong> ${sortedFiles.length}</div>
+            ${hasLatest ? '<div class="term-defined-in"><strong><span data-i18n-key="spec-meta-unversioned-aliases">Unversioned Aliases</span>:</strong> <a href="../index.html" data-i18n-key="spec-latest-context-files">Latest Context Files</a></div>' : ''}
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-vocabulary">Vocabulary</span>:</strong> <a href="../../ontology/${escapeAttr(version)}/index.html"><span data-i18n-key="spec-global-vocab-index">Global Vocabulary Index</span> (${escapeHtml(version)})</a></div>
         </div>
     </section>`;
 
@@ -229,7 +232,7 @@ export function renderContextDirectoryIndexPage({
             : '';
 
         return `<tr>
-            <td><a href="${escapeAttr(descHref)}">${escapeHtml(formatArtifactTitle(fileName))}</a></td>
+            <td><a href="${escapeAttr(descHref)}"><span translate="no">${escapeHtml(formatArtifactTitle(fileName))}</span></a></td>
             <td><a href="${escapeAttr(rawHref)}"><code>contexts/${escapeHtml(version)}/${escapeHtml(fileName)}</code></a></td>
             ${latestCell}
         </tr>`;
@@ -247,19 +250,19 @@ export function renderContextDirectoryIndexPage({
             </colgroup>`;
 
     const versionedNoteHtml = hasLatest
-        ? `<p class="term-note">Use the versioned URL (<code>spec/contexts/${escapeHtml(version)}/...</code>) to pin a DPP payload to ${escapeHtml(version)}, or the unversioned latest alias (<code>spec/contexts/...</code>) to always track the newest published release.</p>`
+        ? `<p class="term-note"><span data-i18n-key="spec-hub-contexts-version-note">Use a versioned URL to pin a DPP payload to a specific release, or an unversioned latest alias to always track the newest published release</span> (<code>spec/contexts/${escapeHtml(version)}/...</code> / <code>spec/contexts/...</code>).</p>`
         : '';
 
     const tableSectionHtml = `<section class="term-section" data-section="contexts">
-        <h2>JSON-LD Contexts</h2>
+        <h2 data-i18n-key="spec-sec-jsonld-contexts">JSON-LD Contexts</h2>
         ${versionedNoteHtml}
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-contexts">
             ${colgroupHtml}
             <thead>
                 <tr>
-                    <th data-col-key="context-description">Context</th>
-                    <th data-col-key="versioned-file">Versioned JSON-LD (${escapeHtml(version)})</th>
-                    ${hasLatest ? '<th data-col-key="latest-file">Latest Alias</th>' : ''}
+                    <th data-col-key="context-description" data-i18n-key="spec-kind-context">Context</th>
+                    <th data-col-key="versioned-file"><span data-i18n-key="spec-col-versioned-jsonld">Versioned JSON-LD</span> (${escapeHtml(version)})</th>
+                    ${hasLatest ? '<th data-col-key="latest-file" data-i18n-key="spec-col-latest-alias">Latest Alias</th>' : ''}
                 </tr>
             </thead>
             <tbody>
@@ -293,23 +296,23 @@ export function renderLatestContextsIndexPage({
     const headerHtml = `<section class="term-card" data-section="header">
         <div class="term-header">
             <h1 class="term-title">
-                Latest JSON-LD Context Files
-                <span class="term-label-subtitle">Unversioned context URLs tracking the current release (${escapeHtml(version)})</span>
+                <span data-i18n-key="spec-hub-latest-contexts-title">Latest JSON-LD Context Files</span>
+                <span class="term-label-subtitle"><span data-i18n-key="spec-hub-latest-contexts-subtitle">Unversioned context URLs tracking the current release</span> (${escapeHtml(version)})</span>
             </h1>
-            <div class="term-badges">${renderBadge('Latest', 'property')}</div>
+            <div class="term-badges">${renderBadge('Latest', 'property', 'spec-badge-latest')}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-defined-in"><strong>Context Files:</strong> ${sortedFiles.length}</div>
-            <div class="term-defined-in"><strong>Index:</strong> <a href="./${escapeAttr(version)}/index.html">Context Index (${escapeHtml(version)})</a></div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-context-files">Context Files</span>:</strong> ${sortedFiles.length}</div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-index">Index</span>:</strong> <a href="./${escapeAttr(version)}/index.html"><span data-i18n-key="spec-context-index">Context Index</span> (${escapeHtml(version)})</a></div>
         </div>
-        <p class="term-description">These unversioned URLs always resolve to the latest published version (${escapeHtml(version)}) of the DPP Keystone JSON-LD contexts.</p>
+        <p class="term-description"><span data-i18n-key="spec-hub-latest-contexts-desc">These unversioned URLs always resolve to the latest published version of the DPP Keystone JSON-LD contexts</span> (${escapeHtml(version)}).</p>
     </section>`;
 
     const rowsHtml = sortedFiles.map((file) => {
         const fileName = basename(file.name);
         const dirName = fileName.replace(/\.jsonld$/, '');
         const descCell = versionedFilesSet.has(fileName)
-            ? `<a href="./${escapeAttr(version)}/${escapeAttr(dirName)}/index.html">${escapeHtml(formatArtifactTitle(fileName))}</a>`
+            ? `<a href="./${escapeAttr(version)}/${escapeAttr(dirName)}/index.html"><span translate="no">${escapeHtml(formatArtifactTitle(fileName))}</span></a>`
             : '—';
         return `<tr>
             <td><a href="./${escapeAttr(fileName)}"><code>${escapeHtml(fileName)}</code></a></td>
@@ -318,7 +321,7 @@ export function renderLatestContextsIndexPage({
     }).join('\n');
 
     const tableSectionHtml = `<section class="term-section" data-section="latest-contexts">
-        <h2>Context Files</h2>
+        <h2 data-i18n-key="spec-context-files">Context Files</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-latest-contexts">
             <colgroup>
                 <col class="col-hub-file">
@@ -326,8 +329,8 @@ export function renderLatestContextsIndexPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="latest-file">Latest JSON-LD File</th>
-                    <th data-col-key="context-description">Context Description (${escapeHtml(version)})</th>
+                    <th data-col-key="latest-file" data-i18n-key="spec-col-latest-jsonld-file">Latest JSON-LD File</th>
+                    <th data-col-key="context-description"><span data-i18n-key="spec-col-context-description">Context Description</span> (${escapeHtml(version)})</th>
                 </tr>
             </thead>
             <tbody>
@@ -363,26 +366,26 @@ export function renderValidationHubPage({
     const totalShacl = coreShacl.length + sectorShacl.length;
 
     const jumpLinks = [];
-    if (totalSchemas > 0) jumpLinks.push({ href: '#json-schemas', label: `JSON Schemas (${totalSchemas})` });
-    if (totalShacl > 0) jumpLinks.push({ href: '#shacl-shapes', label: `SHACL Shapes (${totalShacl})` });
+    if (totalSchemas > 0) jumpLinks.push({ href: '#json-schemas', key: 'spec-json-schemas', label: 'JSON Schemas', count: totalSchemas });
+    if (totalShacl > 0) jumpLinks.push({ href: '#shacl-shapes', key: 'shacl-shapes', label: 'SHACL Shapes', count: totalShacl });
 
     const jumpNavHtml = jumpLinks.length > 0
         ? `<nav class="term-jump-nav" aria-label="Jump to section">
-            <ul class="pill-list">${jumpLinks.map((j) => `<li><a href="${escapeAttr(j.href)}" class="pill-link">${escapeHtml(j.label)}</a></li>`).join('')}</ul>
+            <ul class="pill-list">${jumpLinks.map((j) => `<li><a href="${escapeAttr(j.href)}" class="pill-link"><span data-i18n-key="${j.key}">${escapeHtml(j.label)}</span> (${j.count})</a></li>`).join('')}</ul>
         </nav>`
         : '';
 
     const headerHtml = `<section class="term-card" data-section="header">
         <div class="term-header">
             <h1 class="term-title">
-                Validation Rules (${escapeHtml(version)})
-                <span class="term-label-subtitle">JSON Schemas and SHACL shapes for structural and semantic validation</span>
+                <span data-i18n-key="validation-rules">Validation Rules</span> (${escapeHtml(version)})
+                <span class="term-label-subtitle" data-i18n-key="spec-hub-validation-subtitle">JSON Schemas and SHACL shapes for structural and semantic validation</span>
             </h1>
             <div class="term-badges">${renderBadge(version, 'class')}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-defined-in"><strong>JSON Schemas:</strong> ${totalSchemas}</div>
-            <div class="term-defined-in"><strong>SHACL Shapes:</strong> ${totalShacl}</div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-json-schemas">JSON Schemas</span>:</strong> ${totalSchemas}</div>
+            <div class="term-defined-in"><strong><span data-i18n-key="shacl-shapes">SHACL Shapes</span>:</strong> ${totalShacl}</div>
         </div>
         ${jumpNavHtml}
     </section>`;
@@ -394,16 +397,16 @@ export function renderValidationHubPage({
                 deprecatedSchemas.has(`${subPathPrefix}${fileName}`)
                 || deprecatedSchemas.has(fileName)
             );
-            const badgeHtml = isDeprecated ? ` ${renderBadge('Deprecated', 'deprecated')}` : '';
+            const badgeHtml = isDeprecated ? ` ${renderBadge('Deprecated', 'deprecated', 'spec-badge-deprecated')}` : '';
             return `<tr>
-            <td>${escapeHtml(formatArtifactTitle(fileName))}${badgeHtml}</td>
+            <td><span translate="no">${escapeHtml(formatArtifactTitle(fileName))}</span>${badgeHtml}</td>
             <td><a href="${escapeAttr(`${hrefPrefix}${fileName}`)}"><code>${escapeHtml(fileName)}</code></a></td>
         </tr>`;
         }).join('\n');
 
-    const renderSubgroupTable = (heading, items, hrefPrefix, subPathPrefix = null) => {
+    const renderSubgroupTable = (heading, headingKey, items, hrefPrefix, subPathPrefix = null) => {
         if (items.length === 0) return '';
-        return `<h3 class="term-subsection-heading">${escapeHtml(heading)}</h3>
+        return `<h3 class="term-subsection-heading" data-i18n-key="${headingKey}">${escapeHtml(heading)}</h3>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-artifacts">
             <colgroup>
                 <col class="col-hub-title">
@@ -411,8 +414,8 @@ export function renderValidationHubPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th>Artifact</th>
-                    <th>Raw File</th>
+                    <th data-i18n-key="spec-col-artifact">Artifact</th>
+                    <th data-i18n-key="spec-col-raw-file">Raw File</th>
                 </tr>
             </thead>
             <tbody>
@@ -425,25 +428,25 @@ export function renderValidationHubPage({
 
     if (totalSchemas > 0) {
         const schemaContent = [
-            renderSubgroupTable('DPP Root Schema', dppSchemas, './json-schema/', ''),
-            renderSubgroupTable('Shared / Core Schemas', sharedSchemas, './json-schema/shared/', 'shared/'),
-            renderSubgroupTable('Sector Content Specification Schemas', sectorSchemas, './json-schema/sector/', 'sector/')
+            renderSubgroupTable('DPP Root Schema', 'spec-hub-dpp-root-schema', dppSchemas, './json-schema/', ''),
+            renderSubgroupTable('Shared / Core Schemas', 'spec-hub-shared-core-schemas', sharedSchemas, './json-schema/shared/', 'shared/'),
+            renderSubgroupTable('Sector Content Specification Schemas', 'spec-hub-sector-schemas', sectorSchemas, './json-schema/sector/', 'sector/')
         ].filter(Boolean).join('\n');
 
         sections.push(`<section class="term-section" id="json-schemas" data-section="json-schemas">
-        <h2>DPP JSON Schemas</h2>
+        <h2 data-i18n-key="dpp-json-schemas">DPP JSON Schemas</h2>
         ${schemaContent}
     </section>`);
     }
 
     if (totalShacl > 0) {
         const shaclContent = [
-            renderSubgroupTable('Core SHACL Shapes', coreShacl, './shacl/core/'),
-            renderSubgroupTable('Sector SHACL Shapes', sectorShacl, './shacl/sectors/')
+            renderSubgroupTable('Core SHACL Shapes', 'spec-hub-core-shacl', coreShacl, './shacl/core/'),
+            renderSubgroupTable('Sector SHACL Shapes', 'spec-hub-sector-shacl', sectorShacl, './shacl/sectors/')
         ].filter(Boolean).join('\n');
 
         sections.push(`<section class="term-section" id="shacl-shapes" data-section="shacl-shapes">
-        <h2>SHACL Shapes</h2>
+        <h2 data-i18n-key="shacl-shapes">SHACL Shapes</h2>
         ${shaclContent}
     </section>`);
     }
@@ -474,14 +477,14 @@ export function renderExamplesHubPage({
     const headerHtml = `<section class="term-card" data-section="header">
         <div class="term-header">
             <h1 class="term-title">
-                Reference DPP Examples
-                <span class="term-label-subtitle">Illustrative JSON-LD Digital Product Passports and EPCIS 2.0 integration examples</span>
+                <span data-i18n-key="spec-hub-examples-title">Reference DPP Examples</span>
+                <span class="term-label-subtitle" data-i18n-key="spec-hub-examples-subtitle">Illustrative JSON-LD Digital Product Passports and EPCIS 2.0 integration examples</span>
             </h1>
-            <div class="term-badges">${renderBadge('Examples', 'property')}</div>
+            <div class="term-badges">${renderBadge('Examples', 'property', 'spec-badge-examples')}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-defined-in"><strong>DPP Examples:</strong> ${sortedExamples.length}</div>
-            <div class="term-defined-in"><strong>EPCIS Examples:</strong> ${sortedEpcis.length}</div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-dpp-examples">DPP Examples</span>:</strong> ${sortedExamples.length}</div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-epcis-examples">EPCIS Examples</span>:</strong> ${sortedEpcis.length}</div>
         </div>
     </section>`;
 
@@ -494,12 +497,12 @@ export function renderExamplesHubPage({
             const previewFile = `${stem}.html`;
             const previewCell = hasPreviews
                 ? (htmlPreviewSet.has(previewFile)
-                    ? `<td><a href="./html/${escapeAttr(previewFile)}">Rendered HTML</a></td>`
+                    ? `<td><a href="./html/${escapeAttr(previewFile)}" data-i18n-key="spec-link-rendered-html">Rendered HTML</a></td>`
                     : '<td>—</td>')
                 : '';
 
             return `<tr>
-                <td>${escapeHtml(formatArtifactTitle(fileName))}</td>
+                <td><span translate="no">${escapeHtml(formatArtifactTitle(fileName))}</span></td>
                 <td><a href="./${escapeAttr(fileName)}"><code>${escapeHtml(fileName)}</code></a></td>
                 ${previewCell}
             </tr>`;
@@ -517,14 +520,14 @@ export function renderExamplesHubPage({
             </colgroup>`;
 
         sections.push(`<section class="term-section" id="reference-examples" data-section="reference-examples">
-        <h2>Reference DPP JSON-LD Examples</h2>
+        <h2 data-i18n-key="spec-sec-reference-dpp-examples">Reference DPP JSON-LD Examples</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="hub-examples">
             ${colgroupHtml}
             <thead>
                 <tr>
-                    <th>Example</th>
-                    <th>JSON-LD File</th>
-                    ${hasPreviews ? '<th>HTML Preview</th>' : ''}
+                    <th data-i18n-key="spec-col-example">Example</th>
+                    <th data-i18n-key="spec-col-jsonld-file">JSON-LD File</th>
+                    ${hasPreviews ? '<th data-i18n-key="spec-col-html-preview">HTML Preview</th>' : ''}
                 </tr>
             </thead>
             <tbody>
@@ -535,13 +538,13 @@ export function renderExamplesHubPage({
     }
 
     const epcisItems = sortedEpcis.map((fileName) =>
-        `<li><a href="./epcis/${escapeAttr(fileName)}">${escapeHtml(formatArtifactTitle(fileName))} (<code>${escapeHtml(fileName)}</code>)</a></li>`
+        `<li><a href="./epcis/${escapeAttr(fileName)}"><span translate="no">${escapeHtml(formatArtifactTitle(fileName))}</span> (<code>${escapeHtml(fileName)}</code>)</a></li>`
     );
-    epcisItems.push('<li><a href="https://gs1-epcis-reg.org/const/examples/dpp_rail_example_V3dhu_dh_mit%20URI.json" target="_blank" rel="noopener noreferrer">Event Subject DPP JSON (GS1 EPCIS Registry)</a></li>');
+    epcisItems.push('<li><a href="https://gs1-epcis-reg.org/const/examples/dpp_rail_example_V3dhu_dh_mit%20URI.json" target="_blank" rel="noopener noreferrer"><span data-i18n-key="event-subject-dpp-json">Event Subject DPP JSON</span> (<span translate="no">GS1 EPCIS Registry</span>)</a></li>');
 
     sections.push(`<section class="term-section" id="epcis-integration" data-section="epcis-integration">
-        <h2>EPCIS 2.0 Integration</h2>
-        <p class="term-note">Example showing how a Digital Product Passport can be referenced and shared via EPCIS 2.0 events.</p>
+        <h2 data-i18n-key="spec-sec-epcis-integration">EPCIS 2.0 Integration</h2>
+        <p class="term-note" data-i18n-key="spec-hub-epcis-note">Example showing how a Digital Product Passport can be referenced and shared via EPCIS 2.0 events.</p>
         <ul>
             ${epcisItems.join('\n')}
         </ul>

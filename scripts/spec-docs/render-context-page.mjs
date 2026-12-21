@@ -16,17 +16,6 @@ import {
     resolveTermHref
 } from './html-helpers.mjs';
 
-const JSONLD_KEYWORD_DESCRIPTIONS = {
-    '@type': 'JSON-LD keyword alias for @type',
-    '@id': 'JSON-LD keyword alias for @id',
-    '@value': 'JSON-LD keyword alias for @value',
-    '@language': 'JSON-LD keyword alias for @language',
-    '@graph': 'JSON-LD keyword alias for @graph',
-    '@context': 'JSON-LD keyword alias for @context',
-    '@list': 'JSON-LD keyword alias for @list',
-    '@set': 'JSON-LD keyword alias for @set'
-};
-
 /**
  * Extracts namespace prefix entries from a JSON-LD `@context` object into `targetMap`
  * and optionally appends them to `orderedPrefixes` preserving declaration order.
@@ -231,18 +220,18 @@ export function renderContextDescriptionPage({
     // 1. Header Card
     const headerCardHtml = `<section class="term-card" data-section="header">
         <nav class="term-breadcrumbs" aria-label="Context hierarchy">
-            <div class="term-breadcrumb-row"><a href="${escapeAttr(parentIndexHref)}">Contexts (${escapeHtml(version)})</a><span class="term-breadcrumb-sep">/</span><span>${escapeHtml(rawFileBase)}</span></div>
+            <div class="term-breadcrumb-row"><a href="${escapeAttr(parentIndexHref)}"><span data-i18n-key="spec-contexts">Contexts</span> (${escapeHtml(version)})</a><span class="term-breadcrumb-sep">/</span><span translate="no">${escapeHtml(rawFileBase)}</span></div>
         </nav>
         <div class="term-header">
             <h1 class="term-title">
                 <span class="term-curie">${escapeHtml(rawFileBase)}</span>
-                <span class="term-label-subtitle">JSON-LD Context Description</span>
+                <span class="term-label-subtitle" data-i18n-key="spec-context-description-subtitle">JSON-LD Context Description</span>
             </h1>
-            <div class="term-badges">${renderBadge('Context', 'class')}</div>
+            <div class="term-badges">${renderBadge('Context', 'class', 'spec-kind-context')}</div>
         </div>
         <div class="term-meta-bar">
-            <div class="term-iri"><strong>Canonical URL:</strong> <code>${escapeHtml(canonicalContextUrl)}</code></div>
-            <div class="term-defined-in"><strong>Raw Context File:</strong> <a href="${escapeAttr(rawFileHref)}">${escapeHtml(rawFileBase)}</a></div>
+            <div class="term-iri"><strong><span data-i18n-key="spec-meta-canonical-url">Canonical URL</span>:</strong> <code>${escapeHtml(canonicalContextUrl)}</code></div>
+            <div class="term-defined-in"><strong><span data-i18n-key="spec-meta-raw-context-file">Raw Context File</span>:</strong> <a href="${escapeAttr(rawFileHref)}">${escapeHtml(rawFileBase)}</a></div>
         </div>
     </section>`;
 
@@ -253,7 +242,7 @@ export function renderContextDescriptionPage({
             const impBase = basename(impUrl.split('?')[0].split('#')[0]);
             if (siblingContextFiles.has(impBase)) {
                 const siblingDir = impBase.replace(/\.jsonld$/, '');
-                return `<li><a href="../${escapeAttr(siblingDir)}/index.html">${escapeHtml(impBase)}</a> (<a href="../${escapeAttr(impBase)}">raw</a>)</li>`;
+                return `<li><a href="../${escapeAttr(siblingDir)}/index.html">${escapeHtml(impBase)}</a> (<a href="../${escapeAttr(impBase)}" data-i18n-key="spec-link-raw">raw</a>)</li>`;
             }
             if (impUrl.startsWith('http://') || impUrl.startsWith('https://')) {
                 return `<li><a href="${escapeAttr(impUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(impUrl)}</a></li>`;
@@ -262,7 +251,7 @@ export function renderContextDescriptionPage({
         }).join('\n');
 
         importsSectionHtml = `<section class="term-section" data-section="imports">
-        <h2>Imported Contexts</h2>
+        <h2 data-i18n-key="spec-sec-imported-contexts">Imported Contexts</h2>
         <ul>
             ${importItemsHtml}
         </ul>
@@ -278,12 +267,12 @@ export function renderContextDescriptionPage({
         </tr>`).join('\n');
 
         prefixesSectionHtml = `<section class="term-section" data-section="prefixes">
-        <h2>Namespace Prefixes</h2>
+        <h2 data-i18n-key="spec-sec-namespace-prefixes">Namespace Prefixes</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="context-prefixes">
             <thead>
                 <tr>
-                    <th data-col-key="prefix">Prefix</th>
-                    <th data-col-key="namespace-iri">Namespace IRI</th>
+                    <th data-col-key="prefix" data-i18n-key="spec-col-prefix">Prefix</th>
+                    <th data-col-key="namespace-iri" data-i18n-key="spec-col-namespace-iri">Namespace IRI</th>
                 </tr>
             </thead>
             <tbody>
@@ -304,7 +293,7 @@ export function renderContextDescriptionPage({
 
             if (m.isKeywordAlias) {
                 targetHtml = `<code>${escapeHtml(m.keywordTarget)}</code>`;
-                labelHtml = escapeHtml(JSONLD_KEYWORD_DESCRIPTIONS[m.keywordTarget] || `JSON-LD keyword alias for ${m.keywordTarget}`);
+                labelHtml = `<span data-i18n-key="spec-jsonld-keyword-alias">JSON-LD keyword alias for</span> <code>${escapeHtml(m.keywordTarget)}</code>`;
             } else if (m.rawTarget) {
                 const linkOpts = {
                     context: m.prefixes,
@@ -336,7 +325,7 @@ export function renderContextDescriptionPage({
         }).join('\n');
 
         mappingsSectionHtml = `<section class="term-section" data-section="term-mappings">
-        <h2>Term Mappings</h2>
+        <h2 data-i18n-key="spec-sec-term-mappings">Term Mappings</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="context-term-mappings">
             <colgroup>
                 <col class="col-json-path">
@@ -346,10 +335,10 @@ export function renderContextDescriptionPage({
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="json-path">JSON Key Path</th>
-                    <th data-col-key="mapped-term">Mapped Term</th>
-                    ${hasExpandedBy ? '<th data-col-key="expanded-by">Expanded By</th>' : ''}
-                    <th data-col-key="label">Label</th>
+                    <th data-col-key="json-path" data-i18n-key="spec-col-json-key-path">JSON Key Path</th>
+                    <th data-col-key="mapped-term" data-i18n-key="spec-col-mapped-term">Mapped Term</th>
+                    ${hasExpandedBy ? '<th data-col-key="expanded-by" data-i18n-key="spec-col-expanded-by">Expanded By</th>' : ''}
+                    <th data-col-key="label" data-i18n-key="spec-col-label">Label</th>
                 </tr>
             </thead>
             <tbody>
@@ -382,7 +371,7 @@ export function renderContextDescriptionPage({
             ${bodyHtml}
         </main>
         <footer>
-            <p><small>Part of the <a href="${escapeAttr(relativePathToRoot)}/index.html">DPP Keystone</a> project. | <a href="${escapeAttr(relativePathToRoot)}/impressum.html">Impressum / Legal Notice</a></small></p>
+            <p><small><a href="${escapeAttr(relativePathToRoot)}/index.html" data-i18n-key="spec-footer-part-of">Part of the DPP Keystone project</a> | <a href="${escapeAttr(relativePathToRoot)}/impressum.html" data-i18n-key="spec-footer-legal-notice">Impressum / Legal Notice</a></small></p>
         </footer>
     </div>
     <script type="module">

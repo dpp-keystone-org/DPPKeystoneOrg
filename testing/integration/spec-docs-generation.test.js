@@ -137,7 +137,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(enumHtml).toContain('data-term-id="dppk:MockEnumCategory"');
             expect(enumHtml).toContain('data-term-kind="EnumerationClass"');
             expect(enumHtml).toContain('data-section="enum-values"');
-            expect(enumHtml).toContain('<h2>Enumeration Values</h2>');
+            expect(enumHtml).toMatch(/<h2\b[^>]*>Enumeration Values<\/h2>/);
             expect(enumHtml).toContain('href="MockEnumValue1.html"');
             expect(enumHtml).toContain('<span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Mock Enum Value 1&quot;}]">Mock Enum Value 1</span>');
             expect(enumHtml).toContain('The first mock enum value.');
@@ -339,7 +339,7 @@ describe('generate-spec-docs.mjs', () => {
             const individualHtml = await fs.readFile(individualPath, 'utf-8');
             expect(individualHtml).toContain('data-term-id="dppk-sample:SampleGradeA"');
             expect(individualHtml).toContain('data-term-kind="EnumerationMember"');
-            expect(individualHtml).toContain('<h2>Enumeration Value Details</h2>');
+            expect(individualHtml).toMatch(/<h2\b[^>]*>Enumeration Value Details<\/h2>/);
             expect(individualHtml).toContain('href="SampleGradeValue.html"');
             expect(individualHtml).toContain('href="sampleGrade.html"');
             expect(individualHtml).toContain('<span class="i18n-text" data-i18n="[{&quot;@language&quot;:&quot;en&quot;,&quot;@value&quot;:&quot;Grade A&quot;}]">Grade A</span>');
@@ -791,7 +791,7 @@ describe('generate-spec-docs.mjs', () => {
                     { summaryLabel: 'properties' }
                 );
                 expect(longList).toContain('<details class="term-collapsible">');
-                expect(longList).toContain(`Show all ${COLLAPSE_THRESHOLD + 1} properties`);
+                expect(longList).toContain(`<summary><span data-i18n-key="spec-show-all">Show all</span> (${COLLAPSE_THRESHOLD + 1})</summary>`);
             });
 
             it('renders complete escaped shell with keystone-style.css, spec-docs.css, header before LanguageManager, and universal sections', () => {
@@ -1060,11 +1060,11 @@ describe('generate-spec-docs.mjs', () => {
             const govSectionMatch = ratioHtml.match(/<section class="term-section" data-section="governing-standards">[\s\S]*?<\/section>/);
             expect(sourcesSectionMatch).not.toBeNull();
             expect(govSectionMatch).not.toBeNull();
-            expect(sourcesSectionMatch[0]).toContain('<h2>Legislative Sources</h2>');
+            expect(sourcesSectionMatch[0]).toMatch(/<h2\b[^>]*>Legislative Sources<\/h2>/);
             expect(sourcesSectionMatch[0]).toContain('https://eur-lex.europa.eu/eli/reg/2024/1781/oj');
             expect(sourcesSectionMatch[0]).toContain('ESPR-Verordnung (EU) 2024/1781');
             expect(sourcesSectionMatch[0]).not.toContain('ISO 14021');
-            expect(govSectionMatch[0]).toContain('<h2>Governing Standards</h2>');
+            expect(govSectionMatch[0]).toMatch(/<h2\b[^>]*>Governing Standards<\/h2>/);
             expect(govSectionMatch[0]).toContain('ISO 14021');
             expect(govSectionMatch[0]).not.toContain('<a ');
             expect(govSectionMatch[0]).not.toContain('eur-lex.europa.eu');
@@ -1133,7 +1133,7 @@ describe('generate-spec-docs.mjs', () => {
             // Scoped context mappings show linked Scoped Under parent and never show the old Container (@container) column
             const pctCtxMatch = pctHtml.match(/<section class="term-section" data-section="context-mappings">[\s\S]*?<\/section>/);
             expect(pctCtxMatch).not.toBeNull();
-            expect(pctCtxMatch[0]).toContain('<th data-col-key="scoped-under">Scoped Under</th>');
+            expect(pctCtxMatch[0]).toMatch(/<th\b[^>]*data-col-key="scoped-under"[^>]*>Scoped Under<\/th>/);
             expect(pctCtxMatch[0]).toContain('<a href="postConsumerRecycledMaterialComposition.html">dppk:postConsumerRecycledMaterialComposition</a>');
             expect(pctCtxMatch[0]).not.toContain('Container (<code>@container</code>)');
 
@@ -1144,7 +1144,7 @@ describe('generate-spec-docs.mjs', () => {
 
             const dppIdHtml = await fs.readFile(join(termsDir, 'digitalProductPassportId.html'), 'utf-8');
             expect(dppIdHtml).toContain('data-term-id="dppk:digitalProductPassportId"');
-            expect(dppIdHtml).toContain('<th data-col-key="expanded-by">Expanded By</th>');
+            expect(dppIdHtml).toMatch(/<th\b[^>]*data-col-key="expanded-by"[^>]*>Expanded By<\/th>/);
             expect(dppIdHtml).toContain('<code>@type: @id</code>');
 
             // Verify all generated .html files in dist/spec/v3/terms/ have zero [object Object], zero .pending-term-link, and valid root i18n keys
@@ -1641,7 +1641,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(productHtml).toContain('data-section="properties"');
             expect(productHtml).toContain('<span data-i18n-key="properties-header">Properties</span>');
             expect(productHtml).toContain('data-section="subtypes"');
-            expect(productHtml).toContain('<h2>More Specific Types</h2>');
+            expect(productHtml).toMatch(/<h2\b[^>]*>More Specific Types<\/h2>/);
             expect(productHtml).toContain('<a href="SubProduct.html" class="pill-link">dppk:SubProduct</a>');
             expect(productHtml).toContain('<a href="tyre/Tyre.html" class="pill-link">dppk-tyre:Tyre</a>');
             expect(productHtml).not.toContain('data-section="diagram"');
@@ -1670,7 +1670,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(subHtml).toContain('href="subProp.html"');
             const inheritedMatch = subHtml.match(/<tbody data-property-group="inherited" data-from-class="dppk:Product">[\s\S]*?<\/tbody>/);
             expect(inheritedMatch).not.toBeNull();
-            expect(inheritedMatch[0]).toContain('<th colspan="3" scope="colgroup">Properties from <a href="Product.html">dppk:Product</a></th>');
+            expect(inheritedMatch[0]).toContain('<th colspan="3" scope="colgroup"><span data-i18n-key="spec-properties-from">Properties from</span> <a href="Product.html">dppk:Product</a></th>');
             expect(inheritedMatch[0].indexOf('href="alphaProp.html"')).toBeLessThan(
                 inheritedMatch[0].indexOf('href="eprel/eprelStartDate.html"')
             );
@@ -1683,8 +1683,8 @@ describe('generate-spec-docs.mjs', () => {
             const unitHtml = await fs.readFile(join(termsRootDir, 'Unit.html'), 'utf-8');
             const unitInstancesMatch = unitHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
             expect(unitInstancesMatch).not.toBeNull();
-            expect(unitInstancesMatch[0]).toContain('<h2>Instances</h2>');
-            expect(unitInstancesMatch[0]).toContain('<th data-col-key="symbol">Symbol</th>');
+            expect(unitInstancesMatch[0]).toMatch(/<h2\b[^>]*>Instances<\/h2>/);
+            expect(unitInstancesMatch[0]).toMatch(/<th\b[^>]*data-col-key="symbol"[^>]*>Symbol<\/th>/);
             expect(unitInstancesMatch[0]).toContain('href="unit/Kilogram.html"');
             expect(unitInstancesMatch[0]).toContain('term-unit-symbol-badge">kg</span>');
             expect(unitInstancesMatch[0]).toContain('href="unit/Percent.html"');
@@ -1713,7 +1713,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(compHtml).toContain('<th scope="row"><a href="visibility.html">');
             expect(compHtml).toContain('<a href="Public.html">');
             expect(compHtml).toContain('data-section="used-as-range"');
-            expect(compHtml).toContain('<h2>Referenced as Value Type By</h2>');
+            expect(compHtml).toMatch(/<h2\b[^>]*>Referenced as Value Type By<\/h2>/);
             expect(compHtml).toContain('<a href="alphaProp.html" class="pill-link">dppk:alphaProp</a>');
             expect(compHtml).not.toContain('data-section="diagram"');
             expect(compHtml).not.toContain('mermaid.esm.min.mjs');
@@ -1725,7 +1725,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(dtHtml).toContain('data-term-id="dppk:KgWeightLiteral"');
             expect(dtHtml).toContain('data-term-kind="Datatype"');
             expect(dtHtml).toContain('term-badge--datatype');
-            expect(dtHtml).toContain('<h2>Datatype Details</h2>');
+            expect(dtHtml).toMatch(/<h2\b[^>]*>Datatype Details<\/h2>/);
             expect(dtHtml).toContain('http://www.w3.org/2001/XMLSchema#double');
             expect(dtHtml).toContain('<th scope="row"><a href="unit.html">');
             expect(dtHtml).toContain('<a href="unit/Kilogram.html">');
@@ -1802,8 +1802,8 @@ describe('generate-spec-docs.mjs', () => {
             expect(unitHtml).not.toContain('mermaid.esm.min.mjs');
             const realUnitInstances = unitHtml.match(/<section class="term-section" data-section="instances">[\s\S]*?<\/section>/);
             expect(realUnitInstances).not.toBeNull();
-            expect(realUnitInstances[0]).toContain('<h2>Instances</h2>');
-            expect(realUnitInstances[0]).toContain('<th data-col-key="symbol">Symbol</th>');
+            expect(realUnitInstances[0]).toMatch(/<h2\b[^>]*>Instances<\/h2>/);
+            expect(realUnitInstances[0]).toMatch(/<th\b[^>]*data-col-key="symbol"[^>]*>Symbol<\/th>/);
             expect(realUnitInstances[0]).toContain('href="unit/Percent.html"');
             expect(realUnitInstances[0]).toContain('term-unit-symbol-badge">%</span>');
             expect(realUnitInstances[0]).toContain('href="unit/Kilogram.html"');
@@ -1830,7 +1830,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(kgHtml).toContain('data-term-id="dppk:KgWeightLiteral"');
             expect(kgHtml).toContain('data-term-kind="Datatype"');
             expect(kgHtml).toContain('term-badge--datatype');
-            expect(kgHtml).toContain('<h2>Datatype Details</h2>');
+            expect(kgHtml).toMatch(/<h2\b[^>]*>Datatype Details<\/h2>/);
             expect(kgHtml).toContain('http://www.w3.org/2001/XMLSchema#double');
             expect(kgHtml).toContain('href="unit/Kilogram.html"');
             expect(kgHtml).toContain('term-unit-symbol-badge">kg</span>');
@@ -2038,7 +2038,7 @@ describe('generate-spec-docs.mjs', () => {
             // Inherited properties from ../Product.html inside the SAME unified table, sorted alphabetically by localName (alphaCore -> eprelStartDate -> zetaCore)
             const inheritedMatch = tyreHtml.match(/<tbody data-property-group="inherited" data-from-class="dppk:Product">[\s\S]*?<\/tbody>/);
             expect(inheritedMatch).not.toBeNull();
-            expect(inheritedMatch[0]).toContain('<th colspan="3" scope="colgroup">Properties from <a href="../Product.html">dppk:Product</a></th>');
+            expect(inheritedMatch[0]).toContain('<th colspan="3" scope="colgroup"><span data-i18n-key="spec-properties-from">Properties from</span> <a href="../Product.html">dppk:Product</a></th>');
             const alphaIdx = inheritedMatch[0].indexOf('href="../alphaCore.html"');
             const eprelIdx = inheritedMatch[0].indexOf('href="../eprel/eprelStartDate.html"');
             const zetaIdx = inheritedMatch[0].indexOf('href="../zetaCore.html"');
@@ -2062,7 +2062,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(dtHtml).toContain('data-term-id="dppk-tyre:TyreWidthLiteral"');
             expect(dtHtml).toContain('data-term-kind="Datatype"');
             expect(dtHtml).toContain('term-badge--datatype');
-            expect(dtHtml).toContain('<h2>Datatype Details</h2>');
+            expect(dtHtml).toMatch(/<h2\b[^>]*>Datatype Details<\/h2>/);
             expect(dtHtml).toContain('href="../unit/Millimeter.html"');
             expect(dtHtml).toContain('term-unit-symbol-badge">mm</span>');
             const dtSections = [...dtHtml.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
@@ -2087,7 +2087,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(tyreHtml).toContain('<a href="../Product.html">dppk:Product</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk-tyre:Tyre</strong>');
             expect(tyreHtml).toContain('href="tyreClass.html"');
             expect(tyreHtml).toContain('href="tyreSectionWidth.html"');
-            expect(tyreHtml).toContain('<th colspan="3" scope="colgroup">Properties from <a href="../Product.html">dppk:Product</a></th>');
+            expect(tyreHtml).toContain('<th colspan="3" scope="colgroup"><span data-i18n-key="spec-properties-from">Properties from</span> <a href="../Product.html">dppk:Product</a></th>');
             expect(tyreHtml).toContain('href="../gtin.html"');
             expect(tyreHtml).toContain('href="../productName.html"');
             expect(tyreHtml).toContain('href="../uniqueProductIdentifier.html"');
@@ -2117,8 +2117,8 @@ describe('generate-spec-docs.mjs', () => {
             expect(eprelHtml).toContain('<a href="../RelatedResource.html">dppk:RelatedResource</a><span class="term-breadcrumb-sep">&gt;</span><a href="../Certification.html">dppk:Certification</a><span class="term-breadcrumb-sep">&gt;</span><strong>dppk-eprel:EprelRegistration</strong>');
             expect(eprelHtml).toContain('href="eprelRegistrationNumber.html"');
             expect(eprelHtml).toContain('href="eprelProductUrl.html"');
-            expect(eprelHtml).toContain('Properties from <a href="../Certification.html">dppk:Certification</a>');
-            expect(eprelHtml).toContain('Properties from <a href="../RelatedResource.html">dppk:RelatedResource</a>');
+            expect(eprelHtml).toContain('<span data-i18n-key="spec-properties-from">Properties from</span> <a href="../Certification.html">dppk:Certification</a>');
+            expect(eprelHtml).toContain('<span data-i18n-key="spec-properties-from">Properties from</span> <a href="../RelatedResource.html">dppk:RelatedResource</a>');
             expect(eprelHtml).toContain('data-section="used-as-range"');
             expect(eprelHtml).toContain('href="../eprelRegistration.html"');
             expect(eprelHtml).not.toContain('mermaid.esm.min.mjs');
@@ -2323,8 +2323,8 @@ describe('generate-spec-docs.mjs', () => {
 
             const visEnumMatch = visHtml.match(/<section class="term-section" data-section="enum-values">[\s\S]*?<\/section>/);
             expect(visEnumMatch).not.toBeNull();
-            expect(visEnumMatch[0]).toContain('<h2>Enumeration Values</h2>');
-            expect(visEnumMatch[0]).toContain('<th data-col-key="value">Value</th>');
+            expect(visEnumMatch[0]).toMatch(/<h2\b[^>]*>Enumeration Values<\/h2>/);
+            expect(visEnumMatch[0]).toMatch(/<th\b[^>]*data-col-key="value"[^>]*>Value<\/th>/);
             expect(visEnumMatch[0]).toContain('data-i18n-key="description-column"');
             // Preserves owl:oneOf order (Public -> AuthorityOnly) and appends ExtraTier without duplicates
             const pubIdx = visEnumMatch[0].indexOf('href="Public.html"');
@@ -2671,20 +2671,20 @@ describe('generate-spec-docs.mjs', () => {
             expect(mmHtml).toContain('term-badge--unit');
             expect(mmHtml).toContain('href="../../../../branding/css/spec-docs.css"');
             expect(mmHtml).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>unit</span><span class="term-breadcrumb-sep">/</span><span>Millimeter</span>');
-            expect(mmHtml).toContain('<h2>Unit Details</h2>');
-            expect(mmHtml).toContain('<th scope="row">Instance of</th>');
+            expect(mmHtml).toMatch(/<h2\b[^>]*>Unit Details<\/h2>/);
+            expect(mmHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(mmHtml).toContain('href="../Unit.html"');
             expect(mmHtml).toContain('<th scope="row"><a href="../unitSymbol.html">');
             expect(mmHtml).toContain('<span class="term-unit-symbol-badge">mm</span>');
-            expect(mmHtml).toContain('<th scope="row">Used as value of</th>');
+            expect(mmHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(mmHtml).toContain('href="../unit.html"');
             // 14 referencing properties (> COLLAPSE_THRESHOLD = 12) wrapped in collapsible details via generic referencedByPredicate
             const usedByMatch = mmHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:unit">[\s\S]*?<\/section>/);
             expect(usedByMatch).not.toBeNull();
-            expect(usedByMatch[0]).toContain('<h2>Used as <a href="../unit.html">');
+            expect(usedByMatch[0]).toContain('<h2><span data-i18n-key="spec-used-as-prefix">Used as</span> <a href="../unit.html">');
             expect(usedByMatch[0]).toContain('Unit of Measurement');
-            expect(usedByMatch[0]).toContain('in definitions of:</h2>');
-            expect(usedByMatch[0]).toContain('<details class="term-collapsible"><summary>Show all 14 terms</summary>');
+            expect(usedByMatch[0]).toContain('<span data-i18n-key="spec-in-definitions-of-suffix">in definitions of:</span></h2>');
+            expect(usedByMatch[0]).toContain('<details class="term-collapsible"><summary><span data-i18n-key="spec-show-all">Show all</span> (14)</summary>');
             expect(usedByMatch[0]).toContain('<a href="../dim01.html" class="pill-link">dppk:dim01</a>');
             expect(usedByMatch[0]).toContain('<a href="../dim14.html" class="pill-link">dppk:dim14</a>');
             // QUDT alignment
@@ -2705,17 +2705,17 @@ describe('generate-spec-docs.mjs', () => {
             expect(pubHtml).toContain('data-term-namespace="default"');
             expect(pubHtml).toContain('term-badge--individual');
             expect(pubHtml).toContain('Enumeration Value');
-            expect(pubHtml).toContain('<h2>Enumeration Value Details</h2>');
-            expect(pubHtml).toContain('<th scope="row">Enumeration</th>');
-            expect(pubHtml).not.toContain('<th scope="row">Instance of</th>');
-            expect(pubHtml).not.toContain('<th scope="row">Part of Enumeration</th>');
+            expect(pubHtml).toMatch(/<h2\b[^>]*>Enumeration Value Details<\/h2>/);
+            expect(pubHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
+            expect(pubHtml).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
+            expect(pubHtml).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Part of Enumeration<\/th>/);
             expect(pubHtml).toContain('href="VisibilityValue.html"');
-            expect(pubHtml).toContain('<th scope="row">Used as value of</th>');
+            expect(pubHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(pubHtml).toContain('href="visibility.html"');
             // Only 2 references (<= COLLAPSE_THRESHOLD) -> not collapsed; generic predicate section
             const pubUsedMatch = pubHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:visibility">[\s\S]*?<\/section>/);
             expect(pubUsedMatch).not.toBeNull();
-            expect(pubUsedMatch[0]).toContain('<h2>Used as <a href="visibility.html">');
+            expect(pubUsedMatch[0]).toContain('<h2><span data-i18n-key="spec-used-as-prefix">Used as</span> <a href="visibility.html">');
             expect(pubUsedMatch[0]).toContain('<a href="dim01.html" class="pill-link">dppk:dim01</a>');
             expect(pubUsedMatch[0]).toContain('<a href="dim02.html" class="pill-link">dppk:dim02</a>');
             expect(pubUsedMatch[0]).not.toContain('<details class="term-collapsible">');
@@ -2725,17 +2725,17 @@ describe('generate-spec-docs.mjs', () => {
             // 2b. Arbitrary future annotation property (dppk:dataSensitivity) automatically gets a structural reverse section
             // AND extra @type beyond EnumerationClass (owl:NamedIndividual) renders in Instance of without duplicating SensitivityValue
             const sensHtml = await fs.readFile(join(termsRootDir, 'HighSensitivity.html'), 'utf-8');
-            expect(sensHtml).toContain('<th scope="row">Enumeration</th>');
+            expect(sensHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
             expect(sensHtml).toContain('href="SensitivityValue.html"');
-            expect(sensHtml).toContain('<th scope="row">Instance of</th>');
+            expect(sensHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(sensHtml).toContain('http://www.w3.org/2002/07/owl#NamedIndividual');
-            expect(sensHtml).toContain('<th scope="row">Used as value of</th>');
+            expect(sensHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(sensHtml).toContain('href="dataSensitivity.html"');
             const sensUsedMatch = sensHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:dataSensitivity">[\s\S]*?<\/section>/);
             expect(sensUsedMatch).not.toBeNull();
-            expect(sensUsedMatch[0]).toContain('<h2>Used as <a href="dataSensitivity.html">');
+            expect(sensUsedMatch[0]).toContain('<h2><span data-i18n-key="spec-used-as-prefix">Used as</span> <a href="dataSensitivity.html">');
             expect(sensUsedMatch[0]).toContain('Data Sensitivity');
-            expect(sensUsedMatch[0]).toContain('in definitions of:</h2>');
+            expect(sensUsedMatch[0]).toContain('<span data-i18n-key="spec-in-definitions-of-suffix">in definitions of:</span></h2>');
             expect(sensUsedMatch[0]).toContain('<a href="dim01.html" class="pill-link">dppk:dim01</a>');
             expect(sensUsedMatch[0]).toContain('<a href="dim02.html" class="pill-link">dppk:dim02</a>');
 
@@ -2747,11 +2747,11 @@ describe('generate-spec-docs.mjs', () => {
             expect(c1Html).toContain('href="../../../../branding/css/keystone-style.css"');
             expect(c1Html).toContain('href="../../../../branding/css/spec-docs.css"');
             expect(c1Html).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>TyreClassC1</span>');
-            expect(c1Html).toContain('<h2>Enumeration Value Details</h2>');
-            expect(c1Html).toContain('<th scope="row">Enumeration</th>');
-            expect(c1Html).not.toContain('<th scope="row">Instance of</th>');
+            expect(c1Html).toMatch(/<h2\b[^>]*>Enumeration Value Details<\/h2>/);
+            expect(c1Html).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
+            expect(c1Html).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(c1Html).toContain('href="TyreClassValue.html"');
-            expect(c1Html).toContain('<th scope="row">Used as value of</th>');
+            expect(c1Html).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(c1Html).toContain('href="tyreClass.html"');
             expect(c1Html).toContain('Reifen der Klasse C1 für Personenkraftwagen.');
             expect(c1Html).not.toContain('[object Object]');
@@ -2762,7 +2762,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(sampleIndHtml).toContain('data-term-kind="NamedIndividual"');
             expect(sampleIndHtml).toContain('term-badge--individual');
             expect(sampleIndHtml).toContain('Named Individual');
-            expect(sampleIndHtml).toContain('<h2>Individual Details</h2>');
+            expect(sampleIndHtml).toMatch(/<h2\b[^>]*>Individual Details<\/h2>/);
             expect(sampleIndHtml).toContain('<ul class="term-ref-list">');
             expect(sampleIndHtml).toContain('http://www.w3.org/2002/07/owl#NamedIndividual');
             expect(sampleIndHtml).toContain('https://schema.org/Thing');
@@ -2779,38 +2779,38 @@ describe('generate-spec-docs.mjs', () => {
             expect(publicHtml).toContain('data-term-kind="EnumerationMember"');
             expect(publicHtml).toContain('data-term-namespace="default"');
             expect(publicHtml).toContain('term-badge--individual');
-            expect(publicHtml).toContain('<h2>Enumeration Value Details</h2>');
-            expect(publicHtml).toContain('<th scope="row">Enumeration</th>');
-            expect(publicHtml).not.toContain('<th scope="row">Instance of</th>');
+            expect(publicHtml).toMatch(/<h2\b[^>]*>Enumeration Value Details<\/h2>/);
+            expect(publicHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
+            expect(publicHtml).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(publicHtml).toContain('href="VisibilityValue.html"');
-            expect(publicHtml).toContain('<th scope="row">Used as value of</th>');
+            expect(publicHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(publicHtml).toContain('href="visibility.html"');
             const publicUsedMatch = publicHtml.match(/<section class="term-section" data-section="used-by-properties" data-predicate="dppk:visibility">[\s\S]*?<\/section>/);
             expect(publicUsedMatch).not.toBeNull();
-            expect(publicUsedMatch[0]).toContain('<h2>Used as <a href="visibility.html">');
-            expect(publicUsedMatch[0]).toContain('in definitions of:</h2>');
-            expect(publicUsedMatch[0]).toContain('<details class="term-collapsible"><summary>Show all ');
+            expect(publicUsedMatch[0]).toContain('<h2><span data-i18n-key="spec-used-as-prefix">Used as</span> <a href="visibility.html">');
+            expect(publicUsedMatch[0]).toContain('<span data-i18n-key="spec-in-definitions-of-suffix">in definitions of:</span></h2>');
+            expect(publicUsedMatch[0]).toContain('<details class="term-collapsible"><summary><span data-i18n-key="spec-show-all">Show all</span> (');
             expect(publicUsedMatch[0]).toContain('href="uniqueProductIdentifier.html"');
 
             // 2. Default-namespace EnumerationMember: AuthorityOnly.html
             const authHtml = await fs.readFile(join(termsDir, 'AuthorityOnly.html'), 'utf-8');
             expect(authHtml).toContain('data-term-id="dppk:AuthorityOnly"');
             expect(authHtml).toContain('data-term-kind="EnumerationMember"');
-            expect(authHtml).toContain('<h2>Enumeration Value Details</h2>');
-            expect(authHtml).toContain('<th scope="row">Enumeration</th>');
-            expect(authHtml).not.toContain('<th scope="row">Instance of</th>');
+            expect(authHtml).toMatch(/<h2\b[^>]*>Enumeration Value Details<\/h2>/);
+            expect(authHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
+            expect(authHtml).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(authHtml).toContain('href="VisibilityValue.html"');
-            expect(authHtml).toContain('<th scope="row">Used as value of</th>');
+            expect(authHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(authHtml).toContain('href="visibility.html"');
 
             // 3. Default-namespace EnumerationMember: Model.html (GranularityValue -> granularity + schema:ProductModel alignment)
             const modelHtml = await fs.readFile(join(termsDir, 'Model.html'), 'utf-8');
             expect(modelHtml).toContain('data-term-id="dppk:Model"');
             expect(modelHtml).toContain('data-term-kind="EnumerationMember"');
-            expect(modelHtml).toContain('<th scope="row">Enumeration</th>');
-            expect(modelHtml).not.toContain('<th scope="row">Instance of</th>');
+            expect(modelHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
+            expect(modelHtml).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(modelHtml).toContain('href="GranularityValue.html"');
-            expect(modelHtml).toContain('<th scope="row">Used as value of</th>');
+            expect(modelHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(modelHtml).toContain('href="granularity.html"');
             expect(modelHtml).toContain('https://schema.org/ProductModel');
 
@@ -2821,18 +2821,18 @@ describe('generate-spec-docs.mjs', () => {
             expect(c1Html).toContain('data-term-namespace="tyre"');
             expect(c1Html).toContain('href="../../../../branding/css/spec-docs.css"');
             expect(c1Html).toContain('<span>terms</span><span class="term-breadcrumb-sep">/</span><span>tyre</span><span class="term-breadcrumb-sep">/</span><span>TyreClassC1</span>');
-            expect(c1Html).toContain('<th scope="row">Enumeration</th>');
-            expect(c1Html).not.toContain('<th scope="row">Instance of</th>');
+            expect(c1Html).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
+            expect(c1Html).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(c1Html).toContain('href="TyreClassValue.html"');
-            expect(c1Html).toContain('<th scope="row">Used as value of</th>');
+            expect(c1Html).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(c1Html).toContain('href="tyreClass.html"');
 
             // 4b. Multi-property Valid Value For: tyre/TyreLabelGradeA.html (fuel efficiency + wet grip)
             const gradeAHtml = await fs.readFile(join(termsDir, 'tyre', 'TyreLabelGradeA.html'), 'utf-8');
-            expect(gradeAHtml).toContain('<th scope="row">Enumeration</th>');
-            expect(gradeAHtml).not.toContain('<th scope="row">Instance of</th>');
+            expect(gradeAHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
+            expect(gradeAHtml).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(gradeAHtml).toContain('href="TyreLabelGradeValue.html"');
-            expect(gradeAHtml).toContain('<th scope="row">Used as value of</th>');
+            expect(gradeAHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(gradeAHtml).toContain('href="tyreFuelEfficiencyClass.html"');
             expect(gradeAHtml).toContain('href="tyreWetGripClass.html"');
 
@@ -2841,10 +2841,10 @@ describe('generate-spec-docs.mjs', () => {
             expect(assertHtml).toContain('data-term-id="dppk-signature:assertionMethod"');
             expect(assertHtml).toContain('data-term-kind="EnumerationMember"');
             expect(assertHtml).toContain('data-term-namespace="signature"');
-            expect(assertHtml).toContain('<th scope="row">Enumeration</th>');
-            expect(assertHtml).not.toContain('<th scope="row">Instance of</th>');
+            expect(assertHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Enumeration<\/th>/);
+            expect(assertHtml).not.toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
             expect(assertHtml).toContain('href="ProofPurposeValue.html"');
-            expect(assertHtml).toContain('<th scope="row">Used as value of</th>');
+            expect(assertHtml).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
             expect(assertHtml).toContain('href="proofPurpose.html"');
             expect(assertHtml).toContain('https://w3id.org/security#assertionMethod');
 
@@ -2879,16 +2879,16 @@ describe('generate-spec-docs.mjs', () => {
                 expect(html).toContain('data-term-kind="Unit"');
                 expect(html).toContain('data-term-namespace="unit"');
                 expect(html).toContain('term-badge--unit');
-                expect(html).toContain('<h2>Unit Details</h2>');
-                expect(html).toContain('<th scope="row">Instance of</th>');
+                expect(html).toMatch(/<h2\b[^>]*>Unit Details<\/h2>/);
+                expect(html).toMatch(/<th\b[^>]*scope="row"[^>]*>Instance of<\/th>/);
                 expect(html).toContain('href="../Unit.html"');
                 expect(html).toContain('<th scope="row"><a href="../unitSymbol.html">');
                 expect(html).toContain(`<span class="term-unit-symbol-badge">${u.symbol}</span>`);
-                expect(html).toContain('<th scope="row">Used as value of</th>');
+                expect(html).toMatch(/<th\b[^>]*scope="row"[^>]*>Used as value of<\/th>/);
                 expect(html).toContain('href="../unit.html"');
                 expect(html).toContain('data-section="used-by-properties" data-predicate="dppk:unit"');
-                expect(html).toContain('<h2>Used as <a href="../unit.html">');
-                expect(html).toContain('in definitions of:</h2>');
+                expect(html).toContain('<h2><span data-i18n-key="spec-used-as-prefix">Used as</span> <a href="../unit.html">');
+                expect(html).toContain('<span data-i18n-key="spec-in-definitions-of-suffix">in definitions of:</span></h2>');
                 expect(html).toContain(`href="${u.expectedUsageHref}"`);
                 expect(html).toContain(u.qudt);
                 expect(html).not.toContain('data-section="diagram"');
@@ -3049,7 +3049,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(batteryPropsMatch[0]).toContain('<tbody data-property-group="direct">');
             expect(batteryPropsMatch[0]).toContain('</span><br><code>(dppk:');
             expect(batteryPropsMatch[0]).toContain('<tbody data-property-group="inherited" data-from-class="dppk:Product">');
-            expect(batteryPropsMatch[0]).toContain('<tr class="spec-table-group-row"><th colspan="3" scope="colgroup">Properties from <a href="Product.html">dppk:Product</a></th></tr>');
+            expect(batteryPropsMatch[0]).toContain('<tr class="spec-table-group-row"><th colspan="3" scope="colgroup"><span data-i18n-key="spec-properties-from">Properties from</span> <a href="Product.html">dppk:Product</a></th></tr>');
             // Strictly 3 column headers in <thead> — no Unit or Visibility columns
             const batteryTheadMatch = batteryPropsMatch[0].match(/<thead>[\s\S]*?<\/thead>/);
             expect(batteryTheadMatch).not.toBeNull();
@@ -3256,8 +3256,8 @@ describe('generate-spec-docs.mjs', () => {
             // Term mappings table linking to canonical term pages under ../../../v3/terms/ with CURIE + localized Label columns
             const mappingsMatch = tyreCtxHtml.match(/<section class="term-section" data-section="term-mappings">[\s\S]*?<\/section>/);
             expect(mappingsMatch).not.toBeNull();
-            expect(mappingsMatch[0]).toContain('<th data-col-key="expanded-by">Expanded By</th>');
-            expect(mappingsMatch[0]).toContain('<th data-col-key="label">Label</th>');
+            expect(mappingsMatch[0]).toMatch(/<th\b[^>]*data-col-key="expanded-by"[^>]*>Expanded By<\/th>/);
+            expect(mappingsMatch[0]).toMatch(/<th\b[^>]*data-col-key="label"[^>]*>Label<\/th>/);
             expect(mappingsMatch[0]).not.toContain('data-col-key="description"');
             expect(mappingsMatch[0]).toContain('<code>Tyre</code>');
             expect(mappingsMatch[0]).toContain(`<td><a href="../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html">dppk-tyre:Tyre</a></td>`);
@@ -3280,9 +3280,9 @@ describe('generate-spec-docs.mjs', () => {
             // Core context: keyword aliases (type, id) and default-namespace canonical term links
             const coreCtxHtml = await fs.readFile(join(distCtxDir, 'dpp-core.context', 'index.html'), 'utf-8');
             expect(coreCtxHtml).toContain('<code>type</code>');
-            expect(coreCtxHtml).toContain('JSON-LD keyword alias for @type');
+            expect(coreCtxHtml).toContain('<span data-i18n-key="spec-jsonld-keyword-alias">JSON-LD keyword alias for</span> <code>@type</code>');
             expect(coreCtxHtml).toContain('<code>id</code>');
-            expect(coreCtxHtml).toContain('JSON-LD keyword alias for @id');
+            expect(coreCtxHtml).toContain('<span data-i18n-key="spec-jsonld-keyword-alias">JSON-LD keyword alias for</span> <code>@id</code>');
             expect(coreCtxHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/Product.html"`);
             expect(coreCtxHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/gtin.html"`);
         });
@@ -3300,7 +3300,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(coreHtml).toContain(`href="../../../${KEYSTONE_VERSION}/terms/Model.html"`);
             expect(coreHtml).toContain('<code>@type: @id</code>');
             expect(coreHtml).toContain('<code>@container: @set</code>');
-            expect(coreHtml).toContain('JSON-LD keyword alias for @type');
+            expect(coreHtml).toContain('<span data-i18n-key="spec-jsonld-keyword-alias">JSON-LD keyword alias for</span> <code>@type</code>');
 
             // 2. dpp-battery.context/index.html
             const batteryHtml = await fs.readFile(join(contextsDir, 'dpp-battery.context', 'index.html'), 'utf-8');
@@ -3554,20 +3554,20 @@ describe('generate-spec-docs.mjs', () => {
             // Classes section has Unit ONLY (not Kilogram/AmpereHour!) and uses core heading
             const unitClassesSection = unitHtml.match(/<section class="term-section" data-section="classes">[\s\S]*?<\/section>/);
             expect(unitClassesSection).not.toBeNull();
-            expect(unitClassesSection[0]).toContain('<h2>Classes</h2>');
+            expect(unitClassesSection[0]).toMatch(/<h2\b[^>]*>Classes<\/h2>/);
             expect(unitClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/Unit.html"`);
             expect(unitClassesSection[0]).not.toContain('Kilogram');
 
             // Annotation Properties section has dppk:unit linked to canonical page
             const unitAnnotSection = unitHtml.match(/<section class="term-section" data-section="annotation-properties">[\s\S]*?<\/section>/);
             expect(unitAnnotSection).not.toBeNull();
-            expect(unitAnnotSection[0]).toContain('<h2>Annotation Properties</h2>');
+            expect(unitAnnotSection[0]).toMatch(/<h2\b[^>]*>Annotation Properties<\/h2>/);
             expect(unitAnnotSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit.html"`);
 
             // Units section lists AmpereHour before Kilogram (alphabetical by localName) with symbol badges
             const unitUnitsSection = unitHtml.match(/<section class="term-section" data-section="units">[\s\S]*?<\/section>/);
             expect(unitUnitsSection).not.toBeNull();
-            expect(unitUnitsSection[0]).toContain('<h2>Units</h2>');
+            expect(unitUnitsSection[0]).toMatch(/<h2\b[^>]*>Units<\/h2>/);
             expect(unitUnitsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit/AmpereHour.html"`);
             expect(unitUnitsSection[0]).toContain('<span class="term-unit-symbol-badge">Ah</span>');
             expect(unitUnitsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/unit/Kilogram.html"`);
@@ -3596,7 +3596,7 @@ describe('generate-spec-docs.mjs', () => {
             // Classes & Datatypes section includes Tyre and TyreCodeLiteral, NOT TyreClassC1/C2
             const tyreClassesSection = tyreHtml.match(/<section class="term-section" data-section="classes">[\s\S]*?<\/section>/);
             expect(tyreClassesSection).not.toBeNull();
-            expect(tyreClassesSection[0]).toContain('<h2>Sector-Specific Classes &amp; Datatypes</h2>');
+            expect(tyreClassesSection[0]).toMatch(/<h2\b[^>]*>Sector-Specific Classes &amp; Datatypes<\/h2>/);
             expect(tyreClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html"`);
             expect(tyreClassesSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreCodeLiteral.html"`);
             expect(tyreClassesSection[0]).not.toContain('TyreClassC1');
@@ -3604,7 +3604,7 @@ describe('generate-spec-docs.mjs', () => {
             // Enumerations section groups TyreClassValue with inline linked C1, C2 in owl:oneOf order
             const tyreEnumsSection = tyreHtml.match(/<section class="term-section" data-section="enumerations">[\s\S]*?<\/section>/);
             expect(tyreEnumsSection).not.toBeNull();
-            expect(tyreEnumsSection[0]).toContain('<h2>Sector-Specific Enumerations</h2>');
+            expect(tyreEnumsSection[0]).toMatch(/<h2\b[^>]*>Sector-Specific Enumerations<\/h2>/);
             expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassValue.html"`);
             expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC1.html"`);
             expect(tyreEnumsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/TyreClassC2.html"`);
@@ -3613,7 +3613,7 @@ describe('generate-spec-docs.mjs', () => {
             // Properties section uses 3-column Schema.org table linking every property to canonical term page, sorted alphabetically
             const tyrePropsSection = tyreHtml.match(/<section class="term-section" data-section="properties">[\s\S]*?<\/section>/);
             expect(tyrePropsSection).not.toBeNull();
-            expect(tyrePropsSection[0]).toContain('<h2>Sector-Specific Properties</h2>');
+            expect(tyrePropsSection[0]).toMatch(/<h2\b[^>]*>Sector-Specific Properties<\/h2>/);
             expect(tyrePropsSection[0]).toContain('data-table-id="class-properties"');
             expect(tyrePropsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/tyreClass.html"`);
             expect(tyrePropsSection[0]).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/tyreWidth.html"`);
@@ -3631,9 +3631,9 @@ describe('generate-spec-docs.mjs', () => {
             // 1. Tyre sector overview: sector-specific headings, classes, enumerations (with inline C1/C2/C3), 3-column linked properties, core imports
             const tyreHtml = await fs.readFile(join(ontologyDir, 'sectors', 'Tyre', 'index.html'), 'utf-8');
             expect(tyreHtml).toContain('data-page-kind="module-overview"');
-            expect(tyreHtml).toContain('<h2>Sector-Specific Classes');
-            expect(tyreHtml).toContain('<h2>Sector-Specific Enumerations</h2>');
-            expect(tyreHtml).toContain('<h2>Sector-Specific Properties</h2>');
+            expect(tyreHtml).toMatch(/<h2\b[^>]*>Sector-Specific Classes/);
+            expect(tyreHtml).toMatch(/<h2\b[^>]*>Sector-Specific Enumerations<\/h2>/);
+            expect(tyreHtml).toMatch(/<h2\b[^>]*>Sector-Specific Properties<\/h2>/);
             expect(tyreHtml).toContain('href="../../../../../branding/css/spec-docs.css"');
             expect(tyreHtml).toContain('href="../../core/Product/index.html"');
             expect(tyreHtml).toContain(`href="../../../../${KEYSTONE_VERSION}/terms/tyre/Tyre.html"`);
@@ -4152,7 +4152,7 @@ describe('generate-spec-docs.mjs', () => {
             });
             assertNoTemplateLeaks(ctxHtml);
             expect(ctxHtml).toContain(`href="../../ontology/${KEYSTONE_VERSION}/index.html"`);
-            expect(ctxHtml).toContain(`Global Vocabulary Index (${KEYSTONE_VERSION})`);
+            expect(ctxHtml).toContain(`<span data-i18n-key="spec-global-vocab-index">Global Vocabulary Index</span> (${KEYSTONE_VERSION})`);
             expect(ctxHtml).toContain('DPP EC to Keystone Context');
             expect(ctxHtml).toContain('DPP Keystone to EC Context');
             expect(ctxHtml).toContain('DPP Iron &amp; Steel Context');
@@ -4294,7 +4294,7 @@ describe('generate-spec-docs.mjs', () => {
             expect(ctxIdxHtml).not.toContain('Context Explorer');
             expect(ctxIdxHtml).toContain('href="../../../branding/css/spec-docs.css"');
             expect(ctxIdxHtml).toContain(`href="../../ontology/${KEYSTONE_VERSION}/index.html"`);
-            expect(ctxIdxHtml).toContain(`Global Vocabulary Index (${KEYSTONE_VERSION})`);
+            expect(ctxIdxHtml).toContain(`<span data-i18n-key="spec-global-vocab-index">Global Vocabulary Index</span> (${KEYSTONE_VERSION})`);
             expect(ctxIdxHtml).toContain('href="./dpp-core.context/index.html"');
             expect(ctxIdxHtml).toContain('href="./dpp-core.context.jsonld"');
             expect(ctxIdxHtml).toContain('href="../dpp-core.context.jsonld"');
@@ -4495,7 +4495,7 @@ describe('generate-spec-docs.mjs', () => {
 
             // 3. Context hubs: Vocabulary Index link, titles, no redundant 3rd filename, colgroups
             expect(ctxHtml).toContain(`href="../../ontology/${KEYSTONE_VERSION}/index.html"`);
-            expect(ctxHtml).toContain(`Global Vocabulary Index (${KEYSTONE_VERSION})`);
+            expect(ctxHtml).toContain(`<span data-i18n-key="spec-global-vocab-index">Global Vocabulary Index</span> (${KEYSTONE_VERSION})`);
             expect(ctxHtml).toContain('DPP EC to Keystone Context');
             expect(ctxHtml).toContain('DPP Keystone to EC Context');
             expect(ctxHtml).toContain('DPP Iron &amp; Steel Context');

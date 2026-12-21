@@ -35,7 +35,7 @@ function renderRefGroup(refs, renderCtx, summaryLabel) {
         .join('\n');
     const listHtml = `<ul class="term-ref-list">\n${itemsHtml}\n</ul>`;
     if (refs.length > COLLAPSE_THRESHOLD) {
-        return `<details class="term-collapsible"><summary>Show all ${refs.length} ${escapeHtml(summaryLabel)}</summary>${listHtml}</details>`;
+        return `<details class="term-collapsible"><summary><span data-i18n-key="spec-show-all">Show all</span> (${refs.length})</summary>${listHtml}</details>`;
     }
     return listHtml;
 }
@@ -102,7 +102,7 @@ function renderEnumValuesSection(term, renderCtx) {
         .join('\n');
 
     return `<section class="term-section" data-section="enum-values">
-        <h2>Enumeration Values</h2>
+        <h2 data-i18n-key="spec-sec-enumeration-values">Enumeration Values</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="enum-values">
             <colgroup>
                 <col class="col-value">
@@ -111,8 +111,8 @@ function renderEnumValuesSection(term, renderCtx) {
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="value">Value</th>
-                    ${hasSymbols ? '<th data-col-key="symbol">Symbol</th>' : ''}
+                    <th data-col-key="value" data-i18n-key="spec-col-value">Value</th>
+                    ${hasSymbols ? '<th data-col-key="symbol" data-i18n-key="spec-col-symbol">Symbol</th>' : ''}
                     <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
                 </tr>
             </thead>
@@ -164,7 +164,7 @@ function renderInstancesSection(term, renderCtx) {
         .join('\n');
 
     return `<section class="term-section" data-section="instances">
-        <h2>Instances</h2>
+        <h2 data-i18n-key="spec-sec-instances">Instances</h2>
         <div class="table-scroll-wrapper"><table class="spec-table" data-table-id="class-instances">
             <colgroup>
                 <col class="col-instance">
@@ -173,8 +173,8 @@ function renderInstancesSection(term, renderCtx) {
             </colgroup>
             <thead>
                 <tr>
-                    <th data-col-key="instance">Instance</th>
-                    ${hasSymbols ? '<th data-col-key="symbol">Symbol</th>' : ''}
+                    <th data-col-key="instance" data-i18n-key="spec-col-instance">Instance</th>
+                    ${hasSymbols ? '<th data-col-key="symbol" data-i18n-key="spec-col-symbol">Symbol</th>' : ''}
                     <th data-col-key="description"><span data-i18n-key="description-column">Description</span></th>
                 </tr>
             </thead>
@@ -218,29 +218,34 @@ export function renderClassPage(term, renderCtx) {
     const factTableHtml = renderFactTable([
         {
             label: 'Sub-class of',
+            i18nKey: 'spec-fact-sub-class-of',
             valueHtml: renderRefGroup(term.subClassOf, renderCtx, 'superclasses')
         },
         {
             label: 'Unit',
-            labelHtml: renderAnnotationLabel('Unit', 'dppk:unit', renderCtx),
+            labelHtml: registry?.byCurie?.has('dppk:unit') ? renderAnnotationLabel('Unit', 'dppk:unit', renderCtx) : null,
+            i18nKey: 'spec-kind-unit',
             valueHtml: unitValueHtml
         },
         {
             label: 'Visibility',
-            labelHtml: renderAnnotationLabel('Visibility', 'dppk:visibility', renderCtx),
+            labelHtml: registry?.byCurie?.has('dppk:visibility') ? renderAnnotationLabel('Visibility', 'dppk:visibility', renderCtx) : null,
+            i18nKey: 'spec-fact-visibility',
             valueHtml: visibilityHtml
         },
         {
             label: 'RDF Type',
+            i18nKey: 'spec-fact-rdf-type',
             valueHtml: rdfTypesHtml
         }
     ]);
 
     const isDatatype = term.kind === 'Datatype';
     const factsHeading = isDatatype ? 'Datatype Details' : 'Class Details';
+    const factsHeadingKey = isDatatype ? 'spec-sec-datatype-details' : 'spec-sec-class-details';
     const factsSectionHtml = factTableHtml
         ? `<section class="term-section" data-section="facts">
-            <h2>${factsHeading}</h2>
+            <h2 data-i18n-key="${factsHeadingKey}">${factsHeading}</h2>
             ${factTableHtml}
         </section>`
         : '';
@@ -266,7 +271,7 @@ export function renderClassPage(term, renderCtx) {
     // Subtypes (reverse of rdfs:subClassOf)
     const subtypesSectionHtml = term.subClasses.length > 0
         ? `<section class="term-section" data-section="subtypes">
-            <h2>More Specific Types</h2>
+            <h2 data-i18n-key="spec-sec-more-specific-types">More Specific Types</h2>
             ${renderCollapsibleList(
                 term.subClasses.map((subId) => renderTermLink(subId, renderCtx, { className: 'pill-link' })),
                 { summaryLabel: 'subtypes' }
@@ -277,7 +282,7 @@ export function renderClassPage(term, renderCtx) {
     // Referenced as Value Type By (reverse of rdfs:range / schema:rangeIncludes)
     const usedAsRangeSectionHtml = term.usedAsRangeBy.length > 0
         ? `<section class="term-section" data-section="used-as-range">
-            <h2>Referenced as Value Type By</h2>
+            <h2 data-i18n-key="spec-sec-referenced-as-value-type">Referenced as Value Type By</h2>
             ${renderCollapsibleList(
                 term.usedAsRangeBy.map((propId) => renderTermLink(propId, renderCtx, { className: 'pill-link' })),
                 { summaryLabel: 'properties' }
