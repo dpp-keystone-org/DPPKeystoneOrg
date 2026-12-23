@@ -1,187 +1,177 @@
 {
   "@context": [
-    "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/contexts/v3/dpp-core.context.jsonld",
-    "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/contexts/v3/dpp-epd.context.jsonld",
-    "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/contexts/v3/dpp-cement-dopc.context.jsonld",
     "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/contexts/v3/dpp-cement.context.jsonld"
   ],
-  "digitalProductPassportId": "https://dpp.example.com/dpp/77b583e8-8575-4862-986c-4863a2995f68",
-  "uniqueProductIdentifier": "https://pid.example.com/gtin/01234567890123",
+  "@type": [
+    "DigitalProductPassport",
+    "CementProduct"
+  ],
+  "digitalProductPassportId": "https://cement.example.org/dpp/c8a4f210-6b3e-4e9a-9c12-7d5b8e3a1042",
+  "uniqueProductIdentifier": "https://cement.example.org/gtin/04012345001976/lot/2026-B042",
   "granularity": "Batch",
-  "dppSchemaVersion": "0.1",
+  "dppSchemaVersion": "v3.0",
   "dppStatus": "Active",
   "lastUpdate": "2026-07-06T12:00:00Z",
-  "economicOperatorId": "https://operator.example.com/id",
-  "facilityId": "https://facility.example.com/id",
+  "economicOperatorId": "https://cement.example.org/operators/keystone-cement-gmbh",
+  "facilityId": "https://cement.example.org/facilities/plant-rhine-01",
   "hsCode": "25232900",
   "contentSpecificationIds": [
-    "dpp_EN_197_v3"
+    "urn:dpp-keystone:v3:sector:cement"
   ],
-  "productName": "Unbranded Cement Bag",
+  "productName": {
+    "en": "Keystone Portland Cement CEM I 42.5 R"
+  },
   "image": [
     {
-      "resourceTitle": "Front View",
+      "@type": "RelatedResource",
+      "resourceTitle": "Cement Bag Front View",
       "url": "/spec/examples/images/cement-bag.jpg",
       "contentType": "image/jpeg"
     }
   ],
+  "registrantIdentity": "Keystone Cement Manufacturing GmbH",
+  "manufacturerIdentification": {
+    "@type": "Organization",
+    "manufacturerName": "Keystone Cement Manufacturing GmbH",
+    "manufacturerTradeName": "Keystone Cement",
+    "manufacturerTrademark": "KEYSTONE-CEM"
+  },
+  "manufacturerPostalAddress": "Industriestrasse 42, 69115 Exampleburg, Germany",
+  "registeredPlaceOfBusiness": "Exampleburg, Germany",
+  "manufacturerContactDetails": {
+    "@type": "Organization",
+    "manufacturerWebsite": "https://cement.example.org",
+    "manufacturerEmail": "quality@cement.example.org",
+    "manufacturerTelephone": "+49-6221-555-0140"
+  },
+  "manufacturingPlant": {
+    "@type": "ManufacturingPlant",
+    "manufacturingPlantAddress": "Werkstrasse 10, 69115 Exampleburg",
+    "manufacturingCity": "Exampleburg",
+    "manufacturingRegion": "Baden-Wuerttemberg",
+    "manufacturingCountry": "DEU"
+  },
+  "dopcDocument": [
+    {
+      "@type": "RelatedResource",
+      "resourceTitle": "Declaration of Performance and Conformity - CEM I 42.5 R",
+      "contentType": "application/pdf",
+      "url": "https://cement.example.org/dopc/DOPC-2026-042.pdf",
+      "language": "en"
+    }
+  ],
+  "dopcDeclarationCode": "DOPC-2026-042",
+  "dopcVersion": "1.0.0",
+  "dopcDate": "2026-07-06",
+  "productCategory": "15",
+  "batchIdentifier": "BATCH-2026-07-042",
+  "declaredUses": [
+    "preparation of concrete, mortar, grout, and other mixes for construction and for the manufacture of construction products including structural and non-structural products, including white cement"
+  ],
+  "signatoryName": "Dr. Elena Example",
+  "signatoryFunction": "Head of Quality Assurance",
+  "placeOfSignature": "Exampleburg, Germany",
+  "sustainabilityDataCompliance": "compliant",
+  "productConformityDeclaration": "compliant",
+  "harmonisedTechnicalSpecification": "EN 197-1:2026",
+  "notifiedBodyIdentificationNumber": "NB 0123",
+  "certificateOfConstancyOfPerformance": [
+    {
+      "@type": "RelatedResource",
+      "resourceTitle": "Certificate of Constancy of Performance 0123-CPR-2026-0042",
+      "contentType": "application/pdf",
+      "url": "https://cement.example.org/certs/0123-CPR-2026-0042.pdf",
+      "language": "en"
+    }
+  ],
+  "generalProductInformationAndSafety": [
+    {
+      "@type": "RelatedResource",
+      "resourceTitle": "General Product Information and Safe Handling Instructions",
+      "contentType": "application/pdf",
+      "url": "https://cement.example.org/docs/cem-i-425r-safety.pdf",
+      "language": "en"
+    }
+  ],
+  "reachInformation": [
+    {
+      "@type": "RelatedResource",
+      "resourceTitle": "REACH Safety Data Sheet (Regulation (EC) No 1907/2006)",
+      "contentType": "application/pdf",
+      "url": "https://cement.example.org/docs/cem-i-425r-reach-sds.pdf",
+      "language": "en"
+    }
+  ],
+  "dopcSignature": {
+    "@type": "CementCryptographicProof",
+    "signatureType": "Ed25519Signature2020",
+    "signatureAlgorithm": "EdDSA",
+    "signatureCanonicalization": "URDNA2015",
+    "signatureKeyId": "https://cement.example.org/keys/dopc-signing-key-2026#key-1",
+    "signatureCreated": "2026-07-06T12:00:00Z",
+    "signatureString": "z4fX9EXAMPLEFICTIONALCRYPTOGRAPHICSIGNATUREVALUE8mK2qR7vT1wY5pN3"
+  },
   "cementType": "CEM I",
   "strengthClass": "42.5 R",
-  "designationCode": "CEM I 42.5 R",
+  "designationCode": "EN 197-1 - CEM I 42,5 R",
   "minimumClinkerContent": 95,
   "maximumClinkerContent": 100,
-  "minimumBlastFurnaceSlagContent": 0,
-  "maximumBlastFurnaceSlagContent": 5,
-  "maximumLimestoneContent": 5,
-  "maximumRecycledConcreteFinesContent": 1,
   "maximumChlorideContent": 0.1,
-  "commonCement": {
-    "minimumStandardCompressiveStrength28Days": 42.5,
-    "maximumStandardCompressiveStrength28Days": 62.5,
-    "minimumVeryEarlyCompressiveStrength24Hours": 10,
-    "minimumEarlyCompressiveStrength2Days": 20,
-    "minimumEarlyCompressiveStrength7Days": 30,
-    "minimumLateCompressiveStrength56Days": 45,
-    "minimumLateCompressiveStrength90Days": 50,
-    "initialSettingTime": 60,
-    "lossOnIgnition": 2.5,
-    "soundness": 1.5,
-    "heatOfHydration": 250,
-    "pozzolanicityHydroxylIonConcentration": 5,
-    "pozzolanicityCalciumOxideConcentration": 4,
-    "insolubleResidueContent": 1.2,
-    "sulfateContent": 2.8,
-    "chlorideContent": 0.05,
-    "totalAlkaliContent": 0.8,
-    "effectiveAlkaliContent": 0.6,
-    "alkaliContent": 0.5,
-    "tricalciumAluminateContent": 8,
-    "tetracalciumAluminoferriteContent": 9,
-    "dicalciumFerriteContent": 1,
-    "magnesiumOxideContent": 2,
-    "aluminiumOxideContent": 5,
-    "sulfurAsSulfideIons": 0.1,
-    "tricalciumSilicateContent": 60,
-    "sulfateResistanceFlatPrismTest": 1,
-    "sulfateResistanceSquarePrismTest": 1.2
-  },
-  "portlandCementClinker": {
-    "combinedCalciumSilicatesContent": 75,
-    "ratioCalciumOxideToSiliconDioxide": 3.1,
-    "magnesiumOxideContent": 2.2,
-    "tricalciumAluminateContent": 8.5,
-    "tetracalciumAluminoferriteContent": 9.5,
-    "dicalciumFerriteContent": 1.2,
-    "tricalciumSilicateContent": 62,
-    "aluminiumOxideContent": 5.2
-  },
-  "lossOnIgnition1h": 2,
-  "pozzolanicity7525Mix8Days": 3,
-  "pozzolanicity7525Mix15Days": 2.5,
-  "calciumOxideContent": 63,
-  "freeCalciumOxideContent": 1,
-  "reactiveCalciumOxideContent": 62,
-  "siliconDioxideContent": 20,
-  "reactiveSiliconDioxideContent": 18,
-  "amorphousSiliconDioxideContent": 2,
-  "elementalSiliconContent": 0.1,
-  "ratioCalciumOxidePlusMagnesiumOxideToSiliconDioxide": 3.2,
-  "ratioSiliconDioxideToCalciumOxidePlusMagnesiumOxide": 0.3,
-  "combinedCalciumOxideMagnesiumOxideSiliconDioxideContent": 85,
-  "glassContent": 5,
-  "carbonateContent": 3,
-  "calciumCarbonateContent": 2.5,
-  "magnesiumCarbonateContent": 0.5,
-  "sumCalciumCarbonateAndMagnesiumCarbonate": 3,
-  "specificSurfaceArea": 350,
-  "compressiveStrength8020Mix28Days": 40,
-  "ratioCompressiveStrength7525MixTo1000Mix28Days": 0.8,
-  "activityIndex28Days": 85,
-  "activityIndex90Days": 95,
-  "compressiveStrengthBurntShale28Days": 30,
-  "totalOrganicCarbonContent": 0.5,
-  "clayContent": 2,
-  "boundWater": 1.5,
-  "cementDopc": {
-    "declarationCode": "DOP-12345",
-    "version": "1.0.0",
-    "dateOfIssue": "15-06-2026",
-    "placeOfSignature": "London",
-    "signatory": "Jane Doe",
-    "signatoryPosition": "Quality Manager",
-    "signature": "JDoe",
-    "uniqueIdentificationCode": "CEM-I-42.5-R-001",
-    "batch": "B2026-06",
-    "productCategory": "15",
-    "declaredUses": [
-      "preparation of concrete, mortar, grout, and other mixes for construction and for the manufacture of construction products including structural and non-structural products, including white cement"
-    ],
-    "manufacturerProductRegistrations": "https://example.com/products/cem-i",
-    "reachInformation": "https://example.com/reach",
-    "generalProductInformation": "https://example.com/product-info",
-    "manufacturer": {
-      "name": "Global Cement Corp",
-      "registeredTradeName": "GlobalCement",
-      "postalAddress": "123 Industrial Way, London, UK",
-      "telephone": "+441234567890",
-      "emailAddress": "info@globalcement.com",
-      "website": "https://globalcement.com",
-      "registeredPlaceOfBusiness": "London"
-    },
-    "notifiedBodyIdentificationNumber": "NB0123",
-    "certificatesOrValidationReports": "https://example.com/certs",
-    "harmonisedTechnicalSpecification": "EN 197-1:2011",
-    "sustainabilityDataCompliance": "compliant",
-    "productConformityDeclaration": "compliant",
-    "dangerousSubstanceAntimony": "ND",
-    "dangerousSubstanceArsenic": "ND",
-    "dangerousSubstanceAsbestos": "ND",
-    "dangerousSubstanceBarium": "ND",
-    "dangerousSubstanceBromide": "ND",
-    "dangerousSubstanceCadmium": "ND",
-    "dangerousSubstanceChloride": "ND",
-    "dangerousSubstanceChromiumTotal": "ND",
-    "dangerousSubstanceCobalt": "ND",
-    "dangerousSubstanceCopper": "ND",
-    "dangerousSubstanceCyanide": "ND",
-    "dangerousSubstanceFluoride": "ND",
-    "dangerousSubstanceLead": "ND",
-    "dangerousSubstanceMercury": "ND",
-    "dangerousSubstanceMolybdenum": "ND",
-    "dangerousSubstanceNickel": "ND",
-    "dangerousSubstancePhenols": "ND",
-    "dangerousSubstanceSelenium": "ND",
-    "dangerousSubstanceSulfate": "ND",
-    "dangerousSubstanceTin": "ND",
-    "dangerousSubstanceVanadium": "ND",
-    "dangerousSubstanceZinc": "ND",
-    "proof": {
-      "signatureType": "Ed25519Signature2020",
-      "signatureAlgorithm": "EdDSA",
-      "signatureCanonicalization": "URDNA2015",
-      "signatureKeyId": "did:key:z6MkhaXgBZDvotDkL5257faiztiuC2ZXPu27bfLgR2rL4R2r#z6MkhaXgBZDvotDkL5257faiztiuC2ZXPu27bfLgR2rL4R2r",
-      "signatureCreated": "2026-07-06T12:00:00Z",
-      "signatureString": "abc123def4567890..."
-    }
-  },
+  "minimumStandardCompressiveStrength28Days": 42.5,
+  "maximumStandardCompressiveStrength28Days": 62.5,
+  "minimumVeryEarlyCompressiveStrength24Hours": 12.5,
+  "minimumEarlyCompressiveStrength2Days": 20,
+  "minimumLateCompressiveStrength56Days": 48,
+  "minimumLateCompressiveStrength90Days": 52,
+  "initialSettingTime": 140,
+  "lossOnIgnition": 2.4,
+  "soundness": 1.5,
+  "heatOfHydration": 285,
+  "insolubleResidueContent": 0.8,
+  "sulfateContent": 2.8,
+  "chlorideContent": 0.04,
+  "totalAlkaliContent": 0.75,
+  "effectiveAlkaliContent": 0.55,
+  "tricalciumAluminateContent": 8.2,
+  "tetracalciumAluminoferriteContent": 9.1,
+  "dicalciumFerriteContent": 1,
+  "magnesiumOxideContent": 2.1,
+  "aluminiumOxideContent": 4.9,
+  "sulfurAsSulfideIons": 0.08,
+  "tricalciumSilicateContent": 61.5,
+  "calciumOxideContent": 63.4,
+  "sulfateResistanceFlatPrismTest": 0.9,
+  "sulfateResistanceSquarePrismTest": 1.1,
+  "antimonyRelease": 0.02,
+  "arsenicRelease": 0.05,
+  "asbestosContent": 0,
+  "bariumRelease": 1.2,
+  "chlorideRelease": 18.5,
+  "totalChromiumRelease": 0.08,
+  "leadRelease": 0.01,
+  "nickelRelease": 0.03,
+  "sulfateRelease": 24,
+  "zincRelease": 0.15,
   "epd": {
+    "@type": "EPDBlock",
+    "declaredUnit": "1 tonne",
+    "avsSystem": "3+",
+    "scenario": "S01",
     "biogCProduct": 0.5,
     "biogCPackaging": 1.2,
     "gwp": {
-      "a1": 150,
-      "a2": 20,
-      "a3": 80,
-      "c1": 5,
-      "c2": 10,
+      "@type": "ImpactValues",
+      "a1_a3": 236.5,
+      "c1": 4.1,
+      "c2": 8.6,
       "c3": 0,
-      "c4": 2,
-      "total": 267,
-      "d": -10
+      "c4": 1.6,
+      "total": 250.8,
+      "d": -8.5
     },
     "gwpF": {
-      "a1": 140,
-      "a2": 15,
-      "a3": 70,
+      "@type": "ImpactValues",
+      "a1_a3": 225,
       "c1": 4,
       "c2": 8,
       "c3": 0,
@@ -190,9 +180,8 @@
       "d": -8
     },
     "gwpB": {
-      "a1": 5,
-      "a2": 1,
-      "a3": 2,
+      "@type": "ImpactValues",
+      "a1_a3": 8,
       "c1": 0.1,
       "c2": 0.5,
       "c3": 0,
@@ -201,9 +190,8 @@
       "d": -0.5
     },
     "gwpLuluc": {
-      "a1": 2,
-      "a2": 0.5,
-      "a3": 1,
+      "@type": "ImpactValues",
+      "a1_a3": 3.5,
       "c1": 0,
       "c2": 0.1,
       "c3": 0,
@@ -212,9 +200,8 @@
       "d": 0
     },
     "gwpGhg": {
-      "a1": 147,
-      "a2": 19,
-      "a3": 75,
+      "@type": "ImpactValues",
+      "a1_a3": 241,
       "c1": 4.5,
       "c2": 9,
       "c3": 0,
@@ -223,9 +210,8 @@
       "d": -9
     },
     "odp": {
-      "a1": 0.00001,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0.00001,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -234,9 +220,8 @@
       "d": 0
     },
     "ap": {
-      "a1": 0.5,
-      "a2": 0.1,
-      "a3": 0.2,
+      "@type": "ImpactValues",
+      "a1_a3": 0.8,
       "c1": 0.01,
       "c2": 0.05,
       "c3": 0,
@@ -245,9 +230,8 @@
       "d": -0.05
     },
     "epF": {
-      "a1": 0.02,
-      "a2": 0,
-      "a3": 0.01,
+      "@type": "ImpactValues",
+      "a1_a3": 0.03,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -256,9 +240,8 @@
       "d": 0
     },
     "epM": {
-      "a1": 0.05,
-      "a2": 0.01,
-      "a3": 0.02,
+      "@type": "ImpactValues",
+      "a1_a3": 0.08,
       "c1": 0,
       "c2": 0.01,
       "c3": 0,
@@ -267,9 +250,8 @@
       "d": 0
     },
     "epT": {
-      "a1": 0.1,
-      "a2": 0.02,
-      "a3": 0.05,
+      "@type": "ImpactValues",
+      "a1_a3": 0.17,
       "c1": 0.01,
       "c2": 0.02,
       "c3": 0,
@@ -278,9 +260,8 @@
       "d": -0.01
     },
     "pocp": {
-      "a1": 0.2,
-      "a2": 0.05,
-      "a3": 0.1,
+      "@type": "ImpactValues",
+      "a1_a3": 0.35,
       "c1": 0.02,
       "c2": 0.03,
       "c3": 0,
@@ -289,9 +270,8 @@
       "d": -0.02
     },
     "adpe": {
-      "a1": 0.001,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0.001,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -300,9 +280,8 @@
       "d": 0
     },
     "adpf": {
-      "a1": 1200,
-      "a2": 200,
-      "a3": 500,
+      "@type": "ImpactValues",
+      "a1_a3": 1900,
       "c1": 50,
       "c2": 100,
       "c3": 0,
@@ -311,9 +290,8 @@
       "d": -100
     },
     "wdp": {
-      "a1": 5,
-      "a2": 1,
-      "a3": 2,
+      "@type": "ImpactValues",
+      "a1_a3": 8,
       "c1": 0.2,
       "c2": 0.5,
       "c3": 0,
@@ -322,9 +300,8 @@
       "d": -0.5
     },
     "pm": {
-      "a1": 0.01,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0.01,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -333,9 +310,8 @@
       "d": 0
     },
     "irp": {
-      "a1": 0.5,
-      "a2": 0.1,
-      "a3": 0.2,
+      "@type": "ImpactValues",
+      "a1_a3": 0.8,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -344,9 +320,8 @@
       "d": 0
     },
     "etpFw": {
-      "a1": 10,
-      "a2": 2,
-      "a3": 5,
+      "@type": "ImpactValues",
+      "a1_a3": 17,
       "c1": 0.5,
       "c2": 1,
       "c3": 0,
@@ -355,9 +330,8 @@
       "d": -1
     },
     "htpC": {
-      "a1": 0.05,
-      "a2": 0.01,
-      "a3": 0.02,
+      "@type": "ImpactValues",
+      "a1_a3": 0.08,
       "c1": 0,
       "c2": 0.01,
       "c3": 0,
@@ -366,9 +340,8 @@
       "d": 0
     },
     "htpNc": {
-      "a1": 0.1,
-      "a2": 0.02,
-      "a3": 0.05,
+      "@type": "ImpactValues",
+      "a1_a3": 0.17,
       "c1": 0.01,
       "c2": 0.02,
       "c3": 0,
@@ -377,9 +350,8 @@
       "d": 0
     },
     "sqp": {
-      "a1": 20,
-      "a2": 5,
-      "a3": 10,
+      "@type": "ImpactValues",
+      "a1_a3": 35,
       "c1": 1,
       "c2": 2,
       "c3": 0,
@@ -388,9 +360,8 @@
       "d": -2
     },
     "pere": {
-      "a1": 50,
-      "a2": 10,
-      "a3": 20,
+      "@type": "ImpactValues",
+      "a1_a3": 80,
       "c1": 2,
       "c2": 5,
       "c3": 0,
@@ -399,9 +370,8 @@
       "d": -5
     },
     "perm": {
-      "a1": 0,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -410,9 +380,8 @@
       "d": 0
     },
     "pert": {
-      "a1": 50,
-      "a2": 10,
-      "a3": 20,
+      "@type": "ImpactValues",
+      "a1_a3": 80,
       "c1": 2,
       "c2": 5,
       "c3": 0,
@@ -421,9 +390,8 @@
       "d": -5
     },
     "penre": {
-      "a1": 1500,
-      "a2": 200,
-      "a3": 500,
+      "@type": "ImpactValues",
+      "a1_a3": 2200,
       "c1": 50,
       "c2": 100,
       "c3": 0,
@@ -432,9 +400,8 @@
       "d": -100
     },
     "penrm": {
-      "a1": 0,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -443,9 +410,8 @@
       "d": 0
     },
     "penrt": {
-      "a1": 1500,
-      "a2": 200,
-      "a3": 500,
+      "@type": "ImpactValues",
+      "a1_a3": 2200,
       "c1": 50,
       "c2": 100,
       "c3": 0,
@@ -454,9 +420,8 @@
       "d": -100
     },
     "sm": {
-      "a1": 5,
-      "a2": 1,
-      "a3": 2,
+      "@type": "ImpactValues",
+      "a1_a3": 8,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -465,9 +430,8 @@
       "d": 0
     },
     "rsf": {
-      "a1": 100,
-      "a2": 20,
-      "a3": 50,
+      "@type": "ImpactValues",
+      "a1_a3": 170,
       "c1": 5,
       "c2": 10,
       "c3": 0,
@@ -476,9 +440,8 @@
       "d": -10
     },
     "nrsf": {
-      "a1": 50,
-      "a2": 10,
-      "a3": 20,
+      "@type": "ImpactValues",
+      "a1_a3": 80,
       "c1": 2,
       "c2": 5,
       "c3": 0,
@@ -487,9 +450,8 @@
       "d": -5
     },
     "fw": {
-      "a1": 2,
-      "a2": 0.5,
-      "a3": 1,
+      "@type": "ImpactValues",
+      "a1_a3": 3.5,
       "c1": 0.1,
       "c2": 0.2,
       "c3": 0,
@@ -498,9 +460,8 @@
       "d": -0.2
     },
     "hwd": {
-      "a1": 0.01,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0.01,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -509,9 +470,8 @@
       "d": 0
     },
     "nhwd": {
-      "a1": 1,
-      "a2": 0.2,
-      "a3": 0.5,
+      "@type": "ImpactValues",
+      "a1_a3": 1.7,
       "c1": 0.1,
       "c2": 0.2,
       "c3": 0,
@@ -520,9 +480,8 @@
       "d": -0.1
     },
     "rwd": {
-      "a1": 0,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -531,9 +490,8 @@
       "d": 0
     },
     "cru": {
-      "a1": 0,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -542,9 +500,8 @@
       "d": 0
     },
     "mfr": {
-      "a1": 0,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -553,9 +510,8 @@
       "d": 0
     },
     "mer": {
-      "a1": 0,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0,
       "c1": 0,
       "c2": 0,
       "c3": 0,
@@ -564,9 +520,8 @@
       "d": 0
     },
     "ee": {
-      "a1": 0,
-      "a2": 0,
-      "a3": 0,
+      "@type": "ImpactValues",
+      "a1_a3": 0,
       "c1": 0,
       "c2": 0,
       "c3": 0,

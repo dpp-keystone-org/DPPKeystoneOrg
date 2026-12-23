@@ -47,6 +47,8 @@ function hasControlCharacters(value) {
 
 export { isDate, isDateTime, isDecimal, isInteger, isCountryCode, isURI, hasControlCharacters };
 
+const MAX_TRAVERSAL_DEPTH = 64;
+
 /**
  * Validates a structured JSON object directly against data configurations mapped by an Ontology.
  * @param {object} dppData The payload to inspect
@@ -59,14 +61,24 @@ export function validateAgainstOntology(dppData, ontologyMap) {
         return { valid: true, errors: [] };
     }
 
-    function traverse(obj, path, parentKey) {
+    function traverse(obj, path, parentKey, depth = 0) {
+        if (depth > MAX_TRAVERSAL_DEPTH) {
+            errors.push({
+                instancePath: path || '/',
+                schemaPath: '',
+                keyword: 'maxDepth',
+                params: { limit: MAX_TRAVERSAL_DEPTH },
+                message: `Maximum nesting depth (${MAX_TRAVERSAL_DEPTH}) exceeded`
+            });
+            return;
+        }
         if (Array.isArray(obj)) {
             obj.forEach((item, index) => {
-                traverse(item, `${path}[${index}]`, parentKey);
+                traverse(item, `${path}[${index}]`, parentKey, depth + 1);
             });
         } else if (obj !== null && typeof obj === 'object') {
             for (const [key, val] of Object.entries(obj)) {
-                traverse(val, path ? `${path}/${key}` : `/${key}`, key);
+                traverse(val, path ? `${path}/${key}` : `/${key}`, key, depth + 1);
             }
         } else {
             // It's a primitive leaf. Check if parentKey is in the ontology Map.
@@ -166,9 +178,8 @@ export function validateTermTranslations(term, requiredLanguages = EU_LANGUAGES,
         return { valid: true, errors: [] };
     }
 
-    const checkField = (fieldName) => {
-        const value = term[fieldName];
-        if (!value) return; 
+    const checkFieldValue = (fieldName, value) => {
+        if (value === undefined || value === null) return; 
         
         if (typeof value === 'string') {
             errors.push(`'${fieldName}' is a plain string, missing language tags. Required: ${requiredLanguages.length} languages.`);
@@ -190,7 +201,20 @@ export function validateTermTranslations(term, requiredLanguages = EU_LANGUAGES,
         }
     };
 
-    fieldsToCheck.forEach(checkField);
+    fieldsToCheck.forEach(fieldName => checkFieldValue(fieldName, term[fieldName]));
+
+    if (term['dcterms:source']) {
+        const isArray = Array.isArray(term['dcterms:source']);
+        const sources = isArray ? term['dcterms:source'] : [term['dcterms:source']];
+        sources.forEach((source, index) => {
+            if (source && typeof source === 'object' && source['rdfs:label'] !== undefined) {
+                const labelField = isArray
+                    ? `dcterms:source[${index}].rdfs:label`
+                    : 'dcterms:source.rdfs:label';
+                checkFieldValue(labelField, source['rdfs:label']);
+            }
+        });
+    }
 
     return {
         valid: errors.length === 0,

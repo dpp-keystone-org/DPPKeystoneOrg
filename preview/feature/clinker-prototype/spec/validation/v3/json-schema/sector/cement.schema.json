@@ -1,16 +1,73 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/json-schema/sector/cement.schema.json",
-  "title": "Cement Product Properties",
-  "description": "Validation schema for cement physical and chemical properties.",
+  "title": "Cement Public Digital Product Passport (EN 197-1:2026 & CPR 2024/3110)",
+  "description": "Conditional Draft 2020-12 JSON Schema for Cement public DPP attributes (EN 197-1:2026 Tables ZA.1.1.1, ZA.1.2, ZA.1.3, ZA.3.3 & CPR Regulation (EU) 2024/3110 Annex IV/V). Activates when contentSpecificationIds contains urn:dpp-keystone:v3:sector:cement.",
   "type": "object",
+  "$defs": {
+    "cementRelatedResource": {
+      "title": "Cement Related Resource",
+      "description": "Extension of shared RelatedResource requiring contentType and an absolute URI url, with optional resourceTitle and BCP-47 language tag.",
+      "allOf": [
+        {
+          "$ref": "../shared/related-resource.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "contentType": {
+              "type": "string",
+              "minLength": 1,
+              "description": "IANA media type of the linked document or resource."
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "minLength": 1,
+              "description": "Absolute URI pointing to the linked document or resource."
+            },
+            "resourceTitle": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Human-readable title of the linked document or resource."
+            },
+            "language": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+              "description": "BCP-47 language tag of the linked document or resource."
+            }
+          },
+          "required": [
+            "contentType",
+            "url"
+          ]
+        }
+      ]
+    },
+    "cementRelatedResourceOrArray": {
+      "title": "Cement Related Resource or Array",
+      "description": "A single cementRelatedResource object or a non-empty array of cementRelatedResource objects.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/cementRelatedResource"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cementRelatedResource"
+          }
+        }
+      ]
+    }
+  },
   "if": {
     "type": "object",
     "properties": {
       "contentSpecificationIds": {
         "type": "array",
         "contains": {
-          "const": "dpp_EN_197_v3"
+          "const": "urn:dpp-keystone:v3:sector:cement"
         }
       }
     },
@@ -21,52 +78,360 @@
   "then": {
     "type": "object",
     "properties": {
+      "granularity": {
+        "type": "string",
+        "enum": [
+          "Batch",
+          "Model"
+        ],
+        "description": "DPP granularity level restricted to Batch or Model for cement products."
+      },
+      "registrantIdentity": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Identity of the economic operator or registrant placing the cement product on the market."
+      },
+      "manufacturerIdentification": {
+        "type": "object",
+        "description": "Manufacturer identification (at least one of manufacturerName, manufacturerTradeName, or manufacturerTrademark is required).",
+        "properties": {
+          "manufacturerName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Registered legal name of the manufacturer."
+          },
+          "manufacturerTradeName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Registered trade name of the manufacturer."
+          },
+          "manufacturerTrademark": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Registered trademark of the manufacturer."
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "manufacturerName"
+            ]
+          },
+          {
+            "required": [
+              "manufacturerTradeName"
+            ]
+          },
+          {
+            "required": [
+              "manufacturerTrademark"
+            ]
+          }
+        ]
+      },
+      "manufacturerPostalAddress": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Postal address of the manufacturer."
+      },
+      "registeredPlaceOfBusiness": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Registered place of business of the manufacturer, if different from the postal address."
+      },
+      "manufacturerContactDetails": {
+        "type": "object",
+        "description": "Electronic or telephone contact details of the manufacturer (at least one contact channel required when present).",
+        "properties": {
+          "manufacturerWebsite": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:.+",
+            "description": "Website URI of the manufacturer."
+          },
+          "manufacturerEmail": {
+            "type": "string",
+            "format": "email",
+            "minLength": 1,
+            "pattern": "^[^@:\\s]+@[^@:\\s]+\\.[^@:\\s]+$",
+            "description": "Contact email address of the manufacturer."
+          },
+          "manufacturerTelephone": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Contact telephone number of the manufacturer."
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "manufacturerWebsite"
+            ]
+          },
+          {
+            "required": [
+              "manufacturerEmail"
+            ]
+          },
+          {
+            "required": [
+              "manufacturerTelephone"
+            ]
+          }
+        ]
+      },
+      "manufacturingPlant": {
+        "type": "object",
+        "description": "Location of the manufacturing plant (manufacturingCountry required, plus at least one of manufacturingCity or manufacturingRegion).",
+        "properties": {
+          "manufacturingPlantAddress": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Street or site address of the manufacturing plant."
+          },
+          "manufacturingCity": {
+            "type": "string",
+            "minLength": 1,
+            "description": "City where the manufacturing plant is located."
+          },
+          "manufacturingRegion": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Region or administrative subdivision where the manufacturing plant is located."
+          },
+          "manufacturingCountry": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 3166-1 alpha-3 country code of the manufacturing plant."
+          }
+        },
+        "required": [
+          "manufacturingCountry"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "manufacturingCity"
+            ]
+          },
+          {
+            "required": [
+              "manufacturingRegion"
+            ]
+          }
+        ]
+      },
+      "dopcDocument": {
+        "$ref": "#/$defs/cementRelatedResourceOrArray",
+        "description": "Link(s) to the Declaration of Performance and Conformity (DoPC) document."
+      },
+      "dopcDeclarationCode": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Unique identification code of the Declaration of Performance and Conformity."
+      },
+      "dopcVersion": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Version identifier of the Declaration of Performance and Conformity."
+      },
+      "dopcDate": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "description": "Date of issue of the Declaration of Performance and Conformity (ISO 8601 YYYY-MM-DD)."
+      },
+      "productCategory": {
+        "type": "string",
+        "enum": [
+          "15"
+        ],
+        "description": "CPR Annex VII product family code (15 = Cements, building limes and other hydraulic binders)."
+      },
+      "batchIdentifier": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Batch or production lot identifier."
+      },
+      "declaredUses": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "preparation of concrete, mortar, grout, and other mixes for construction and for the manufacture of construction products including structural and non-structural products, including white cement",
+            "preparation of mortar for bricklaying, blocklaying, rendering and plastering, including white cement",
+            "preparation of adhesives for other construction products",
+            "soil stabilisation or improvement, road bases and sub-bases, and capping layers"
+          ]
+        },
+        "description": "Declared intended uses of the cement product per EN 197-1 Clause 1."
+      },
+      "signatoryName": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Full name of the person signing the Declaration of Performance and Conformity."
+      },
+      "signatoryFunction": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Job title or function of the signatory."
+      },
+      "placeOfSignature": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Place where the Declaration of Performance and Conformity was signed."
+      },
+      "sustainabilityDataCompliance": {
+        "type": "string",
+        "enum": [
+          "compliant",
+          "non-compliant",
+          "N/A"
+        ],
+        "description": "Declaration of compliance with environmental sustainability data requirements."
+      },
+      "productConformityDeclaration": {
+        "type": "string",
+        "enum": [
+          "compliant",
+          "non-compliant",
+          "N/A"
+        ],
+        "description": "Declaration of product conformity with applicable requirements."
+      },
+      "harmonisedTechnicalSpecification": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Reference to the applicable harmonised technical specification (e.g. EN 197-1:2026)."
+      },
+      "notifiedBodyIdentificationNumber": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^(NB\\s?)?[0-9]{4}$"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(NB\\s?)?[0-9]{4}$"
+            }
+          }
+        ],
+        "description": "Four-digit identification number(s) of the notified body/bodies (e.g. '0123', 'NB 0123', or 'NB0123')."
+      },
+      "certificateOfConstancyOfPerformance": {
+        "$ref": "#/$defs/cementRelatedResourceOrArray",
+        "description": "Link(s) to the Certificate of Constancy of Performance or validation report(s)."
+      },
+      "generalProductInformationAndSafety": {
+        "$ref": "#/$defs/cementRelatedResourceOrArray",
+        "description": "Link(s) to general product information, instructions for use, and safety information."
+      },
+      "unionDatabaseRegistrations": {
+        "$ref": "#/$defs/cementRelatedResourceOrArray",
+        "description": "Link(s) to registrations in Union databases."
+      },
+      "reachInformation": {
+        "$ref": "#/$defs/cementRelatedResourceOrArray",
+        "description": "Link(s) to REACH Safety Data Sheet or Regulation (EC) No 1907/2006 information."
+      },
+      "dopcSignature": {
+        "type": "object",
+        "description": "Optional cryptographic proof / digital signature over the DoPC.",
+        "properties": {
+          "signatureType": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Type of cryptographic signature."
+          },
+          "signatureAlgorithm": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Cryptographic algorithm used to generate the signature."
+          },
+          "signatureCanonicalization": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Canonicalization method applied prior to signing."
+          },
+          "signatureKeyId": {
+            "type": "string",
+            "format": "uri",
+            "minLength": 1,
+            "description": "URI identifying the public key or verification method."
+          },
+          "signatureCreated": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 date-time when the cryptographic signature was created."
+          },
+          "signatureString": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Encoded cryptographic signature value."
+          }
+        },
+        "required": [
+          "signatureType",
+          "signatureAlgorithm",
+          "signatureCanonicalization",
+          "signatureKeyId",
+          "signatureCreated",
+          "signatureString"
+        ]
+      },
       "cementType": {
         "type": "string",
         "enum": [
           "CEM I",
-          "CEM II-A-S",
-          "CEM II-B-S",
-          "CEM II-A-D",
-          "CEM II-A-P",
-          "CEM II-B-P",
-          "CEM II-A-Q",
-          "CEM II-B-Q",
-          "CEM II-A-Z",
-          "CEM II-B-Z",
-          "CEM II-A-V",
-          "CEM II-B-V",
-          "CEM II-A-W",
-          "CEM II-B-W",
-          "CEM II-A-T",
-          "CEM II-B-T",
-          "CEM II-A-F",
-          "CEM II-B-F",
-          "CEM II-A-L",
-          "CEM II-B-L",
-          "CEM II-A-LL",
-          "CEM II-B-LL",
-          "CEM II-A-M",
-          "CEM II-B-M",
-          "CEM II-C-M",
-          "CEM III-A",
-          "CEM III-B",
-          "CEM III-C",
-          "CEM IV-A",
-          "CEM IV-B",
-          "CEM V-A",
-          "CEM V-B",
-          "CEM VI-A (S-F)",
-          "CEM VI-A (S-P)",
-          "CEM VI-A (S-Q)",
-          "CEM VI-A (S-V)",
-          "CEM VI-A (S-Z)",
-          "CEM VI-A (S-L)",
-          "CEM VI-A (S-LL)",
-          "CEM VI-B (S-L)",
-          "CEM VI-B (S-LL)"
+          "CEM II_A-S",
+          "CEM II_B-S",
+          "CEM II_A-D",
+          "CEM II_A-P",
+          "CEM II_B-P",
+          "CEM II_A-Q",
+          "CEM II_B-Q",
+          "CEM II_A-Z",
+          "CEM II_B-Z",
+          "CEM II_A-V",
+          "CEM II_B-V",
+          "CEM II_A-W",
+          "CEM II_B-W",
+          "CEM II_A-T",
+          "CEM II_B-T",
+          "CEM II_A-F",
+          "CEM II_B-F",
+          "CEM II_A-L",
+          "CEM II_B-L",
+          "CEM II_A-LL",
+          "CEM II_B-LL",
+          "CEM II_A-M",
+          "CEM II_B-M",
+          "CEM II_C-M",
+          "CEM III_A",
+          "CEM III_B",
+          "CEM III_C",
+          "CEM IV_A",
+          "CEM IV_B",
+          "CEM V_A",
+          "CEM V_B",
+          "CEM VI_A (S-F)",
+          "CEM VI_A (S-P)",
+          "CEM VI_A (S-Q)",
+          "CEM VI_A (S-V)",
+          "CEM VI_A (S-Z)",
+          "CEM VI_A (S-L)",
+          "CEM VI_A (S-LL)",
+          "CEM VI_B (S-L)",
+          "CEM VI_B (S-LL)"
         ],
-        "description": "Standard common cement type according to EN 197-1 Table 220 (Designation Code 1)."
+        "description": "Standard common cement type according to EN 197-1:2026 Table 220 using reversible underscore notation."
       },
       "strengthClass": {
         "type": "string",
@@ -81,442 +446,905 @@
           "52.5 N",
           "52.5 R"
         ],
-        "description": "Standard strength class of the cement according to EN 197-1 Table 230 (Code 2)."
-      },
-      "minimumStandardCompressiveStrength28Days": {
-        "type": "number",
-        "description": "Minimum Standard Compressive Strength28days (Unit: Megapascal)"
-      },
-      "maximumStandardCompressiveStrength28Days": {
-        "type": "number",
-        "description": "Maximum Standard Compressive Strength28days (Unit: Megapascal)"
-      },
-      "minimumVeryEarlyCompressiveStrength24Hours": {
-        "type": "number",
-        "description": "Minimum Very Early Compressive Strength24hours (Unit: Megapascal)"
-      },
-      "minimumEarlyCompressiveStrength2Days": {
-        "type": "number",
-        "description": "Minimum Early Compressive Strength2days (Unit: Megapascal)"
-      },
-      "minimumEarlyCompressiveStrength7Days": {
-        "type": "number",
-        "description": "Minimum Early Compressive Strength7days (Unit: Megapascal)"
-      },
-      "minimumLateCompressiveStrength56Days": {
-        "type": "number",
-        "description": "Minimum Late Compressive Strength56days (Unit: Megapascal)"
-      },
-      "minimumLateCompressiveStrength90Days": {
-        "type": "number",
-        "description": "Minimum Late Compressive Strength90days (Unit: Megapascal)"
-      },
-      "initialSettingTime": {
-        "type": "number",
-        "description": "Initial Setting Time (Unit: Minute)"
-      },
-      "lossOnIgnition": {
-        "type": "number",
-        "description": "Loss On Ignition"
-      },
-      "lossOnIgnition1h": {
-        "type": "number",
-        "description": "Loss On Ignition1h"
-      },
-      "soundness": {
-        "type": "number",
-        "description": "Soundness (Unit: Millimeter)"
-      },
-      "heatOfHydration": {
-        "type": "number",
-        "description": "Heat Of Hydration (Unit: JoulePerGram)"
-      },
-      "pozzolanicityHydroxylIonConcentration": {
-        "type": "number",
-        "description": "Pozzolanicity Hydroxyl Ion Concentration (Unit: MillimolePerLiter)"
-      },
-      "pozzolanicityCalciumOxideConcentration": {
-        "type": "number",
-        "description": "Pozzolanicity Calcium Oxide Concentration (Unit: MillimolePerLiter)"
-      },
-      "pozzolanicity7525Mix8Days": {
-        "type": "number",
-        "description": "Pozzolanicity7525mix8days (Unit: MillimolePerLiter)"
-      },
-      "pozzolanicity7525Mix15Days": {
-        "type": "number",
-        "description": "Pozzolanicity7525mix15days (Unit: MillimolePerLiter)"
-      },
-      "insolubleResidueContent": {
-        "type": "number",
-        "description": "Insoluble Residue Content"
-      },
-      "sulfateContent": {
-        "type": "number",
-        "description": "Sulfate Content"
-      },
-      "chlorideContent": {
-        "type": "number",
-        "description": "Chloride Content"
-      },
-      "totalAlkaliContent": {
-        "type": "number",
-        "description": "Total Alkali Content"
-      },
-      "effectiveAlkaliContent": {
-        "type": "number",
-        "description": "Effective Alkali Content"
-      },
-      "alkaliContent": {
-        "type": "number",
-        "description": "Alkali Content"
-      },
-      "tricalciumAluminateContent": {
-        "type": "number",
-        "description": "Tricalcium Aluminate Content"
-      },
-      "tetracalciumAluminoferriteContent": {
-        "type": "number",
-        "description": "Tetracalcium Aluminoferrite Content"
-      },
-      "dicalciumFerriteContent": {
-        "type": "number",
-        "description": "Dicalcium Ferrite Content"
-      },
-      "magnesiumOxideContent": {
-        "type": "number",
-        "description": "Magnesium Oxide Content"
-      },
-      "aluminiumOxideContent": {
-        "type": "number",
-        "description": "Aluminium Oxide Content"
-      },
-      "sulfurAsSulfideIons": {
-        "type": "number",
-        "description": "Sulfur As Sulfide Ions"
-      },
-      "tricalciumSilicateContent": {
-        "type": "number",
-        "description": "Tricalcium Silicate Content"
-      },
-      "calciumOxideContent": {
-        "type": "number",
-        "description": "Calcium Oxide Content"
-      },
-      "freeCalciumOxideContent": {
-        "type": "number",
-        "description": "Free Calcium Oxide Content"
-      },
-      "reactiveCalciumOxideContent": {
-        "type": "number",
-        "description": "Reactive Calcium Oxide Content"
-      },
-      "sulfateResistanceFlatPrismTest": {
-        "type": "number",
-        "description": "Sulfate Resistance Flat Prism Test"
-      },
-      "sulfateResistanceSquarePrismTest": {
-        "type": "number",
-        "description": "Sulfate Resistance Square Prism Test"
-      },
-      "combinedCalciumSilicatesContent": {
-        "type": "number",
-        "description": "Combined Calcium Silicates Content"
-      },
-      "siliconDioxideContent": {
-        "type": "number",
-        "description": "Silicon Dioxide Content"
-      },
-      "reactiveSiliconDioxideContent": {
-        "type": "number",
-        "description": "Reactive Silicon Dioxide Content"
-      },
-      "amorphousSiliconDioxideContent": {
-        "type": "number",
-        "description": "Amorphous Silicon Dioxide Content"
-      },
-      "elementalSiliconContent": {
-        "type": "number",
-        "description": "Elemental Silicon Content"
-      },
-      "ratioCalciumOxideToSiliconDioxide": {
-        "type": "number",
-        "description": "Ratio Calcium Oxide To Silicon Dioxide"
-      },
-      "ratioCalciumOxidePlusMagnesiumOxideToSiliconDioxide": {
-        "type": "number",
-        "description": "Ratio Calcium Oxide Plus Magnesium Oxide To Silicon Dioxide"
-      },
-      "ratioSiliconDioxideToCalciumOxidePlusMagnesiumOxide": {
-        "type": "number",
-        "description": "Ratio Silicon Dioxide To Calcium Oxide Plus Magnesium Oxide"
-      },
-      "combinedCalciumOxideMagnesiumOxideSiliconDioxideContent": {
-        "type": "number",
-        "description": "Combined Calcium Oxide Magnesium Oxide Silicon Dioxide Content"
-      },
-      "glassContent": {
-        "type": "number",
-        "description": "Glass Content"
-      },
-      "carbonateContent": {
-        "type": "number",
-        "description": "Carbonate Content"
-      },
-      "calciumCarbonateContent": {
-        "type": "number",
-        "description": "Calcium Carbonate Content"
-      },
-      "magnesiumCarbonateContent": {
-        "type": "number",
-        "description": "Magnesium Carbonate Content"
-      },
-      "sumCalciumCarbonateAndMagnesiumCarbonate": {
-        "type": "number",
-        "description": "Sum Calcium Carbonate And Magnesium Carbonate"
-      },
-      "specificSurfaceArea": {
-        "type": "number",
-        "description": "Specific Surface Area (Unit: SquareMeterPerGram)"
-      },
-      "compressiveStrength8020Mix28Days": {
-        "type": "number",
-        "description": "Compressive Strength8020mix28days (Unit: Megapascal)"
-      },
-      "ratioCompressiveStrength7525MixTo1000Mix28Days": {
-        "type": "number",
-        "description": "Ratio Compressive Strength7525mix To1000mix28days"
-      },
-      "activityIndex28Days": {
-        "type": "number",
-        "description": "Activity Index28days"
-      },
-      "activityIndex90Days": {
-        "type": "number",
-        "description": "Activity Index90days"
-      },
-      "compressiveStrengthBurntShale28Days": {
-        "type": "number",
-        "description": "Compressive Strength Burnt Shale28days (Unit: Megapascal)"
-      },
-      "totalOrganicCarbonContent": {
-        "type": "number",
-        "description": "Total Organic Carbon Content"
-      },
-      "clayContent": {
-        "type": "number",
-        "description": "Clay Content (Unit: GramPer100Gram)"
-      },
-      "boundWater": {
-        "type": "number",
-        "description": "Bound Water"
+        "description": "Standard strength class according to EN 197-1:2026 Table 230."
       },
       "designationCode": {
         "type": "string",
-        "description": "Complete standard designation according to EN 197-1 Clause 6 (e.g. 'CEM I 42.5 R'), comprising cement type, strength class, and any additional performance characteristics."
+        "minLength": 1,
+        "description": "Complete standard designation according to EN 197-1 Clause 6 (e.g. 'CEM I 42.5 R')."
       },
       "minimumClinkerContent": {
         "type": "number",
-        "description": "Minimum Clinker Content"
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Minimum Portland cement clinker content (Unit: %)."
       },
       "maximumClinkerContent": {
         "type": "number",
-        "description": "Maximum Clinker Content"
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Maximum Portland cement clinker content (Unit: %)."
       },
       "minimumBlastFurnaceSlagContent": {
         "type": "number",
-        "description": "Minimum Blast Furnace Slag Content"
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Minimum granulated blast furnace slag content (Unit: %)."
       },
       "maximumBlastFurnaceSlagContent": {
         "type": "number",
-        "description": "Maximum Blast Furnace Slag Content"
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Maximum granulated blast furnace slag content (Unit: %)."
       },
       "maximumLimestoneContent": {
         "type": "number",
-        "description": "Maximum Limestone Content"
+        "minimum": 0,
+        "maximum": 49,
+        "description": "Maximum limestone content (Unit: %, EN 197-1 limit <= 49%)."
       },
       "maximumRecycledConcreteFinesContent": {
         "type": "number",
-        "description": "Maximum Recycled Concrete Fines Content"
+        "minimum": 0,
+        "maximum": 29,
+        "description": "Maximum recycled concrete fines content (Unit: %, EN 197-1 Table 220 Footnote c limit <= 29%)."
       },
       "maximumChlorideContent": {
         "type": "number",
-        "description": "Maximum Chloride Content"
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Declared maximum chloride content (Unit: %)."
       },
-      "commonCement": {
-        "type": "object",
-        "description": "Specialized performance characteristics for common cement according to prEN 197-1:2026 Clause 4.2 and Table ZA.1.1.1.",
-        "properties": {
-          "contentSpecificationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "minimumStandardCompressiveStrength28Days": {
-            "type": "number",
-            "description": "Minimum Standard Compressive Strength28days (Unit: Megapascal)"
-          },
-          "maximumStandardCompressiveStrength28Days": {
-            "type": "number",
-            "description": "Maximum Standard Compressive Strength28days (Unit: Megapascal)"
-          },
-          "minimumVeryEarlyCompressiveStrength24Hours": {
-            "type": "number",
-            "description": "Minimum Very Early Compressive Strength24hours (Unit: Megapascal)"
-          },
-          "minimumEarlyCompressiveStrength2Days": {
-            "type": "number",
-            "description": "Minimum Early Compressive Strength2days (Unit: Megapascal)"
-          },
-          "minimumEarlyCompressiveStrength7Days": {
-            "type": "number",
-            "description": "Minimum Early Compressive Strength7days (Unit: Megapascal)"
-          },
-          "minimumLateCompressiveStrength56Days": {
-            "type": "number",
-            "description": "Minimum Late Compressive Strength56days (Unit: Megapascal)"
-          },
-          "minimumLateCompressiveStrength90Days": {
-            "type": "number",
-            "description": "Minimum Late Compressive Strength90days (Unit: Megapascal)"
-          },
-          "initialSettingTime": {
-            "type": "number",
-            "description": "Initial Setting Time (Unit: Minute)"
-          },
-          "lossOnIgnition": {
-            "type": "number",
-            "description": "Loss On Ignition"
-          },
-          "soundness": {
-            "type": "number",
-            "description": "Soundness (Unit: Millimeter)"
-          },
-          "heatOfHydration": {
-            "type": "number",
-            "description": "Heat Of Hydration (Unit: JoulePerGram)"
-          },
-          "pozzolanicityHydroxylIonConcentration": {
-            "type": "number",
-            "description": "Pozzolanicity Hydroxyl Ion Concentration (Unit: MillimolePerLiter)"
-          },
-          "pozzolanicityCalciumOxideConcentration": {
-            "type": "number",
-            "description": "Pozzolanicity Calcium Oxide Concentration (Unit: MillimolePerLiter)"
-          },
-          "insolubleResidueContent": {
-            "type": "number",
-            "description": "Insoluble Residue Content"
-          },
-          "sulfateContent": {
-            "type": "number",
-            "description": "Sulfate Content"
-          },
-          "chlorideContent": {
-            "type": "number",
-            "description": "Chloride Content"
-          },
-          "totalAlkaliContent": {
-            "type": "number",
-            "description": "Total Alkali Content"
-          },
-          "effectiveAlkaliContent": {
-            "type": "number",
-            "description": "Effective Alkali Content"
-          },
-          "alkaliContent": {
-            "type": "number",
-            "description": "Alkali Content"
-          },
-          "tricalciumAluminateContent": {
-            "type": "number",
-            "description": "Tricalcium Aluminate Content"
-          },
-          "tetracalciumAluminoferriteContent": {
-            "type": "number",
-            "description": "Tetracalcium Aluminoferrite Content"
-          },
-          "dicalciumFerriteContent": {
-            "type": "number",
-            "description": "Dicalcium Ferrite Content"
-          },
-          "magnesiumOxideContent": {
-            "type": "number",
-            "description": "Magnesium Oxide Content"
-          },
-          "aluminiumOxideContent": {
-            "type": "number",
-            "description": "Aluminium Oxide Content"
-          },
-          "sulfurAsSulfideIons": {
-            "type": "number",
-            "description": "Sulfur As Sulfide Ions"
-          },
-          "tricalciumSilicateContent": {
-            "type": "number",
-            "description": "Tricalcium Silicate Content"
-          },
-          "sulfateResistanceFlatPrismTest": {
-            "type": "number",
-            "description": "Sulfate Resistance Flat Prism Test"
-          },
-          "sulfateResistanceSquarePrismTest": {
-            "type": "number",
-            "description": "Sulfate Resistance Square Prism Test"
-          }
-        }
+      "minimumStandardCompressiveStrength28Days": {
+        "type": "number",
+        "enum": [
+          32.5,
+          42.5,
+          52.5
+        ],
+        "description": "Minimum standard compressive strength at 28 days (Unit: MPa)."
       },
-      "portlandCementClinker": {
-        "type": "object",
-        "description": "Specialized performance characteristics for Portland cement clinker according to prEN 197-1:2026 Clause 5.2.1 and Table ZA.1.1.2.",
-        "properties": {
-          "contentSpecificationIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "combinedCalciumSilicatesContent": {
-            "type": "number",
-            "description": "Combined Calcium Silicates Content"
-          },
-          "ratioCalciumOxideToSiliconDioxide": {
-            "type": "number",
-            "description": "Ratio Calcium Oxide To Silicon Dioxide"
-          },
-          "magnesiumOxideContent": {
-            "type": "number",
-            "description": "Magnesium Oxide Content"
-          },
-          "tricalciumAluminateContent": {
-            "type": "number",
-            "description": "Tricalcium Aluminate Content"
-          },
-          "tetracalciumAluminoferriteContent": {
-            "type": "number",
-            "description": "Tetracalcium Aluminoferrite Content"
-          },
-          "dicalciumFerriteContent": {
-            "type": "number",
-            "description": "Dicalcium Ferrite Content"
-          },
-          "tricalciumSilicateContent": {
-            "type": "number",
-            "description": "Tricalcium Silicate Content"
-          },
-          "aluminiumOxideContent": {
-            "type": "number",
-            "description": "Aluminium Oxide Content"
-          }
-        }
+      "maximumStandardCompressiveStrength28Days": {
+        "type": "number",
+        "enum": [
+          52.5,
+          62.5
+        ],
+        "description": "Maximum standard compressive strength at 28 days (Unit: MPa)."
       },
-      "cementDopc": {
-        "$ref": "cement/dopc.schema.json"
+      "minimumVeryEarlyCompressiveStrength24Hours": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Minimum very early compressive strength at 24 hours (Unit: MPa)."
+      },
+      "minimumEarlyCompressiveStrength2Days": {
+        "type": "number",
+        "enum": [
+          10,
+          20,
+          30
+        ],
+        "description": "Minimum early compressive strength at 2 days (Unit: MPa)."
+      },
+      "minimumEarlyCompressiveStrength7Days": {
+        "type": "number",
+        "enum": [
+          12,
+          16
+        ],
+        "description": "Minimum early compressive strength at 7 days (Unit: MPa)."
+      },
+      "minimumLateCompressiveStrength56Days": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Minimum late compressive strength at 56 days (Unit: MPa)."
+      },
+      "minimumLateCompressiveStrength90Days": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Minimum late compressive strength at 90 days (Unit: MPa)."
+      },
+      "initialSettingTime": {
+        "type": "number",
+        "minimum": 45,
+        "description": "Initial setting time (Unit: min, EN 197-1 Table 230 >= 45/60/75 min)."
+      },
+      "lossOnIgnition": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Loss on ignition (Unit: %)."
+      },
+      "soundness": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "description": "Soundness expansion (Unit: mm, EN 197-1 limit <= 10 mm)."
+      },
+      "heatOfHydration": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Heat of hydration (Unit: J/g)."
+      },
+      "pozzolanicityHydroxylIonConcentration": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Pozzolanicity test hydroxyl ion concentration [OH-] (Unit: mmol/L)."
+      },
+      "pozzolanicityCalciumOxideConcentration": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Pozzolanicity test calcium oxide concentration [CaO] (Unit: mmol/L)."
+      },
+      "insolubleResidueContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Insoluble residue content (Unit: %)."
+      },
+      "sulfateContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4.5,
+        "description": "Sulfate content expressed as SO3 (Unit: %, EN 197-1 Table 230 <= 3.5/4.0/4.5%)."
+      },
+      "chlorideContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Chloride content (Unit: %, <= 0.10% except CEM III and CEM VI_A)."
+      },
+      "totalAlkaliContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Total alkali content expressed as Na2O equivalent (Unit: %)."
+      },
+      "effectiveAlkaliContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Effective alkali content (Unit: %)."
+      },
+      "tricalciumAluminateContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Tricalcium aluminate (C3A) content (Unit: %)."
+      },
+      "tetracalciumAluminoferriteContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Tetracalcium aluminoferrite (C4AF) content (Unit: %)."
+      },
+      "dicalciumFerriteContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Dicalcium ferrite (C2F) content (Unit: %)."
+      },
+      "magnesiumOxideContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Magnesium oxide (MgO) content (Unit: %)."
+      },
+      "aluminiumOxideContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Aluminium oxide (Al2O3) content (Unit: %)."
+      },
+      "sulfurAsSulfideIons": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Sulfur as sulfide ions (S2-) content (Unit: %)."
+      },
+      "tricalciumSilicateContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Tricalcium silicate (C3S) content (Unit: %)."
+      },
+      "calciumOxideContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Calcium oxide (CaO) content (Unit: %)."
+      },
+      "sulfateResistanceFlatPrismTest": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Sulfate resistance flat prism test result (Unit: unitless)."
+      },
+      "sulfateResistanceSquarePrismTest": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Sulfate resistance square prism test result (Unit: unitless)."
+      },
+      "antimonyRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of antimony (Sb) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "arsenicRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of arsenic (As) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "asbestosContent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Asbestos content per CEN/TS 18020:2024 (Unit: %)."
+      },
+      "bariumRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of barium (Ba) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "bromideRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of bromide (Br) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "cadmiumRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of cadmium (Cd) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "chlorideRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of chloride (Cl) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "totalChromiumRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of total chromium (Cr) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "cobaltRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of cobalt (Co) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "copperRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of copper (Cu) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "cyanideRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of cyanide (CN) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "fluorideRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of fluoride (F) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "leadRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of lead (Pb) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "mercuryRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of mercury (Hg) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "molybdenumRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of molybdenum (Mo) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "nickelRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of nickel (Ni) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "phenolsRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of phenols per EN 17332:2023 (Unit: mg/m2)."
+      },
+      "seleniumRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of selenium (Se) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "sulfateRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of sulfate (SO4) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "tinRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of tin (Sn) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "vanadiumRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of vanadium (V) per EN 16637-2:2023 (Unit: mg/m2)."
+      },
+      "zincRelease": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Release of zinc (Zn) per EN 16637-2:2023 (Unit: mg/m2)."
       },
       "epd": {
-        "$ref": "../shared/epd.schema.json"
+        "oneOf": [
+          {
+            "$ref": "../shared/epd-en15804-strict.schema.json"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "../shared/epd-en15804-strict.schema.json"
+            }
+          }
+        ],
+        "description": "Environmental Product Declaration (EPD) block or non-empty array of EPD blocks conforming to EN 15804+A2."
       }
-    }
+    },
+    "required": [
+      "registrantIdentity",
+      "manufacturerIdentification",
+      "manufacturerPostalAddress",
+      "manufacturingPlant",
+      "dopcDocument",
+      "dopcDeclarationCode",
+      "dopcDate",
+      "productCategory",
+      "declaredUses",
+      "signatoryName",
+      "signatoryFunction",
+      "placeOfSignature",
+      "sustainabilityDataCompliance",
+      "productConformityDeclaration",
+      "harmonisedTechnicalSpecification",
+      "notifiedBodyIdentificationNumber",
+      "cementType",
+      "strengthClass",
+      "designationCode",
+      "minimumStandardCompressiveStrength28Days",
+      "initialSettingTime",
+      "soundness",
+      "chlorideContent",
+      "epd"
+    ],
+    "dependentRequired": {
+      "pozzolanicityHydroxylIonConcentration": [
+        "pozzolanicityCalciumOxideConcentration"
+      ],
+      "pozzolanicityCalciumOxideConcentration": [
+        "pozzolanicityHydroxylIonConcentration"
+      ]
+    },
+    "allOf": [
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "cementType": {
+              "type": "string",
+              "enum": [
+                "CEM I",
+                "CEM III_A",
+                "CEM III_B",
+                "CEM III_C"
+              ]
+            }
+          },
+          "required": [
+            "cementType"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "lossOnIgnition": {
+              "type": "number",
+              "maximum": 5
+            },
+            "insolubleResidueContent": {
+              "type": "number",
+              "maximum": 5
+            }
+          },
+          "required": [
+            "lossOnIgnition",
+            "insolubleResidueContent"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "cementType": {
+              "type": "string",
+              "enum": [
+                "CEM III_A",
+                "CEM III_B",
+                "CEM III_C",
+                "CEM VI_A (S-F)",
+                "CEM VI_A (S-P)",
+                "CEM VI_A (S-Q)",
+                "CEM VI_A (S-V)",
+                "CEM VI_A (S-Z)",
+                "CEM VI_A (S-L)",
+                "CEM VI_A (S-LL)"
+              ]
+            }
+          },
+          "required": [
+            "cementType"
+          ]
+        },
+        "then": {
+          "type": "object"
+        },
+        "else": {
+          "type": "object",
+          "properties": {
+            "chlorideContent": {
+              "type": "number",
+              "maximum": 0.1
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "chlorideContent": {
+              "type": "number",
+              "exclusiveMinimum": 0.1
+            }
+          },
+          "required": [
+            "chlorideContent"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "maximumChlorideContent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "maximumChlorideContent"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "cementType": {
+              "type": "string",
+              "enum": [
+                "CEM III_C",
+                "CEM II_B-T",
+                "CEM II_B-F",
+                "CEM II_B-M",
+                "CEM II_C-M"
+              ]
+            }
+          },
+          "required": [
+            "cementType"
+          ]
+        },
+        "then": {
+          "type": "object"
+        },
+        "else": {
+          "type": "object",
+          "properties": {
+            "sulfateContent": {
+              "type": "number",
+              "maximum": 4
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "cementType": {
+              "type": "string",
+              "enum": [
+                "CEM III_A",
+                "CEM III_B",
+                "CEM III_C",
+                "CEM II_A-T",
+                "CEM II_B-T",
+                "CEM II_A-F",
+                "CEM II_B-F",
+                "CEM VI_A (S-F)",
+                "CEM II_A-M",
+                "CEM II_B-M",
+                "CEM II_C-M"
+              ]
+            }
+          },
+          "required": [
+            "cementType"
+          ]
+        },
+        "then": {
+          "type": "object"
+        },
+        "else": {
+          "if": {
+            "type": "object",
+            "properties": {
+              "strengthClass": {
+                "type": "string",
+                "enum": [
+                  "32.5 N",
+                  "32.5 R",
+                  "42.5 N"
+                ]
+              }
+            },
+            "required": [
+              "strengthClass"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "sulfateContent": {
+                "type": "number",
+                "maximum": 3.5
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "cementType": {
+              "type": "string",
+              "enum": [
+                "CEM IV_A",
+                "CEM IV_B"
+              ]
+            }
+          },
+          "required": [
+            "cementType"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "pozzolanicityHydroxylIonConcentration": {
+              "type": "number",
+              "minimum": 0
+            },
+            "pozzolanicityCalciumOxideConcentration": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "pozzolanicityHydroxylIonConcentration",
+            "pozzolanicityCalciumOxideConcentration"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "enum": [
+                "32.5 L",
+                "32.5 N",
+                "32.5 R"
+              ]
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "initialSettingTime": {
+              "type": "number",
+              "minimum": 75
+            },
+            "minimumStandardCompressiveStrength28Days": {
+              "type": "number",
+              "const": 32.5
+            },
+            "maximumStandardCompressiveStrength28Days": {
+              "type": "number",
+              "const": 52.5
+            }
+          },
+          "required": [
+            "maximumStandardCompressiveStrength28Days"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "enum": [
+                "42.5 L",
+                "42.5 N",
+                "42.5 R"
+              ]
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "initialSettingTime": {
+              "type": "number",
+              "minimum": 60
+            },
+            "minimumStandardCompressiveStrength28Days": {
+              "type": "number",
+              "const": 42.5
+            },
+            "maximumStandardCompressiveStrength28Days": {
+              "type": "number",
+              "const": 62.5
+            }
+          },
+          "required": [
+            "maximumStandardCompressiveStrength28Days"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "enum": [
+                "52.5 L",
+                "52.5 N",
+                "52.5 R"
+              ]
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "initialSettingTime": {
+              "type": "number",
+              "minimum": 45
+            },
+            "minimumStandardCompressiveStrength28Days": {
+              "type": "number",
+              "const": 52.5
+            },
+            "maximumStandardCompressiveStrength28Days": false
+          }
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "const": "32.5 L"
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "minimumEarlyCompressiveStrength7Days": {
+              "type": "number",
+              "const": 12
+            },
+            "minimumEarlyCompressiveStrength2Days": false
+          },
+          "required": [
+            "minimumEarlyCompressiveStrength7Days"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "enum": [
+                "32.5 N",
+                "42.5 L"
+              ]
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "minimumEarlyCompressiveStrength7Days": {
+              "type": "number",
+              "const": 16
+            },
+            "minimumEarlyCompressiveStrength2Days": false
+          },
+          "required": [
+            "minimumEarlyCompressiveStrength7Days"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "enum": [
+                "32.5 R",
+                "42.5 N",
+                "52.5 L"
+              ]
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "minimumEarlyCompressiveStrength2Days": {
+              "type": "number",
+              "const": 10
+            },
+            "minimumEarlyCompressiveStrength7Days": false
+          },
+          "required": [
+            "minimumEarlyCompressiveStrength2Days"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "enum": [
+                "42.5 R",
+                "52.5 N"
+              ]
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "minimumEarlyCompressiveStrength2Days": {
+              "type": "number",
+              "const": 20
+            },
+            "minimumEarlyCompressiveStrength7Days": false
+          },
+          "required": [
+            "minimumEarlyCompressiveStrength2Days"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "const": "52.5 R"
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "minimumEarlyCompressiveStrength2Days": {
+              "type": "number",
+              "const": 30
+            },
+            "minimumEarlyCompressiveStrength7Days": false
+          },
+          "required": [
+            "minimumEarlyCompressiveStrength2Days"
+          ]
+        }
+      },
+      {
+        "if": {
+          "type": "object",
+          "properties": {
+            "strengthClass": {
+              "type": "string",
+              "enum": [
+                "32.5 L",
+                "42.5 L",
+                "52.5 L"
+              ]
+            }
+          },
+          "required": [
+            "strengthClass"
+          ]
+        },
+        "then": {
+          "type": "object",
+          "properties": {
+            "cementType": {
+              "type": "string",
+              "enum": [
+                "CEM II_C-M",
+                "CEM III_A",
+                "CEM III_B",
+                "CEM III_C",
+                "CEM VI_A (S-F)",
+                "CEM VI_A (S-P)",
+                "CEM VI_A (S-Q)",
+                "CEM VI_A (S-V)",
+                "CEM VI_A (S-Z)",
+                "CEM VI_A (S-L)",
+                "CEM VI_A (S-LL)",
+                "CEM VI_B (S-L)",
+                "CEM VI_B (S-LL)"
+              ]
+            }
+          },
+          "required": [
+            "cementType"
+          ]
+        }
+      }
+    ]
   }
 }

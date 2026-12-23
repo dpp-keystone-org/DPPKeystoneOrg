@@ -838,6 +838,930 @@
           "@id": "gs1:CertificationDetails"
         }
       ]
+    },
+    {
+      "@id": "dppk-epd:declaredUnit",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "Declared Unit"
+        },
+        {
+          "@language": "bg",
+          "@value": "Декларирана единица"
+        },
+        {
+          "@language": "cs",
+          "@value": "Deklarovaná jednotka"
+        },
+        {
+          "@language": "da",
+          "@value": "Deklareret enhed"
+        },
+        {
+          "@language": "de",
+          "@value": "Deklarierte Einheit"
+        },
+        {
+          "@language": "el",
+          "@value": "Δηλωμένη μονάδα"
+        },
+        {
+          "@language": "es",
+          "@value": "Unidad declarada"
+        },
+        {
+          "@language": "et",
+          "@value": "Deklareeritud ühik"
+        },
+        {
+          "@language": "fi",
+          "@value": "Ilmoitettu yksikkö"
+        },
+        {
+          "@language": "fr",
+          "@value": "Unité déclarée"
+        },
+        {
+          "@language": "ga",
+          "@value": "Aonad Dearbhaithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "Deklarirana jedinica"
+        },
+        {
+          "@language": "hu",
+          "@value": "Deklarált egység"
+        },
+        {
+          "@language": "it",
+          "@value": "Unità dichiarata"
+        },
+        {
+          "@language": "lt",
+          "@value": "Deklaruotasis vienetas"
+        },
+        {
+          "@language": "lv",
+          "@value": "Deklarētā vienība"
+        },
+        {
+          "@language": "mt",
+          "@value": "Unità Ddikjarata"
+        },
+        {
+          "@language": "nl",
+          "@value": "Gedeclareerde eenheid"
+        },
+        {
+          "@language": "pl",
+          "@value": "Jednostka deklarowana"
+        },
+        {
+          "@language": "pt",
+          "@value": "Unidade declarada"
+        },
+        {
+          "@language": "ro",
+          "@value": "Unitate declarată"
+        },
+        {
+          "@language": "sk",
+          "@value": "Deklarovaná jednotka"
+        },
+        {
+          "@language": "sl",
+          "@value": "Deklarirana enota"
+        },
+        {
+          "@language": "sv",
+          "@value": "Deklarerad enhet"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "The declared unit to which all EN 15804+A2 environmental sustainability indicator values apply (for example, '1 tonne')."
+        },
+        {
+          "@language": "bg",
+          "@value": "Декларираната единица, за която се отнасят всички стойности на показателите за екологична устойчивост съгласно EN 15804+A2 (например '1 тон')."
+        },
+        {
+          "@language": "cs",
+          "@value": "Deklarovaná jednotka, na kterou se vztahují všechny hodnoty ukazatelů environmentální udržitelnosti podle normy EN 15804+A2 (například '1 tuna')."
+        },
+        {
+          "@language": "da",
+          "@value": "Den deklarerede enhed, som alle værdier for indikatorer for miljømæssig bæredygtighed i henhold til EN 15804+A2 gælder for (for eksempel '1 ton')."
+        },
+        {
+          "@language": "de",
+          "@value": "Die deklarierte Einheit, auf die sich alle Werte der Indikatoren für ökologische Nachhaltigkeit gemäß EN 15804+A2 beziehen (zum Beispiel '1 Tonne')."
+        },
+        {
+          "@language": "el",
+          "@value": "Η δηλωμένη μονάδα στην οποία εφαρμόζονται όλες οι τιμές των δεικτών περιβαλλοντικής βιωσιμότητας σύμφωνα με το πρότυπο EN 15804+A2 (για παράδειγμα, '1 τόνος')."
+        },
+        {
+          "@language": "es",
+          "@value": "La unidad declarada a la que se aplican todos los valores de los indicadores de sostenibilidad medioambiental de la norma EN 15804+A2 (por ejemplo, '1 tonelada')."
+        },
+        {
+          "@language": "et",
+          "@value": "Deklareeritud ühik, mille kohta kehtivad kõik standardi EN 15804+A2 keskkonnasäästlikkuse näitajate väärtused (näiteks '1 tonn')."
+        },
+        {
+          "@language": "fi",
+          "@value": "Ilmoitettu yksikkö, johon kaikkia standardin EN 15804+A2 mukaisia ympäristökestävyyden indikaattoriarvoja sovelletaan (esimerkiksi '1 tonni')."
+        },
+        {
+          "@language": "fr",
+          "@value": "L'unité déclarée à laquelle s'appliquent toutes les valeurs des indicateurs de durabilité environnementale de la norme EN 15804+A2 (par exemple, '1 tonne')."
+        },
+        {
+          "@language": "ga",
+          "@value": "An t-aonad dearbhaithe lena mbaineann gach luach táscaire inbhuanaitheachta comhshaoil faoi EN 15804+A2 (mar shampla, '1 tona')."
+        },
+        {
+          "@language": "hr",
+          "@value": "Deklarirana jedinica na koju se primjenjuju sve vrijednosti pokazatelja okolišne održivosti prema normi EN 15804+A2 (na primjer, '1 tona')."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az a deklarált egység, amelyre az EN 15804+A2 szerinti valamennyi környezeti fenntarthatósági mutatóérték vonatkozik (például '1 tonna')."
+        },
+        {
+          "@language": "it",
+          "@value": "L'unità dichiarata alla quale si applicano tutti i valori degli indicatori di sostenibilità ambientale della norma EN 15804+A2 (ad esempio, '1 tonnellata')."
+        },
+        {
+          "@language": "lt",
+          "@value": "Deklaruotasis vienetas, kuriam taikomos visos EN 15804+A2 aplinkosauginio tvarumo rodiklių reikšmės (pavyzdžiui, '1 tona')."
+        },
+        {
+          "@language": "lv",
+          "@value": "Deklarētā vienība, uz kuru attiecas visas EN 15804+A2 vides ilgtspējas rādītāju vērtības (piemēram, '1 tonna')."
+        },
+        {
+          "@language": "mt",
+          "@value": "L-unità ddikjarata li għaliha japplikaw il-valuri kollha tal-indikaturi tas-sostenibbiltà ambjentali skont EN 15804+A2 (pereżempju, '1 tunnellata')."
+        },
+        {
+          "@language": "nl",
+          "@value": "De gedeclareerde eenheid waarop alle waarden van de indicatoren voor ecologische duurzaamheid volgens EN 15804+A2 van toepassing zijn (bijvoorbeeld '1 ton')."
+        },
+        {
+          "@language": "pl",
+          "@value": "Jednostka deklarowana, do której odnoszą się wszystkie wartości wskaźników zrównoważenia środowiskowego zgodnie z normą EN 15804+A2 (na przykład '1 tona')."
+        },
+        {
+          "@language": "pt",
+          "@value": "A unidade declarada à qual se aplicam todos os valores dos indicadores de sustentabilidade ambiental da norma EN 15804+A2 (por exemplo, '1 tonelada')."
+        },
+        {
+          "@language": "ro",
+          "@value": "Unitatea declarată căreia i se aplică toate valorile indicatorilor de durabilitate a mediului conform EN 15804+A2 (de exemplu, '1 tonă')."
+        },
+        {
+          "@language": "sk",
+          "@value": "Deklarovaná jednotka, na ktorú sa vzťahujú všetky hodnoty ukazovateľov environmentálnej udržateľnosti podľa normy EN 15804+A2 (napríklad '1 tona')."
+        },
+        {
+          "@language": "sl",
+          "@value": "Deklarirana enota, za katero veljajo vse vrednosti kazalnikov okoljske trajnostnosti po standardu EN 15804+A2 (na primer '1 tona')."
+        },
+        {
+          "@language": "sv",
+          "@value": "Den deklarerade enhet som alla värden för indikatorer för miljömässig hållbarhet enligt EN 15804+A2 gäller för (till exempel '1 ton')."
+        }
+      ],
+      "dppk:governedBy": "EN 15804:2012+A2:2019+AC:2021",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/3110/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2024/3110 (Construction Products Regulation)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2024/3110 (Регламент за строителните продукти)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2024/3110 (nařízení o stavebních výrobcích)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2024/3110 (byggevareforordningen)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2024/3110 (Bauproduktenverordnung)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2024/3110 (κανονισμός για τα δομικά προϊόντα)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2024/3110 (Reglamento de productos de construcción)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2024/3110 (ehitustoodete määrus)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2024/3110 (rakennustuoteasetus)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2024/3110 (règlement sur les produits de construction)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2024/3110 (Rialachán maidir le Táirgí Foirgníochta)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2024/3110 (Uredba o građevnim proizvodima)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2024/3110 rendelet (építési termékekről szóló rendelet)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2024/3110 (regolamento sui prodotti da costruzione)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2024/3110 (Statybos produktų reglamentas)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2024/3110 (Būvizstrādājumu regula)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2024/3110 (Regolament dwar il-Prodotti għall-Bini)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2024/3110 (Verordening bouwproducten)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2024/3110 (rozporządzenie w sprawie wyrobów budowlanych)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2024/3110 (Regulamento dos Produtos de Construção)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2024/3110 (Regulamentul privind produsele pentru construcții)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2024/3110 (nariadenie o stavebných výrobkoch)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2024/3110 (Uredba o gradbenih proizvodih)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2024/3110 (byggproduktförordningen)"
+          }
+        ]
+      },
+      "rdfs:domain": {
+        "@id": "dppk:EPDBlock"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "dppk-epd:avsSystem",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "AVS System"
+        },
+        {
+          "@language": "bg",
+          "@value": "Система AVS"
+        },
+        {
+          "@language": "cs",
+          "@value": "Systém AVS"
+        },
+        {
+          "@language": "da",
+          "@value": "AVS-system"
+        },
+        {
+          "@language": "de",
+          "@value": "AVS-System"
+        },
+        {
+          "@language": "el",
+          "@value": "Σύστημα AVS"
+        },
+        {
+          "@language": "es",
+          "@value": "Sistema AVS"
+        },
+        {
+          "@language": "et",
+          "@value": "AVS-süsteem"
+        },
+        {
+          "@language": "fi",
+          "@value": "AVS-järjestelmä"
+        },
+        {
+          "@language": "fr",
+          "@value": "Système AVS"
+        },
+        {
+          "@language": "ga",
+          "@value": "Córas AVS"
+        },
+        {
+          "@language": "hr",
+          "@value": "Sustav AVS"
+        },
+        {
+          "@language": "hu",
+          "@value": "AVS-rendszer"
+        },
+        {
+          "@language": "it",
+          "@value": "Sistema AVS"
+        },
+        {
+          "@language": "lt",
+          "@value": "AVS sistema"
+        },
+        {
+          "@language": "lv",
+          "@value": "AVS sistēma"
+        },
+        {
+          "@language": "mt",
+          "@value": "Sistema AVS"
+        },
+        {
+          "@language": "nl",
+          "@value": "AVS-systeem"
+        },
+        {
+          "@language": "pl",
+          "@value": "System AVS"
+        },
+        {
+          "@language": "pt",
+          "@value": "Sistema AVS"
+        },
+        {
+          "@language": "ro",
+          "@value": "Sistem AVS"
+        },
+        {
+          "@language": "sk",
+          "@value": "Systém AVS"
+        },
+        {
+          "@language": "sl",
+          "@value": "Sistem AVS"
+        },
+        {
+          "@language": "sv",
+          "@value": "AVS-system"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "The Assessment and Verification System applied to environmental sustainability declarations under the Construction Products Regulation (for example, '3+' or '4')."
+        },
+        {
+          "@language": "bg",
+          "@value": "Системата за оценяване и проверка (AVS), прилагана за декларациите за екологична устойчивост съгласно Регламента за строителните продукти (например '3+' или '4')."
+        },
+        {
+          "@language": "cs",
+          "@value": "Systém posuzování a ověřování (AVS) uplatňovaný na prohlášení o environmentální udržitelnosti podle nařízení o stavebních výrobcích (například '3+' nebo '4')."
+        },
+        {
+          "@language": "da",
+          "@value": "Systemet til vurdering og kontrol (AVS), der anvendes på deklarationer om miljømæssig bæredygtighed i henhold til byggevareforordningen (for eksempel '3+' eller '4')."
+        },
+        {
+          "@language": "de",
+          "@value": "Das System zur Bewertung und Überprüfung (AVS), das gemäß der Bauproduktenverordnung auf Erklärungen zur ökologischen Nachhaltigkeit angewendet wird (zum Beispiel '3+' oder '4')."
+        },
+        {
+          "@language": "el",
+          "@value": "Το σύστημα αξιολόγησης και επαλήθευσης (AVS) που εφαρμόζεται στις δηλώσεις περιβαλλοντικής βιωσιμότητας βάσει του κανονισμού για τα δομικά προϊόντα (για παράδειγμα, '3+' ή '4')."
+        },
+        {
+          "@language": "es",
+          "@value": "El sistema de evaluación y verificación (AVS) aplicado a las declaraciones de sostenibilidad medioambiental en virtud del Reglamento sobre productos de construcción (por ejemplo, '3+' o '4')."
+        },
+        {
+          "@language": "et",
+          "@value": "Hindamis- ja kontrollisüsteem (AVS), mida kohaldatakse ehitustoodete määruse alusel keskkonnasäästlikkuse deklaratsioonide suhtes (näiteks '3+' või '4')."
+        },
+        {
+          "@language": "fi",
+          "@value": "Arviointi- ja varmennusjärjestelmä (AVS), jota sovelletaan rakennustuoteasetuksen mukaisiin ympäristökestävyysilmoituksiin (esimerkiksi '3+' tai '4')."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le système d'évaluation et de vérification (AVS) appliqué aux déclarations de durabilité environnementale au titre du règlement sur les produits de construction (par exemple, '3+' ou '4')."
+        },
+        {
+          "@language": "ga",
+          "@value": "An córas measúnaithe agus fíoraithe (AVS) a chuirtear i bhfeidhm ar dhearbhuithe inbhuanaitheachta comhshaoil faoin Rialachán maidir le Táirgí Foirgníochta (mar shampla, '3+' nó '4')."
+        },
+        {
+          "@language": "hr",
+          "@value": "Sustav ocjenjivanja i provjere (AVS) koji se primjenjuje na izjave o okolišnoj održivosti na temelju Uredbe o građevnim proizvodima (na primjer, '3+' ili '4')."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az értékelési és ellenőrzési rendszer (AVS), amelyet az építési termékekről szóló rendelet értelmében a környezeti fenntarthatósági nyilatkozatokra alkalmaznak (például '3+' vagy '4')."
+        },
+        {
+          "@language": "it",
+          "@value": "Il sistema di valutazione e verifica (AVS) applicato alle dichiarazioni di sostenibilità ambientale ai sensi del regolamento sui prodotti da costruzione (ad esempio, '3+' o '4')."
+        },
+        {
+          "@language": "lt",
+          "@value": "Vertinimo ir tikrinimo sistema (AVS), taikoma aplinkosauginio tvarumo deklaracijoms pagal Statybos produktų reglamentą (pavyzdžiui, '3+' arba '4')."
+        },
+        {
+          "@language": "lv",
+          "@value": "Novērtēšanas un pārbaudes sistēma (AVS), ko piemēro vides ilgtspējas deklarācijām saskaņā ar Būvizstrādājumu regulu (piemēram, '3+' vai '4')."
+        },
+        {
+          "@language": "mt",
+          "@value": "Is-sistema ta' valutazzjoni u verifika (AVS) applikata għad-dikjarazzjonijiet tas-sostenibbiltà ambjentali skont ir-Regolament dwar il-Prodotti għall-Bini (pereżempju, '3+' jew '4')."
+        },
+        {
+          "@language": "nl",
+          "@value": "Het beoordelings- en verificatiesysteem (AVS) dat wordt toegepast op verklaringen inzake ecologische duurzaamheid krachtens de Verordening bouwproducten (bijvoorbeeld '3+' of '4')."
+        },
+        {
+          "@language": "pl",
+          "@value": "System oceny i weryfikacji (AVS) stosowany w odniesieniu do deklaracji zrównoważenia środowiskowego na mocy rozporządzenia w sprawie wyrobów budowlanych (na przykład '3+' lub '4')."
+        },
+        {
+          "@language": "pt",
+          "@value": "O sistema de avaliação e verificação (AVS) aplicado às declarações de sustentabilidade ambiental ao abrigo do Regulamento dos Produtos de Construção (por exemplo, '3+' ou '4')."
+        },
+        {
+          "@language": "ro",
+          "@value": "Sistemul de evaluare și verificare (AVS) aplicat declarațiilor privind durabilitatea mediului în temeiul Regulamentului privind produsele pentru construcții (de exemplu, '3+' sau '4')."
+        },
+        {
+          "@language": "sk",
+          "@value": "Systém posudzovania a overovania (AVS) uplatňovaný na vyhlásenia o environmentálnej udržateľnosti podľa nariadenia o stavebných výrobkoch (napríklad '3+' alebo '4')."
+        },
+        {
+          "@language": "sl",
+          "@value": "Sistem ocenjevanja in preverjanja (AVS), ki se uporablja za izjave o okoljski trajnostnosti v skladu z Uredbo o gradbenih proizvodih (na primer '3+' ali '4')."
+        },
+        {
+          "@language": "sv",
+          "@value": "Det system för bedömning och kontroll (AVS) som tillämpas på deklarationer om miljömässig hållbarhet enligt byggproduktförordningen (till exempel '3+' eller '4')."
+        }
+      ],
+      "dppk:governedBy": "EN 15804:2012+A2:2019+AC:2021",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/3110/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2024/3110 (Construction Products Regulation)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2024/3110 (Регламент за строителните продукти)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2024/3110 (nařízení o stavebních výrobcích)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2024/3110 (byggevareforordningen)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2024/3110 (Bauproduktenverordnung)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2024/3110 (κανονισμός για τα δομικά προϊόντα)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2024/3110 (Reglamento de productos de construcción)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2024/3110 (ehitustoodete määrus)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2024/3110 (rakennustuoteasetus)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2024/3110 (règlement sur les produits de construction)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2024/3110 (Rialachán maidir le Táirgí Foirgníochta)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2024/3110 (Uredba o građevnim proizvodima)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2024/3110 rendelet (építési termékekről szóló rendelet)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2024/3110 (regolamento sui prodotti da costruzione)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2024/3110 (Statybos produktų reglamentas)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2024/3110 (Būvizstrādājumu regula)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2024/3110 (Regolament dwar il-Prodotti għall-Bini)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2024/3110 (Verordening bouwproducten)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2024/3110 (rozporządzenie w sprawie wyrobów budowlanych)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2024/3110 (Regulamento dos Produtos de Construção)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2024/3110 (Regulamentul privind produsele pentru construcții)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2024/3110 (nariadenie o stavebných výrobkoch)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2024/3110 (Uredba o gradbenih proizvodih)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2024/3110 (byggproduktförordningen)"
+          }
+        ]
+      },
+      "rdfs:domain": {
+        "@id": "dppk:EPDBlock"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "dppk-epd:scenario",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "EPD Scenario Identifier"
+        },
+        {
+          "@language": "bg",
+          "@value": "Идентификатор на сценарий за EPD"
+        },
+        {
+          "@language": "cs",
+          "@value": "Identifikátor scénáře EPD"
+        },
+        {
+          "@language": "da",
+          "@value": "EPD-scenarieidentifikator"
+        },
+        {
+          "@language": "de",
+          "@value": "EPD-Szenariokennung"
+        },
+        {
+          "@language": "el",
+          "@value": "Αναγνωριστικό σεναρίου EPD"
+        },
+        {
+          "@language": "es",
+          "@value": "Identificador de escenario de EPD"
+        },
+        {
+          "@language": "et",
+          "@value": "EPD stsenaariumi identifikaator"
+        },
+        {
+          "@language": "fi",
+          "@value": "EPD-skenaariotunniste"
+        },
+        {
+          "@language": "fr",
+          "@value": "Identifiant de scénario EPD"
+        },
+        {
+          "@language": "ga",
+          "@value": "Aitheantóir Cáis EPD"
+        },
+        {
+          "@language": "hr",
+          "@value": "Identifikator EPD scenarija"
+        },
+        {
+          "@language": "hu",
+          "@value": "EPD forgatókönyv-azonosító"
+        },
+        {
+          "@language": "it",
+          "@value": "Identificatore di scenario EPD"
+        },
+        {
+          "@language": "lt",
+          "@value": "EPD scenarijaus identifikatorius"
+        },
+        {
+          "@language": "lv",
+          "@value": "EPD scenārija identifikators"
+        },
+        {
+          "@language": "mt",
+          "@value": "Identifikatur tax-Xenarju tal-EPD"
+        },
+        {
+          "@language": "nl",
+          "@value": "EPD-scenario-identificatiecode"
+        },
+        {
+          "@language": "pl",
+          "@value": "Identyfikator scenariusza EPD"
+        },
+        {
+          "@language": "pt",
+          "@value": "Identificador de cenário de EPD"
+        },
+        {
+          "@language": "ro",
+          "@value": "Identificator de scenariu EPD"
+        },
+        {
+          "@language": "sk",
+          "@value": "Identifikátor scenára EPD"
+        },
+        {
+          "@language": "sl",
+          "@value": "Identifikator scenarija EPD"
+        },
+        {
+          "@language": "sv",
+          "@value": "EPD-scenarioidentifierare"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "An optional scenario identifier (for example, 'S01') distinguishing alternative life-cycle scenarios within an Environmental Product Declaration."
+        },
+        {
+          "@language": "bg",
+          "@value": "Незадължителен идентификатор на сценарий (например 'S01'), разграничаващ алтернативни сценарии на жизнения цикъл в рамките на екологична продуктова декларация."
+        },
+        {
+          "@language": "cs",
+          "@value": "Volitelný identifikátor scénáře (například 'S01') rozlišující alternativní scénáře životního cyklu v rámci environmentálního prohlášení o produktu."
+        },
+        {
+          "@language": "da",
+          "@value": "En valgfri scenarieidentifikator (for eksempel 'S01'), der skelner mellem alternative livscyklusscenarier i en miljøvaredeklaration."
+        },
+        {
+          "@language": "de",
+          "@value": "Eine optionale Szenariokennung (zum Beispiel 'S01'), die alternative Lebenszyklusszenarien innerhalb einer Umweltproduktdeklaration unterscheidet."
+        },
+        {
+          "@language": "el",
+          "@value": "Ένα προαιρετικό αναγνωριστικό σεναρίου (για παράδειγμα, 'S01') που διακρίνει εναλλακτικά σενάρια κύκλου ζωής εντός μιας Περιβαλλοντικής Δήλωσης Προϊόντος."
+        },
+        {
+          "@language": "es",
+          "@value": "Un identificador de escenario opcional (por ejemplo, 'S01') que distingue escenarios alternativos del ciclo de vida dentro de una Declaración Ambiental de Producto."
+        },
+        {
+          "@language": "et",
+          "@value": "Valikuline stsenaariumi identifikaator (näiteks 'S01'), mis eristab alternatiivseid olelusringi stsenaariume keskkonnadeklaratsioonis."
+        },
+        {
+          "@language": "fi",
+          "@value": "Valinnainen skenaariotunniste (esimerkiksi 'S01'), joka erottaa vaihtoehtoiset elinkaariskenaariot ympäristöselosteessa."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un identifiant de scénario facultatif (par exemple, 'S01') distinguant des scénarios alternatifs de cycle de vie au sein d'une déclaration environnementale de produit."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aitheantóir cáis roghnach (mar shampla, 'S01') a dhéanann idirdhealú idir cásanna malartacha saolré laistigh de Dhearbhú Táirge Comhshaoil."
+        },
+        {
+          "@language": "hr",
+          "@value": "Neobvezni identifikator scenarija (na primjer, 'S01') kojim se razlikuju alternativni scenariji životnog ciklusa unutar Izjave o ekološkim svojstvima proizvoda."
+        },
+        {
+          "@language": "hu",
+          "@value": "Opcionális forgatókönyv-azonosító (például 'S01'), amely megkülönbözteti az alternatív életciklus-forgatókönyveket egy környezetvédelmi terméknyilatkozaton belül."
+        },
+        {
+          "@language": "it",
+          "@value": "Un identificatore di scenario facoltativo (ad esempio, 'S01') che distingue scenari alternativi del ciclo di vita all'interno di una Dichiarazione ambientale di prodotto."
+        },
+        {
+          "@language": "lt",
+          "@value": "Pasirenkamas scenarijaus identifikatorius (pavyzdžiui, 'S01'), skiriantis alternatyvius gyvavimo ciklo scenarijus poveikio aplinkai deklaracijoje."
+        },
+        {
+          "@language": "lv",
+          "@value": "Neobligāts scenārija identifikators (piemēram, 'S01'), kas nošķir alternatīvus dzīves cikla scenārijus produkta vides deklarācijā."
+        },
+        {
+          "@language": "mt",
+          "@value": "Identifikatur tax-xenarju fakultattiv (pereżempju, 'S01') li jiddistingwi xenarji alternattivi taċ-ċiklu tal-ħajja fi ħdan Dikjarazzjoni Ambjentali tal-Prodott."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een optionele scenario-identificatiecode (bijvoorbeeld 'S01') om alternatieve levenscyclusscenario's binnen een milieuproductverklaring te onderscheiden."
+        },
+        {
+          "@language": "pl",
+          "@value": "Opcjonalny identyfikator scenariusza (na przykład 'S01') rozróżniający alternatywne scenariusze cyklu życia w ramach deklaracji środowiskowej produktu."
+        },
+        {
+          "@language": "pt",
+          "@value": "Um identificador de cenário opcional (por exemplo, 'S01') que distingue cenários alternativos de ciclo de vida numa Declaração Ambiental do Produto."
+        },
+        {
+          "@language": "ro",
+          "@value": "Un identificator de scenariu opțional (de exemplu, 'S01') care distinge scenarii alternative ale ciclului de viață în cadrul unei Declarații de mediu a produsului."
+        },
+        {
+          "@language": "sk",
+          "@value": "Voliteľný identifikátor scenára (napríklad 'S01') rozlišujúci alternatívne scenáre životného cyklu v rámci environmentálneho vyhlásenia o produkte."
+        },
+        {
+          "@language": "sl",
+          "@value": "Neobvezni identifikator scenarija (na primer 'S01'), ki razlikuje alternativne scenarije življenjskega cikla znotraj okoljske deklaracije proizvoda."
+        },
+        {
+          "@language": "sv",
+          "@value": "En valfri scenarioidentifierare (till exempel 'S01') som skiljer alternativa livscykelscenarier åt inom en miljövarudeklaration."
+        }
+      ],
+      "dppk:governedBy": "EN 15804:2012+A2:2019+AC:2021",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/3110/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2024/3110 (Construction Products Regulation)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2024/3110 (Регламент за строителните продукти)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2024/3110 (nařízení o stavebních výrobcích)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2024/3110 (byggevareforordningen)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2024/3110 (Bauproduktenverordnung)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2024/3110 (κανονισμός για τα δομικά προϊόντα)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2024/3110 (Reglamento de productos de construcción)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2024/3110 (ehitustoodete määrus)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2024/3110 (rakennustuoteasetus)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2024/3110 (règlement sur les produits de construction)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2024/3110 (Rialachán maidir le Táirgí Foirgníochta)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2024/3110 (Uredba o građevnim proizvodima)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2024/3110 rendelet (építési termékekről szóló rendelet)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2024/3110 (regolamento sui prodotti da costruzione)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2024/3110 (Statybos produktų reglamentas)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2024/3110 (Būvizstrādājumu regula)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2024/3110 (Regolament dwar il-Prodotti għall-Bini)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2024/3110 (Verordening bouwproducten)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2024/3110 (rozporządzenie w sprawie wyrobów budowlanych)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2024/3110 (Regulamento dos Produtos de Construção)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2024/3110 (Regulamentul privind produsele pentru construcții)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2024/3110 (nariadenie o stavebných výrobkoch)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2024/3110 (Uredba o gradbenih proizvodih)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2024/3110 (byggproduktförordningen)"
+          }
+        ]
+      },
+      "rdfs:domain": {
+        "@id": "dppk:EPDBlock"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
     }
   ]
 }

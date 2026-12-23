@@ -207,7 +207,7 @@
       "@value": "Ontologi som definierar standardiserade vanliga cementtyper och beteckningar enligt EN 197-1 Tabell 220."
     }
   ],
-  "dcterms:conformsTo": "prEN 197",
+  "dcterms:conformsTo": "EN 197-1:2026",
   "@graph": [
     {
       "@id": "dppk-cement:CementTypeValue",
@@ -6641,99 +6641,99 @@
       "rdfs:comment": [
         {
           "@language": "en",
-          "@value": "Composite cement (CEM V/A) according to EN 197-1 Table 220."
+          "@value": "Slag-pozzolanic cement (CEM V/A) according to EN 197-1 Table 220."
         },
         {
           "@language": "bg",
-          "@value": "Композитен цимент (CEM V/A) съгласно EN 197-1 Таблица 220."
+          "@value": "Шлаково-пуцоланов цимент (CEM V/A) съгласно EN 197-1 Таблица 220."
         },
         {
           "@language": "cs",
-          "@value": "Směsný cement (CEM V/A) podle EN 197-1 tabulka 220."
+          "@value": "Strusko-pucolánový cement (CEM V/A) podle EN 197-1 tabulka 220."
         },
         {
           "@language": "da",
-          "@value": "Kompositcement (CEM V/A) i henhold til EN 197-1 tabel 220."
+          "@value": "Slagge-pozzolancement (CEM V/A) i henhold til EN 197-1 tabel 220."
         },
         {
           "@language": "de",
-          "@value": "Kompositzement (CEM V/A) gemäß EN 197-1 Tabelle 220."
+          "@value": "Schlacken-Puzzolanzement (CEM V/A) gemäß EN 197-1 Tabelle 220."
         },
         {
           "@language": "el",
-          "@value": "Σύνθετο τσιμέντο (CEM V/A) σύμφωνα με το πρότυπο EN 197-1 Πίνακας 220."
+          "@value": "Ποζολανικό τσιμέντο με σκωρία (CEM V/A) σύμφωνα με το πρότυπο EN 197-1 Πίνακας 220."
         },
         {
           "@language": "es",
-          "@value": "Cemento compuesto (CEM V/A) según EN 197-1 Tabla 220."
+          "@value": "Cemento puzolánico con escoria (CEM V/A) según EN 197-1 Tabla 220."
         },
         {
           "@language": "et",
-          "@value": "Liittsement (CEM V/A) vastavalt standardi EN 197-1 tabelile 220."
+          "@value": "Räbu-putsolaantsement (CEM V/A) vastavalt standardi EN 197-1 tabelile 220."
         },
         {
           "@language": "fi",
-          "@value": "Seossementti (CEM V/A) standardin EN 197-1 taulukon 220 mukaisesti."
+          "@value": "Kuona-pozzolaanisementti (CEM V/A) standardin EN 197-1 taulukon 220 mukaisesti."
         },
         {
           "@language": "fr",
-          "@value": "Ciment composé (CEM V/A) selon l'EN 197-1 Tableau 220."
+          "@value": "Ciment pouzzolanique au laitier (CEM V/A) selon l'EN 197-1 Tableau 220."
         },
         {
           "@language": "ga",
-          "@value": "Stroighin ilchodach (CEM V/A) de réir EN 197-1 Tábla 220."
+          "@value": "Stroighin phozzolanach slaige (CEM V/A) de réir EN 197-1 Tábla 220."
         },
         {
           "@language": "hr",
-          "@value": "Kompozitni cement (CEM V/A) prema EN 197-1 tablica 220."
+          "@value": "Pucolanski cement s troskom (CEM V/A) prema EN 197-1 tablica 220."
         },
         {
           "@language": "hu",
-          "@value": "Kompozitcement (CEM V/A) az EN 197-1 220. táblázat szerint."
+          "@value": "Salak-pucoláncement (CEM V/A) az EN 197-1 220. táblázat szerint."
         },
         {
           "@language": "it",
-          "@value": "Cemento composito (CEM V/A) secondo EN 197-1 Tabella 220."
+          "@value": "Cemento pozzolanico alla loppa (CEM V/A) secondo EN 197-1 Tabella 220."
         },
         {
           "@language": "lt",
-          "@value": "Kompozicinis cementas (CEM V/A) pagal EN 197-1 220 lentelę."
+          "@value": "Šlakinis pucolaninis cementas (CEM V/A) pagal EN 197-1 220 lentelę."
         },
         {
           "@language": "lv",
-          "@value": "Kompozītais cements (CEM V/A) saskaņā ar EN 197-1 220. tabulu."
+          "@value": "Sārņu-pucolāna cements (CEM V/A) saskaņā ar EN 197-1 220. tabulu."
         },
         {
           "@language": "mt",
-          "@value": "Siment kompost (CEM V/A) skont EN 197-1 Tabella 220."
+          "@value": "Siment pozzolaniku bil-gagazza (CEM V/A) skont EN 197-1 Tabella 220."
         },
         {
           "@language": "nl",
-          "@value": "Composietcement (CEM V/A) volgens EN 197-1 Tabel 220."
+          "@value": "Slak-puzzolaancement (CEM V/A) volgens EN 197-1 Tabel 220."
         },
         {
           "@language": "pl",
-          "@value": "Cement wieloskładnikowy (CEM V/A) wg EN 197-1 Tabela 220."
+          "@value": "Cement żużlowo-pucolanowy (CEM V/A) wg EN 197-1 Tabela 220."
         },
         {
           "@language": "pt",
-          "@value": "Cimento composto (CEM V/A) de acordo com EN 197-1 Tabela 220."
+          "@value": "Cimento pozolânico de escória (CEM V/A) de acordo com EN 197-1 Tabela 220."
         },
         {
           "@language": "ro",
-          "@value": "Ciment compus (CEM V/A) conform EN 197-1 Tabelul 220."
+          "@value": "Ciment pozolanic cu zgură (CEM V/A) conform EN 197-1 Tabelul 220."
         },
         {
           "@language": "sk",
-          "@value": "Zmesový cement (CEM V/A) podľa EN 197-1 tabuľka 220."
+          "@value": "Troskovo-pucolánový cement (CEM V/A) podľa EN 197-1 tabuľka 220."
         },
         {
           "@language": "sl",
-          "@value": "Sestavljeni cement (CEM V/A) po EN 197-1 Tabela 220."
+          "@value": "Pucolanski cement z žlindro (CEM V/A) po EN 197-1 Tabela 220."
         },
         {
           "@language": "sv",
-          "@value": "Kompositcement (CEM V/A) enligt EN 197-1 Tabell 220."
+          "@value": "Slagg-puzzolancement (CEM V/A) enligt EN 197-1 Tabell 220."
         }
       ]
     },
@@ -6841,99 +6841,99 @@
       "rdfs:comment": [
         {
           "@language": "en",
-          "@value": "Composite cement (CEM V/B) according to EN 197-1 Table 220."
+          "@value": "Slag-pozzolanic cement (CEM V/B) according to EN 197-1 Table 220."
         },
         {
           "@language": "bg",
-          "@value": "Композитен цимент (CEM V/B) съгласно EN 197-1 Таблица 220."
+          "@value": "Шлаково-пуцоланов цимент (CEM V/B) съгласно EN 197-1 Таблица 220."
         },
         {
           "@language": "cs",
-          "@value": "Směsný cement (CEM V/B) podle EN 197-1 tabulka 220."
+          "@value": "Strusko-pucolánový cement (CEM V/B) podle EN 197-1 tabulka 220."
         },
         {
           "@language": "da",
-          "@value": "Kompositcement (CEM V/B) i henhold til EN 197-1 tabel 220."
+          "@value": "Slagge-pozzolancement (CEM V/B) i henhold til EN 197-1 tabel 220."
         },
         {
           "@language": "de",
-          "@value": "Kompositzement (CEM V/B) gemäß EN 197-1 Tabelle 220."
+          "@value": "Schlacken-Puzzolanzement (CEM V/B) gemäß EN 197-1 Tabelle 220."
         },
         {
           "@language": "el",
-          "@value": "Σύνθετο τσιμέντο (CEM V/B) σύμφωνα με το πρότυπο EN 197-1 Πίνακας 220."
+          "@value": "Ποζολανικό τσιμέντο με σκωρία (CEM V/B) σύμφωνα με το πρότυπο EN 197-1 Πίνακας 220."
         },
         {
           "@language": "es",
-          "@value": "Cemento compuesto (CEM V/B) según EN 197-1 Tabla 220."
+          "@value": "Cemento puzolánico con escoria (CEM V/B) según EN 197-1 Tabla 220."
         },
         {
           "@language": "et",
-          "@value": "Liittsement (CEM V/B) vastavalt standardi EN 197-1 tabelile 220."
+          "@value": "Räbu-putsolaantsement (CEM V/B) vastavalt standardi EN 197-1 tabelile 220."
         },
         {
           "@language": "fi",
-          "@value": "Seossementti (CEM V/B) standardin EN 197-1 taulukon 220 mukaisesti."
+          "@value": "Kuona-pozzolaanisementti (CEM V/B) standardin EN 197-1 taulukon 220 mukaisesti."
         },
         {
           "@language": "fr",
-          "@value": "Ciment composé (CEM V/B) selon l'EN 197-1 Tableau 220."
+          "@value": "Ciment pouzzolanique au laitier (CEM V/B) selon l'EN 197-1 Tableau 220."
         },
         {
           "@language": "ga",
-          "@value": "Stroighin ilchodach (CEM V/B) de réir EN 197-1 Tábla 220."
+          "@value": "Stroighin phozzolanach slaige (CEM V/B) de réir EN 197-1 Tábla 220."
         },
         {
           "@language": "hr",
-          "@value": "Kompozitni cement (CEM V/B) prema EN 197-1 tablica 220."
+          "@value": "Pucolanski cement s troskom (CEM V/B) prema EN 197-1 tablica 220."
         },
         {
           "@language": "hu",
-          "@value": "Kompozitcement (CEM V/B) az EN 197-1 220. táblázat szerint."
+          "@value": "Salak-pucoláncement (CEM V/B) az EN 197-1 220. táblázat szerint."
         },
         {
           "@language": "it",
-          "@value": "Cemento composito (CEM V/B) secondo EN 197-1 Tabella 220."
+          "@value": "Cemento pozzolanico alla loppa (CEM V/B) secondo EN 197-1 Tabella 220."
         },
         {
           "@language": "lt",
-          "@value": "Kompozicinis cementas (CEM V/B) pagal EN 197-1 220 lentelę."
+          "@value": "Šlakinis pucolaninis cementas (CEM V/B) pagal EN 197-1 220 lentelę."
         },
         {
           "@language": "lv",
-          "@value": "Kompozītais cements (CEM V/B) saskaņā ar EN 197-1 220. tabulu."
+          "@value": "Sārņu-pucolāna cements (CEM V/B) saskaņā ar EN 197-1 220. tabulu."
         },
         {
           "@language": "mt",
-          "@value": "Siment kompost (CEM V/B) skont EN 197-1 Tabella 220."
+          "@value": "Siment pozzolaniku bil-gagazza (CEM V/B) skont EN 197-1 Tabella 220."
         },
         {
           "@language": "nl",
-          "@value": "Composietcement (CEM V/B) volgens EN 197-1 Tabel 220."
+          "@value": "Slak-puzzolaancement (CEM V/B) volgens EN 197-1 Tabel 220."
         },
         {
           "@language": "pl",
-          "@value": "Cement wieloskładnikowy (CEM V/B) wg EN 197-1 Tabela 220."
+          "@value": "Cement żużlowo-pucolanowy (CEM V/B) wg EN 197-1 Tabela 220."
         },
         {
           "@language": "pt",
-          "@value": "Cimento composto (CEM V/B) de acordo com EN 197-1 Tabela 220."
+          "@value": "Cimento pozolânico de escória (CEM V/B) de acordo com EN 197-1 Tabela 220."
         },
         {
           "@language": "ro",
-          "@value": "Ciment compus (CEM V/B) conform EN 197-1 Tabelul 220."
+          "@value": "Ciment pozolanic cu zgură (CEM V/B) conform EN 197-1 Tabelul 220."
         },
         {
           "@language": "sk",
-          "@value": "Zmesový cement (CEM V/B) podľa EN 197-1 tabuľka 220."
+          "@value": "Troskovo-pucolánový cement (CEM V/B) podľa EN 197-1 tabuľka 220."
         },
         {
           "@language": "sl",
-          "@value": "Sestavljeni cement (CEM V/B) po EN 197-1 Tabela 220."
+          "@value": "Pucolanski cement z žlindro (CEM V/B) po EN 197-1 Tabela 220."
         },
         {
           "@language": "sv",
-          "@value": "Kompositcement (CEM V/B) enligt EN 197-1 Tabell 220."
+          "@value": "Slagg-puzzolancement (CEM V/B) enligt EN 197-1 Tabell 220."
         }
       ]
     },

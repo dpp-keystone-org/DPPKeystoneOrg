@@ -6,10 +6,11 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "dppk": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#",
     "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-unit": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/unit#",
     "dcterms": "http://purl.org/dc/terms/",
     "schema": "http://schema.org/"
   },
-  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/EPD",
+  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/EPD.jsonld",
   "@type": "owl:Ontology",
   "owl:versionInfo": "v3",
   "dcterms:title": [
@@ -213,6 +214,9 @@
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/Product.jsonld"
     },
     {
+      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/Unit.jsonld"
+    },
+    {
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/EPDMetadata.jsonld"
     },
     {
@@ -325,7 +329,7 @@
         }
       ],
       "dppk:unit": {
-        "@id": "dppk-unit:Kilogram"
+        "@id": "dppk-unit:KilogramCarbon"
       },
       "dppk:governedBy": "EN 15804:2012+A2:2019",
       "rdfs:domain": {
@@ -535,7 +539,7 @@
         }
       ],
       "dppk:unit": {
-        "@id": "dppk-unit:Kilogram"
+        "@id": "dppk-unit:KilogramCarbon"
       },
       "dppk:governedBy": "EN 15804:2012+A2:2019",
       "rdfs:domain": {

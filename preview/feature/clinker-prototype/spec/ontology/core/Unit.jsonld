@@ -12,7 +12,7 @@
     "schema": "https://schema.org/",
     "gs1": "https://gs1.org/voc/"
   },
-  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/Unit",
+  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/Unit.jsonld",
   "@type": "owl:Ontology",
   "owl:versionInfo": "v3",
   "dcterms:title": [
@@ -1041,6 +1041,9 @@
       "@id": "dppk-unit:AmperePerAmpereHour",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "A/Ah",
+      "skos:closeMatch": {
+        "@id": "http://qudt.org/vocab/unit/PER-HR"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -1650,6 +1653,9 @@
       "@id": "dppk-unit:ComparativeToxicUnitForEcosystems",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "CTUe",
+      "skos:relatedMatch": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -1851,6 +1857,9 @@
       "@id": "dppk-unit:ComparativeToxicUnitForHumanToxicity",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "CTUh",
+      "skos:relatedMatch": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -2052,6 +2061,9 @@
       "@id": "dppk-unit:Class",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "Class",
+      "skos:relatedMatch": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -3477,6 +3489,9 @@
       "@id": "dppk-unit:PointsPerKilogram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "Pt / kg",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/PER-KiloGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -4086,6 +4101,9 @@
       "@id": "dppk-unit:WattPerWattHour",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "W/Wh",
+      "skos:closeMatch": {
+        "@id": "http://qudt.org/vocab/unit/PER-HR"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -4695,6 +4713,9 @@
       "@id": "dppk-unit:KilogramCO2Equivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg CO₂ eq",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -4896,6 +4917,9 @@
       "@id": "dppk-unit:KilogramCFC11Equivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg CFC11 eq",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -5097,6 +5121,9 @@
       "@id": "dppk-unit:MoleHydrogenIonEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "mol H+ eq",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/MOL"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -5298,6 +5325,9 @@
       "@id": "dppk-unit:KilogramPhosphorusEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg P eq",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -5499,6 +5529,9 @@
       "@id": "dppk-unit:KilogramNitrogenEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg N eq",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -5700,6 +5733,9 @@
       "@id": "dppk-unit:MoleNitrogenEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "mol N eq",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/MOL"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -5901,6 +5937,9 @@
       "@id": "dppk-unit:KilogramNMVOCEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg NMVOC eq",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -6102,6 +6141,9 @@
       "@id": "dppk-unit:KilogramAntimonyEquivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg Sb eq",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -6507,6 +6549,9 @@
       "@id": "dppk-unit:KilobecquerelU235Equivalent",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kBq U235 eq.",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloBQ"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -6912,6 +6957,9 @@
       "@id": "dppk-unit:KilogramCO2EquivalentPerKilogram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg CO₂ eq/kg",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM-PER-KiloGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -7929,6 +7977,9 @@
       "@id": "dppk-unit:MilligramPerSquareMeter",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "mg/m²",
+      "skos:exactMatch": {
+        "@id": "http://qudt.org/vocab/unit/MilliGM-PER-M2"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -8130,6 +8181,9 @@
       "@id": "dppk-unit:KilogramPerSquareMeterSquareRootHour",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "kg/(m²·h^0.5)",
+      "skos:relatedMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM-PER-M2-SEC"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -8331,6 +8385,9 @@
       "@id": "dppk-unit:JoulePerGram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "J/g",
+      "skos:exactMatch": {
+        "@id": "http://qudt.org/vocab/unit/J-PER-GM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -8532,6 +8589,9 @@
       "@id": "dppk-unit:SquareMeterPerGram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "m²/g",
+      "skos:exactMatch": {
+        "@id": "http://qudt.org/vocab/unit/M2-PER-GM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -8733,6 +8793,9 @@
       "@id": "dppk-unit:MillimolePerLiter",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "mmol/l",
+      "skos:exactMatch": {
+        "@id": "http://qudt.org/vocab/unit/MilliMOL-PER-L"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -8934,6 +8997,9 @@
       "@id": "dppk-unit:GramPer100Gram",
       "@type": "dppk:Unit",
       "dppk:unitSymbol": "g/100 g",
+      "skos:exactMatch": {
+        "@id": "http://qudt.org/vocab/unit/GM-PER-HectoGM"
+      },
       "rdfs:label": [
         {
           "@language": "en",
@@ -9128,6 +9194,1230 @@
         {
           "@language": "sv",
           "@value": "En massbråksenhet som mäter gram per 100 gram."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-unit:NewtonPerKilonewton",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "N/kN",
+      "skos:closeMatch": {
+        "@id": "http://qudt.org/vocab/unit/PERMILLE"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "bg",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "cs",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "da",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "de",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "el",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "es",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "et",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "fi",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "fr",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "ga",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "hr",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "hu",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "it",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "lt",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "lv",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "mt",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "nl",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "pl",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "pt",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "ro",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "sk",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "sl",
+          "@value": "N/kN"
+        },
+        {
+          "@language": "sv",
+          "@value": "N/kN"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "A unit of force ratio measuring newtons per kilonewton, used for tyre rolling resistance coefficients."
+        },
+        {
+          "@language": "bg",
+          "@value": "Единица за отношение на сили, измерваща нютони на килонютон, използвана за коефициенти на съпротивление при търкаляне на гуми."
+        },
+        {
+          "@language": "cs",
+          "@value": "Jednotka poměru sil měřící newtony na kilonewton, používaná pro koeficienty valivého odporu pneumatik."
+        },
+        {
+          "@language": "da",
+          "@value": "En enhed for kraftforhold, der måler newton pr. kilonewton, anvendt til rullemodstandskoefficienter for dæk."
+        },
+        {
+          "@language": "de",
+          "@value": "Eine Einheit des Kraftverhältnisses, die Newton pro Kilonewton misst und für Rollwiderstandskoeffizienten von Reifen verwendet wird."
+        },
+        {
+          "@language": "el",
+          "@value": "Μονάδα λόγου δυνάμεων που μετρά νιούτον ανά κιλονιούτον και χρησιμοποιείται για συντελεστές αντίστασης κύλισης ελαστικών."
+        },
+        {
+          "@language": "es",
+          "@value": "Unidad de relación de fuerzas que mide newtons por kilonewton, utilizada para los coeficientes de resistencia a la rodadura de los neumáticos."
+        },
+        {
+          "@language": "et",
+          "@value": "Jõudude suhte ühik, mis mõõdab njuutoneid kilonjuutoni kohta ja mida kasutatakse rehvide veeretakistustegurite puhul."
+        },
+        {
+          "@language": "fi",
+          "@value": "Voimasuhteen yksikkö, joka mittaa newtoneja kilonewtonia kohti ja jota käytetään renkaiden vierintävastuskertoimissa."
+        },
+        {
+          "@language": "fr",
+          "@value": "Unité de rapport de forces mesurant des newtons par kilonewton, utilisée pour les coefficients de résistance au roulement des pneumatiques."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aonad cóimheasa fórsa a thomhaiseann niútain in aghaidh an chiliniútain, a úsáidtear le haghaidh comhéifeachtaí friotaíochta rollta bonn."
+        },
+        {
+          "@language": "hr",
+          "@value": "Jedinica omjera sila koja mjeri njutne po kilonjutnu i upotrebljava se za koeficijente otpora kotrljanja guma."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az erőarány mértékegysége, amely kilonewtononként newtont mér, és amelyet a gumiabroncsok gördülési ellenállási együtthatóihoz használnak."
+        },
+        {
+          "@language": "it",
+          "@value": "Unità di rapporto di forze che misura newton per kilonewton, utilizzata per i coefficienti di resistenza al rotolamento degli pneumatici."
+        },
+        {
+          "@language": "lt",
+          "@value": "Jėgų santykio vienetas, matuojantis niutonus kiloniutonui, naudojamas padangų pasipriešinimo riedėjimui koeficientams."
+        },
+        {
+          "@language": "lv",
+          "@value": "Spēku attiecības vienība, kas mēra ņūtonus uz kiloņūtonu un ko izmanto riepu rites pretestības koeficientiem."
+        },
+        {
+          "@language": "mt",
+          "@value": "Unità ta' proporzjon tal-forza li tkejjel newtons għal kull kilonewton, użata għall-koeffiċjenti tar-reżistenza għat-tidwir tat-tajers."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een eenheid voor krachtsverhouding die newton per kilonewton meet, gebruikt voor rolweerstandscoëfficiënten van banden."
+        },
+        {
+          "@language": "pl",
+          "@value": "Jednostka stosunku sił mierząca niutony na kiloniuton, stosowana dla współczynników oporu toczenia opon."
+        },
+        {
+          "@language": "pt",
+          "@value": "Unidade de razão de forças que mede newtons por quilonewton, utilizada para os coeficientes de resistência ao rolamento dos pneus."
+        },
+        {
+          "@language": "ro",
+          "@value": "O unitate de raport de forțe care măsoară newtoni pe kilonewton, utilizată pentru coeficienții de rezistență la rulare a pneurilor."
+        },
+        {
+          "@language": "sk",
+          "@value": "Jednotka pomeru síl merajúca newtony na kilonewton, používaná pre koeficienty valivého odporu pneumatík."
+        },
+        {
+          "@language": "sl",
+          "@value": "Enota razmerja sil, ki meri njutne na kilonjuten in se uporablja za koeficiente kotalnega upora pnevmatik."
+        },
+        {
+          "@language": "sv",
+          "@value": "En enhet för kraftförhållande som mäter newton per kilonewton och används för rullmotståndskoefficienter för däck."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-unit:DecibelA",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "dB(A)",
+      "skos:exactMatch": {
+        "@id": "http://qudt.org/vocab/unit/DeciB_A"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "bg",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "cs",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "da",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "de",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "el",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "es",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "et",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "fi",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "fr",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "ga",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "hr",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "hu",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "it",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "lt",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "lv",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "mt",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "nl",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "pl",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "pt",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "ro",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "sk",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "sl",
+          "@value": "dB(A)"
+        },
+        {
+          "@language": "sv",
+          "@value": "dB(A)"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "A logarithmic unit of A-weighted sound pressure level in decibels."
+        },
+        {
+          "@language": "bg",
+          "@value": "Логаритмична единица за A-претеглено ниво на звуково налягане в децибели."
+        },
+        {
+          "@language": "cs",
+          "@value": "Logaritmická jednotka vážené hladiny akustického tlaku A v decibelech."
+        },
+        {
+          "@language": "da",
+          "@value": "En logaritmisk enhed for A-vægtet lydtrykniveau i decibel."
+        },
+        {
+          "@language": "de",
+          "@value": "Eine logarithmische Einheit für den A-bewerteten Schalldruckpegel in Dezibel."
+        },
+        {
+          "@language": "el",
+          "@value": "Λογαριθμική μονάδα στάθμης ηχητικής πίεσης με στάθμιση A σε ντεσιμπέλ."
+        },
+        {
+          "@language": "es",
+          "@value": "Unidad logarítmica del nivel de presión sonora ponderado A en decibelios."
+        },
+        {
+          "@language": "et",
+          "@value": "A-korrigeeritud helirõhutaseme logaritmiline ühik detsibellides."
+        },
+        {
+          "@language": "fi",
+          "@value": "A-painotetun äänenpainetason logaritminen yksikkö desibeleinä."
+        },
+        {
+          "@language": "fr",
+          "@value": "Unité logarithmique du niveau de pression acoustique pondéré A en décibels."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aonad logartamach den leibhéal brú fuaime A-ualaithe i ndeicibeilí."
+        },
+        {
+          "@language": "hr",
+          "@value": "Logaritamska jedinica A-vrednovane razine zvučnog tlaka u decibelima."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az A-súlyozott hangnyomásszint logaritmikus mértékegysége decibelben."
+        },
+        {
+          "@language": "it",
+          "@value": "Unità logaritmica del livello di pressione sonora ponderato A in decibel."
+        },
+        {
+          "@language": "lt",
+          "@value": "Logaritminis A svertinio garso slėgio lygio vienetas decibelais."
+        },
+        {
+          "@language": "lv",
+          "@value": "Logaritmiska A izsvarotā skaņas spiediena līmeņa vienība decibelos."
+        },
+        {
+          "@language": "mt",
+          "@value": "Unità logaritmika tal-livell ta' pressjoni tal-ħoss peżat A f'deċibels."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een logaritmische eenheid voor het A-gewogen geluidsdrukniveau in decibel."
+        },
+        {
+          "@language": "pl",
+          "@value": "Logarytmiczna jednostka poziomu ciśnienia akustycznego skorygowanego charakterystyką A w decybelach."
+        },
+        {
+          "@language": "pt",
+          "@value": "Unidade logarítmica do nível de pressão sonora ponderado A em decibéis."
+        },
+        {
+          "@language": "ro",
+          "@value": "O unitate logaritmică a nivelului de presiune acustică ponderat A în decibeli."
+        },
+        {
+          "@language": "sk",
+          "@value": "Logaritmická jednotka váženej hladiny akustického tlaku A v decibeloch."
+        },
+        {
+          "@language": "sl",
+          "@value": "Logaritemska enota A-vrednotene ravni zvočnega tlaka v decibelih."
+        },
+        {
+          "@language": "sv",
+          "@value": "En logaritmisk enhet för A-vägd ljudtrycksnivå i decibel."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-unit:Inch",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "in",
+      "skos:exactMatch": {
+        "@id": "http://qudt.org/vocab/unit/IN"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "in"
+        },
+        {
+          "@language": "bg",
+          "@value": "in"
+        },
+        {
+          "@language": "cs",
+          "@value": "in"
+        },
+        {
+          "@language": "da",
+          "@value": "in"
+        },
+        {
+          "@language": "de",
+          "@value": "in"
+        },
+        {
+          "@language": "el",
+          "@value": "in"
+        },
+        {
+          "@language": "es",
+          "@value": "in"
+        },
+        {
+          "@language": "et",
+          "@value": "in"
+        },
+        {
+          "@language": "fi",
+          "@value": "in"
+        },
+        {
+          "@language": "fr",
+          "@value": "in"
+        },
+        {
+          "@language": "ga",
+          "@value": "in"
+        },
+        {
+          "@language": "hr",
+          "@value": "in"
+        },
+        {
+          "@language": "hu",
+          "@value": "in"
+        },
+        {
+          "@language": "it",
+          "@value": "in"
+        },
+        {
+          "@language": "lt",
+          "@value": "in"
+        },
+        {
+          "@language": "lv",
+          "@value": "in"
+        },
+        {
+          "@language": "mt",
+          "@value": "in"
+        },
+        {
+          "@language": "nl",
+          "@value": "in"
+        },
+        {
+          "@language": "pl",
+          "@value": "in"
+        },
+        {
+          "@language": "pt",
+          "@value": "in"
+        },
+        {
+          "@language": "ro",
+          "@value": "in"
+        },
+        {
+          "@language": "sk",
+          "@value": "in"
+        },
+        {
+          "@language": "sl",
+          "@value": "in"
+        },
+        {
+          "@language": "sv",
+          "@value": "in"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "A unit of length equal to 25.4 millimetres, commonly used for nominal tyre rim diameters."
+        },
+        {
+          "@language": "bg",
+          "@value": "Единица за дължина, равна на 25,4 милиметра, често използвана за номинални диаметри на джанти на гуми."
+        },
+        {
+          "@language": "cs",
+          "@value": "Jednotka délky rovná 25,4 milimetru, běžně používaná pro jmenovité průměry ráfků pneumatik."
+        },
+        {
+          "@language": "da",
+          "@value": "En længdeenhed svarende til 25,4 millimeter, der almindeligvis anvendes til nominelle fælgdiametre for dæk."
+        },
+        {
+          "@language": "de",
+          "@value": "Eine Längeneinheit, die 25,4 Millimetern entspricht und üblicherweise für Felgennenndurchmesser von Reifen verwendet wird."
+        },
+        {
+          "@language": "el",
+          "@value": "Μονάδα μήκους ίση με 25,4 χιλιοστόμετρα, που χρησιμοποιείται συνήθως για ονομαστικές διαμέτρους ζαντών ελαστικών."
+        },
+        {
+          "@language": "es",
+          "@value": "Unidad de longitud igual a 25,4 milímetros, utilizada habitualmente para los diámetros nominales de llanta de los neumáticos."
+        },
+        {
+          "@language": "et",
+          "@value": "Pikkusühik, mis võrdub 25,4 millimeetriga ja mida kasutatakse tavaliselt rehvide velgede nimiläbimõõtude puhul."
+        },
+        {
+          "@language": "fi",
+          "@value": "Pituusyksikkö, joka vastaa 25,4 millimetriä ja jota käytetään yleisesti renkaiden vanteiden nimellishalkaisijoissa."
+        },
+        {
+          "@language": "fr",
+          "@value": "Unité de longueur égale à 25,4 millimètres, couramment utilisée pour les diamètres nominaux de jante des pneumatiques."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aonad faid atá cothrom le 25.4 milliméadar, a úsáidtear go coitianta do thrastomhais ainmniúla imeall bonn."
+        },
+        {
+          "@language": "hr",
+          "@value": "Jedinica duljine jednaka 25,4 milimetra, koja se obično upotrebljava za nazivne promjere naplataka guma."
+        },
+        {
+          "@language": "hu",
+          "@value": "25,4 milliméterrel egyenlő hosszúságegység, amelyet általában a gumiabroncsok kerékpántjainak névleges átmérőjéhez használnak."
+        },
+        {
+          "@language": "it",
+          "@value": "Unità di lunghezza pari a 25,4 millimetri, comunemente utilizzata per i diametri nominali dei cerchi degli pneumatici."
+        },
+        {
+          "@language": "lt",
+          "@value": "Ilgio vienetas, lygus 25,4 milimetro, paprastai naudojamas vardiniams padangų ratlankių skersmenims."
+        },
+        {
+          "@language": "lv",
+          "@value": "Garuma vienība, kas vienāda ar 25,4 milimetriem un ko parasti izmanto riepu loku nominālajiem diametriem."
+        },
+        {
+          "@language": "mt",
+          "@value": "Unità ta' tul ugwali għal 25.4 millimetru, użata komunement għad-dijametri nominali tar-rimmijiet tat-tajers."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een lengte-eenheid gelijk aan 25,4 millimeter, doorgaans gebruikt voor nominale velgdiameters van banden."
+        },
+        {
+          "@language": "pl",
+          "@value": "Jednostka długości równa 25,4 milimetra, powszechnie stosowana dla nominalnych średnic obręczy opon."
+        },
+        {
+          "@language": "pt",
+          "@value": "Unidade de comprimento igual a 25,4 milímetros, normalmente utilizada para os diâmetros nominais das jantes dos pneus."
+        },
+        {
+          "@language": "ro",
+          "@value": "O unitate de lungime egală cu 25,4 milimetri, utilizată în mod obișnuit pentru diametrele nominale ale jantelor pneurilor."
+        },
+        {
+          "@language": "sk",
+          "@value": "Jednotka dĺžky rovná 25,4 milimetra, bežne používaná pre menovité priemery ráfikov pneumatík."
+        },
+        {
+          "@language": "sl",
+          "@value": "Enota dolžine, enaka 25,4 milimetra, ki se običajno uporablja za nazivne premere platišč pnevmatik."
+        },
+        {
+          "@language": "sv",
+          "@value": "En längdenhet som motsvarar 25,4 millimeter och vanligtvis används för nominella fälgdiametrar för däck."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-unit:DiseaseIncidence",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "disease incidence",
+      "skos:relatedMatch": {
+        "@id": "http://qudt.org/vocab/unit/UNITLESS"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "disease incidence"
+        },
+        {
+          "@language": "bg",
+          "@value": "заболеваемост"
+        },
+        {
+          "@language": "cs",
+          "@value": "výskyt onemocnění"
+        },
+        {
+          "@language": "da",
+          "@value": "sygdomsforekomst"
+        },
+        {
+          "@language": "de",
+          "@value": "Krankheitsfälle"
+        },
+        {
+          "@language": "el",
+          "@value": "επίπτωση ασθενειών"
+        },
+        {
+          "@language": "es",
+          "@value": "incidencia de enfermedades"
+        },
+        {
+          "@language": "et",
+          "@value": "haigestumus"
+        },
+        {
+          "@language": "fi",
+          "@value": "sairastuvuus"
+        },
+        {
+          "@language": "fr",
+          "@value": "incidence de maladies"
+        },
+        {
+          "@language": "ga",
+          "@value": "minicíocht galar"
+        },
+        {
+          "@language": "hr",
+          "@value": "učestalost bolesti"
+        },
+        {
+          "@language": "hu",
+          "@value": "megbetegedési gyakoriság"
+        },
+        {
+          "@language": "it",
+          "@value": "incidenza di malattie"
+        },
+        {
+          "@language": "lt",
+          "@value": "sergamumas"
+        },
+        {
+          "@language": "lv",
+          "@value": "saslimstība"
+        },
+        {
+          "@language": "mt",
+          "@value": "inċidenza ta' mard"
+        },
+        {
+          "@language": "nl",
+          "@value": "ziekte-incidentie"
+        },
+        {
+          "@language": "pl",
+          "@value": "zachorowalność"
+        },
+        {
+          "@language": "pt",
+          "@value": "incidência de doenças"
+        },
+        {
+          "@language": "ro",
+          "@value": "incidența bolilor"
+        },
+        {
+          "@language": "sk",
+          "@value": "výskyt ochorení"
+        },
+        {
+          "@language": "sl",
+          "@value": "pojavnost bolezni"
+        },
+        {
+          "@language": "sv",
+          "@value": "sjukdomsincidens"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "A unit used in EN 15804+A2 Environmental Product Declarations to express the potential incidence of disease due to particulate matter emissions."
+        },
+        {
+          "@language": "bg",
+          "@value": "Единица, използвана в екологичните продуктови декларации по EN 15804+A2 за изразяване на потенциалната заболеваемост вследствие на емисии на прахови частици."
+        },
+        {
+          "@language": "cs",
+          "@value": "Jednotka používaná v environmentálních prohlášeních o produktu podle EN 15804+A2 k vyjádření potenciálního výskytu onemocnění v důsledku emisí částic."
+        },
+        {
+          "@language": "da",
+          "@value": "En enhed, der anvendes i miljøvaredeklarationer i henhold til EN 15804+A2 til at udtrykke den potentielle sygdomsforekomst som følge af partikelemissioner."
+        },
+        {
+          "@language": "de",
+          "@value": "Eine Einheit, die in Umweltproduktdeklarationen nach EN 15804+A2 verwendet wird, um das potenzielle Auftreten von Krankheiten aufgrund von Feinstaubemissionen auszudrücken."
+        },
+        {
+          "@language": "el",
+          "@value": "Μονάδα που χρησιμοποιείται στις Περιβαλλοντικές Δηλώσεις Προϊόντων κατά EN 15804+A2 για την έκφραση της δυνητικής επίπτωσης ασθενειών λόγω εκπομπών σωματιδίων."
+        },
+        {
+          "@language": "es",
+          "@value": "Unidad utilizada en las Declaraciones Ambientales de Producto conforme a la norma EN 15804+A2 para expresar la incidencia potencial de enfermedades debida a las emisiones de partículas."
+        },
+        {
+          "@language": "et",
+          "@value": "Ühik, mida kasutatakse standardi EN 15804+A2 kohastes toote keskkonnadeklaratsioonides tahkete osakeste heitest tingitud potentsiaalse haigestumuse väljendamiseks."
+        },
+        {
+          "@language": "fi",
+          "@value": "Standardin EN 15804+A2 mukaisissa tuotteiden ympäristöselosteissa käytettävä yksikkö, jolla ilmaistaan hiukkaspäästöistä johtuva potentiaalinen sairastuvuus."
+        },
+        {
+          "@language": "fr",
+          "@value": "Unité utilisée dans les déclarations environnementales de produits conformes à la norme EN 15804+A2 pour exprimer l'incidence potentielle de maladies due aux émissions de particules."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aonad a úsáidtear i nDearbhuithe Comhshaoil Táirgí de réir EN 15804+A2 chun minicíocht fhéideartha galar de bharr astaíochtaí ábhair cháithnínigh a shloinneadh."
+        },
+        {
+          "@language": "hr",
+          "@value": "Jedinica koja se upotrebljava u deklaracijama o okolišnim svojstvima proizvoda u skladu s normom EN 15804+A2 za izražavanje potencijalne učestalosti bolesti uslijed emisija lebdećih čestica."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az EN 15804+A2 szerinti környezetvédelmi terméknyilatkozatokban használt mértékegység a részecskekibocsátás miatti potenciális megbetegedési gyakoriság kifejezésére."
+        },
+        {
+          "@language": "it",
+          "@value": "Unità utilizzata nelle Dichiarazioni Ambientali di Prodotto conformi alla norma EN 15804+A2 per esprimere la potenziale incidenza di malattie dovuta alle emissioni di particolato."
+        },
+        {
+          "@language": "lt",
+          "@value": "Vienetas, naudojamas pagal EN 15804+A2 parengtose produkto poveikio aplinkai deklaracijose, siekiant išreikšti galimą sergamumą dėl kietųjų dalelių emisijų."
+        },
+        {
+          "@language": "lv",
+          "@value": "Vienība, ko izmanto vides produktu deklarācijās saskaņā ar EN 15804+A2, lai izteiktu potenciālo saslimstību cieto daļiņu emisiju dēļ."
+        },
+        {
+          "@language": "mt",
+          "@value": "Unità użata fid-Dikjarazzjonijiet Ambjentali tal-Prodotti skont EN 15804+A2 biex tesprimi l-inċidenza potenzjali ta' mard minħabba emissjonijiet ta' materja partikolata."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een eenheid die wordt gebruikt in milieuproductverklaringen volgens EN 15804+A2 om de potentiële ziekte-incidentie als gevolg van fijnstofemissies uit te drukken."
+        },
+        {
+          "@language": "pl",
+          "@value": "Jednostka stosowana w deklaracjach środowiskowych produktu zgodnie z normą EN 15804+A2 do wyrażania potencjalnej zachorowalności wynikającej z emisji cząstek stałych."
+        },
+        {
+          "@language": "pt",
+          "@value": "Unidade utilizada nas Declarações Ambientais de Produto de acordo com a norma EN 15804+A2 para expressar a incidência potencial de doenças devida às emissões de partículas."
+        },
+        {
+          "@language": "ro",
+          "@value": "Unitate utilizată în declarațiile de mediu pentru produse conforme cu EN 15804+A2 pentru a exprima incidența potențială a bolilor cauzate de emisiile de pulberi în suspensie."
+        },
+        {
+          "@language": "sk",
+          "@value": "Jednotka používaná v environmentálnych vyhláseniach o produktoch podľa EN 15804+A2 na vyjadrenie potenciálneho výskytu ochorení v dôsledku emisií tuhých častíc."
+        },
+        {
+          "@language": "sl",
+          "@value": "Enota, ki se uporablja v okoljskih deklaracijah proizvodov v skladu s standardom EN 15804+A2 za izražanje potencialne pojavnosti bolezni zaradi emisij delcev."
+        },
+        {
+          "@language": "sv",
+          "@value": "En enhet som används i miljövarudeklarationer enligt EN 15804+A2 för att uttrycka den potentiella sjukdomsincidensen till följd av partikelutsläpp."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-unit:CubicMeterWorldEqDeprived",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "m³ world eq. deprived",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/M3"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "m³ world eq. deprived"
+        },
+        {
+          "@language": "bg",
+          "@value": "m³ световен екв. недостиг"
+        },
+        {
+          "@language": "cs",
+          "@value": "m³ svět. ekv. úbytku"
+        },
+        {
+          "@language": "da",
+          "@value": "m³ verdensækv. frataget"
+        },
+        {
+          "@language": "de",
+          "@value": "m³ Welt-Äq. entzogen"
+        },
+        {
+          "@language": "el",
+          "@value": "m³ παγκόσμιο ισοδ. στέρησης"
+        },
+        {
+          "@language": "es",
+          "@value": "m³ eq. mundial de privación"
+        },
+        {
+          "@language": "et",
+          "@value": "m³ maailma ekv. veepuudus"
+        },
+        {
+          "@language": "fi",
+          "@value": "m³ maailma-ekv. puute"
+        },
+        {
+          "@language": "fr",
+          "@value": "m³ éq. mondial de privation"
+        },
+        {
+          "@language": "ga",
+          "@value": "m³ coibh. dhomhanda díothaithe"
+        },
+        {
+          "@language": "hr",
+          "@value": "m³ svj. ekv. uskraćeno"
+        },
+        {
+          "@language": "hu",
+          "@value": "m³ világ-egyenértékű vízelvonás"
+        },
+        {
+          "@language": "it",
+          "@value": "m³ eq. mondiale sottratto"
+        },
+        {
+          "@language": "lt",
+          "@value": "m³ pasaulio ekv. prarasta"
+        },
+        {
+          "@language": "lv",
+          "@value": "m³ pasaules ekv. trūkums"
+        },
+        {
+          "@language": "mt",
+          "@value": "m³ ekw. dinji mċaħħad"
+        },
+        {
+          "@language": "nl",
+          "@value": "m³ wereld eq. onttrokken"
+        },
+        {
+          "@language": "pl",
+          "@value": "m³ ekw. światowego niedoboru"
+        },
+        {
+          "@language": "pt",
+          "@value": "m³ eq. mundial de privação"
+        },
+        {
+          "@language": "ro",
+          "@value": "m³ echiv. mondial de privare"
+        },
+        {
+          "@language": "sk",
+          "@value": "m³ svet. ekv. úbytku"
+        },
+        {
+          "@language": "sl",
+          "@value": "m³ svet. ekv. prikrajšanja"
+        },
+        {
+          "@language": "sv",
+          "@value": "m³ världsekv. undandragen"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "A unit used in EN 15804+A2 Environmental Product Declarations to express water (user) deprivation potential, representing cubic meters of world-equivalent deprived water."
+        },
+        {
+          "@language": "bg",
+          "@value": "Единица, използвана в екологичните продуктови декларации по EN 15804+A2 за изразяване на потенциала за недостиг на вода (за потребителите), представляваща кубични метри вода в световен еквивалент на недостиг."
+        },
+        {
+          "@language": "cs",
+          "@value": "Jednotka používaná v environmentálních prohlášeních o produktu podle EN 15804+A2 k vyjádření potenciálu úbytku vody (pro uživatele), představující krychlové metry světového ekvivalentu chybějící vody."
+        },
+        {
+          "@language": "da",
+          "@value": "En enhed, der anvendes i miljøvaredeklarationer i henhold til EN 15804+A2 til at udtrykke potentialet for vandmangel (for brugere), svarende til kubikmeter verdensækvivalent frataget vand."
+        },
+        {
+          "@language": "de",
+          "@value": "Eine Einheit, die in Umweltproduktdeklarationen nach EN 15804+A2 verwendet wird, um das Wassermangelpotenzial (für Nutzer) auszudrücken, und die Kubikmeter weltweit äquivalent entzogenen Wassers darstellt."
+        },
+        {
+          "@language": "el",
+          "@value": "Μονάδα που χρησιμοποιείται στις Περιβαλλοντικές Δηλώσεις Προϊόντων κατά EN 15804+A2 για την έκφραση του δυναμικού στέρησης νερού (χρηστών), η οποία αντιπροσωπεύει κυβικά μέτρα νερού σε παγκόσμιο ισοδύναμο στέρησης."
+        },
+        {
+          "@language": "es",
+          "@value": "Unidad utilizada en las Declaraciones Ambientales de Producto conforme a la norma EN 15804+A2 para expresar el potencial de privación de agua (para usuarios), que representa metros cúbicos de privación de agua en equivalente mundial."
+        },
+        {
+          "@language": "et",
+          "@value": "Ühik, mida kasutatakse standardi EN 15804+A2 kohastes toote keskkonnadeklaratsioonides vee (kasutajate) puuduse potentsiaali väljendamiseks, mis tähistab kuupmeetreid maailma ekvivalentset puudujäävat vett."
+        },
+        {
+          "@language": "fi",
+          "@value": "Standardin EN 15804+A2 mukaisissa tuotteiden ympäristöselosteissa käytettävä yksikkö, jolla ilmaistaan veden (käyttäjän) puutepotentiaali ja joka vastaa kuutiometrejä maailmanlaajuista ekvivalenttia menetettyä vettä."
+        },
+        {
+          "@language": "fr",
+          "@value": "Unité utilisée dans les déclarations environnementales de produits conformes à la norme EN 15804+A2 pour exprimer le potentiel de privation d'eau (des utilisateurs), représentant des mètres cubes de privation d'eau en équivalent mondial."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aonad a úsáidtear i nDearbhuithe Comhshaoil Táirgí de réir EN 15804+A2 chun acmhainn díothaithe uisce (úsáideoirí) a shloinneadh, a léiríonn méadair chiúbacha d'uisce díothaithe i gcoibhéis dhomhanda."
+        },
+        {
+          "@language": "hr",
+          "@value": "Jedinica koja se upotrebljava u deklaracijama o okolišnim svojstvima proizvoda u skladu s normom EN 15804+A2 za izražavanje potencijala uskraćivanja vode (korisnicima), a predstavlja kubične metre svjetskog ekvivalenta uskraćene vode."
+        },
+        {
+          "@language": "hu",
+          "@value": "Az EN 15804+A2 szerinti környezetvédelmi terméknyilatkozatokban használt mértékegység a (felhasználói) vízelvonási potenciál kifejezésére, amely a világ-egyenértékű elvont víz köbmétereit jelöli."
+        },
+        {
+          "@language": "it",
+          "@value": "Unità utilizzata nelle Dichiarazioni Ambientali di Prodotto conformi alla norma EN 15804+A2 per esprimere il potenziale di privazione idrica (degli utenti), che rappresenta i metri cubi di acqua sottratta in equivalente mondiale."
+        },
+        {
+          "@language": "lt",
+          "@value": "Vienetas, naudojamas pagal EN 15804+A2 parengtose produkto poveikio aplinkai deklaracijose, siekiant išreikšti vandens (naudotojų) trūkumo potencialą, reiškiantis kubinius metrus pasaulio ekvivalento prarasto vandens."
+        },
+        {
+          "@language": "lv",
+          "@value": "Vienība, ko izmanto vides produktu deklarācijās saskaņā ar EN 15804+A2, lai izteiktu ūdens (lietotāju) trūkuma potenciālu, kas apzīmē kubikmetrus pasaules ekvivalenta zaudētā ūdens."
+        },
+        {
+          "@language": "mt",
+          "@value": "Unità użata fid-Dikjarazzjonijiet Ambjentali tal-Prodotti skont EN 15804+A2 biex tesprimi l-potenzjal ta' ċaħda tal-ilma (għall-utenti), li tirrappreżenta metri kubi ta' ilma mċaħħad f'ekwivalenti dinji."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een eenheid die wordt gebruikt in milieuproductverklaringen volgens EN 15804+A2 om het watertekortpotentieel (voor gebruikers) uit te drukken, overeenkomend met kubieke meter wereld-equivalent onttrokken water."
+        },
+        {
+          "@language": "pl",
+          "@value": "Jednostka stosowana w deklaracjach środowiskowych produktu zgodnie z normą EN 15804+A2 do wyrażania potencjału niedoboru wody (dla użytkowników), oznaczająca metry sześcienne wody w ekwiwalencie światowego niedoboru."
+        },
+        {
+          "@language": "pt",
+          "@value": "Unidade utilizada nas Declarações Ambientais de Produto de acordo com a norma EN 15804+A2 para expressar o potencial de privação de água (dos utilizadores), representando metros cúbicos de privação de água em equivalente mundial."
+        },
+        {
+          "@language": "ro",
+          "@value": "Unitate utilizată în declarațiile de mediu pentru produse conforme cu EN 15804+A2 pentru a exprima potențialul de privare de apă (al utilizatorilor), reprezentând metri cubi de apă în echivalent mondial de privare."
+        },
+        {
+          "@language": "sk",
+          "@value": "Jednotka používaná v environmentálnych vyhláseniach o produktoch podľa EN 15804+A2 na vyjadrenie potenciálu úbytku vody (pre používateľov), predstavujúca kubické metre svetového ekvivalentu chýbajúcej vody."
+        },
+        {
+          "@language": "sl",
+          "@value": "Enota, ki se uporablja v okoljskih deklaracijah proizvodov v skladu s standardom EN 15804+A2 za izražanje potenciala prikrajšanja za vodo (uporabnikov), ki predstavlja kubične metre svetovnega ekvivalenta prikrajšane vode."
+        },
+        {
+          "@language": "sv",
+          "@value": "En enhet som används i miljövarudeklarationer enligt EN 15804+A2 för att uttrycka potentialen för vattenbrist (för användare), motsvarande kubikmeter världsekvivalent undandraget vatten."
+        }
+      ]
+    },
+    {
+      "@id": "dppk-unit:KilogramCarbon",
+      "@type": "dppk:Unit",
+      "dppk:unitSymbol": "kg C",
+      "skos:broadMatch": {
+        "@id": "http://qudt.org/vocab/unit/KiloGM"
+      },
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "kg C"
+        },
+        {
+          "@language": "bg",
+          "@value": "kg C"
+        },
+        {
+          "@language": "cs",
+          "@value": "kg C"
+        },
+        {
+          "@language": "da",
+          "@value": "kg C"
+        },
+        {
+          "@language": "de",
+          "@value": "kg C"
+        },
+        {
+          "@language": "el",
+          "@value": "kg C"
+        },
+        {
+          "@language": "es",
+          "@value": "kg C"
+        },
+        {
+          "@language": "et",
+          "@value": "kg C"
+        },
+        {
+          "@language": "fi",
+          "@value": "kg C"
+        },
+        {
+          "@language": "fr",
+          "@value": "kg C"
+        },
+        {
+          "@language": "ga",
+          "@value": "kg C"
+        },
+        {
+          "@language": "hr",
+          "@value": "kg C"
+        },
+        {
+          "@language": "hu",
+          "@value": "kg C"
+        },
+        {
+          "@language": "it",
+          "@value": "kg C"
+        },
+        {
+          "@language": "lt",
+          "@value": "kg C"
+        },
+        {
+          "@language": "lv",
+          "@value": "kg C"
+        },
+        {
+          "@language": "mt",
+          "@value": "kg C"
+        },
+        {
+          "@language": "nl",
+          "@value": "kg C"
+        },
+        {
+          "@language": "pl",
+          "@value": "kg C"
+        },
+        {
+          "@language": "pt",
+          "@value": "kg C"
+        },
+        {
+          "@language": "ro",
+          "@value": "kg C"
+        },
+        {
+          "@language": "sk",
+          "@value": "kg C"
+        },
+        {
+          "@language": "sl",
+          "@value": "kg C"
+        },
+        {
+          "@language": "sv",
+          "@value": "kg C"
+        }
+      ],
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "A unit of mass representing kilograms of elemental carbon, used in EN 15804+A2 Environmental Product Declarations to express biogenic carbon content."
+        },
+        {
+          "@language": "bg",
+          "@value": "Единица за маса, представляваща килограми елементен въглерод, използвана в екологичните продуктови декларации по EN 15804+A2 за изразяване на съдържанието на биогенен въглерод."
+        },
+        {
+          "@language": "cs",
+          "@value": "Jednotka hmotnosti představující kilogramy elementárního uhlíku, používaná v environmentálních prohlášeních o produktu podle EN 15804+A2 k vyjádření obsahu biogenního uhlíku."
+        },
+        {
+          "@language": "da",
+          "@value": "En masseenhed, der repræsenterer kilogram elementært kulstof, og som anvendes i miljøvaredeklarationer i henhold til EN 15804+A2 til at udtrykke indholdet af biogent kulstof."
+        },
+        {
+          "@language": "de",
+          "@value": "Eine Masseneinheit für Kilogramm elementaren Kohlenstoffs, die in Umweltproduktdeklarationen nach EN 15804+A2 verwendet wird, um den biogenen Kohlenstoffgehalt auszudrücken."
+        },
+        {
+          "@language": "el",
+          "@value": "Μονάδα μάζας που αντιπροσωπεύει χιλιόγραμμα στοιχειακού άνθρακα και χρησιμοποιείται στις Περιβαλλοντικές Δηλώσεις Προϊόντων κατά EN 15804+A2 για την έκφραση της περιεκτικότητας σε βιογενή άνθρακα."
+        },
+        {
+          "@language": "es",
+          "@value": "Unidad de masa que representa kilogramos de carbono elemental, utilizada en las Declaraciones Ambientales de Producto conforme a la norma EN 15804+A2 para expresar el contenido de carbono biogénico."
+        },
+        {
+          "@language": "et",
+          "@value": "Massiühik, mis tähistab elementaarse süsiniku kilogramme ja mida kasutatakse standardi EN 15804+A2 kohastes toote keskkonnadeklaratsioonides biogeense süsiniku sisalduse väljendamiseks."
+        },
+        {
+          "@language": "fi",
+          "@value": "Massayksikkö, joka ilmaisee alkuainehiilen määrän kilogrammoina ja jota käytetään standardin EN 15804+A2 mukaisissa tuotteiden ympäristöselosteissa biogeenisen hiilen sisällön ilmaisemiseen."
+        },
+        {
+          "@language": "fr",
+          "@value": "Unité de masse représentant des kilogrammes de carbone élémentaire, utilisée dans les déclarations environnementales de produits conformes à la norme EN 15804+A2 pour exprimer la teneur en carbone biogénique."
+        },
+        {
+          "@language": "ga",
+          "@value": "Aonad maise a léiríonn cileagraim de charbón eiliminteach, a úsáidtear i nDearbhuithe Comhshaoil Táirgí de réir EN 15804+A2 chun cion carbóin bhithghinigh a shloinneadh."
+        },
+        {
+          "@language": "hr",
+          "@value": "Jedinica mase koja predstavlja kilograme elementarnog ugljika, a upotrebljava se u deklaracijama o okolišnim svojstvima proizvoda u skladu s normom EN 15804+A2 za izražavanje udjela biogenog ugljika."
+        },
+        {
+          "@language": "hu",
+          "@value": "Elemi szén kilogrammját kifejező tömegegység, amelyet az EN 15804+A2 szerinti környezetvédelmi terméknyilatkozatokban a biogén széntartalom kifejezésére használnak."
+        },
+        {
+          "@language": "it",
+          "@value": "Unità di massa che rappresenta i chilogrammi di carbonio elementare, utilizzata nelle Dichiarazioni Ambientali di Prodotto conformi alla norma EN 15804+A2 per esprimere il contenuto di carbonio biogenico."
+        },
+        {
+          "@language": "lt",
+          "@value": "Masės vienetas, reiškiantis elementinės anglies kilogramus, naudojamas pagal EN 15804+A2 parengtose produkto poveikio aplinkai deklaracijose biogeninės anglies kiekiui išreikšti."
+        },
+        {
+          "@language": "lv",
+          "@value": "Masas vienība, kas apzīmē elementārā oglekļa kilogramus un ko izmanto vides produktu deklarācijās saskaņā ar EN 15804+A2, lai izteiktu biogēnā oglekļa saturu."
+        },
+        {
+          "@language": "mt",
+          "@value": "Unità ta' massa li tirrappreżenta kilogrammi ta' karbonju elementari, użata fid-Dikjarazzjonijiet Ambjentali tal-Prodotti skont EN 15804+A2 biex tesprimi l-kontenut ta' karbonju bijoġeniku."
+        },
+        {
+          "@language": "nl",
+          "@value": "Een massa-eenheid die kilogrammen elementaire koolstof vertegenwoordigt en wordt gebruikt in milieuproductverklaringen volgens EN 15804+A2 om het biogene koolstofgehalte uit te drukken."
+        },
+        {
+          "@language": "pl",
+          "@value": "Jednostka masy wyrażająca kilogramy węgla pierwiastkowego, stosowana w deklaracjach środowiskowych produktu zgodnie z normą EN 15804+A2 do określania zawartości węgla biogenicznego."
+        },
+        {
+          "@language": "pt",
+          "@value": "Unidade de massa que representa quilogramas de carbono elementar, utilizada nas Declarações Ambientais de Produto de acordo com a norma EN 15804+A2 para expressar o teor de carbono biogénico."
+        },
+        {
+          "@language": "ro",
+          "@value": "Unitate de masă reprezentând kilograme de carbon elementar, utilizată în declarațiile de mediu pentru produse conforme cu EN 15804+A2 pentru a exprima conținutul de carbon biogen."
+        },
+        {
+          "@language": "sk",
+          "@value": "Jednotka hmotnosti predstavujúca kilogramy elementárneho uhlíka, používaná v environmentálnych vyhláseniach o produktoch podľa EN 15804+A2 na vyjadrenie obsahu biogénneho uhlíka."
+        },
+        {
+          "@language": "sl",
+          "@value": "Enota mase, ki predstavlja kilograme elementarnega ogljika in se uporablja v okoljskih deklaracijah proizvodov v skladu s standardom EN 15804+A2 za izražanje vsebnosti biogenega ogljika."
+        },
+        {
+          "@language": "sv",
+          "@value": "En massenhet som representerar kilogram elementärt kol och som används i miljövarudeklarationer enligt EN 15804+A2 för att uttrycka innehållet av biogent kol."
         }
       ]
     }

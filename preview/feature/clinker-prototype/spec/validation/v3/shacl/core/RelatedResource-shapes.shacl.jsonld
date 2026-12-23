@@ -19,7 +19,18 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "lessThanOrEquals": {
+      "@type": "@id"
+    },
+    "dppk-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/dopc#",
+    "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-unit": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/unit#",
+    "dppk-eprel": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/eprel#",
+    "dppk-signature": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#",
+    "dppk-tyre": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/tyre#",
+    "dppk-cement": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement#",
+    "dppk-cement-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#"
   },
   "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/core/RelatedResource",
   "@type": "ShapesGraph",
@@ -46,7 +57,8 @@
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#url",
-          "message": "Auto-generated rule for dppk:url",
+          "message": "Auto-generated rule for dppk:url (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -56,127 +68,6 @@
                 "nodeKind": {
                   "@id": "sh:IRI"
                 }
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_ProductShape",
-      "@type": "NodeShape",
-      "targetClass": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Product",
-      "property": [
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#instructionsForUse",
-          "message": "Auto-generated rule for dppk:instructionsForUse",
-          "or": {
-            "@list": [
-              {
-                "node": {
-                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
-                },
-                "nodeKind": {
-                  "@id": "sh:BlankNodeOrIRI"
-                }
-              },
-              {
-                "datatype": "dppk:RelatedResource"
-              }
-            ]
-          }
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#safetyDataSheet",
-          "message": "Auto-generated rule for dppk:safetyDataSheet",
-          "or": {
-            "@list": [
-              {
-                "node": {
-                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
-                },
-                "nodeKind": {
-                  "@id": "sh:BlankNodeOrIRI"
-                }
-              },
-              {
-                "datatype": "dppk:RelatedResource"
-              }
-            ]
-          }
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#safeUseInstructions",
-          "message": "Auto-generated rule for dppk:safeUseInstructions",
-          "or": {
-            "@list": [
-              {
-                "node": {
-                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
-                },
-                "nodeKind": {
-                  "@id": "sh:BlankNodeOrIRI"
-                }
-              },
-              {
-                "datatype": "dppk:RelatedResource"
-              }
-            ]
-          }
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#endOfLifeInstructions",
-          "message": "Auto-generated rule for dppk:endOfLifeInstructions",
-          "or": {
-            "@list": [
-              {
-                "node": {
-                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
-                },
-                "nodeKind": {
-                  "@id": "sh:BlankNodeOrIRI"
-                }
-              },
-              {
-                "datatype": "dppk:RelatedResource"
-              }
-            ]
-          }
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#repairInstructions",
-          "message": "Auto-generated rule for dppk:repairInstructions",
-          "or": {
-            "@list": [
-              {
-                "node": {
-                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
-                },
-                "nodeKind": {
-                  "@id": "sh:BlankNodeOrIRI"
-                }
-              },
-              {
-                "datatype": "dppk:RelatedResource"
-              }
-            ]
-          }
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#careInstructions",
-          "message": "Auto-generated rule for dppk:careInstructions",
-          "or": {
-            "@list": [
-              {
-                "node": {
-                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
-                },
-                "nodeKind": {
-                  "@id": "sh:BlankNodeOrIRI"
-                }
-              },
-              {
-                "datatype": "dppk:RelatedResource"
               }
             ]
           }

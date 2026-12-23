@@ -1,4 +1,5 @@
 export const KEYSTONE_VERSION = 'v3';
+export const KNOWN_VERSIONS = Object.freeze(['v1', 'v2', 'v3']);
 export const CANONICAL_SPEC_URL = 'https://dpp-keystone.org/spec/';
 
 /**

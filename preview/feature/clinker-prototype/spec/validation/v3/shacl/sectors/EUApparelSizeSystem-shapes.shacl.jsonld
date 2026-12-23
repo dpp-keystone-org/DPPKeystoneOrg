@@ -19,7 +19,18 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "lessThanOrEquals": {
+      "@type": "@id"
+    },
+    "dppk-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/dopc#",
+    "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-unit": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/unit#",
+    "dppk-eprel": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/eprel#",
+    "dppk-signature": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#",
+    "dppk-tyre": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/tyre#",
+    "dppk-cement": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement#",
+    "dppk-cement-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#"
   },
   "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/sectors/EUApparelSizeSystem",
   "@type": "ShapesGraph",
@@ -53,7 +64,7 @@
                 }
               },
               {
-                "datatype": "dppk:BodyDimensionValue"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core#BodyDimensionValue"
               }
             ]
           },
@@ -122,7 +133,7 @@
                 }
               },
               {
-                "datatype": "dppk:EuApparelSizeObject"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core#EuApparelSizeObject"
               }
             ]
           }

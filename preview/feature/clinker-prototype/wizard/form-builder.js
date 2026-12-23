@@ -1,6 +1,6 @@
 // src/wizard/form-builder.js
-import { isURI, isCountryCode, isNumber, isInteger, validateText, validateKey } from './validator.js?v=1792766994630';
-import { LanguageManager } from '../lib/language-manager.js?v=1792766994630';
+import { isURI, isCountryCode, isNumber, isInteger, validateText, validateKey } from './validator.js?v=1798016104091';
+import { LanguageManager } from '../lib/language-manager.js?v=1798016104091';
 
 function triggerLocalization() {
     document.dispatchEvent(new CustomEvent('languageChanged', { detail: { language: LanguageManager.getPreferredLanguage() } }));
@@ -362,6 +362,9 @@ function createInputForProp(prop, isRequired) {
     let input;
     if (prop.enum) {
         input = document.createElement('select');
+        if (prop.type === 'number' || prop.type === 'integer') {
+            input.dataset.valueType = prop.type;
+        }
         if (isRequired) {
             const placeholder = document.createElement('option');
             placeholder.value = '';
@@ -736,16 +739,19 @@ function renderArrayProperty(fragment, { prop, currentPath, indentationLevel, on
 
     fragment.appendChild(row);
 
-    if ((prop.items?.type === 'object' && prop.items?.properties) || prop.items?.oneOf || prop.items?.anyOf) {
+    if (prop.items?.properties || prop.items?.oneOf || prop.items?.anyOf) {
+        const itemsHasBranchUnion = !prop.items.properties && (prop.items.oneOf || prop.items.anyOf);
         // Array of Objects or Optional/OneOf Objects
         addButton.addEventListener('click', () => {
-            const arrayName = currentPath;
+            const arrayRow = addButton.closest('.grid-row');
+            const arrayName = addButton.dataset.arrayName || currentPath;
+            const parentOptionalGroups = arrayRow?.dataset.optionalObjectGroups || '';
             const itemIndex = getNextArrayItemIndex(arrayName);
             const newObjectPath = `${arrayName}.${itemIndex}`;
             
             const newObjectFragment = document.createDocumentFragment();
 
-            if (prop.items.oneOf || prop.items.anyOf) {
+            if (itemsHasBranchUnion) {
                 const itemProp = { ...prop.items }; 
                 const placeholder = createOptionalObjectPlaceholderRow(newObjectPath, itemProp, newObjectPath, indentationLevel + 1, ontologyMap, lang);
                 placeholder.dataset.arrayGroup = newObjectPath;
@@ -756,15 +762,23 @@ function renderArrayProperty(fragment, { prop, currentPath, indentationLevel, on
             }
             
             newObjectFragment.appendChild(createArrayItemControlRow(arrayName, newObjectPath));
+
+            if (parentOptionalGroups) {
+                [...newObjectFragment.children].forEach(r => {
+                    r.dataset.optionalObjectGroups = r.dataset.optionalObjectGroups
+                        ? `${parentOptionalGroups} ${r.dataset.optionalObjectGroups}`.trim()
+                        : parentOptionalGroups;
+                });
+            }
             
             const allItemControls = document.querySelectorAll(`.array-item-control-row[data-array-group^="${arrayName}."]`);
-            let insertionPoint = addButton.closest('.grid-row');
+            let insertionPoint = arrayRow;
             if (allItemControls.length > 0) {
                 insertionPoint = allItemControls[allItemControls.length - 1];
             }
             insertionPoint.after(newObjectFragment);
 
-            if (prop.items.oneOf || prop.items.anyOf) {
+            if (itemsHasBranchUnion) {
                 const addBtn = document.querySelector(`button[data-optional-object="${newObjectPath}"]`);
                 if (addBtn) addBtn.click();
             }
@@ -773,9 +787,11 @@ function renderArrayProperty(fragment, { prop, currentPath, indentationLevel, on
             triggerValidationForGroup(insertionPoint, newObjectPath);
         });
     } else {
-        // Array of simple types (e.g., strings)
+        // Array of simple types (e.g., strings, numbers, enums)
         addButton.addEventListener('click', () => {
-            const arrayName = currentPath;
+            const arrayRow = addButton.closest('.grid-row');
+            const arrayName = addButton.dataset.arrayName || currentPath;
+            const parentOptionalGroups = arrayRow?.dataset.optionalObjectGroups || '';
             const itemIndex = getNextArrayItemIndex(arrayName);
             const path = `${arrayName}.${itemIndex}`;
 
@@ -792,10 +808,11 @@ function renderArrayProperty(fragment, { prop, currentPath, indentationLevel, on
 
             const valueCellSimple = document.createElement('div');
             valueCellSimple.className = 'grid-cell';
-            const itemInput = document.createElement('input');
-            itemInput.type = 'text'; // Assuming string, could be enhanced based on prop.items.type
+            const itemSchema = prop.items || { type: 'string' };
+            const itemInput = createInputForProp(itemSchema, false);
             itemInput.name = path;
             itemInput.id = path;
+            attachValidationHandlers(itemInput, itemSchema, false, null);
             valueCellSimple.appendChild(itemInput);
             newRow.appendChild(valueCellSimple);
 
@@ -806,8 +823,16 @@ function renderArrayProperty(fragment, { prop, currentPath, indentationLevel, on
 
             itemFragment.appendChild(createArrayItemControlRow(arrayName, path));
 
+            if (parentOptionalGroups) {
+                [...itemFragment.children].forEach(r => {
+                    r.dataset.optionalObjectGroups = r.dataset.optionalObjectGroups
+                        ? `${parentOptionalGroups} ${r.dataset.optionalObjectGroups}`.trim()
+                        : parentOptionalGroups;
+                });
+            }
+
             const allItemControls = document.querySelectorAll(`.array-item-control-row[data-array-group^="${arrayName}."]`);
-            let insertionPoint = addButton.closest('.grid-row');
+            let insertionPoint = arrayRow;
             if (allItemControls.length > 0) {
                 insertionPoint = allItemControls[allItemControls.length - 1];
             }
@@ -871,10 +896,13 @@ function createObjectHeaderRow({ currentPath, indentationLevel, ontologyMap, lan
  * @param {object} context - The rendering context.
  */
 function renderObjectProperty(fragment, { key, prop, currentPath, isRequired, indentationLevel, ontologyMap, lang }) {
-    if (!isRequired) {
-        // Optional object: Render a placeholder row with an "Add" button by calling our new helper.
+    const hasBranchUnion = !prop.properties && ((Array.isArray(prop.oneOf) && prop.oneOf.length > 0) || (Array.isArray(prop.anyOf) && prop.anyOf.length > 0));
+
+    if (!isRequired || hasBranchUnion) {
+        // Optional object or required oneOf/anyOf union without top-level properties:
+        // Render an expandable placeholder row with branch selection support.
         fragment.appendChild(
-            createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationLevel, ontologyMap, lang)
+            createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationLevel, ontologyMap, lang, isRequired)
         );
     } else {
         // Required object: Render a header and recurse.
@@ -936,7 +964,7 @@ function generateRows(fragment, properties, ontologyMap, requiredFields = [], pa
  * @param {string} lang - The current language code.
  * @returns {HTMLDivElement} The placeholder row element.
  */
-function createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationLevel, ontologyMap, lang) {
+function createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationLevel, ontologyMap, lang, isRequired = false) {
     const placeholderRow = document.createElement('div');
     placeholderRow.className = 'grid-row';
     placeholderRow.dataset.optionalObjectPlaceholder = key;
@@ -1023,7 +1051,7 @@ function createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationL
              const parentGroups = allGroups.split(' ').filter(g => g !== currentDynamicPath).join(' ').trim();
 
              // Re-create placeholder
-             const newPlaceholder = createOptionalObjectPlaceholderRow(key, prop, currentDynamicPath, indentationLevel, ontologyMap, lang);
+             const newPlaceholder = createOptionalObjectPlaceholderRow(key, prop, currentDynamicPath, indentationLevel, ontologyMap, lang, isRequired);
              if (parentGroups) {
                  newPlaceholder.dataset.optionalObjectGroups = parentGroups;
              }
@@ -1040,15 +1068,25 @@ function createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationL
         headerValueCell.appendChild(removeButton);
 
         // Generate and add the child fields.
-        // Check if schemaToUse has properties or is a primitive/simple schema (e.g. { type: "string" } in a oneOf)
+        // Check if schemaToUse has properties, is an array, or is a primitive/simple schema (e.g. in a oneOf/anyOf)
         if (schemaToUse && schemaToUse.properties) {
              generateRows(newFieldsFragment, schemaToUse.properties, ontologyMap, schemaToUse.required || [], dynamicPath, indentationLevel + 1, lang);
+        } else if (schemaToUse && schemaToUse.type === 'array') {
+             renderArrayProperty(newFieldsFragment, {
+                 key,
+                 prop: schemaToUse,
+                 currentPath: dynamicPath,
+                 isRequired,
+                 indentationLevel: indentationLevel + 1,
+                 ontologyMap,
+                 lang
+             });
         } else if (schemaToUse && (schemaToUse.type || schemaToUse.enum)) {
              renderSimpleInputProperty(newFieldsFragment, {
                  key,
                  prop: schemaToUse,
                  currentPath: dynamicPath,
-                 isRequired: false,
+                 isRequired,
                  indentationLevel: indentationLevel + 1,
                  ontologyMap,
                  lang
@@ -1080,8 +1118,12 @@ function createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationL
     };
 
     addButton.addEventListener('click', (event) => {
-        // Handle OneOf / AnyOf Selection
-        if (prop.oneOf && Array.isArray(prop.oneOf)) {
+        // Handle OneOf / AnyOf Selection (excluding constraint-only anyOf on objects with concrete properties)
+        const unionOptions = Array.isArray(prop.oneOf)
+            ? prop.oneOf
+            : (!prop.properties && Array.isArray(prop.anyOf) ? prop.anyOf : null);
+
+        if (unionOptions && unionOptions.length > 0) {
              // Create selector UI in the value cell
              valueCell.innerHTML = ''; // Clear "Add" button
 
@@ -1094,13 +1136,23 @@ function createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationL
              defaultOpt.setAttribute('data-i18n-key', 'select-type');
              select.appendChild(defaultOpt);
 
-             prop.oneOf.forEach((opt, idx) => {
+             unionOptions.forEach((opt, idx) => {
                  const option = document.createElement('option');
                  option.value = idx;
                  if (opt.title) {
                      option.text = opt.title;
                      const i18nKey = 'custom-type-' + opt.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
                      option.setAttribute('data-i18n-key', i18nKey);
+                 } else if (opt.type === 'array') {
+                     if (opt.items?.title) {
+                         option.text = `List of ${opt.items.title}`;
+                     } else if (opt.items?.type === 'string') {
+                         option.text = 'List of Text';
+                     } else if (opt.items?.type === 'number' || opt.items?.type === 'integer') {
+                         option.text = 'List of Numbers';
+                     } else {
+                         option.text = 'List';
+                     }
                  } else if (opt.type === 'string') {
                      option.text = 'Text';
                      option.setAttribute('data-i18n-key', 'type-text');
@@ -1123,7 +1175,7 @@ function createOptionalObjectPlaceholderRow(key, prop, currentPath, indentationL
              select.addEventListener('change', () => {
                  if (select.value === '') return;
                  placeholderRow.dataset.oneofSelection = select.value;
-                 const selectedSchema = prop.oneOf[parseInt(select.value, 10)];
+                 const selectedSchema = unionOptions[parseInt(select.value, 10)];
                  expandRow(selectedSchema); 
              });
              return;
@@ -1174,10 +1226,10 @@ export function buildForm(schema, ontologyMap = new Map(), contextMap = new Map(
 
         // Add headers
         grid.innerHTML = `
-            <div class="grid-header">Field</div>
-            <div class="grid-header">Value</div>
-            <div class="grid-header">Unit</div>
-            <div class="grid-header">Label</div>
+            <div class="grid-header" data-i18n-key="column-field">Field</div>
+            <div class="grid-header" data-i18n-key="column-value">Value</div>
+            <div class="grid-header" data-i18n-key="column-unit">Unit</div>
+            <div class="grid-header" data-i18n-key="column-label">Label</div>
             <div class="grid-header"></div>
         `;
         

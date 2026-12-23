@@ -97,6 +97,9 @@
       "repairService": {
         "@id": "dppk:repairService"
       },
+      "customerCareService": {
+        "@id": "dppk:customerCareService"
+      },
       "manufacturingFacilityId": {
         "@id": "dppk:manufacturingFacility",
         "@type": "@id"
@@ -126,6 +129,10 @@
         "@container": "@set",
         "@context": {
           "name": "dppk:componentName",
+          "alternateNames": {
+            "@id": "dppk:componentAlternateNames",
+            "@container": "@set"
+          },
           "percentage": "dppk:componentPercentage",
           "uniqueProductIdentifier": "dppk:componentIdentifier",
           "casNumber": "dppk:componentCasNumber",
@@ -161,13 +168,69 @@
         "@id": "dppk:documents",
         "@container": "@set"
       },
+      "declarationOfConformity": {
+        "@id": "dppk:declarationOfConformity"
+      },
       "substancesOfConcern": {
         "@id": "dppk:substancesOfConcern",
-        "@container": "@set"
+        "@container": "@set",
+        "@context": {
+          "@propagate": false,
+          "name": "dppk:componentName",
+          "alternateNames": {
+            "@id": "dppk:componentAlternateNames",
+            "@container": "@set"
+          },
+          "percentage": {
+            "@id": "dppk:componentPercentage",
+            "@type": "xsd:double"
+          },
+          "uniqueProductIdentifier": "dppk:componentIdentifier",
+          "casNumber": "dppk:componentCasNumber",
+          "ecNumber": "dppk:componentEcNumber",
+          "iupacName": "dppk:componentIupacName",
+          "locationInProduct": "dppk:componentLocationInProduct",
+          "category": {
+            "@id": "dppk:substanceOfConcernCategory",
+            "@type": "@vocab",
+            "@context": {
+              "SVHC": "dppk:SocCategorySvhc",
+              "ClpHarmonised": "dppk:SocCategoryClpHarmonised",
+              "POP": "dppk:SocCategoryPop",
+              "Other": "dppk:SocCategoryOther"
+            }
+          },
+          "concentration": {
+            "@id": "dppk:substanceConcentration",
+            "@type": "xsd:double"
+          },
+          "concentrationMax": {
+            "@id": "dppk:substanceConcentrationMax",
+            "@type": "xsd:double"
+          },
+          "concentrationUnit": "dppk:substanceConcentrationUnit",
+          "concentrationRange": "dppk:substanceConcentrationRange",
+          "safeUseInstructions": {
+            "@id": "dppk:substanceSafeUseInstructions",
+            "@context": {
+              "@propagate": false,
+              "resourceTitle": "dppk:resourceTitle",
+              "contentType": "dppk:contentType",
+              "language": "dppk:language",
+              "url": {
+                "@id": "dppk:url",
+                "@type": "xsd:anyURI"
+              }
+            }
+          }
+        }
       },
       "instructionsForUse": {
         "@id": "dppk:instructionsForUse",
         "@type": "@id"
+      },
+      "safeUseInstructions": {
+        "@id": "dppk:safeUseInstructions"
       },
       "safetyDataSheet": {
         "@id": "dppk:safetyDataSheet",

@@ -1,0 +1,750 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/json-schema/sector/cement-constituents.schema.json",
+  "title": "DPP for Cement Constituents (EN 197-1:2026 AVS 2+ Restricted Tier 1)",
+  "description": "A conditional schema that applies if the DPP includes Cement Restricted Tier 1 factory production control (FPC) constituent attributes (EN 197-1:2026 Tables ZA.1.1.2-ZA.1.1.12).",
+  "type": "object",
+  "if": {
+    "type": "object",
+    "properties": {
+      "contentSpecificationIds": {
+        "type": "array",
+        "contains": {
+          "const": "urn:dpp-keystone:v3:sector:cement-constituents"
+        }
+      }
+    },
+    "required": [
+      "contentSpecificationIds"
+    ]
+  },
+  "then": {
+    "type": "object",
+    "properties": {
+      "granularity": {
+        "type": "string",
+        "enum": [
+          "Batch",
+          "Model"
+        ]
+      },
+      "constituents": {
+        "type": "object",
+        "minProperties": 1,
+        "properties": {
+          "portlandCementClinker": {
+            "$ref": "#/$defs/portlandCementClinker"
+          },
+          "granulatedBlastFurnaceSlag": {
+            "$ref": "#/$defs/granulatedBlastFurnaceSlag"
+          },
+          "naturalPozzolana": {
+            "$ref": "#/$defs/naturalPozzolana"
+          },
+          "naturalActivatedPozzolana": {
+            "$ref": "#/$defs/naturalActivatedPozzolana"
+          },
+          "siliceousFlyAsh": {
+            "$ref": "#/$defs/siliceousFlyAsh"
+          },
+          "calcareousFlyAsh": {
+            "$ref": "#/$defs/calcareousFlyAsh"
+          },
+          "coalBottomAsh": {
+            "$ref": "#/$defs/coalBottomAsh"
+          },
+          "burntShale": {
+            "$ref": "#/$defs/burntShale"
+          },
+          "recycledConcreteFines": {
+            "$ref": "#/$defs/recycledConcreteFines"
+          },
+          "limestone": {
+            "$ref": "#/$defs/limestone"
+          },
+          "limestoneLL": {
+            "$ref": "#/$defs/limestoneLL"
+          },
+          "silicaFume": {
+            "$ref": "#/$defs/silicaFume"
+          }
+        },
+        "patternProperties": {
+          "^@(id|type|context)$": {}
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "portlandCementClinker"
+            ]
+          },
+          {
+            "required": [
+              "granulatedBlastFurnaceSlag"
+            ]
+          },
+          {
+            "required": [
+              "naturalPozzolana"
+            ]
+          },
+          {
+            "required": [
+              "naturalActivatedPozzolana"
+            ]
+          },
+          {
+            "required": [
+              "siliceousFlyAsh"
+            ]
+          },
+          {
+            "required": [
+              "calcareousFlyAsh"
+            ]
+          },
+          {
+            "required": [
+              "coalBottomAsh"
+            ]
+          },
+          {
+            "required": [
+              "burntShale"
+            ]
+          },
+          {
+            "required": [
+              "recycledConcreteFines"
+            ]
+          },
+          {
+            "required": [
+              "limestone"
+            ]
+          },
+          {
+            "required": [
+              "limestoneLL"
+            ]
+          },
+          {
+            "required": [
+              "silicaFume"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "constituents"
+    ]
+  },
+  "$defs": {
+    "pozzolanicityPair": {
+      "type": "object",
+      "description": "EN 196-5:2011 75/25 mix pozzolanicity test pair ([OH-] and [CaO] in mmol/L).",
+      "properties": {
+        "hydroxylIonConcentration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "calciumOxideConcentration": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "hydroxylIonConcentration",
+        "calciumOxideConcentration"
+      ]
+    },
+    "portlandCementClinker": {
+      "type": "object",
+      "description": "Table ZA.1.1.2 (Clause 4.3.1.1): Portland cement clinker (K).",
+      "properties": {
+        "combinedCalciumSilicatesContent": {
+          "type": "number",
+          "minimum": 66.6,
+          "maximum": 100
+        },
+        "ratioCalciumOxideToSiliconDioxide": {
+          "type": "number",
+          "minimum": 2
+        },
+        "magnesiumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "siliconDioxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "calciumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tricalciumAluminateContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tetracalciumAluminoferriteContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "combinedCalciumSilicatesContent",
+        "ratioCalciumOxideToSiliconDioxide",
+        "magnesiumOxideContent"
+      ]
+    },
+    "granulatedBlastFurnaceSlag": {
+      "type": "object",
+      "description": "Table ZA.1.1.3 (Clause 4.3.1.2): Granulated blast furnace slag (S).",
+      "properties": {
+        "ratioCalciumOxidePlusMagnesiumOxideToSiliconDioxide": {
+          "type": "number",
+          "minimum": 1
+        },
+        "combinedCalciumOxideMagnesiumOxideSiliconDioxideContent": {
+          "type": "number",
+          "minimum": 66.6,
+          "maximum": 100
+        },
+        "glassContent": {
+          "type": "number",
+          "minimum": 66.6,
+          "maximum": 100
+        },
+        "aluminiumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "ratioCalciumOxidePlusMagnesiumOxideToSiliconDioxide",
+        "combinedCalciumOxideMagnesiumOxideSiliconDioxideContent",
+        "glassContent"
+      ]
+    },
+    "naturalPozzolana": {
+      "type": "object",
+      "description": "Table ZA.1.1.4 (Clause 4.3.1.3): Natural pozzolana (P).",
+      "properties": {
+        "reactiveSiliconDioxideContent": {
+          "type": "number",
+          "minimum": 25,
+          "maximum": 100
+        },
+        "carbonateContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "specificSurfaceArea": {
+          "type": "number",
+          "minimum": 0
+        },
+        "compressiveStrength8020Mix28Days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ratioSiliconDioxideToCalciumOxidePlusMagnesiumOxide": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pozzolanicity7525Mix8Days": {
+          "$ref": "#/$defs/pozzolanicityPair"
+        },
+        "pozzolanicity7525Mix15Days": {
+          "$ref": "#/$defs/pozzolanicityPair"
+        },
+        "ratioCompressiveStrength7525MixTo1000Mix28Days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "siliconDioxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "aluminiumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lossOnIgnition": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sulfateContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "chlorideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "reactiveSiliconDioxideContent"
+      ]
+    },
+    "naturalActivatedPozzolana": {
+      "type": "object",
+      "description": "Table ZA.1.1.5 (Clause 4.3.1.4): Natural activated pozzolana (Q).",
+      "properties": {
+        "heatOfHydration": {
+          "type": "number",
+          "minimum": 90
+        },
+        "boundWater": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "carbonateContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "specificSurfaceArea": {
+          "type": "number",
+          "minimum": 0
+        },
+        "compressiveStrength8020Mix28Days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "siliconDioxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "aluminiumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lossOnIgnition": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sulfateContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "chlorideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "heatOfHydration"
+      ]
+    },
+    "siliceousFlyAsh": {
+      "type": "object",
+      "description": "Table ZA.1.1.6 (Clause 4.3.1.5): Siliceous fly ash (V).",
+      "properties": {
+        "lossOnIgnition1h": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "reactiveCalciumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "reactiveSiliconDioxideContent": {
+          "type": "number",
+          "minimum": 25,
+          "maximum": 100
+        },
+        "freeCalciumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "ratioSiliconDioxideToCalciumOxidePlusMagnesiumOxide": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pozzolanicity7525Mix8Days": {
+          "$ref": "#/$defs/pozzolanicityPair"
+        },
+        "pozzolanicity7525Mix15Days": {
+          "$ref": "#/$defs/pozzolanicityPair"
+        },
+        "ratioCompressiveStrength7525MixTo1000Mix28Days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "soundness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "lossOnIgnition1h",
+        "reactiveCalciumOxideContent",
+        "reactiveSiliconDioxideContent",
+        "freeCalciumOxideContent",
+        "soundness"
+      ]
+    },
+    "calcareousFlyAsh": {
+      "type": "object",
+      "description": "Table ZA.1.1.7 (Clause 4.3.1.6): Calcareous fly ash (W).",
+      "properties": {
+        "lossOnIgnition1h": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "reactiveCalciumOxideContent": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 100
+        },
+        "reactiveSiliconDioxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "activityIndex28Days": {
+          "type": "number",
+          "minimum": 75
+        },
+        "activityIndex90Days": {
+          "type": "number",
+          "minimum": 85
+        },
+        "soundness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "lossOnIgnition1h",
+        "reactiveCalciumOxideContent",
+        "reactiveSiliconDioxideContent",
+        "activityIndex28Days",
+        "activityIndex90Days",
+        "soundness"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "reactiveCalciumOxideContent": {
+                "type": "number",
+                "maximum": 15
+              }
+            },
+            "required": [
+              "reactiveCalciumOxideContent"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "reactiveSiliconDioxideContent": {
+                "type": "number",
+                "minimum": 25,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "reactiveSiliconDioxideContent"
+            ]
+          }
+        }
+      ]
+    },
+    "coalBottomAsh": {
+      "type": "object",
+      "description": "Table ZA.1.1.8 (Clause 4.3.1.7): Coal bottom ash (Z).",
+      "properties": {
+        "lossOnIgnition1h": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "reactiveCalciumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "reactiveSiliconDioxideContent": {
+          "type": "number",
+          "minimum": 25,
+          "maximum": 100
+        },
+        "freeCalciumOxideContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "ratioSiliconDioxideToCalciumOxidePlusMagnesiumOxide": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pozzolanicity7525Mix8Days": {
+          "$ref": "#/$defs/pozzolanicityPair"
+        },
+        "pozzolanicity7525Mix15Days": {
+          "$ref": "#/$defs/pozzolanicityPair"
+        },
+        "ratioCompressiveStrength7525MixTo1000Mix28Days": {
+          "type": "number",
+          "minimum": 0
+        },
+        "soundness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "lossOnIgnition1h",
+        "reactiveCalciumOxideContent",
+        "reactiveSiliconDioxideContent",
+        "freeCalciumOxideContent",
+        "soundness"
+      ]
+    },
+    "burntShale": {
+      "type": "object",
+      "description": "Table ZA.1.1.9 (Clause 4.3.1.8): Burnt shale (T).",
+      "properties": {
+        "compressiveStrength28Days": {
+          "type": "number",
+          "minimum": 25
+        },
+        "soundness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "compressiveStrength28Days",
+        "soundness"
+      ]
+    },
+    "recycledConcreteFines": {
+      "type": "object",
+      "description": "Table ZA.1.1.10 (Clause 4.3.1.9): Recycled concrete fines (F).",
+      "properties": {
+        "sulfateContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "totalOrganicCarbonContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8
+        },
+        "clayContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "sulfateContent",
+        "totalOrganicCarbonContent",
+        "clayContent"
+      ]
+    },
+    "limestone": {
+      "type": "object",
+      "description": "Table ZA.1.1.11 (Clause 4.3.1.10): Limestone class L (TOC <= 0.50%).",
+      "properties": {
+        "calciumCarbonateContent": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 100
+        },
+        "magnesiumCarbonateContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sumCalciumCarbonateAndMagnesiumCarbonate": {
+          "type": "number",
+          "minimum": 75,
+          "maximum": 100
+        },
+        "totalOrganicCarbonContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "clayContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "calciumCarbonateContent",
+        "sumCalciumCarbonateAndMagnesiumCarbonate",
+        "totalOrganicCarbonContent",
+        "clayContent"
+      ]
+    },
+    "limestoneLL": {
+      "type": "object",
+      "description": "Table ZA.1.1.11 (Clause 4.3.1.10): Limestone class LL (TOC <= 0.20%).",
+      "properties": {
+        "calciumCarbonateContent": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 100
+        },
+        "magnesiumCarbonateContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sumCalciumCarbonateAndMagnesiumCarbonate": {
+          "type": "number",
+          "minimum": 75,
+          "maximum": 100
+        },
+        "totalOrganicCarbonContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+        },
+        "clayContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "calciumCarbonateContent",
+        "sumCalciumCarbonateAndMagnesiumCarbonate",
+        "totalOrganicCarbonContent",
+        "clayContent"
+      ]
+    },
+    "silicaFume": {
+      "type": "object",
+      "description": "Table ZA.1.1.12 (Clause 4.3.1.11): Silica fume (D).",
+      "properties": {
+        "amorphousSiliconDioxideContent": {
+          "type": "number",
+          "minimum": 85,
+          "maximum": 100
+        },
+        "elementalSiliconContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.4
+        },
+        "specificSurfaceArea": {
+          "type": "number",
+          "minimum": 15
+        },
+        "lossOnIgnition1h": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "ratioSiliconDioxideToCalciumOxidePlusMagnesiumOxide": {
+          "type": "number",
+          "minimum": 0
+        },
+        "totalAlkaliContent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "amorphousSiliconDioxideContent",
+        "elementalSiliconContent",
+        "specificSurfaceArea",
+        "lossOnIgnition1h"
+      ]
+    }
+  }
+}

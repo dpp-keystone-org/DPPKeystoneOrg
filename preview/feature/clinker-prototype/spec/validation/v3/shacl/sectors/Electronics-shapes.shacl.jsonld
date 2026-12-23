@@ -19,7 +19,18 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "lessThanOrEquals": {
+      "@type": "@id"
+    },
+    "dppk-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/dopc#",
+    "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-unit": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/unit#",
+    "dppk-eprel": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/eprel#",
+    "dppk-signature": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#",
+    "dppk-tyre": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/tyre#",
+    "dppk-cement": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement#",
+    "dppk-cement-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#"
   },
   "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/sectors/Electronics",
   "@type": "ShapesGraph",
@@ -31,7 +42,8 @@
       "property": [
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#voltage",
-          "message": "Auto-generated rule for dppk:voltage",
+          "message": "Auto-generated rule for dppk:voltage (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -43,14 +55,15 @@
                 }
               },
               {
-                "datatype": "dppk:QuantitativeValue"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#QuantitativeValue"
               }
             ]
           }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#ratedPower",
-          "message": "Auto-generated rule for dppk:ratedPower",
+          "message": "Auto-generated rule for dppk:ratedPower (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -62,7 +75,7 @@
                 }
               },
               {
-                "datatype": "dppk:QuantitativeValue"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#QuantitativeValue"
               }
             ]
           }
@@ -79,18 +92,29 @@
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#sparePartsAvailable",
-          "message": "Auto-generated rule for dppk:sparePartsAvailable",
+          "message": "Auto-generated rule for dppk:sparePartsAvailable (Required by JSON Schema)",
+          "minCount": 1,
           "datatype": "xsd:boolean"
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#serviceManualAvailable",
-          "message": "Auto-generated rule for dppk:serviceManualAvailable",
+          "message": "Auto-generated rule for dppk:serviceManualAvailable (Required by JSON Schema)",
+          "minCount": 1,
           "datatype": "xsd:boolean"
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#softwareUpdatePolicy",
           "message": "Auto-generated rule for dppk:softwareUpdatePolicy",
-          "datatype": "rdf:langString"
+          "or": {
+            "@list": [
+              {
+                "datatype": "rdf:langString"
+              },
+              {
+                "datatype": "xsd:string"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#weeeCategory",
@@ -100,7 +124,16 @@
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#disassemblyInstructions",
           "message": "Auto-generated rule for dppk:disassemblyInstructions",
-          "datatype": "rdf:langString"
+          "or": {
+            "@list": [
+              {
+                "datatype": "rdf:langString"
+              },
+              {
+                "datatype": "xsd:string"
+              }
+            ]
+          }
         }
       ]
     },
@@ -111,7 +144,8 @@
       "property": [
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#torque",
-          "message": "Auto-generated rule for dppk:torque",
+          "message": "Auto-generated rule for dppk:torque (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -123,14 +157,15 @@
                 }
               },
               {
-                "datatype": "dppk:QuantitativeValue"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#QuantitativeValue"
               }
             ]
           }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#maximumRatedSpeed",
-          "message": "Auto-generated rule for dppk:maximumRatedSpeed",
+          "message": "Auto-generated rule for dppk:maximumRatedSpeed (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -142,7 +177,102 @@
                 }
               },
               {
-                "datatype": "dppk:QuantitativeValue"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#QuantitativeValue"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#voltage",
+          "message": "Auto-generated rule for dppk:voltage (Required by JSON Schema)",
+          "minCount": 1,
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_QuantitativeValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#QuantitativeValue"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#ratedPower",
+          "message": "Auto-generated rule for dppk:ratedPower (Required by JSON Schema)",
+          "minCount": 1,
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_QuantitativeValueShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#QuantitativeValue"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#energyEfficiencyClass",
+          "message": "Auto-generated rule for dppk:energyEfficiencyClass",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#ipRating",
+          "message": "Auto-generated rule for dppk:ipRating",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#sparePartsAvailable",
+          "message": "Auto-generated rule for dppk:sparePartsAvailable (Required by JSON Schema)",
+          "minCount": 1,
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#serviceManualAvailable",
+          "message": "Auto-generated rule for dppk:serviceManualAvailable (Required by JSON Schema)",
+          "minCount": 1,
+          "datatype": "xsd:boolean"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#softwareUpdatePolicy",
+          "message": "Auto-generated rule for dppk:softwareUpdatePolicy",
+          "or": {
+            "@list": [
+              {
+                "datatype": "rdf:langString"
+              },
+              {
+                "datatype": "xsd:string"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#weeeCategory",
+          "message": "Auto-generated rule for dppk:weeeCategory",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#disassemblyInstructions",
+          "message": "Auto-generated rule for dppk:disassemblyInstructions",
+          "or": {
+            "@list": [
+              {
+                "datatype": "rdf:langString"
+              },
+              {
+                "datatype": "xsd:string"
               }
             ]
           }

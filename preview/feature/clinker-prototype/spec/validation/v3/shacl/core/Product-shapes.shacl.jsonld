@@ -19,7 +19,18 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "lessThanOrEquals": {
+      "@type": "@id"
+    },
+    "dppk-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/dopc#",
+    "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-unit": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/unit#",
+    "dppk-eprel": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/eprel#",
+    "dppk-signature": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#",
+    "dppk-tyre": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/tyre#",
+    "dppk-cement": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement#",
+    "dppk-cement-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#"
   },
   "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/core/Product",
   "@type": "ShapesGraph",
@@ -30,14 +41,203 @@
       "targetClass": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Product",
       "property": [
         {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#documents",
+          "message": "Auto-generated rule for dppk:documents",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#certifications",
+          "message": "Auto-generated rule for dppk:certifications",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_CertificationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Certification"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#additionalCertification",
+          "message": "Auto-generated rule for dppk:additionalCertification",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_CertificationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Certification"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#substancesOfConcern",
+          "message": "Auto-generated rule for dppk:substancesOfConcern",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_ComponentShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Component"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#packaging",
+          "message": "Auto-generated rule for dppk:packaging",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_PackagingShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Packaging"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#productionSteps",
+          "message": "Auto-generated rule for dppk:productionSteps",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_ProductionStepShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#ProductionStep"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#declarationOfConformity",
+          "message": "Auto-generated rule for dppk:declarationOfConformity",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#epd",
+          "message": "Auto-generated rule for dppk:epd",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_EPDBlockShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#EPDBlock"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#eprelRegistration",
+          "message": "Auto-generated rule for dppk:eprelRegistration",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk-eprel_EprelRegistrationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/eprel#EprelRegistration"
+              }
+            ]
+          }
+        },
+        {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#productName",
           "message": "Auto-generated rule for dppk:productName",
-          "datatype": "rdf:langString"
+          "or": {
+            "@list": [
+              {
+                "datatype": "rdf:langString"
+              },
+              {
+                "datatype": "xsd:string"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#description",
           "message": "Auto-generated rule for dppk:description",
-          "datatype": "rdf:langString"
+          "or": {
+            "@list": [
+              {
+                "datatype": "rdf:langString"
+              },
+              {
+                "datatype": "xsd:string"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#gtin",
@@ -68,7 +268,7 @@
                 }
               },
               {
-                "datatype": "dppk:RelatedResource"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
               }
             ]
           }
@@ -76,7 +276,16 @@
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#color",
           "message": "Auto-generated rule for dppk:color",
-          "datatype": "rdf:langString"
+          "or": {
+            "@list": [
+              {
+                "datatype": "rdf:langString"
+              },
+              {
+                "datatype": "xsd:string"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#components",
@@ -92,7 +301,7 @@
                 }
               },
               {
-                "datatype": "dppk:Component"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Component"
               }
             ]
           }
@@ -105,37 +314,121 @@
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#recycledContentPercentage",
           "message": "Auto-generated rule for dppk:recycledContentPercentage",
-          "datatype": "xsd:double"
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:double"
+              },
+              {
+                "datatype": "xsd:integer"
+              },
+              {
+                "datatype": "xsd:decimal"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#netWeight",
           "message": "Auto-generated rule for dppk:netWeight",
-          "datatype": "xsd:double"
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:double"
+              },
+              {
+                "datatype": "xsd:integer"
+              },
+              {
+                "datatype": "xsd:decimal"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#grossWeight",
           "message": "Auto-generated rule for dppk:grossWeight",
-          "datatype": "xsd:double"
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:double"
+              },
+              {
+                "datatype": "xsd:integer"
+              },
+              {
+                "datatype": "xsd:decimal"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#length",
           "message": "Auto-generated rule for dppk:length",
-          "datatype": "xsd:double"
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:double"
+              },
+              {
+                "datatype": "xsd:integer"
+              },
+              {
+                "datatype": "xsd:decimal"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#width",
           "message": "Auto-generated rule for dppk:width",
-          "datatype": "xsd:double"
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:double"
+              },
+              {
+                "datatype": "xsd:integer"
+              },
+              {
+                "datatype": "xsd:decimal"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#height",
           "message": "Auto-generated rule for dppk:height",
-          "datatype": "xsd:double"
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:double"
+              },
+              {
+                "datatype": "xsd:integer"
+              },
+              {
+                "datatype": "xsd:decimal"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#depth",
           "message": "Auto-generated rule for dppk:depth",
-          "datatype": "xsd:double"
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:double"
+              },
+              {
+                "datatype": "xsd:integer"
+              },
+              {
+                "datatype": "xsd:decimal"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#productCharacteristics",
@@ -151,7 +444,7 @@
                 }
               },
               {
-                "datatype": "dppk:ProductCharacteristic"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#ProductCharacteristic"
               }
             ]
           }
@@ -175,6 +468,130 @@
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#manufacturingDate",
           "message": "Auto-generated rule for dppk:manufacturingDate",
           "datatype": "xsd:date"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#batchNumber",
+          "message": "Auto-generated rule for dppk:batchNumber",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#serialNumber",
+          "message": "Auto-generated rule for dppk:serialNumber",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#instructionsForUse",
+          "message": "Auto-generated rule for dppk:instructionsForUse",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#safetyDataSheet",
+          "message": "Auto-generated rule for dppk:safetyDataSheet",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#safeUseInstructions",
+          "message": "Auto-generated rule for dppk:safeUseInstructions",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#endOfLifeInstructions",
+          "message": "Auto-generated rule for dppk:endOfLifeInstructions",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#repairInstructions",
+          "message": "Auto-generated rule for dppk:repairInstructions",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#careInstructions",
+          "message": "Auto-generated rule for dppk:careInstructions",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_RelatedResourceShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#RelatedResource"
+              }
+            ]
+          }
         }
       ]
     },
@@ -186,7 +603,19 @@
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#value",
           "message": "Auto-generated rule for dppk:value",
-          "datatype": "xsd:double"
+          "or": {
+            "@list": [
+              {
+                "datatype": "xsd:double"
+              },
+              {
+                "datatype": "xsd:integer"
+              },
+              {
+                "datatype": "xsd:decimal"
+              }
+            ]
+          }
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#unitCode",
@@ -207,12 +636,14 @@
       "property": [
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#characteristicName",
-          "message": "Auto-generated rule for dppk:characteristicName",
+          "message": "Auto-generated rule for dppk:characteristicName (Required by JSON Schema)",
+          "minCount": 1,
           "datatype": "xsd:string"
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#characteristicValue",
-          "message": "Auto-generated rule for dppk:characteristicValue",
+          "message": "Auto-generated rule for dppk:characteristicValue (Required by JSON Schema)",
+          "minCount": 1,
           "datatype": "xsd:string"
         },
         {

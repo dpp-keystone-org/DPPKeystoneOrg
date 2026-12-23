@@ -1,6 +1,6 @@
-import { loadHeader } from '../branding/header.js?v=1792766994630';
-import { buildIndex } from '../lib/ontology-indexer.js?v=1792766994630';
-import { LanguageManager } from '../lib/language-manager.js?v=1792766994630';
+import { loadHeader } from '../branding/header.js?v=1798016104091';
+import { buildIndex, searchIndex } from '../lib/ontology-indexer.js?v=1798016104091';
+import { LanguageManager } from '../lib/language-manager.js?v=1798016104091';
 
 loadHeader('dpp-header-container', '..');
 
@@ -37,8 +37,18 @@ function renderResults(items) {
                 : term.contextLabel;
             metaHtml += `<span class="meta-item"><strong>Context:</strong> ${contextContent}</span>`;
         }
-        if (term.unit) metaHtml += `<span class="meta-item"><strong>Unit:</strong> ${term.unit}</span>`;
-        if (term.range) metaHtml += `<span class="meta-item"><strong>Type:</strong> ${term.range}</span>`;
+        if (term.unit) {
+            const unitContent = term.unitDocUrl
+                ? `<a href="${term.unitDocUrl}" target="_blank">${term.unit}</a>`
+                : term.unit;
+            metaHtml += `<span class="meta-item"><strong>Unit:</strong> ${unitContent}</span>`;
+        }
+        if (term.range) {
+            const rangeContent = term.rangeDocUrl
+                ? `<a href="${term.rangeDocUrl}" target="_blank">${term.range}</a>`
+                : term.range;
+            metaHtml += `<span class="meta-item"><strong>Type:</strong> ${rangeContent}</span>`;
+        }
         
         if (term.domain) {
             const domainContent = term.domainDocUrl 
@@ -46,10 +56,20 @@ function renderResults(items) {
                 : term.domain;
             metaHtml += `<span class="meta-item"><strong>Applies to:</strong> ${domainContent}</span>`;
         }
+
+        if (term.subClassOf && term.subClassOf.length > 0) {
+            const superContent = term.subClassOf
+                .map((sc) => sc.docUrl
+                    ? `<a href="${sc.docUrl}" target="_blank">${sc.label}</a>`
+                    : sc.label)
+                .join(', ');
+            metaHtml += `<span class="meta-item"><strong>Sub-class of:</strong> ${superContent}</span>`;
+        }
         
+        const displayId = term.curie || term.id;
         const idHtml = term.docUrl 
-            ? `<a href="${term.docUrl}" class="term-id" target="_blank" title="View Definition">${term.id}</a>`
-            : `<span class="term-id">${term.id}</span>`;
+            ? `<a href="${term.docUrl}" class="term-id" target="_blank" title="View Definition">${displayId}</a>`
+            : `<span class="term-id">${displayId}</span>`;
 
         const badgeHtml = term.contextLabel 
             ? `<span class="context-badge">${term.contextLabel}</span>` 
@@ -96,25 +116,12 @@ function renderResults(items) {
 }
 
 /**
- * Filters the index based on the search query.
+ * Filters and ranks the index based on the search query and active UI language.
  * @param {string} query 
  */
 function performSearch(query) {
-    const lowerQuery = query.toLowerCase().trim();
-    
-    if (!lowerQuery) {
-        renderResults(fullIndex);
-        return;
-    }
-
-    const results = fullIndex.filter(item => {
-        return (
-            item.id.toLowerCase().includes(lowerQuery) ||
-            item.label.toLowerCase().includes(lowerQuery) ||
-            item.comment.toLowerCase().includes(lowerQuery)
-        );
-    });
-
+    const lang = LanguageManager.getPreferredLanguage ? LanguageManager.getPreferredLanguage() : 'en';
+    const results = searchIndex(fullIndex, query, lang);
     renderResults(results);
 }
 

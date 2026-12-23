@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/json-schema/shared/epd-en15804-strict.schema.json",
+  "title": "EN 15804+A2 Environmental Product Declaration (EPD) Data Block (Strict)",
+  "description": "Strict Draft 2020-12 JSON Schema for EN 15804:2012+A2:2019+AC:2021 environmental sustainability declarations, enforcing strict numeric values, non-negative biogenic carbon content, all 40 mandatory fields, and the A1-A3 module completeness rule.",
+  "type": "object",
+  "properties": {
+    "declaredUnit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "avsSystem": {
+      "type": "string",
+      "enum": [
+        "3+",
+        "4"
+      ]
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^S[0-9]{2}$"
+    },
+    "biogCProduct": {
+      "type": "number",
+      "minimum": 0
+    },
+    "biogCPackaging": {
+      "type": "number",
+      "minimum": 0
+    },
+    "gwp": {
+      "$ref": "#/$defs/indicator"
+    },
+    "gwpF": {
+      "$ref": "#/$defs/indicator"
+    },
+    "gwpB": {
+      "$ref": "#/$defs/indicator"
+    },
+    "gwpLuluc": {
+      "$ref": "#/$defs/indicator"
+    },
+    "gwpGhg": {
+      "$ref": "#/$defs/indicator"
+    },
+    "odp": {
+      "$ref": "#/$defs/indicator"
+    },
+    "ap": {
+      "$ref": "#/$defs/indicator"
+    },
+    "epF": {
+      "$ref": "#/$defs/indicator"
+    },
+    "epM": {
+      "$ref": "#/$defs/indicator"
+    },
+    "epT": {
+      "$ref": "#/$defs/indicator"
+    },
+    "pocp": {
+      "$ref": "#/$defs/indicator"
+    },
+    "adpe": {
+      "$ref": "#/$defs/indicator"
+    },
+    "adpf": {
+      "$ref": "#/$defs/indicator"
+    },
+    "wdp": {
+      "$ref": "#/$defs/indicator"
+    },
+    "pm": {
+      "$ref": "#/$defs/indicator"
+    },
+    "irp": {
+      "$ref": "#/$defs/indicator"
+    },
+    "etpFw": {
+      "$ref": "#/$defs/indicator"
+    },
+    "htpC": {
+      "$ref": "#/$defs/indicator"
+    },
+    "htpNc": {
+      "$ref": "#/$defs/indicator"
+    },
+    "sqp": {
+      "$ref": "#/$defs/indicator"
+    },
+    "pere": {
+      "$ref": "#/$defs/indicator"
+    },
+    "perm": {
+      "$ref": "#/$defs/indicator"
+    },
+    "pert": {
+      "$ref": "#/$defs/indicator"
+    },
+    "penre": {
+      "$ref": "#/$defs/indicator"
+    },
+    "penrm": {
+      "$ref": "#/$defs/indicator"
+    },
+    "penrt": {
+      "$ref": "#/$defs/indicator"
+    },
+    "sm": {
+      "$ref": "#/$defs/indicator"
+    },
+    "rsf": {
+      "$ref": "#/$defs/indicator"
+    },
+    "nrsf": {
+      "$ref": "#/$defs/indicator"
+    },
+    "fw": {
+      "$ref": "#/$defs/indicator"
+    },
+    "hwd": {
+      "$ref": "#/$defs/indicator"
+    },
+    "nhwd": {
+      "$ref": "#/$defs/indicator"
+    },
+    "rwd": {
+      "$ref": "#/$defs/indicator"
+    },
+    "cru": {
+      "$ref": "#/$defs/indicator"
+    },
+    "mfr": {
+      "$ref": "#/$defs/indicator"
+    },
+    "mer": {
+      "$ref": "#/$defs/indicator"
+    },
+    "ee": {
+      "$ref": "#/$defs/indicator"
+    }
+  },
+  "required": [
+    "declaredUnit",
+    "avsSystem",
+    "biogCProduct",
+    "biogCPackaging",
+    "gwp",
+    "gwpF",
+    "gwpB",
+    "gwpLuluc",
+    "odp",
+    "ap",
+    "epF",
+    "epM",
+    "epT",
+    "pocp",
+    "adpe",
+    "adpf",
+    "wdp",
+    "pm",
+    "irp",
+    "etpFw",
+    "htpC",
+    "htpNc",
+    "sqp",
+    "pere",
+    "perm",
+    "pert",
+    "penre",
+    "penrm",
+    "penrt",
+    "sm",
+    "rsf",
+    "nrsf",
+    "fw",
+    "hwd",
+    "nhwd",
+    "rwd",
+    "cru",
+    "mfr",
+    "mer",
+    "ee"
+  ],
+  "$defs": {
+    "indicator": {
+      "type": "object",
+      "description": "EN 15804+A2 indicator values across life-cycle modules. Requires either aggregated a1_a3 (with a1, a2, and a3 absent) OR complete disaggregated a1 + a2 + a3; modules a4-d and total are optional.",
+      "properties": {
+        "a1_a3": {
+          "type": "number"
+        },
+        "a1": {
+          "type": "number"
+        },
+        "a2": {
+          "type": "number"
+        },
+        "a3": {
+          "type": "number"
+        },
+        "a4": {
+          "type": "number"
+        },
+        "a5": {
+          "type": "number"
+        },
+        "b1": {
+          "type": "number"
+        },
+        "b2": {
+          "type": "number"
+        },
+        "b3": {
+          "type": "number"
+        },
+        "b4": {
+          "type": "number"
+        },
+        "b5": {
+          "type": "number"
+        },
+        "b6": {
+          "type": "number"
+        },
+        "b7": {
+          "type": "number"
+        },
+        "c1": {
+          "type": "number"
+        },
+        "c2": {
+          "type": "number"
+        },
+        "c3": {
+          "type": "number"
+        },
+        "c4": {
+          "type": "number"
+        },
+        "d": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "a1_a3": {},
+            "a1": false,
+            "a2": false,
+            "a3": false
+          },
+          "required": [
+            "a1_a3"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "a1": {},
+            "a2": {},
+            "a3": {}
+          },
+          "required": [
+            "a1",
+            "a2",
+            "a3"
+          ]
+        }
+      ]
+    }
+  }
+}

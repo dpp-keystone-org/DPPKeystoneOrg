@@ -1273,6 +1273,104 @@
       "@value": "Lägg till textil"
     }
   ],
+  "add-tyre": [
+    {
+      "@language": "en",
+      "@value": "Add Tyre"
+    },
+    {
+      "@language": "bg",
+      "@value": "Добави гума"
+    },
+    {
+      "@language": "cs",
+      "@value": "Přidat pneumatiku"
+    },
+    {
+      "@language": "da",
+      "@value": "Tilføj dæk"
+    },
+    {
+      "@language": "de",
+      "@value": "Reifen hinzufügen"
+    },
+    {
+      "@language": "el",
+      "@value": "Προσθήκη ελαστικού"
+    },
+    {
+      "@language": "es",
+      "@value": "Añadir neumático"
+    },
+    {
+      "@language": "et",
+      "@value": "Lisa rehv"
+    },
+    {
+      "@language": "fi",
+      "@value": "Lisää rengas"
+    },
+    {
+      "@language": "fr",
+      "@value": "Ajouter un pneumatique"
+    },
+    {
+      "@language": "ga",
+      "@value": "Cuir Bonn leis"
+    },
+    {
+      "@language": "hr",
+      "@value": "Dodaj gumu"
+    },
+    {
+      "@language": "hu",
+      "@value": "Gumiabroncs hozzáadása"
+    },
+    {
+      "@language": "it",
+      "@value": "Aggiungi pneumatico"
+    },
+    {
+      "@language": "lt",
+      "@value": "Pridėti padangą"
+    },
+    {
+      "@language": "lv",
+      "@value": "Pievienot riepu"
+    },
+    {
+      "@language": "mt",
+      "@value": "Żid Tajer"
+    },
+    {
+      "@language": "nl",
+      "@value": "Band toevoegen"
+    },
+    {
+      "@language": "pl",
+      "@value": "Dodaj oponę"
+    },
+    {
+      "@language": "pt",
+      "@value": "Adicionar Pneu"
+    },
+    {
+      "@language": "ro",
+      "@value": "Adaugă pneu"
+    },
+    {
+      "@language": "sk",
+      "@value": "Pridať pneumatiku"
+    },
+    {
+      "@language": "sl",
+      "@value": "Dodaj pnevmatiko"
+    },
+    {
+      "@language": "sv",
+      "@value": "Lägg till däck"
+    }
+  ],
   "2-add-voluntary-information-amp": [
     {
       "@language": "en",
@@ -2841,6 +2939,104 @@
       "@value": "Förhandsgranska Schema.org"
     }
   ],
+  "export-ec-battery-dpp": [
+    {
+      "@language": "en",
+      "@value": "Export EC Battery DPP"
+    },
+    {
+      "@language": "bg",
+      "@value": "Експортиране на EC DPP за батерии"
+    },
+    {
+      "@language": "cs",
+      "@value": "Exportovat EC DPP baterie"
+    },
+    {
+      "@language": "da",
+      "@value": "Eksportér EC-batteri-DPP"
+    },
+    {
+      "@language": "de",
+      "@value": "EU-Batterie-DPP exportieren"
+    },
+    {
+      "@language": "el",
+      "@value": "Εξαγωγή EC DPP μπαταρίας"
+    },
+    {
+      "@language": "es",
+      "@value": "Exportar DPP de batería CE"
+    },
+    {
+      "@language": "et",
+      "@value": "Ekspordi EK aku DPP"
+    },
+    {
+      "@language": "fi",
+      "@value": "Vie EY-akun DPP"
+    },
+    {
+      "@language": "fr",
+      "@value": "Exporter le DPP batterie CE"
+    },
+    {
+      "@language": "ga",
+      "@value": "Easpórtáil DPP Ceallraí an Choimisiúin Eorpaigh"
+    },
+    {
+      "@language": "hr",
+      "@value": "Izvezi EK DPP za baterije"
+    },
+    {
+      "@language": "hu",
+      "@value": "EK akkumulátor-DPP exportálása"
+    },
+    {
+      "@language": "it",
+      "@value": "Esporta DPP batteria CE"
+    },
+    {
+      "@language": "lt",
+      "@value": "Eksportuoti EK baterijos DPP"
+    },
+    {
+      "@language": "lv",
+      "@value": "Eksportēt EK akumulatora DPP"
+    },
+    {
+      "@language": "mt",
+      "@value": "Esporta DPP tal-Batterija tal-KE"
+    },
+    {
+      "@language": "nl",
+      "@value": "EC-batterij-DPP exporteren"
+    },
+    {
+      "@language": "pl",
+      "@value": "Eksportuj DPP baterii KE"
+    },
+    {
+      "@language": "pt",
+      "@value": "Exportar DPP de bateria CE"
+    },
+    {
+      "@language": "ro",
+      "@value": "Exportă DPP baterie CE"
+    },
+    {
+      "@language": "sk",
+      "@value": "Exportovať EK DPP batérie"
+    },
+    {
+      "@language": "sl",
+      "@value": "Izvozi EK DPP za baterije"
+    },
+    {
+      "@language": "sv",
+      "@value": "Exportera EG-batteri-DPP"
+    }
+  ],
   "about-these-tools": [
     {
       "@language": "en",
@@ -3133,6 +3329,104 @@
     {
       "@language": "sv",
       "@value": "<strong>Schema.org-generering:</strong> Omvandlar dina DPP-data till strukturerade data (JSON-LD) för <a href=\"https://schema.org/Product\" target=\"_blank\">Schema.org Produkt</a>. Det här formatet är optimerat för sökmotorer (Google, Bing) och e-handelsintegration, vilket gör dina produktdata maskinläsbara och synliga."
+    }
+  ],
+  "ec-battery-export-transforms-your": [
+    {
+      "@language": "en",
+      "@value": "<strong>EC Battery Export:</strong> Transforms Battery DPP data into European Commission Regulation (EU) 2023/1542 compliant JSON-LD while preserving Keystone federated extensions."
+    },
+    {
+      "@language": "bg",
+      "@value": "<strong>Експортиране на EC DPP за батерии:</strong> Преобразува данните от DPP за батерии в JSON-LD формат, съвместим с Регламент (ЕС) 2023/1542 на Европейската комисия, като запазва федерираните разширения на Keystone."
+    },
+    {
+      "@language": "cs",
+      "@value": "<strong>Export EC DPP baterie:</strong> Transformuje data DPP baterie do formátu JSON-LD v souladu s nařízením Evropské komise (EU) 2023/1542 při zachování federovaných rozšíření Keystone."
+    },
+    {
+      "@language": "da",
+      "@value": "<strong>EC-batteri-DPP-eksport:</strong> Omdanner batteri-DPP-data til JSON-LD i overensstemmelse med Europa-Kommissionens forordning (EU) 2023/1542, mens Keystones fødererede udvidelser bevares."
+    },
+    {
+      "@language": "de",
+      "@value": "<strong>EU-Batterie-DPP-Export:</strong> Wandelt Batterie-DPP-Daten in JSON-LD gemäß der Verordnung (EU) 2023/1542 der Europäischen Kommission um und behält dabei die föderierten Keystone-Erweiterungen bei."
+    },
+    {
+      "@language": "el",
+      "@value": "<strong>Εξαγωγή EC DPP μπαταρίας:</strong> Μετατρέπει τα δεδομένα DPP μπαταρίας σε JSON-LD συμβατό με τον Κανονισμό (ΕΕ) 2023/1542 της Ευρωπαϊκής Επιτροπής, διατηρώντας τις ομοσπονδιακές επεκτάσεις Keystone."
+    },
+    {
+      "@language": "es",
+      "@value": "<strong>Exportación de DPP de batería CE:</strong> Transforma los datos del DPP de baterías en JSON-LD conforme al Reglamento (UE) 2023/1542 de la Comisión Europea, conservando las extensiones federadas de Keystone."
+    },
+    {
+      "@language": "et",
+      "@value": "<strong>EK aku DPP eksport:</strong> Teisendab aku DPP andmed Euroopa Komisjoni määrusele (EL) 2023/1542 vastavaks JSON-LD vorminguks, säilitades Keystone'i födereeritud laiendused."
+    },
+    {
+      "@language": "fi",
+      "@value": "<strong>EY-akun DPP-vienti:</strong> Muuntaa akun DPP-tiedot Euroopan komission asetuksen (EU) 2023/1542 mukaiseksi JSON-LD-muodoksi säilyttäen Keystonen hajautetut laajennukset."
+    },
+    {
+      "@language": "fr",
+      "@value": "<strong>Exportation du DPP batterie CE :</strong> Transforme les données du DPP batterie en JSON-LD conforme au règlement (UE) 2023/1542 de la Commission européenne tout en préservant les extensions fédérées Keystone."
+    },
+    {
+      "@language": "ga",
+      "@value": "<strong>Easpórtáil DPP Ceallraí an Choimisiúin Eorpaigh:</strong> Athraíonn sé sonraí DPP Ceallraí go JSON-LD a chomhlíonann Rialachán (AE) 2023/1542 ón gCoimisiún Eorpach agus síntí cónaidhme Keystone á gcaomhnú."
+    },
+    {
+      "@language": "hr",
+      "@value": "<strong>Izvoz EK DPP-a za baterije:</strong> Pretvara podatke DPP-a za baterije u JSON-LD usklađen s Uredbom Europske komisije (EU) 2023/1542 uz očuvanje federiranih proširenja Keystone."
+    },
+    {
+      "@language": "hu",
+      "@value": "<strong>EK akkumulátor-DPP exportálása:</strong> Az akkumulátor-DPP adatokat az Európai Bizottság (EU) 2023/1542 rendeletének megfelelő JSON-LD formátummá alakítja, megőrizve a Keystone föderált kiterjesztéseit."
+    },
+    {
+      "@language": "it",
+      "@value": "<strong>Esportazione DPP batteria CE:</strong> Trasforma i dati del DPP batteria in JSON-LD conforme al regolamento (UE) 2023/1542 della Commissione europea, preservando le estensioni federate Keystone."
+    },
+    {
+      "@language": "lt",
+      "@value": "<strong>EK baterijos DPP eksportas:</strong> Paverčia baterijos DPP duomenis į Europos Komisijos reglamentą (ES) 2023/1542 atitinkantį JSON-LD formatą, išsaugant federacinius „Keystone“ plėtinius."
+    },
+    {
+      "@language": "lv",
+      "@value": "<strong>EK akumulatora DPP eksports:</strong> Pārveido akumulatora DPP datus JSON-LD formātā atbilstoši Eiropas Komisijas Regulai (ES) 2023/1542, saglabājot Keystone federētos paplašinājumus."
+    },
+    {
+      "@language": "mt",
+      "@value": "<strong>Esportazzjoni tad-DPP tal-Batterija tal-KE:</strong> Tittrasforma d-dejta tad-DPP tal-Batterija f'JSON-LD konformi mar-Regolament tal-Kummissjoni Ewropea (UE) 2023/1542 filwaqt li tippreserva l-estensjonijiet federati ta' Keystone."
+    },
+    {
+      "@language": "nl",
+      "@value": "<strong>EC-batterij-DPP-export:</strong> Transformeert batterij-DPP-gegevens naar JSON-LD conform Verordening (EU) 2023/1542 van de Europese Commissie met behoud van gefedereerde Keystone-uitbreidingen."
+    },
+    {
+      "@language": "pl",
+      "@value": "<strong>Eksport DPP baterii KE:</strong> Przekształca dane DPP baterii w format JSON-LD zgodny z rozporządzeniem Komisji Europejskiej (UE) 2023/1542, zachowując sfederowane rozszerzenia Keystone."
+    },
+    {
+      "@language": "pt",
+      "@value": "<strong>Exportação de DPP de bateria CE:</strong> Transforma os dados do DPP de baterias em JSON-LD em conformidade com o Regulamento (UE) 2023/1542 da Comissão Europeia, preservando as extensões federadas Keystone."
+    },
+    {
+      "@language": "ro",
+      "@value": "<strong>Export DPP baterie CE:</strong> Transformă datele DPP ale bateriei în JSON-LD conform Regulamentului (UE) 2023/1542 al Comisiei Europene, păstrând extensiile federate Keystone."
+    },
+    {
+      "@language": "sk",
+      "@value": "<strong>Export EK DPP batérie:</strong> Transformuje údaje DPP batérie do formátu JSON-LD v súlade s nariadením Európskej komisie (EÚ) 2023/1542 pri zachovaní federovaných rozšírení Keystone."
+    },
+    {
+      "@language": "sl",
+      "@value": "<strong>Izvoz EK DPP za baterije:</strong> Pretvori podatke DPP za baterije v JSON-LD, skladen z Uredbo Evropske komisije (EU) 2023/1542, ob ohranjanju federiranih razširitev Keystone."
+    },
+    {
+      "@language": "sv",
+      "@value": "<strong>Export av EG-batteri-DPP:</strong> Omvandlar batteri-DPP-data till JSON-LD som uppfyller Europeiska kommissionens förordning (EU) 2023/1542 samtidigt som Keystones federerade tillägg bevaras."
     }
   ],
   "part-of-the-dpp-keystone": [
@@ -3625,6 +3919,104 @@
       "@value": "Ta bort batteri (industriellt)"
     }
   ],
+  "remove-cement": [
+    {
+      "@language": "en",
+      "@value": "Remove Cement"
+    },
+    {
+      "@language": "bg",
+      "@value": "Премахни цимент"
+    },
+    {
+      "@language": "cs",
+      "@value": "Odstranit cement"
+    },
+    {
+      "@language": "da",
+      "@value": "Fjern cement"
+    },
+    {
+      "@language": "de",
+      "@value": "Zement entfernen"
+    },
+    {
+      "@language": "el",
+      "@value": "Αφαίρεση τσιμέντου"
+    },
+    {
+      "@language": "es",
+      "@value": "Eliminar cemento"
+    },
+    {
+      "@language": "et",
+      "@value": "Eemalda tsement"
+    },
+    {
+      "@language": "fi",
+      "@value": "Poista sementti"
+    },
+    {
+      "@language": "fr",
+      "@value": "Supprimer le ciment"
+    },
+    {
+      "@language": "ga",
+      "@value": "Bain Stroighin"
+    },
+    {
+      "@language": "hr",
+      "@value": "Ukloni cement"
+    },
+    {
+      "@language": "hu",
+      "@value": "Cement eltávolítása"
+    },
+    {
+      "@language": "it",
+      "@value": "Rimuovi cemento"
+    },
+    {
+      "@language": "lt",
+      "@value": "Pašalinti cementą"
+    },
+    {
+      "@language": "lv",
+      "@value": "Noņemt cementu"
+    },
+    {
+      "@language": "mt",
+      "@value": "Neħħi Siment"
+    },
+    {
+      "@language": "nl",
+      "@value": "Cement verwijderen"
+    },
+    {
+      "@language": "pl",
+      "@value": "Usuń cement"
+    },
+    {
+      "@language": "pt",
+      "@value": "Remover Cimento"
+    },
+    {
+      "@language": "ro",
+      "@value": "Elimină ciment"
+    },
+    {
+      "@language": "sk",
+      "@value": "Odstrániť cement"
+    },
+    {
+      "@language": "sl",
+      "@value": "Odstrani cement"
+    },
+    {
+      "@language": "sv",
+      "@value": "Ta bort cement"
+    }
+  ],
   "remove-construction": [
     {
       "@language": "en",
@@ -4015,6 +4407,104 @@
     {
       "@language": "sv",
       "@value": "Ta bort textil"
+    }
+  ],
+  "remove-tyre": [
+    {
+      "@language": "en",
+      "@value": "Remove Tyre"
+    },
+    {
+      "@language": "bg",
+      "@value": "Премахни гума"
+    },
+    {
+      "@language": "cs",
+      "@value": "Odstranit pneumatiku"
+    },
+    {
+      "@language": "da",
+      "@value": "Fjern dæk"
+    },
+    {
+      "@language": "de",
+      "@value": "Reifen entfernen"
+    },
+    {
+      "@language": "el",
+      "@value": "Αφαίρεση ελαστικού"
+    },
+    {
+      "@language": "es",
+      "@value": "Eliminar neumático"
+    },
+    {
+      "@language": "et",
+      "@value": "Eemalda rehv"
+    },
+    {
+      "@language": "fi",
+      "@value": "Poista rengas"
+    },
+    {
+      "@language": "fr",
+      "@value": "Supprimer le pneumatique"
+    },
+    {
+      "@language": "ga",
+      "@value": "Bain Bonn"
+    },
+    {
+      "@language": "hr",
+      "@value": "Ukloni gumu"
+    },
+    {
+      "@language": "hu",
+      "@value": "Gumiabroncs eltávolítása"
+    },
+    {
+      "@language": "it",
+      "@value": "Rimuovi pneumatico"
+    },
+    {
+      "@language": "lt",
+      "@value": "Pašalinti padangą"
+    },
+    {
+      "@language": "lv",
+      "@value": "Noņemt riepu"
+    },
+    {
+      "@language": "mt",
+      "@value": "Neħħi Tajer"
+    },
+    {
+      "@language": "nl",
+      "@value": "Band verwijderen"
+    },
+    {
+      "@language": "pl",
+      "@value": "Usuń oponę"
+    },
+    {
+      "@language": "pt",
+      "@value": "Remover Pneu"
+    },
+    {
+      "@language": "ro",
+      "@value": "Elimină pneu"
+    },
+    {
+      "@language": "sk",
+      "@value": "Odstrániť pneumatiku"
+    },
+    {
+      "@language": "sl",
+      "@value": "Odstrani pnevmatiko"
+    },
+    {
+      "@language": "sv",
+      "@value": "Ta bort däck"
     }
   ],
   "remove-general-product-information": [
@@ -4799,6 +5289,398 @@
     {
       "@language": "sv",
       "@value": "Visa fel"
+    }
+  ],
+  "column-field": [
+    {
+      "@language": "en",
+      "@value": "Field"
+    },
+    {
+      "@language": "bg",
+      "@value": "Поле"
+    },
+    {
+      "@language": "cs",
+      "@value": "Pole"
+    },
+    {
+      "@language": "da",
+      "@value": "Felt"
+    },
+    {
+      "@language": "de",
+      "@value": "Feld"
+    },
+    {
+      "@language": "el",
+      "@value": "Πεδίο"
+    },
+    {
+      "@language": "es",
+      "@value": "Campo"
+    },
+    {
+      "@language": "et",
+      "@value": "Väli"
+    },
+    {
+      "@language": "fi",
+      "@value": "Kenttä"
+    },
+    {
+      "@language": "fr",
+      "@value": "Champ"
+    },
+    {
+      "@language": "ga",
+      "@value": "Réimse"
+    },
+    {
+      "@language": "hr",
+      "@value": "Polje"
+    },
+    {
+      "@language": "hu",
+      "@value": "Mező"
+    },
+    {
+      "@language": "it",
+      "@value": "Campo"
+    },
+    {
+      "@language": "lt",
+      "@value": "Laukas"
+    },
+    {
+      "@language": "lv",
+      "@value": "Lauks"
+    },
+    {
+      "@language": "mt",
+      "@value": "Qasam"
+    },
+    {
+      "@language": "nl",
+      "@value": "Veld"
+    },
+    {
+      "@language": "pl",
+      "@value": "Pole"
+    },
+    {
+      "@language": "pt",
+      "@value": "Campo"
+    },
+    {
+      "@language": "ro",
+      "@value": "Câmp"
+    },
+    {
+      "@language": "sk",
+      "@value": "Pole"
+    },
+    {
+      "@language": "sl",
+      "@value": "Polje"
+    },
+    {
+      "@language": "sv",
+      "@value": "Fält"
+    }
+  ],
+  "column-value": [
+    {
+      "@language": "en",
+      "@value": "Value"
+    },
+    {
+      "@language": "bg",
+      "@value": "Стойност"
+    },
+    {
+      "@language": "cs",
+      "@value": "Hodnota"
+    },
+    {
+      "@language": "da",
+      "@value": "Værdi"
+    },
+    {
+      "@language": "de",
+      "@value": "Wert"
+    },
+    {
+      "@language": "el",
+      "@value": "Τιμή"
+    },
+    {
+      "@language": "es",
+      "@value": "Valor"
+    },
+    {
+      "@language": "et",
+      "@value": "Väärtus"
+    },
+    {
+      "@language": "fi",
+      "@value": "Arvo"
+    },
+    {
+      "@language": "fr",
+      "@value": "Valeur"
+    },
+    {
+      "@language": "ga",
+      "@value": "Luach"
+    },
+    {
+      "@language": "hr",
+      "@value": "Vrijednost"
+    },
+    {
+      "@language": "hu",
+      "@value": "Érték"
+    },
+    {
+      "@language": "it",
+      "@value": "Valore"
+    },
+    {
+      "@language": "lt",
+      "@value": "Reikšmė"
+    },
+    {
+      "@language": "lv",
+      "@value": "Vērtība"
+    },
+    {
+      "@language": "mt",
+      "@value": "Valur"
+    },
+    {
+      "@language": "nl",
+      "@value": "Waarde"
+    },
+    {
+      "@language": "pl",
+      "@value": "Wartość"
+    },
+    {
+      "@language": "pt",
+      "@value": "Valor"
+    },
+    {
+      "@language": "ro",
+      "@value": "Valoare"
+    },
+    {
+      "@language": "sk",
+      "@value": "Hodnota"
+    },
+    {
+      "@language": "sl",
+      "@value": "Vrednost"
+    },
+    {
+      "@language": "sv",
+      "@value": "Värde"
+    }
+  ],
+  "column-unit": [
+    {
+      "@language": "en",
+      "@value": "Unit"
+    },
+    {
+      "@language": "bg",
+      "@value": "Единица"
+    },
+    {
+      "@language": "cs",
+      "@value": "Jednotka"
+    },
+    {
+      "@language": "da",
+      "@value": "Enhed"
+    },
+    {
+      "@language": "de",
+      "@value": "Einheit"
+    },
+    {
+      "@language": "el",
+      "@value": "Μονάδα"
+    },
+    {
+      "@language": "es",
+      "@value": "Unidad"
+    },
+    {
+      "@language": "et",
+      "@value": "Ühik"
+    },
+    {
+      "@language": "fi",
+      "@value": "Yksikkö"
+    },
+    {
+      "@language": "fr",
+      "@value": "Unité"
+    },
+    {
+      "@language": "ga",
+      "@value": "Aonad"
+    },
+    {
+      "@language": "hr",
+      "@value": "Jedinica"
+    },
+    {
+      "@language": "hu",
+      "@value": "Mértékegység"
+    },
+    {
+      "@language": "it",
+      "@value": "Unità"
+    },
+    {
+      "@language": "lt",
+      "@value": "Vienetas"
+    },
+    {
+      "@language": "lv",
+      "@value": "Vienība"
+    },
+    {
+      "@language": "mt",
+      "@value": "Unità"
+    },
+    {
+      "@language": "nl",
+      "@value": "Eenheid"
+    },
+    {
+      "@language": "pl",
+      "@value": "Jednostka"
+    },
+    {
+      "@language": "pt",
+      "@value": "Unidade"
+    },
+    {
+      "@language": "ro",
+      "@value": "Unitate"
+    },
+    {
+      "@language": "sk",
+      "@value": "Jednotka"
+    },
+    {
+      "@language": "sl",
+      "@value": "Enota"
+    },
+    {
+      "@language": "sv",
+      "@value": "Enhet"
+    }
+  ],
+  "column-label": [
+    {
+      "@language": "en",
+      "@value": "Label"
+    },
+    {
+      "@language": "bg",
+      "@value": "Етикет"
+    },
+    {
+      "@language": "cs",
+      "@value": "Popisek"
+    },
+    {
+      "@language": "da",
+      "@value": "Etiket"
+    },
+    {
+      "@language": "de",
+      "@value": "Bezeichnung"
+    },
+    {
+      "@language": "el",
+      "@value": "Ετικέτα"
+    },
+    {
+      "@language": "es",
+      "@value": "Etiqueta"
+    },
+    {
+      "@language": "et",
+      "@value": "Silt"
+    },
+    {
+      "@language": "fi",
+      "@value": "Nimiö"
+    },
+    {
+      "@language": "fr",
+      "@value": "Libellé"
+    },
+    {
+      "@language": "ga",
+      "@value": "Lipéad"
+    },
+    {
+      "@language": "hr",
+      "@value": "Oznaka"
+    },
+    {
+      "@language": "hu",
+      "@value": "Címke"
+    },
+    {
+      "@language": "it",
+      "@value": "Etichetta"
+    },
+    {
+      "@language": "lt",
+      "@value": "Etiketė"
+    },
+    {
+      "@language": "lv",
+      "@value": "Etiķete"
+    },
+    {
+      "@language": "mt",
+      "@value": "Tikketta"
+    },
+    {
+      "@language": "nl",
+      "@value": "Label"
+    },
+    {
+      "@language": "pl",
+      "@value": "Etykieta"
+    },
+    {
+      "@language": "pt",
+      "@value": "Rótulo"
+    },
+    {
+      "@language": "ro",
+      "@value": "Etichetă"
+    },
+    {
+      "@language": "sk",
+      "@value": "Popisok"
+    },
+    {
+      "@language": "sl",
+      "@value": "Oznaka"
+    },
+    {
+      "@language": "sv",
+      "@value": "Etikett"
     }
   ],
   "custom-property-name": [

@@ -6,6 +6,8 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "dppk": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#",
     "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-eprel": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/eprel#",
+    "dppk-tyre": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/tyre#",
     "dcterms": "http://purl.org/dc/terms/",
     "unece": "https://vocabulary.uncefact.org/",
     "@base": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms"
@@ -232,6 +234,9 @@
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/EPD.jsonld"
     },
     {
+      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/EPREL.jsonld"
+    },
+    {
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/Signature.jsonld"
     },
     {
@@ -250,6 +255,9 @@
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/sectors/IronSteel.jsonld"
     },
     {
+      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/sectors/Tyre.jsonld"
+    },
+    {
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/sectors/Cement.jsonld"
     },
     {
@@ -259,10 +267,7 @@
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/sectors/cement/CementType.jsonld"
     },
     {
-      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/sectors/cement/CommonCement.jsonld"
-    },
-    {
-      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/sectors/cement/PortlandCementClinker.jsonld"
+      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/sectors/cement/Constituents.jsonld"
     }
   ]
 }

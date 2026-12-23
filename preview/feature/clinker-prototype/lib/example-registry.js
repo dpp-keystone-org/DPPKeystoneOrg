@@ -9,10 +9,14 @@ export const EXAMPLES = {
     'Battery (EV)': '../spec/examples/battery-dpp-v1.json',
     'Battery (LMV)': '../spec/examples/battery-lmv-dpp-v1.json',
     'Battery (Industrial)': '../spec/examples/battery-industrial-dpp-v1.json',
+    'Cement': '../spec/examples/cement-dpp-v3.json',
+    'Cement Constituents (Restricted Tier 1)': '../spec/examples/cement-constituents-dpp-v3.json',
     'Construction Product': '../spec/examples/construction-product-dpp-v1.json',
     'Drill': '../spec/examples/drill-dpp-v1.json',
     'Drill (Private)': '../spec/examples/drill-dpp-v1-private.json',
     'Iron & Steel': '../spec/examples/iron-steel-dpp-v1.json',
     'Rail': '../spec/examples/rail-dpp-v1.json',
-    'Textile (Sock)': '../spec/examples/sock-dpp-v2.json'
+    'Textile (Sock)': '../spec/examples/sock-dpp-v2.json',
+    'Tyre (C1 Passenger)': '../spec/examples/tyre-dpp-v1.json',
+    'Tyre (C3 Commercial)': '../spec/examples/tyre-c3-dpp-v1.json'
 };

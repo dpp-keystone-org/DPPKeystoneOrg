@@ -1,5 +1,104 @@
-import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js?v=1792766994630';
-import { SECTOR_ONTOLOGY_MAP, SECTOR_CONTEXT_MAP } from './sector-mappings.js?v=1792766994630';
+import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js?v=1798016104091';
+import { SECTOR_ONTOLOGY_MAP, SECTOR_CONTEXT_MAP } from './sector-mappings.js?v=1798016104091';
+
+const DPPK_CURIE_REGEX = /^dppk(?:-([A-Za-z0-9_-]+))?:(.+)$/;
+const DPPK_IRI_REGEX = /^https:\/\/dpp-keystone\.org(?:\/preview\/.+?)?\/spec\/(?:[^/]+\/)?terms(?:\/([A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*))?#(.+)$/;
+const LEGACY_DPPK_IRI_REGEX = /^https?:\/\/(?:keystone\.dpp\.org|keystone\.digitalproductpassport\.org)\/keystone\/ontology\/[^/]+\/(.+)$/;
+const LEGACY_CORE_ONTOLOGY_IRI_REGEX = /^https:\/\/dpp-keystone\.org(?:\/preview\/.+?)?\/spec\/ontology\/[^/]+\/core#(.+)$/;
+
+/**
+ * Extracts canonical CURIE, sub-namespace ('' for default dppk:, '<ns>' for dppk-<ns>:,
+ * null for non-Keystone), and localName from a raw JSON-LD term ID.
+ * @param {string} rawId
+ * @param {Record<string, any>} [context={}]
+ * @returns {{ curie: string, namespace: string|null, localName: string }}
+ */
+function extractTermIdentity(rawId, context = {}) {
+    const trimmed = String(rawId || '').trim();
+
+    if (context && typeof context === 'object' && !Array.isArray(context) && trimmed.includes(':') && !trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
+        const colonIdx = trimmed.indexOf(':');
+        const prefix = trimmed.slice(0, colonIdx);
+        const local = trimmed.slice(colonIdx + 1);
+        const base = typeof context[prefix] === 'string' ? context[prefix] : null;
+        if (base) {
+            const expanded = `${base}${local}`;
+            const iriMatch = expanded.match(DPPK_IRI_REGEX);
+            if (iriMatch) {
+                const ns = iriMatch[1] || '';
+                const localName = iriMatch[2];
+                const curie = DPPK_CURIE_REGEX.test(trimmed)
+                    ? trimmed
+                    : (ns ? `dppk-${ns.replace(/\//g, '-')}:${localName}` : `dppk:${localName}`);
+                return { curie, namespace: ns, localName };
+            }
+        }
+    }
+
+    const curieMatch = trimmed.match(DPPK_CURIE_REGEX);
+    if (curieMatch) {
+        const ns = curieMatch[1] || '';
+        const localName = curieMatch[2];
+        return {
+            curie: ns ? `dppk-${ns}:${localName}` : `dppk:${localName}`,
+            namespace: ns,
+            localName
+        };
+    }
+
+    const iriMatch = trimmed.match(DPPK_IRI_REGEX);
+    if (iriMatch) {
+        const ns = iriMatch[1] || '';
+        const localName = iriMatch[2];
+        return {
+            curie: ns ? `dppk-${ns.replace(/\//g, '-')}:${localName}` : `dppk:${localName}`,
+            namespace: ns,
+            localName
+        };
+    }
+
+    const legacyMatch = trimmed.match(LEGACY_DPPK_IRI_REGEX) || trimmed.match(LEGACY_CORE_ONTOLOGY_IRI_REGEX);
+    if (legacyMatch) {
+        const localName = legacyMatch[1];
+        return {
+            curie: `dppk:${localName}`,
+            namespace: '',
+            localName
+        };
+    }
+
+    let localName = trimmed;
+    if (trimmed.includes('#')) {
+        localName = trimmed.split('#').pop();
+    } else if (trimmed.includes(':')) {
+        localName = trimmed.split(':').slice(1).join(':');
+    }
+    return { curie: trimmed, namespace: null, localName };
+}
+
+/**
+ * Extracts raw `@id` or string references from an RDF predicate value, normalizing
+ * Keystone IRIs into CURIEs while preserving external CURIEs/IRIs.
+ * @param {string|object|Array} prop
+ * @returns {string[]}
+ */
+function extractRawRefIds(prop, context = {}) {
+    if (!prop) return [];
+    const items = Array.isArray(prop) ? prop : [prop];
+    const result = [];
+    for (const item of items) {
+        const raw = typeof item === 'string'
+            ? item.trim()
+            : (item && typeof item === 'object' && typeof item['@id'] === 'string' ? item['@id'].trim() : '');
+        if (!raw) continue;
+        const identity = extractTermIdentity(raw, context);
+        const normalized = identity.namespace !== null ? identity.curie : raw;
+        if (!result.includes(normalized)) {
+            result.push(normalized);
+        }
+    }
+    return result;
+}
 
 /**
  * Robustly extracts a single string value from an RDFS property, preferring English.
@@ -12,7 +111,7 @@ function getSingleRdfsValue(property) {
 
     // Handle language-tagged array
     if (Array.isArray(property)) {
-        const enEntry = property.find(entry => entry['@language'] === 'en');
+        const enEntry = property.find(entry => entry && entry['@language'] === 'en');
         if (enEntry && enEntry['@value']) {
             return enEntry['@value'];
         }
@@ -81,6 +180,17 @@ export function rewriteUrl(url) {
     return url;
 }
 
+const rawOntologyJsonCache = new Map();
+const ontologyCache = new Map();
+
+/**
+ * Clears the internal ontology caches. Primarily used for unit testing.
+ */
+export function clearOntologyCache() {
+    rawOntologyJsonCache.clear();
+    ontologyCache.clear();
+}
+
 /**
  * Internal recursive function to fetch, parse, and process an ontology file, including its imports.
  * @param {string} url - The URL of the ontology to load.
@@ -99,12 +209,22 @@ async function loadAndParseOntology(url, ontologyMap, loadedUrls, isInitialCall 
     loadedUrls.add(fetchUrl);
 
     try {
-        const response = await fetch(fetchUrl);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status} for URL: ${fetchUrl}`);
+        let jsonPromise = rawOntologyJsonCache.get(fetchUrl);
+        if (!jsonPromise) {
+            jsonPromise = (async () => {
+                const response = await fetch(fetchUrl);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status} for URL: ${fetchUrl}`);
+                }
+                return await response.json();
+            })().catch((err) => {
+                rawOntologyJsonCache.delete(fetchUrl);
+                throw err;
+            });
+            rawOntologyJsonCache.set(fetchUrl, jsonPromise);
         }
 
-        const ontology = await response.json();
+        const ontology = await jsonPromise;
 
         // Extract module info from URL
         let definedIn = null;
@@ -114,23 +234,37 @@ async function loadAndParseOntology(url, ontologyMap, loadedUrls, isInitialCall 
         }
 
         // Process the graph of the current ontology
+        const localContext = (ontology['@context'] && typeof ontology['@context'] === 'object' && !Array.isArray(ontology['@context']))
+            ? ontology['@context']
+            : {};
         if (ontology['@graph']) {
             for (const term of ontology['@graph']) {
-                let key = term['@id'];
-                if (!key) continue;
+                const rawTermId = term['@id'];
+                if (!rawTermId) continue;
 
-                if (key.includes(':')) {
-                    key = key.split(':')[1];
-                }
+                const identity = extractTermIdentity(rawTermId, localContext);
+                const key = identity.localName;
 
-                const subPropertyOf = getSingleRdfsValue(term['rdfs:subPropertyOf']);
+                const rawSubPropertyOf = extractRawRefIds(term['rdfs:subPropertyOf'], localContext);
+                const subPropertyOf = rawSubPropertyOf[0]
+                    ? extractTermIdentity(rawSubPropertyOf[0], localContext).localName
+                    : getSingleRdfsValue(term['rdfs:subPropertyOf']);
                 const existing = ontologyMap.get(key) || {};
+                const mergedSubPropertyOf = [...(existing.rawSubPropertyOf || [])];
+                for (const sp of rawSubPropertyOf) {
+                    if (!mergedSubPropertyOf.includes(sp)) {
+                        mergedSubPropertyOf.push(sp);
+                    }
+                }
 
                 const label = parseLangTaggedProperty(term['rdfs:label']);
                 const comment = parseLangTaggedProperty(term['rdfs:comment']);
                 const unit = getSingleRdfsValue(term['dppk:unit']);
                 const unitSymbol = getSingleRdfsValue(term['dppk:unitSymbol']);
                 const governedBy = getSingleRdfsValue(term['dppk:governedBy']);
+                const visibility = getSingleRdfsValue(term['dppk:visibility']);
+                const rawUnitRefs = extractRawRefIds(term['dppk:unit'], localContext);
+                const rawUnit = rawUnitRefs[0] || '';
 
                 let source;
                 const rawSource = term['dcterms:source'];
@@ -140,10 +274,20 @@ async function loadAndParseOntology(url, ontologyMap, loadedUrls, isInitialCall 
                     source = getSingleRdfsValue(rawSource); // It's likely a literal, get the string value.
                 }
 
-                const domain = getSingleRdfsValue(term['rdfs:domain']);
+                const domain = getSingleRdfsValue(term['rdfs:domain'] || term['schema:domainIncludes']);
+                const rawDomainRefs = [
+                    ...extractRawRefIds(term['rdfs:domain'], localContext),
+                    ...extractRawRefIds(term['schema:domainIncludes'], localContext)
+                ];
+                const rawDomain = rawDomainRefs[0] || '';
                 const rdfType = term['@type'] || term['rdf:type'];
 
-                let range = term['rdfs:range'];
+                const rawRangeRefs = [
+                    ...extractRawRefIds(term['rdfs:range'], localContext),
+                    ...extractRawRefIds(term['schema:rangeIncludes'], localContext)
+                ];
+                const rawRange = rawRangeRefs[0] || '';
+                let range = term['rdfs:range'] || term['schema:rangeIncludes'];
                 if (range && range['@id']) {
                     range = range['@id'];
                 } else {
@@ -151,6 +295,14 @@ async function loadAndParseOntology(url, ontologyMap, loadedUrls, isInitialCall 
                 }
                 if (range && typeof range === 'string' && range.includes(':')) {
                     range = range.split(':')[1];
+                }
+
+                const rawSubClassOf = extractRawRefIds(term['rdfs:subClassOf'], localContext);
+                const mergedSubClassOf = [...(existing.rawSubClassOf || [])];
+                for (const sc of rawSubClassOf) {
+                    if (!mergedSubClassOf.includes(sc)) {
+                        mergedSubClassOf.push(sc);
+                    }
                 }
 
                 let oneOf = null;
@@ -169,24 +321,33 @@ async function loadAndParseOntology(url, ontologyMap, loadedUrls, isInitialCall 
                 const hasOneOf = oneOf && oneOf.length > 0;
                 const hasUnitSymbol = unitSymbol && unitSymbol.length > 0;
                 const hasSubPropertyOf = subPropertyOf && subPropertyOf.length > 0;
+                const hasVisibility = visibility && visibility.length > 0;
 
-                const termHasAnyMetadata = hasLabel || hasComment || hasUnit || hasGov || hasRange || hasSource || hasDomain || hasOneOf || hasUnitSymbol || hasSubPropertyOf;
+                const termHasAnyMetadata = hasLabel || hasComment || hasUnit || hasGov || hasRange || hasSource || hasDomain || hasOneOf || hasUnitSymbol || hasSubPropertyOf || hasVisibility;
 
                 if (termHasAnyMetadata) {
                     ontologyMap.set(key, {
                         ...existing,
+                        curie: identity.curie || existing.curie,
+                        namespace: identity.namespace !== null ? identity.namespace : (existing.namespace ?? null),
                         label: hasLabel ? label : (existing.label || {}),
                         comment: hasComment ? comment : (existing.comment || {}),
                         unit: hasUnit ? unit : (existing.unit || ''),
+                        rawUnit: rawUnit || existing.rawUnit || '',
                         governedBy: hasGov ? governedBy : (existing.governedBy || ''),
+                        visibility: hasVisibility ? visibility : (existing.visibility || ''),
                         range: hasRange ? range : (existing.range || ''),
+                        rawRange: rawRange || existing.rawRange || '',
                         source: hasSource ? source : (existing.source || null),
                         domain: hasDomain ? domain : (existing.domain || null),
+                        rawDomain: rawDomain || existing.rawDomain || '',
+                        rawSubClassOf: mergedSubClassOf,
                         definedIn: definedIn ?? existing.definedIn,
                         type: rdfType || existing.type,
                         'enum': hasOneOf ? oneOf : (existing.enum || null),
                         unitSymbol: hasUnitSymbol ? unitSymbol : (existing.unitSymbol || null),
-                        ...(hasSubPropertyOf ? { subPropertyOf } : {})
+                        ...(hasSubPropertyOf ? { subPropertyOf } : {}),
+                        ...(mergedSubPropertyOf.length > 0 ? { rawSubPropertyOf: mergedSubPropertyOf } : {})
                     });
                 }
             }
@@ -227,10 +388,7 @@ export async function loadOntology(sector) {
         return null;
     }
 
-    const ontologyMap = new Map();
-    const loadedUrls = new Set();
     let initialUrl;
-
     const ontologyFile = SECTOR_ONTOLOGY_MAP[sector];
     if (ontologyFile) {
         initialUrl = `../spec/ontology/${KEYSTONE_VERSION}/${ontologyFile}`;
@@ -239,22 +397,72 @@ export async function loadOntology(sector) {
         initialUrl = `../spec/ontology/${KEYSTONE_VERSION}/sectors/${sectorPascalCase}.jsonld`;
     }
 
+    if (ontologyCache.has(initialUrl)) {
+        return ontologyCache.get(initialUrl);
+    }
+
+    const ontologyMap = new Map();
+    const loadedUrls = new Set();
+
     try {
         await loadAndParseOntology(initialUrl, ontologyMap, loadedUrls, true);
 
-        // Pass 1.5: resolve rdfs:subPropertyOf inheritance
-        for (const [, term] of ontologyMap.entries()) {
-            if (term.subPropertyOf) {
-                const parentTerm = ontologyMap.get(term.subPropertyOf);
-                if (parentTerm) {
-                    if (!term.label || Object.keys(term.label).length === 0) term.label = parentTerm.label || {};
-                    if (!term.comment || Object.keys(term.comment).length === 0) term.comment = parentTerm.comment || {};
-                    if (!term.unit) term.unit = parentTerm.unit || '';
-                    if (!term.governedBy) term.governedBy = parentTerm.governedBy || '';
-                    if (!term.range) term.range = parentTerm.range || '';
-                    if (!term.source) term.source = parentTerm.source || null;
-                    if (!term.enum) term.enum = parentTerm.enum || null;
-                    if (!term.unitSymbol) term.unitSymbol = parentTerm.unitSymbol || null;
+        // Pass 1.5: resolve multi-hop rdfs:subPropertyOf inheritance (with cycle guard)
+        const collectSubPropertyParents = (node) => {
+            const parents = [];
+            if (Array.isArray(node.rawSubPropertyOf)) {
+                parents.push(...node.rawSubPropertyOf);
+            }
+            if (Array.isArray(node.subPropertyOf)) {
+                parents.push(...node.subPropertyOf);
+            } else if (node.subPropertyOf) {
+                parents.push(node.subPropertyOf);
+            }
+            return parents;
+        };
+
+        for (const [key, term] of ontologyMap.entries()) {
+            const initialParents = collectSubPropertyParents(term);
+            if (initialParents.length === 0) continue;
+
+            const visited = new Set([key]);
+            const queue = [...initialParents];
+
+            while (queue.length > 0) {
+                let rawParent = queue.shift();
+                if (rawParent && typeof rawParent === 'object') {
+                    rawParent = rawParent['@id'] || '';
+                }
+                if (typeof rawParent !== 'string' || !rawParent) continue;
+
+                let parentKey = rawParent;
+                if (!ontologyMap.has(parentKey) && (parentKey.includes(':') || parentKey.includes('#'))) {
+                    parentKey = extractTermIdentity(parentKey).localName;
+                }
+                if (!parentKey || visited.has(parentKey)) continue;
+                visited.add(parentKey);
+
+                const parentTerm = ontologyMap.get(parentKey);
+                if (!parentTerm) continue;
+
+                if ((!term.label || Object.keys(term.label).length === 0) && parentTerm.label && Object.keys(parentTerm.label).length > 0) {
+                    term.label = parentTerm.label;
+                }
+                if ((!term.comment || Object.keys(term.comment).length === 0) && parentTerm.comment && Object.keys(parentTerm.comment).length > 0) {
+                    term.comment = parentTerm.comment;
+                }
+                if (!term.unit && parentTerm.unit) term.unit = parentTerm.unit;
+                if (!term.rawUnit && parentTerm.rawUnit) term.rawUnit = parentTerm.rawUnit;
+                if (!term.governedBy && parentTerm.governedBy) term.governedBy = parentTerm.governedBy;
+                if (!term.visibility && parentTerm.visibility) term.visibility = parentTerm.visibility;
+                if (!term.range && parentTerm.range) term.range = parentTerm.range;
+                if (!term.rawRange && parentTerm.rawRange) term.rawRange = parentTerm.rawRange;
+                if (!term.source && parentTerm.source) term.source = parentTerm.source;
+                if (!term.enum && parentTerm.enum) term.enum = parentTerm.enum;
+                if (!term.unitSymbol && parentTerm.unitSymbol) term.unitSymbol = parentTerm.unitSymbol;
+
+                for (const nextParent of collectSubPropertyParents(parentTerm)) {
+                    queue.push(nextParent);
                 }
             }
         }
@@ -269,6 +477,7 @@ export async function loadOntology(sector) {
             }
         }
 
+        ontologyCache.set(initialUrl, ontologyMap);
         return ontologyMap;
     } catch (error) {
         console.error(`Failed to execute ontology loading for sector: ${sector}`, error);

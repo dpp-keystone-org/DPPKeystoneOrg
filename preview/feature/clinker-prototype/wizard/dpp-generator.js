@@ -1,8 +1,9 @@
 // Cache-busting comment to force re-evaluation.
 // src/wizard/dpp-generator.js
 
-import { setProperty } from '../lib/dpp-data-utils.js?v=1792766994630';
-import { KEYSTONE_VERSION } from '../lib/keystone-version.js?v=1792766994630';
+import { setProperty } from '../lib/dpp-data-utils.js?v=1798016104091';
+import { KEYSTONE_VERSION } from '../lib/keystone-version.js?v=1798016104091';
+import { SECTOR_CONTEXT_MAP } from '../lib/sector-mappings.js?v=1798016104091';
 
 /**
  * Recursively scrapes voluntary fields from a container, handling Groups and Types.
@@ -94,10 +95,11 @@ export function generateDpp(sectors, coreFormContainer, formContainer, voluntary
     const baseUrl = `https://dpp-keystone.org/spec/contexts/${KEYSTONE_VERSION}/`;
 
     if (sectors && sectors.length > 0) {
-        contexts = sectors.map(sector => {
-            const contextSector = sector.startsWith('battery') ? 'battery' : sector;
-            return `${baseUrl}dpp-${contextSector}.context.jsonld`;
-        });
+        contexts = [...new Set(sectors.map(sector => {
+            const contextFile = SECTOR_CONTEXT_MAP[sector]
+                || `dpp-${sector.startsWith('battery') ? 'battery' : (sector.startsWith('cement') ? 'cement' : sector)}.context.jsonld`;
+            return `${baseUrl}${contextFile}`;
+        }))];
     } else {
         contexts.push(`${baseUrl}dpp-core.context.jsonld`);
     }
@@ -114,7 +116,7 @@ export function generateDpp(sectors, coreFormContainer, formContainer, voluntary
             if (uri) {
                 if (prefix) {
                     prefixMap[prefix] = uri;
-                } else {
+                } else if (!contexts.includes(uri)) {
                     contexts.push(uri);
                 }
             }
@@ -153,6 +155,12 @@ export function generateDpp(sectors, coreFormContainer, formContainer, voluntary
                     break;
                 default:
                     value = input.value;
+                    if ((input.dataset?.valueType === 'number' || input.dataset?.valueType === 'integer') && value !== '') {
+                        const parsed = Number(value);
+                        if (!isNaN(parsed)) {
+                            value = parsed;
+                        }
+                    }
                     break;
             }
             

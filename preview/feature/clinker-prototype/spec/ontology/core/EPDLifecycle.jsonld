@@ -9,7 +9,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "schema": "http://schema.org/"
   },
-  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/EPDLifecycle",
+  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/EPDLifecycle.jsonld",
   "@type": "owl:Ontology",
   "dcterms:title": [
     {
@@ -218,6 +218,316 @@
   ],
   "@graph": [
     {
+      "@id": "dppk-epd:a1_a3",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": [
+        {
+          "@language": "en",
+          "@value": "A1-A3: Product stage (aggregated)"
+        },
+        {
+          "@language": "bg",
+          "@value": "A1-A3: Етап на продукта (агрегиран)"
+        },
+        {
+          "@language": "cs",
+          "@value": "A1-A3: Fáze výrobku (agregovaná)"
+        },
+        {
+          "@language": "da",
+          "@value": "A1-A3: Produktfase (aggregeret)"
+        },
+        {
+          "@language": "de",
+          "@value": "A1-A3: Herstellungsphase (aggregiert)"
+        },
+        {
+          "@language": "el",
+          "@value": "A1-A3: Στάδιο προϊόντος (συγκεντρωτικό)"
+        },
+        {
+          "@language": "es",
+          "@value": "A1-A3: Etapa de producto (agregada)"
+        },
+        {
+          "@language": "et",
+          "@value": "A1-A3: Tooteetapp (koondatud)"
+        },
+        {
+          "@language": "fi",
+          "@value": "A1-A3: Tuotevaihe (aggregoitu)"
+        },
+        {
+          "@language": "fr",
+          "@value": "A1-A3: Étape de production (agrégée)"
+        },
+        {
+          "@language": "ga",
+          "@value": "A1-A3: Céim an táirge (comhiomlánaithe)"
+        },
+        {
+          "@language": "hr",
+          "@value": "A1-A3: Faza proizvoda (agregirana)"
+        },
+        {
+          "@language": "hu",
+          "@value": "A1-A3: Termékszakasz (aggregált)"
+        },
+        {
+          "@language": "it",
+          "@value": "A1-A3: Fase di prodotto (aggregata)"
+        },
+        {
+          "@language": "lt",
+          "@value": "A1-A3: Produkto etapas (agreguotas)"
+        },
+        {
+          "@language": "lv",
+          "@value": "A1-A3: Produkta posms (agregēts)"
+        },
+        {
+          "@language": "mt",
+          "@value": "A1-A3: Stadju tal-prodott (aggregat)"
+        },
+        {
+          "@language": "nl",
+          "@value": "A1-A3: Productfase (geaggregeerd)"
+        },
+        {
+          "@language": "pl",
+          "@value": "A1-A3: Faza wyrobu (zagregowana)"
+        },
+        {
+          "@language": "pt",
+          "@value": "A1-A3: Fase de produto (agregada)"
+        },
+        {
+          "@language": "ro",
+          "@value": "A1-A3: Etapa de produs (agregată)"
+        },
+        {
+          "@language": "sk",
+          "@value": "A1-A3: Fáza výrobku (agregovaná)"
+        },
+        {
+          "@language": "sl",
+          "@value": "A1-A3: Faza proizvoda (agregirana)"
+        },
+        {
+          "@language": "sv",
+          "@value": "A1-A3: Produktskede (aggregerat)"
+        }
+      ],
+      "rdfs:domain": {
+        "@id": "dppk-epd:ImpactValues"
+      },
+      "dppk:unitInherited": true,
+      "dppk:governedBy": "EN 15804:2012+A2:2019+AC:2021",
+      "dcterms:source": {
+        "@id": "https://eur-lex.europa.eu/eli/reg/2024/3110/oj",
+        "rdfs:label": [
+          {
+            "@language": "en",
+            "@value": "Regulation (EU) 2024/3110 (Construction Products Regulation)"
+          },
+          {
+            "@language": "bg",
+            "@value": "Регламент (ЕС) 2024/3110 (Регламент за строителните продукти)"
+          },
+          {
+            "@language": "cs",
+            "@value": "Nařízení (EU) 2024/3110 (nařízení o stavebních výrobcích)"
+          },
+          {
+            "@language": "da",
+            "@value": "Forordning (EU) 2024/3110 (byggevareforordningen)"
+          },
+          {
+            "@language": "de",
+            "@value": "Verordnung (EU) 2024/3110 (Bauproduktenverordnung)"
+          },
+          {
+            "@language": "el",
+            "@value": "Κανονισμός (ΕΕ) 2024/3110 (κανονισμός για τα δομικά προϊόντα)"
+          },
+          {
+            "@language": "es",
+            "@value": "Reglamento (UE) 2024/3110 (Reglamento de productos de construcción)"
+          },
+          {
+            "@language": "et",
+            "@value": "Määrus (EL) 2024/3110 (ehitustoodete määrus)"
+          },
+          {
+            "@language": "fi",
+            "@value": "Asetus (EU) 2024/3110 (rakennustuoteasetus)"
+          },
+          {
+            "@language": "fr",
+            "@value": "Règlement (UE) 2024/3110 (règlement sur les produits de construction)"
+          },
+          {
+            "@language": "ga",
+            "@value": "Rialachán (AE) 2024/3110 (Rialachán maidir le Táirgí Foirgníochta)"
+          },
+          {
+            "@language": "hr",
+            "@value": "Uredba (EU) 2024/3110 (Uredba o građevnim proizvodima)"
+          },
+          {
+            "@language": "hu",
+            "@value": "(EU) 2024/3110 rendelet (építési termékekről szóló rendelet)"
+          },
+          {
+            "@language": "it",
+            "@value": "Regolamento (UE) 2024/3110 (regolamento sui prodotti da costruzione)"
+          },
+          {
+            "@language": "lt",
+            "@value": "Reglamentas (ES) 2024/3110 (Statybos produktų reglamentas)"
+          },
+          {
+            "@language": "lv",
+            "@value": "Regula (ES) 2024/3110 (Būvizstrādājumu regula)"
+          },
+          {
+            "@language": "mt",
+            "@value": "Regolament (UE) 2024/3110 (Regolament dwar il-Prodotti għall-Bini)"
+          },
+          {
+            "@language": "nl",
+            "@value": "Verordening (EU) 2024/3110 (Verordening bouwproducten)"
+          },
+          {
+            "@language": "pl",
+            "@value": "Rozporządzenie (UE) 2024/3110 (rozporządzenie w sprawie wyrobów budowlanych)"
+          },
+          {
+            "@language": "pt",
+            "@value": "Regulamento (UE) 2024/3110 (Regulamento dos Produtos de Construção)"
+          },
+          {
+            "@language": "ro",
+            "@value": "Regulamentul (UE) 2024/3110 (Regulamentul privind produsele pentru construcții)"
+          },
+          {
+            "@language": "sk",
+            "@value": "Nariadenie (EÚ) 2024/3110 (nariadenie o stavebných výrobkoch)"
+          },
+          {
+            "@language": "sl",
+            "@value": "Uredba (EU) 2024/3110 (Uredba o gradbenih proizvodih)"
+          },
+          {
+            "@language": "sv",
+            "@value": "Förordning (EU) 2024/3110 (byggproduktförordningen)"
+          }
+        ]
+      },
+      "rdfs:range": "xsd:double",
+      "owl:equivalentProperty": {
+        "@id": "schema:value"
+      },
+      "rdfs:comment": [
+        {
+          "@language": "en",
+          "@value": "Aggregated product stage A1-A3 covering raw material supply (A1), transport to manufacturer (A2), and manufacturing (A3)."
+        },
+        {
+          "@language": "bg",
+          "@value": "Агрегиран етап на продукта A1-A3, обхващащ снабдяване със суровини (A1), транспорт до производителя (A2) и производство (A3)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Agregovaná fáze výrobku A1-A3 zahrnující zásobování surovinami (A1), dopravu k výrobci (A2) a výrobu (A3)."
+        },
+        {
+          "@language": "da",
+          "@value": "Aggregeret produktfase A1-A3, der omfatter råvareforsyning (A1), transport til producent (A2) og fremstilling (A3)."
+        },
+        {
+          "@language": "de",
+          "@value": "Aggregierte Herstellungsphase A1-A3, die Rohstoffversorgung (A1), Transport zum Hersteller (A2) und Herstellung (A3) umfasst."
+        },
+        {
+          "@language": "el",
+          "@value": "Συγκεντρωτικό στάδιο προϊόντος A1-A3 που καλύπτει την προμήθεια πρώτων υλών (A1), τη μεταφορά στον κατασκευαστή (A2) και την κατασκευή (A3)."
+        },
+        {
+          "@language": "es",
+          "@value": "Etapa de producto agregada A1-A3 que abarca el suministro de materias primas (A1), el transporte al fabricante (A2) y la fabricación (A3)."
+        },
+        {
+          "@language": "et",
+          "@value": "Koondatud tooteetapp A1-A3, mis hõlmab toorme tootmist (A1), transporti tootjani (A2) ja tootmist (A3)."
+        },
+        {
+          "@language": "fi",
+          "@value": "Aggregoitu tuotevaihe A1-A3, joka kattaa raaka-aineiden hankinnan (A1), kuljetuksen valmistajalle (A2) ja valmistuksen (A3)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Étape de production agrégée A1-A3 couvrant l'approvisionnement en matières premières (A1), le transport vers le fabricant (A2) et la fabrication (A3)."
+        },
+        {
+          "@language": "ga",
+          "@value": "Céim chomhiomlánaithe an táirge A1-A3 a chlúdaíonn soláthar amhábhar (A1), iompar chuig an monaróir (A2), agus déantúsaíocht (A3)."
+        },
+        {
+          "@language": "hr",
+          "@value": "Agregirana faza proizvoda A1-A3 koja obuhvaća dobavu sirovina (A1), transport do proizvođača (A2) i proizvodnju (A3)."
+        },
+        {
+          "@language": "hu",
+          "@value": "Aggregált A1-A3 termékszakasz, amely magában foglalja a nyersanyag-ellátást (A1), a gyártóhoz történő szállítást (A2) és a gyártást (A3)."
+        },
+        {
+          "@language": "it",
+          "@value": "Fase di prodotto aggregata A1-A3 che comprende la fornitura di materie prime (A1), il trasporto al fabbricante (A2) e la produzione (A3)."
+        },
+        {
+          "@language": "lt",
+          "@value": "Agreguotas produkto etapas A1-A3, apimantis žaliavų tiekimą (A1), transportavimą pas gamintoją (A2) ir gamybą (A3)."
+        },
+        {
+          "@language": "lv",
+          "@value": "Agregēts produkta posms A1-A3, kas aptver izejvielu piegādi (A1), transportēšanu līdz ražotājam (A2) un ražošanu (A3)."
+        },
+        {
+          "@language": "mt",
+          "@value": "Stadju tal-prodott aggregat A1-A3 li jkopri l-provvista tal-materja prima (A1), it-trasport lejn il-manifattur (A2), u l-manifattura (A3)."
+        },
+        {
+          "@language": "nl",
+          "@value": "Geaggregeerde productfase A1-A3 die grondstoffenvoorziening (A1), transport naar de fabrikant (A2) en fabricage (A3) omvat."
+        },
+        {
+          "@language": "pl",
+          "@value": "Zagregowana faza wyrobu A1-A3 obejmująca pozyskanie surowców (A1), transport do producenta (A2) oraz produkcję (A3)."
+        },
+        {
+          "@language": "pt",
+          "@value": "Fase de produto agregada A1-A3 que abrange o fornecimento de matérias-primas (A1), o transporte para o fabricante (A2) e a fabricação (A3)."
+        },
+        {
+          "@language": "ro",
+          "@value": "Etapa de produs agregată A1-A3 care acoperă aprovizionarea cu materii prime (A1), transportul la producător (A2) și fabricația (A3)."
+        },
+        {
+          "@language": "sk",
+          "@value": "Agregovaná fáza výrobku A1-A3 zahŕňajúca ťažbu a úpravu surovín (A1), dopravu k výrobcovi (A2) a výrobu (A3)."
+        },
+        {
+          "@language": "sl",
+          "@value": "Agregirana faza proizvoda A1-A3, ki zajema dobavo surovin (A1), prevoz do proizvajalca (A2) in proizvodnjo (A3)."
+        },
+        {
+          "@language": "sv",
+          "@value": "Aggregerat produktskede A1-A3 som omfattar råvaruförsörjning (A1), transport till tillverkare (A2) och tillverkning (A3)."
+        }
+      ]
+    },
+    {
       "@id": "dppk-epd:a1",
       "@type": "owl:DatatypeProperty",
       "rdfs:label": [
@@ -319,7 +629,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -527,7 +837,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -735,7 +1045,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -943,7 +1253,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -1151,7 +1461,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -1359,7 +1669,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -1567,7 +1877,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -1775,7 +2085,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -1983,7 +2293,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -2191,7 +2501,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -2399,7 +2709,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -2607,7 +2917,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -2815,7 +3125,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -3023,7 +3333,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -3231,7 +3541,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -3439,7 +3749,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -3647,7 +3957,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",
@@ -3855,7 +4165,7 @@
         }
       ],
       "rdfs:domain": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "dppk:unitInherited": true,
       "rdfs:range": "xsd:double",

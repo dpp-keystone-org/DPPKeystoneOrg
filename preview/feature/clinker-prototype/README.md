@@ -22,6 +22,7 @@ Understanding the project's goals and processes is key to effective contribution
 
 This repository uses a source/build structure to separate development files from production-ready artifacts.
 
+*   `api/`: Stateless Node.js API service for validating and rendering DPP JSON payloads (**[see api/README.md](api/README.md)**).
 *   `designs/`: Contains the mandatory design documents (highly structured TODO lists) for planning and executing features. **See [designs/README.md](designs/README.md) before starting any development.**
 *   `src/`: The core source directory (**[see src/README.md](src/README.md)**). **All edits and contributions should be made here.** These files may contain comments for clarity.
     *   **Core Data Models:**
@@ -106,6 +107,8 @@ All AI-assisted engineering must be driven by highly detailed, step-by-step desi
 **CRITICAL: You must read [designs/README.md](designs/README.md) to understand the strict TODO-list format and naming conventions before generating any code or proposing an implementation plan.**
 
 **CRITICAL AI INSTRUCTION:** AI Agents MUST NOT independently run tests (`npm test`), builds (`npm run build`), or other shell commands. Always ask the user to run them in the terminal.
+
+**Sub-Agent Delegation:** Whenever delegating work to a sub-agent, always instruct it to ramp up first by reading this root `README.md`, all README files linked from it, and the relevant project design document before investigating any code related to its task.
 
 ## Automated Build and Deployment (CI/CD)
 

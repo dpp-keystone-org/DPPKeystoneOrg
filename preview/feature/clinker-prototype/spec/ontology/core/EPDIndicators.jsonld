@@ -6,6 +6,7 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "dppk": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#",
     "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-unit": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/unit#",
     "dcterms": "http://purl.org/dc/terms/",
     "schema": "http://schema.org/"
   },
@@ -14,6 +15,9 @@
   "owl:imports": [
     {
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/Product.jsonld"
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/Unit.jsonld"
     },
     {
       "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/ontology/v3/core/EPDMetadata.jsonld"
@@ -535,7 +539,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -748,7 +752,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -961,7 +965,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -1174,7 +1178,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -1387,7 +1391,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -1600,7 +1604,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -1813,7 +1817,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -2026,7 +2030,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -2239,7 +2243,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -2452,7 +2456,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -2665,7 +2669,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -2878,7 +2882,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -3091,7 +3095,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -3294,7 +3298,7 @@
         }
       ],
       "dppk:unit": {
-        "@id": "dppk-unit:CubicMeter"
+        "@id": "dppk-unit:CubicMeterWorldEqDeprived"
       },
       "dppk:governedBy": "EN 15804:2012+A2:2019",
       "rdfs:subPropertyOf": {
@@ -3304,7 +3308,7 @@
         "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
-        "@id": "dppk:ImpactValues"
+        "@id": "dppk-epd:ImpactValues"
       },
       "rdfs:comment": [
         {
@@ -3514,7 +3518,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -3727,7 +3731,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -3940,7 +3944,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -4153,7 +4157,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -4366,7 +4370,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -4579,7 +4583,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -4792,7 +4796,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -5005,7 +5009,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -5218,7 +5222,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -5431,7 +5435,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -5644,7 +5648,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -5857,7 +5861,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -6070,7 +6074,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -6283,7 +6287,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -6496,7 +6500,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -6709,7 +6713,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -6922,7 +6926,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -7135,7 +7139,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -7348,7 +7352,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -7561,7 +7565,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -7774,7 +7778,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -7987,7 +7991,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"
@@ -8200,7 +8204,7 @@
         "@id": "dppk-epd:indicator"
       },
       "rdfs:domain": {
-        "@id": "dppk-epd:EPDBlock"
+        "@id": "dppk:EPDBlock"
       },
       "rdfs:range": {
         "@id": "dppk-epd:ImpactValues"

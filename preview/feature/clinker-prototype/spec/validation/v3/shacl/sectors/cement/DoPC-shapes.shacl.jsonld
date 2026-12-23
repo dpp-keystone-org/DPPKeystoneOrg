@@ -19,93 +19,120 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "lessThanOrEquals": {
+      "@type": "@id"
+    },
+    "dppk-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/dopc#",
+    "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-unit": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/unit#",
+    "dppk-eprel": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/eprel#",
+    "dppk-signature": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#",
+    "dppk-tyre": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/tyre#",
+    "dppk-cement": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement#",
+    "dppk-cement-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#"
   },
   "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/sectors/cement/DoPC",
   "@type": "ShapesGraph",
   "@graph": [
     {
-      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk-cement-dopc_CementDoPCShape",
+      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk-cement-dopc_ManufacturingPlantShape",
       "@type": "NodeShape",
-      "targetClass": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#CementDoPC",
+      "targetClass": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#ManufacturingPlant",
       "property": [
         {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#manufacturer",
-          "message": "Auto-generated rule for dppk-cement-dopc:manufacturer",
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#manufacturingPlantAddress",
+          "message": "Auto-generated rule for dppk-cement-dopc:manufacturingPlantAddress",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#manufacturingCity",
+          "message": "Auto-generated rule for dppk-cement-dopc:manufacturingCity",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#manufacturingRegion",
+          "message": "Auto-generated rule for dppk-cement-dopc:manufacturingRegion",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#manufacturingCountry",
+          "message": "Auto-generated rule for dppk-cement-dopc:manufacturingCountry (Required by JSON Schema)",
+          "minCount": 1,
+          "datatype": "xsd:string"
+        }
+      ]
+    },
+    {
+      "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk-cement-dopc_CementCryptographicProofShape",
+      "@type": "NodeShape",
+      "targetClass": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#CementCryptographicProof",
+      "property": [
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#signatureAlgorithm",
+          "message": "Auto-generated rule for dppk-cement-dopc:signatureAlgorithm (Required by JSON Schema)",
+          "minCount": 1,
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#signatureCanonicalization",
+          "message": "Auto-generated rule for dppk-cement-dopc:signatureCanonicalization (Required by JSON Schema)",
+          "minCount": 1,
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#signatureType",
+          "message": "Auto-generated rule for dppk-signature:signatureType (Required by JSON Schema)",
+          "minCount": 1,
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#cryptosuite",
+          "message": "Auto-generated rule for dppk-signature:cryptosuite",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#proofPurpose",
+          "message": "Auto-generated rule for dppk-signature:proofPurpose",
           "or": {
             "@list": [
               {
                 "node": {
-                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_OrganizationShape"
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk-signature_ProofPurposeValueShape"
                 },
                 "nodeKind": {
                   "@id": "sh:BlankNodeOrIRI"
                 }
               },
               {
-                "datatype": "dppk:Organization"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#ProofPurposeValue"
+              }
+            ]
+          },
+          "in": {
+            "@list": [
+              {
+                "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#assertionMethod"
+              },
+              {
+                "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#authentication"
+              },
+              {
+                "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#keyAgreement"
+              },
+              {
+                "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#capabilityInvocation"
+              },
+              {
+                "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#capabilityDelegation"
               }
             ]
           }
         },
         {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#postalAddress",
-          "message": "Auto-generated rule for dppk-cement-dopc:postalAddress",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#registeredPlaceOfBusiness",
-          "message": "Auto-generated rule for dppk-cement-dopc:registeredPlaceOfBusiness",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#declarationCode",
-          "message": "Auto-generated rule for dppk-cement-dopc:declarationCode",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#version",
-          "message": "Auto-generated rule for dppk-cement-dopc:version",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#uniqueIdentificationCode",
-          "message": "Auto-generated rule for dppk-cement-dopc:uniqueIdentificationCode",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#harmonisedTechnicalSpecification",
-          "message": "Auto-generated rule for dppk-cement-dopc:harmonisedTechnicalSpecification",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#sustainabilityDataCompliance",
-          "message": "Auto-generated rule for dppk-cement-dopc:sustainabilityDataCompliance",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#productConformityDeclaration",
-          "message": "Auto-generated rule for dppk-cement-dopc:productConformityDeclaration",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#batch",
-          "message": "Auto-generated rule for dppk-cement-dopc:batch",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#productCategory",
-          "message": "Auto-generated rule for dppk-cement-dopc:productCategory",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#declaredUses",
-          "message": "Auto-generated rule for dppk-cement-dopc:declaredUses",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#manufacturerProductRegistrations",
-          "message": "Auto-generated rule for dppk-cement-dopc:manufacturerProductRegistrations",
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#signatureKeyId",
+          "message": "Auto-generated rule for dppk-signature:signatureKeyId (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -120,8 +147,40 @@
           }
         },
         {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#reachInformation",
-          "message": "Auto-generated rule for dppk-cement-dopc:reachInformation",
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#signatureCreated",
+          "message": "Auto-generated rule for dppk-signature:signatureCreated (Required by JSON Schema)",
+          "minCount": 1,
+          "datatype": "xsd:dateTime"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#signatureValue",
+          "message": "Auto-generated rule for dppk-signature:signatureValue (Required by JSON Schema)",
+          "minCount": 1,
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#signatureExpires",
+          "message": "Auto-generated rule for dppk-signature:signatureExpires",
+          "datatype": "xsd:dateTime"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#signatureDomain",
+          "message": "Auto-generated rule for dppk-signature:signatureDomain",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#signatureChallenge",
+          "message": "Auto-generated rule for dppk-signature:signatureChallenge",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#signatureNonce",
+          "message": "Auto-generated rule for dppk-signature:signatureNonce",
+          "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#previousProof",
+          "message": "Auto-generated rule for dppk-signature:previousProof",
           "or": {
             "@list": [
               {
@@ -134,142 +193,6 @@
               }
             ]
           }
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#generalProductInformation",
-          "message": "Auto-generated rule for dppk-cement-dopc:generalProductInformation",
-          "or": {
-            "@list": [
-              {
-                "datatype": "xsd:anyURI"
-              },
-              {
-                "nodeKind": {
-                  "@id": "sh:IRI"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#notifiedBodyIdentificationNumber",
-          "message": "Auto-generated rule for dppk-cement-dopc:notifiedBodyIdentificationNumber",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#certificatesOrValidationReports",
-          "message": "Auto-generated rule for dppk-cement-dopc:certificatesOrValidationReports",
-          "datatype": "xsd:string"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceAntimony",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceAntimony",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceArsenic",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceArsenic",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceAsbestos",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceAsbestos",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceBarium",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceBarium",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceBromide",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceBromide",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceCadmium",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceCadmium",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceChloride",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceChloride",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceChromiumTotal",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceChromiumTotal",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceCobalt",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceCobalt",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceCopper",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceCopper",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceCyanide",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceCyanide",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceFluoride",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceFluoride",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceLead",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceLead",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceMercury",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceMercury",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceMolybdenum",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceMolybdenum",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceNickel",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceNickel",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstancePhenols",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstancePhenols",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceSelenium",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceSelenium",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceSulfate",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceSulfate",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceTin",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceTin",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceVanadium",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceVanadium",
-          "datatype": "xsd:decimal"
-        },
-        {
-          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#dangerousSubstanceZinc",
-          "message": "Auto-generated rule for dppk-cement-dopc:dangerousSubstanceZinc",
-          "datatype": "xsd:decimal"
         }
       ]
     }

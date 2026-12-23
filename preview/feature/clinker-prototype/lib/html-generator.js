@@ -1,5 +1,6 @@
-import { renderProductPage, detectTableStructure } from '../util/js/common/rendering/dpp-html-renderer.js?v=1792766994630';
-import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js?v=1792766994630';
+import { renderProductPage, detectTableStructure } from '../util/js/common/rendering/dpp-html-renderer.js?v=1798016104091';
+import { KEYSTONE_VERSION, isSpecUrl, specUrlToRelativePath } from './keystone-version.js?v=1798016104091';
+import { SPEC_URL_TO_SECTOR_MAP } from './sector-mappings.js?v=1798016104091';
 
 // Re-export for testing compatibility
 export { detectTableStructure };
@@ -41,7 +42,7 @@ export async function generateHTML(dppJson, optionsOrCssUrl) {
   if (includeSchema) {
     try {
       // Dynamically import the adapter
-      const { transformDpp } = await import('../util/js/client/dpp-schema-adapter.js?v=1792766994630');
+      const { transformDpp } = await import('../util/js/client/dpp-schema-adapter.js?v=1798016104091');
 
       // Determine correct ontology path
       let ontologyPath = `../ontology/${KEYSTONE_VERSION}/dpp-ontology.jsonld`;
@@ -94,13 +95,44 @@ export async function generateHTML(dppJson, optionsOrCssUrl) {
   // 3. Render Page
   let ontologyMap = null;
   try {
-    const { loadOntology } = await import('./ontology-loader.js?v=1792766994630');
+    const { loadOntology } = await import('./ontology-loader.js?v=1798016104091');
     let sector = 'dpp';
-    if (dppJson.contentSpecificationIds && dppJson.contentSpecificationIds.length > 0) {
-      const specId = dppJson.contentSpecificationIds[0];
-      const match = specId.match(/^([a-zA-Z0-9\-]+)-product-dpp/);
-      if (match) {
-        sector = match[1];
+    if (Array.isArray(dppJson.contentSpecificationIds) && dppJson.contentSpecificationIds.length > 0) {
+      for (const specId of dppJson.contentSpecificationIds) {
+        if (typeof specId === 'string' && Object.prototype.hasOwnProperty.call(SPEC_URL_TO_SECTOR_MAP, specId)) {
+          sector = SPEC_URL_TO_SECTOR_MAP[specId];
+          break;
+        }
+      }
+      if (sector === 'dpp') {
+        for (const specId of dppJson.contentSpecificationIds) {
+          if (typeof specId !== 'string') continue;
+          const match = specId.match(/^([a-zA-Z0-9\-]+)-product-dpp/);
+          if (match) {
+            sector = match[1];
+            break;
+          }
+          const lowerSpecId = specId.toLowerCase();
+          if (lowerSpecId.includes('battery')) {
+            sector = 'battery-ev';
+            break;
+          } else if (lowerSpecId.includes('textile')) {
+            sector = 'textile';
+            break;
+          } else if (lowerSpecId.includes('steel') || lowerSpecId.includes('iron')) {
+            sector = 'iron-steel';
+            break;
+          } else if (lowerSpecId.includes('construction')) {
+            sector = 'construction';
+            break;
+          } else if (lowerSpecId.includes('electronic')) {
+            sector = 'electronics';
+            break;
+          } else if (lowerSpecId.includes('tyre')) {
+            sector = 'tyre';
+            break;
+          }
+        }
       }
     }
     ontologyMap = await loadOntology(sector);

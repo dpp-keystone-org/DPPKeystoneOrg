@@ -19,7 +19,18 @@
     },
     "datatype": {
       "@type": "@id"
-    }
+    },
+    "lessThanOrEquals": {
+      "@type": "@id"
+    },
+    "dppk-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/dopc#",
+    "dppk-epd": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/epd#",
+    "dppk-unit": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/unit#",
+    "dppk-eprel": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/eprel#",
+    "dppk-signature": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/signature#",
+    "dppk-tyre": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/tyre#",
+    "dppk-cement": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement#",
+    "dppk-cement-dopc": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms/cement-dopc#"
   },
   "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/core/Header",
   "@type": "ShapesGraph",
@@ -31,7 +42,8 @@
       "property": [
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#digitalProductPassportId",
-          "message": "Auto-generated rule for dppk:digitalProductPassportId",
+          "message": "Auto-generated rule for dppk:digitalProductPassportId (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -47,7 +59,8 @@
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#economicOperatorId",
-          "message": "Auto-generated rule for dppk:economicOperatorId",
+          "message": "Auto-generated rule for dppk:economicOperatorId (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -79,7 +92,8 @@
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#granularity",
-          "message": "Auto-generated rule for dppk:granularity",
+          "message": "Auto-generated rule for dppk:granularity (Required by JSON Schema)",
+          "minCount": 1,
           "or": {
             "@list": [
               {
@@ -91,7 +105,7 @@
                 }
               },
               {
-                "datatype": "dppk:GranularityValue"
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#GranularityValue"
               }
             ]
           },
@@ -111,12 +125,14 @@
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#dppStatus",
-          "message": "Auto-generated rule for dppk:dppStatus",
+          "message": "Auto-generated rule for dppk:dppStatus (Required by JSON Schema)",
+          "minCount": 1,
           "datatype": "xsd:string"
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#lastUpdate",
-          "message": "Auto-generated rule for dppk:lastUpdate",
+          "message": "Auto-generated rule for dppk:lastUpdate (Required by JSON Schema)",
+          "minCount": 1,
           "datatype": "xsd:dateTime"
         },
         {
@@ -131,18 +147,134 @@
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#dppSchemaVersion",
-          "message": "Auto-generated rule for dppk:dppSchemaVersion",
+          "message": "Auto-generated rule for dppk:dppSchemaVersion (Required by JSON Schema)",
+          "minCount": 1,
           "datatype": "xsd:string"
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#contentSpecificationIds",
-          "message": "Auto-generated rule for dppk:contentSpecificationIds",
+          "message": "Auto-generated rule for dppk:contentSpecificationIds (Required by JSON Schema)",
+          "minCount": 1,
           "datatype": "xsd:string"
         },
         {
           "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#hsCode",
           "message": "Auto-generated rule for dppk:hsCode",
           "datatype": "xsd:string"
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#economicOperator",
+          "message": "Auto-generated rule for dppk:economicOperator",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_OrganizationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Organization"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#manufacturer",
+          "message": "Auto-generated rule for dppk:manufacturer",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_OrganizationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Organization"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#importer",
+          "message": "Auto-generated rule for dppk:importer",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_OrganizationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Organization"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#manufacturingFacility",
+          "message": "Auto-generated rule for dppk:manufacturingFacility",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_OrganizationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Organization"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#repairService",
+          "message": "Auto-generated rule for dppk:repairService",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_OrganizationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Organization"
+              }
+            ]
+          }
+        },
+        {
+          "path": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#customerCareService",
+          "message": "Auto-generated rule for dppk:customerCareService",
+          "or": {
+            "@list": [
+              {
+                "node": {
+                  "@id": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/validation/v3/shacl/shapes#dppk_OrganizationShape"
+                },
+                "nodeKind": {
+                  "@id": "sh:BlankNodeOrIRI"
+                }
+              },
+              {
+                "datatype": "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/v3/terms#Organization"
+              }
+            ]
+          }
         }
       ]
     }

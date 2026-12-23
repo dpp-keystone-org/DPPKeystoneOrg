@@ -1,0 +1,83 @@
+{
+  "@context": [
+    "https://dpp-keystone.org/preview/feature/clinker-prototype/spec/contexts/v3/dpp-cement.context.jsonld"
+  ],
+  "@type": [
+    "DigitalProductPassport",
+    "CementProduct"
+  ],
+  "digitalProductPassportId": "https://cement.example.org/dpp/9b2e7d41-3f8a-4c19-a6d0-5e821c4b9f11",
+  "uniqueProductIdentifier": "https://cement.example.org/gtin/04012345001976/lot/2026-B042-constituents",
+  "granularity": "Batch",
+  "dppSchemaVersion": "v3.0",
+  "dppStatus": "Active",
+  "lastUpdate": "2026-07-06T12:00:00Z",
+  "economicOperatorId": "https://cement.example.org/operators/keystone-cement-gmbh",
+  "facilityId": "https://cement.example.org/facilities/plant-rhine-01",
+  "hsCode": "25232900",
+  "contentSpecificationIds": [
+    "urn:dpp-keystone:v3:sector:cement-constituents"
+  ],
+  "constituents": {
+    "@type": "Constituents",
+    "portlandCementClinker": {
+      "@type": "PortlandCementClinker",
+      "combinedCalciumSilicatesContent": 75.4,
+      "ratioCalciumOxideToSiliconDioxide": 3.1,
+      "magnesiumOxideContent": 2.2,
+      "siliconDioxideContent": 20.8,
+      "calciumOxideContent": 64.5,
+      "tricalciumAluminateContent": 8.4,
+      "tetracalciumAluminoferriteContent": 9.2,
+      "totalAlkaliContent": 0.72
+    },
+    "naturalPozzolana": {
+      "@type": "NaturalPozzolana",
+      "reactiveSiliconDioxideContent": 44.5,
+      "carbonateContent": 1.8,
+      "specificSurfaceArea": 4.2,
+      "compressiveStrength8020Mix28Days": 38.5,
+      "ratioSiliconDioxideToCalciumOxidePlusMagnesiumOxide": 6.4,
+      "pozzolanicity7525Mix8Days": {
+        "@type": "PozzolanicityPair",
+        "hydroxylIonConcentration": 48,
+        "calciumOxideConcentration": 8.5
+      },
+      "pozzolanicity7525Mix15Days": {
+        "@type": "PozzolanicityPair",
+        "hydroxylIonConcentration": 45,
+        "calciumOxideConcentration": 6.8
+      },
+      "ratioCompressiveStrength7525MixTo1000Mix28Days": 84,
+      "siliconDioxideContent": 56.2,
+      "aluminiumOxideContent": 16.4,
+      "lossOnIgnition": 4.1,
+      "sulfateContent": 0.35,
+      "chlorideContent": 0.02,
+      "totalAlkaliContent": 2.8
+    },
+    "naturalActivatedPozzolana": {
+      "@type": "NaturalActivatedPozzolana",
+      "heatOfHydration": 145,
+      "boundWater": 0.9,
+      "carbonateContent": 1.2,
+      "specificSurfaceArea": 12.5,
+      "compressiveStrength8020Mix28Days": 46,
+      "siliconDioxideContent": 54,
+      "aluminiumOxideContent": 34.5,
+      "lossOnIgnition": 1.4,
+      "sulfateContent": 0.2,
+      "chlorideContent": 0.01,
+      "totalAlkaliContent": 0.65
+    },
+    "limestone": {
+      "@type": "Limestone",
+      "calciumCarbonateContent": 88.5,
+      "magnesiumCarbonateContent": 3.5,
+      "sumCalciumCarbonateAndMagnesiumCarbonate": 92,
+      "totalOrganicCarbonContent": 0.32,
+      "clayContent": 0.6,
+      "totalAlkaliContent": 0.15
+    }
+  }
+}
